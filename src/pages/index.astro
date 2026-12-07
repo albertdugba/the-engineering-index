@@ -1,9 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
 import { SITE } from '../lib/site';
+import { DOMAINS, DOMAIN_KEYS } from '../lib/taxonomy';
 
-// Placeholder domains until the taxonomy lands in phase 2.
-const domains = ['AI', 'ML', 'Fintech', 'Ops & SRE', 'Cloud', 'Data', 'Security', 'Infra'];
+const entries = await getCollection('entries');
+const domains = DOMAIN_KEYS.map((key) => ({
+  key,
+  label: DOMAINS[key].label,
+  count: entries.filter((e) => e.data.domains.includes(key)).length,
+})).filter((d) => d.count > 0);
 ---
 
 <BaseLayout>
@@ -29,7 +35,9 @@ const domains = ['AI', 'ML', 'Fintech', 'Ops & SRE', 'Cloud', 'Data', 'Security'
     <ul class="flex flex-wrap gap-2">
       {
         domains.map((d) => (
-          <li class="rounded-full border border-line bg-surface px-4 py-1.5 text-sm">{d}</li>
+          <li class="rounded-full border border-line bg-surface px-4 py-1.5 text-sm">
+            {d.label} <span class="ml-1 font-mono text-xs text-muted">{d.count}</span>
+          </li>
         ))
       }
     </ul>

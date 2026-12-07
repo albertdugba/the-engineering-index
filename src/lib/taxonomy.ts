@@ -1,0 +1,62 @@
+// The site's categories. Everything that lists, filters or labels entries reads from here,
+// and the content schema validates against these same lists.
+
+export const KINDS = {
+  postmortem: { label: 'Postmortem', description: 'A write-up of what went wrong, why, and what changed afterwards.' },
+  incident: { label: 'Incident report', description: 'A shorter account of an outage or event, often written during or just after it.' },
+  practice: { label: 'Practice', description: 'How a team works: processes, culture, tooling and habits.' },
+  architecture: { label: 'Architecture', description: 'How a system is designed and why.' },
+  migration: { label: 'Migration', description: 'Moving from one system, database or platform to another.' },
+} as const;
+
+export const DOMAINS = {
+  ai: { label: 'AI', description: 'LLMs, AI products and the systems that serve them.' },
+  ml: { label: 'ML', description: 'Machine learning platforms, training, features and models in production.' },
+  fintech: { label: 'Fintech', description: 'Payments, banking, ledgers and money movement.' },
+  'ops-sre': { label: 'Ops & SRE', description: 'Reliability, on-call, incident response and operations.' },
+  cloud: { label: 'Cloud', description: 'Cloud providers and the platforms built on them.' },
+  data: { label: 'Data', description: 'Databases, storage, streaming and data pipelines.' },
+  security: { label: 'Security', description: 'Breaches, vulnerabilities and security engineering.' },
+  networking: { label: 'Networking', description: 'DNS, BGP, CDNs, load balancing and the network.' },
+  infra: { label: 'Infra', description: 'Compute, deploys, configuration and internal platforms.' },
+  frontend: { label: 'Frontend', description: 'Web clients, performance and UI engineering.' },
+  mobile: { label: 'Mobile', description: 'iOS, Android and mobile infrastructure.' },
+} as const;
+
+export const DIFFICULTIES = {
+  intro: { label: 'Intro', description: 'Readable without much background.' },
+  intermediate: { label: 'Intermediate', description: 'Assumes working knowledge of the systems involved.' },
+  'deep-dive': { label: 'Deep dive', description: 'Long and detailed; set aside some time.' },
+} as const;
+
+export const SEVERITIES = {
+  minor: { label: 'Minor' },
+  major: { label: 'Major' },
+  critical: { label: 'Critical' },
+} as const;
+
+export const LINK_STATUSES = ['ok', 'redirected', 'broken'] as const;
+
+export type Kind = keyof typeof KINDS;
+export type Domain = keyof typeof DOMAINS;
+export type Difficulty = keyof typeof DIFFICULTIES;
+export type Severity = keyof typeof SEVERITIES;
+export type LinkStatus = (typeof LINK_STATUSES)[number];
+
+// Zod enums need a non-empty tuple of string literals.
+const keys = <T extends Record<string, unknown>>(o: T) => Object.keys(o) as [keyof T & string, ...(keyof T & string)[]];
+export const KIND_KEYS = keys(KINDS);
+export const DOMAIN_KEYS = keys(DOMAINS);
+export const DIFFICULTY_KEYS = keys(DIFFICULTIES);
+export const SEVERITY_KEYS = keys(SEVERITIES);
+
+/** Incident-style kinds, used by the /postmortems index. */
+export const INCIDENT_KINDS: readonly Kind[] = ['postmortem', 'incident'];
+
+export const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
