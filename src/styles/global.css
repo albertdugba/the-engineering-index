@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Dark mode follows the OS for now; a manual toggle comes in the polish phase. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Semantic colors, mapped to CSS variables so dark mode swaps them in one place. */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-incident: var(--incident);
+  --color-incident-soft: var(--incident-soft);
+}
+
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #1a1a17;
+  --muted: #6b6a63;
+  --line: #e6e3db;
+  --accent: #2f5bd3;
+  --accent-soft: #e8eefc;
+  --incident: #c2410c;
+  --incident-soft: #fdeee4;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0e;
+    --surface: #171715;
+    --ink: #ecebe6;
+    --muted: #9b9a92;
+    --line: #2a2a27;
+    --accent: #7ea2ff;
+    --accent-soft: #1b2440;
+    --incident: #fb923c;
+    --incident-soft: #3a1f10;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    @apply bg-bg text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    @apply font-serif tracking-tight text-balance;
+  }
+  ::selection {
+    @apply bg-accent-soft;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
