@@ -1,0 +1,134 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import KindBadge from '../../components/KindBadge.astro';
+import DomainPills from '../../components/DomainPills.astro';
+import ReadLinks from '../../components/ReadLinks.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { DIFFICULTIES, SEVERITIES } from '../../lib/taxonomy';
+import { companyHref, formatDate, getEntries, relatedEntries, type Entry } from '../../lib/entries';
+import { SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await getEntries();
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+
+interface Props {
+  entry: Entry;
+  all: Entry[];
+}
+const { entry, all } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const related = relatedEntries(entry, all);
+
+const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Correction: ${data.title}`)}`;
+---
+
+<BaseLayout title={`${data.company}: ${data.title}`} description={data.tldr}>
+  <article class="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:pt-14">
+    <nav aria-label="Breadcrumb" class="mb-8 text-sm text-muted">
+      <a href="/library" class="hover:text-ink">Library</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <a href={companyHref(data.company)} class="hover:text-ink">{data.company}</a>
+    </nav>
+
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
+      <div class="min-w-0">
+        <header>
+          <div class="mb-4 flex flex-wrap items-center gap-3">
+            <KindBadge kind={data.kind} />
+            <span class="text-sm text-muted">
+              <a href={companyHref(data.company)} class="font-medium text-ink hover:underline">{data.company}</a>
+              {' · '}<time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt, 'day')}</time>
+              {' · '}{DIFFICULTIES[data.difficulty].label}
+            </span>
+          </div>
+          <h1 class="text-3xl leading-tight font-medium sm:text-5xl">{data.title}</h1>
+          <p class="mt-5 text-lg leading-relaxed text-muted">{data.tldr}</p>
+          <!-- On small screens the sidebar falls below the summary, so repeat the read links up top. -->
+          <div class="mt-6 lg:hidden">
+            <ReadLinks entry={entry} />
+          </div>
+        </header>
+
+        {
+          data.incident && (
+            <section aria-label="Incident at a glance" class="mt-8 rounded-2xl border border-incident/25 bg-incident-soft/50 p-5">
+              <h2 class="mb-4 font-mono text-xs tracking-widest text-incident uppercase">Incident at a glance</h2>
+              <dl class="grid gap-x-6 gap-y-4 text-sm sm:grid-cols-3">
+                <div>
+                  <dt class="text-muted">Date</dt>
+                  <dd class="mt-0.5 font-medium">{formatDate(data.incident.date, 'day')}</dd>
+                </div>
+                <div>
+                  <dt class="text-muted">Duration</dt>
+                  <dd class="mt-0.5 font-medium">{data.incident.duration ?? 'Not stated'}</dd>
+                </div>
+                <div>
+                  <dt class="text-muted">Severity</dt>
+                  <dd class="mt-0.5 font-medium">{SEVERITIES[data.incident.severity].label}</dd>
+                </div>
+                <div class="sm:col-span-3">
+                  <dt class="text-muted">Root cause</dt>
+                  <dd class="mt-0.5">{data.incident.rootCause}</dd>
+                </div>
+                <div class="sm:col-span-3">
+                  <dt class="text-muted">Impact</dt>
+                  <dd class="mt-0.5">{data.incident.impact}</dd>
+                </div>
+              </dl>
+            </section>
+          )
+        }
+
+        <div class="prose mt-10 max-w-none prose-headings:font-serif prose-headings:font-medium">
+          <Content />
+        </div>
+
+        <p class="mt-10 border-t border-line pt-6 text-sm text-muted">
+          This summary is our own. The article belongs to {data.company}.{' '}
+          <a href={correctionUrl} class="underline underline-offset-4 hover:text-ink">Suggest a correction</a>.
+        </p>
+      </div>
+
+      <aside class="lg:sticky lg:top-8 lg:self-start">
+        <div class="flex flex-col gap-6 rounded-2xl border border-line bg-surface p-5">
+          <ReadLinks entry={entry} />
+          <div>
+            <h2 class="mb-2 font-mono text-xs tracking-widest text-muted uppercase">Domains</h2>
+            <DomainPills domains={data.domains} linked />
+          </div>
+          {
+            data.tags.length > 0 && (
+              <div>
+                <h2 class="mb-2 font-mono text-xs tracking-widest text-muted uppercase">Tags</h2>
+                <ul class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted">
+                  {data.tags.map((t) => (
+                    <li>#{t}</li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="mt-20" aria-labelledby="related-heading">
+          <h2 id="related-heading" class="mb-5 text-2xl">Read next</h2>
+          <ul class="grid gap-4 md:grid-cols-3">
+            {related.map((r) => (
+              <li>
+                <EntryCard entry={r} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

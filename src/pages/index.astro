@@ -1,19 +1,34 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import EntryCard from '../components/EntryCard.astro';
 import { SITE } from '../lib/site';
-import { DOMAINS, DOMAIN_KEYS } from '../lib/taxonomy';
+import { DOMAINS, DOMAIN_KEYS, KINDS, KIND_KEYS } from '../lib/taxonomy';
+import { companies, entryHref, formatDate, getEntries, isIncident } from '../lib/entries';
 
-const entries = await getCollection('entries');
+const entries = await getEntries();
+const featured = entries.filter((e) => e.data.featured).slice(0, 6);
+const recentIncidents = entries
+  .filter(isIncident)
+  .sort((a, b) => b.data.incident!.date.valueOf() - a.data.incident!.date.valueOf())
+  .slice(0, 5);
+
 const domains = DOMAIN_KEYS.map((key) => ({
   key,
   label: DOMAINS[key].label,
   count: entries.filter((e) => e.data.domains.includes(key)).length,
 })).filter((d) => d.count > 0);
+
+const kinds = KIND_KEYS.map((key) => ({
+  key,
+  ...KINDS[key],
+  count: entries.filter((e) => e.data.kind === key).length,
+})).filter((k) => k.count > 0);
+
+const companyList = companies(entries);
 ---
 
 <BaseLayout>
-  <section class="mx-auto max-w-6xl px-5 pt-16 pb-12 sm:pt-24">
+  <section class="mx-auto max-w-6xl px-5 pt-16 pb-14 sm:pt-24">
     <p class="mb-4 font-mono text-xs tracking-widest text-incident uppercase">Postmortems · Incidents · Practices</p>
     <h1 class="max-w-3xl text-4xl leading-[1.1] font-medium sm:text-6xl">{SITE.tagline}</h1>
     <p class="mt-6 max-w-2xl text-lg text-muted">
@@ -28,18 +43,101 @@ const domains = DOMAIN_KEYS.map((key) => ({
         Read postmortems
       </a>
     </div>
+    <p class="mt-8 font-mono text-xs text-muted">
+      {entries.length} posts · {companyList.length} companies · {entries.filter(isIncident).length} incident write-ups
+    </p>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 pb-24" aria-labelledby="domains-heading">
-    <h2 id="domains-heading" class="mb-4 text-2xl">Browse by domain</h2>
-    <ul class="flex flex-wrap gap-2">
+  <section class="mx-auto max-w-6xl px-5 pb-16" aria-labelledby="featured-heading">
+    <div class="mb-5 flex items-baseline justify-between gap-4">
+      <h2 id="featured-heading" class="text-2xl sm:text-3xl">Start here</h2>
+      <a href="/library" class="text-sm text-muted hover:text-ink">All {entries.length} posts →</a>
+    </div>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
-        domains.map((d) => (
-          <li class="rounded-full border border-line bg-surface px-4 py-1.5 text-sm">
-            {d.label} <span class="ml-1 font-mono text-xs text-muted">{d.count}</span>
+        featured.map((entry) => (
+          <li>
+            <EntryCard entry={entry} />
           </li>
         ))
       }
     </ul>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-12 px-5 pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div aria-labelledby="incidents-heading">
+      <div class="mb-5 flex items-baseline justify-between gap-4">
+        <h2 id="incidents-heading" class="text-2xl">Recent incidents</h2>
+        <a href="/postmortems" class="text-sm text-muted hover:text-ink">Incident index →</a>
+      </div>
+      <ol class="divide-y divide-line border-y border-line">
+        {
+          recentIncidents.map((e) => (
+            <li class="py-4">
+              <a href={entryHref(e)} class="group block">
+                <span class="font-mono text-xs text-muted">
+                  {formatDate(e.data.incident!.date, 'day')} · {e.data.company}
+                </span>
+                <span class="mt-1 block font-serif text-lg leading-snug group-hover:underline">{e.data.title}</span>
+                <span class="mt-1 block text-sm text-muted">{e.data.incident!.rootCause}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="flex flex-col gap-10">
+      <div>
+        <h2 class="mb-4 text-2xl">Browse by domain</h2>
+        <ul class="flex flex-wrap gap-2">
+          {
+            domains.map((d) => (
+              <li>
+                <a
+                  href={`/domains/${d.key}/`}
+                  class="inline-block rounded-full border border-line bg-surface px-4 py-1.5 text-sm transition-colors hover:border-ink"
+                >
+                  {d.label} <span class="ml-1 font-mono text-xs text-muted">{d.count}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 class="mb-4 text-2xl">Browse by type</h2>
+        <ul class="divide-y divide-line border-y border-line">
+          {
+            kinds.map((k) => (
+              <li>
+                <a href={`/library?kind=${k.key}`} class="group flex items-baseline justify-between gap-4 py-3">
+                  <span>
+                    <span class="font-medium group-hover:underline">{k.label}</span>
+                    <span class="block text-sm text-muted">{k.description}</span>
+                  </span>
+                  <span class="font-mono text-xs text-muted">{k.count}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 class="mb-4 text-2xl">Companies</h2>
+        <p class="text-sm leading-7 text-muted">
+          {
+            companyList.map((c, i) => (
+              <>
+                <a href={`/companies/${c.slug}/`} class="text-ink underline-offset-4 hover:underline">
+                  {c.name}
+                </a>
+                {i < companyList.length - 1 && <span aria-hidden="true"> · </span>}
+              </>
+            ))
+          }
+        </p>
+      </div>
+    </div>
   </section>
 </BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { companies, getEntries } from '../../lib/entries';
+
+const list = companies(await getEntries());
+---
+
+<BaseLayout title="Companies" description="Every company in the library, with how many of its engineering posts we've curated.">
+  <section class="mx-auto max-w-6xl px-5 pt-12 pb-24 sm:pt-16">
+    <h1 class="text-4xl font-medium sm:text-5xl">Companies</h1>
+    <p class="mt-3 max-w-2xl text-muted">Browse the library by who wrote it.</p>
+    <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        list.map((c) => (
+          <li>
+            <a
+              href={`/companies/${c.slug}/`}
+              class="flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:border-ink/40"
+            >
+              <span class="font-medium">{c.name}</span>
+              <span class="font-mono text-xs text-muted">{c.count}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

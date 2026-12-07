@@ -1,0 +1,110 @@
+---
+/**
+ * Filters the [data-entry] cards inside the element with id `target`.
+ * State lives in the URL query (?domain=ai&kind=postmortem...), so filtered views can be shared.
+ * Without JavaScript every entry simply stays visible.
+ */
+import { DIFFICULTIES, DOMAINS, KINDS } from '../lib/taxonomy';
+
+interface Props {
+  target: string;
+  companies: { name: string; slug: string; count: number }[];
+  /** Hide filters that don't make sense on a page (e.g. kind on an incidents-only list). */
+  hide?: ('domain' | 'kind' | 'company' | 'difficulty')[];
+}
+const { target, companies, hide = [] } = Astro.props;
+
+const groups = [
+  { key: 'domain', label: 'Domain', options: Object.entries(DOMAINS).map(([v, d]) => ({ value: v, label: d.label })) },
+  { key: 'kind', label: 'Type', options: Object.entries(KINDS).map(([v, d]) => ({ value: v, label: d.label })) },
+  { key: 'company', label: 'Company', options: companies.map((c) => ({ value: c.slug, label: c.name })) },
+  {
+    key: 'difficulty',
+    label: 'Difficulty',
+    options: Object.entries(DIFFICULTIES).map(([v, d]) => ({ value: v, label: d.label })),
+  },
+].filter((g) => !hide.includes(g.key as never));
+---
+
+<filter-bar data-target={target} class="block">
+  <form class="flex flex-wrap items-end gap-3" aria-label="Filter entries">
+    {
+      groups.map((g) => (
+        <label class="flex flex-col gap-1 text-xs text-muted">
+          {g.label}
+          <select
+            name={g.key}
+            class="min-w-36 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-ink"
+          >
+            <option value="">All</option>
+            {g.options.map((o) => (
+              <option value={o.value}>{o.label}</option>
+            ))}
+          </select>
+        </label>
+      ))
+    }
+    <button
+      type="reset"
+      class="rounded-lg px-3 py-2 text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
+      data-clear
+      hidden
+    >
+      Clear filters
+    </button>
+  </form>
+  <p class="mt-4 text-sm text-muted" aria-live="polite" data-count></p>
+</filter-bar>
+
+<script>
+  class FilterBar extends HTMLElement {
+    form!: HTMLFormElement;
+
+    connectedCallback() {
+      this.form = this.querySelector('form')!;
+      const params = new URLSearchParams(location.search);
+      for (const select of this.form.querySelectorAll('select')) {
+        const v = params.get(select.name);
+        if (v && [...select.options].some((o) => o.value === v)) select.value = v;
+      }
+      this.form.addEventListener('change', () => this.apply(true));
+      // 'reset' fires before the fields are cleared, so apply on the next tick.
+      this.form.addEventListener('reset', () => setTimeout(() => this.apply(true)));
+      this.apply(false);
+    }
+
+    apply(updateUrl: boolean) {
+      const state = Object.fromEntries(
+        [...this.form.querySelectorAll('select')].map((s) => [s.name, s.value] as const),
+      );
+      const root = document.getElementById(this.dataset.target!)!;
+      const cards = [...root.querySelectorAll<HTMLElement>('[data-entry]')];
+      let shown = 0;
+      for (const card of cards) {
+        const match =
+          (!state.domain || card.dataset.domains!.split(' ').includes(state.domain)) &&
+          (!state.kind || card.dataset.kind === state.kind) &&
+          (!state.company || card.dataset.company === state.company) &&
+          (!state.difficulty || card.dataset.difficulty === state.difficulty);
+        // Hide the list item (or row) that holds the card, so grids reflow.
+        (card.closest('li, tr') ?? card).toggleAttribute('hidden', !match);
+        if (match) shown++;
+      }
+
+      const active = Object.values(state).some(Boolean);
+      this.querySelector<HTMLElement>('[data-clear]')!.hidden = !active;
+      this.querySelector('[data-count]')!.textContent = active
+        ? `Showing ${shown} of ${cards.length} entries`
+        : `${cards.length} entries`;
+      root.querySelector<HTMLElement>('[data-empty]')?.toggleAttribute('hidden', shown > 0);
+
+      if (updateUrl) {
+        const params = new URLSearchParams(location.search);
+        for (const [k, v] of Object.entries(state)) v ? params.set(k, v) : params.delete(k);
+        const qs = params.toString();
+        history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+      }
+    }
+  }
+  customElements.define('filter-bar', FilterBar);
+</script>

@@ -1,0 +1,24 @@
+---
+import EntryListPage from '../../components/EntryListPage.astro';
+import { companies, getEntries, isIncident, type Entry } from '../../lib/entries';
+
+export async function getStaticPaths() {
+  const all = await getEntries();
+  return companies(all).map((c) => ({
+    params: { company: c.slug },
+    props: { name: c.name, entries: all.filter((e) => e.data.company === c.name) },
+  }));
+}
+
+interface Props {
+  name: string;
+  entries: Entry[];
+}
+const { name, entries } = Astro.props;
+const incidents = entries.filter(isIncident).length;
+const intro = `${entries.length} ${entries.length === 1 ? 'post' : 'posts'} from ${name}'s engineering writing${
+  incidents ? `, including ${incidents} incident ${incidents === 1 ? 'write-up' : 'write-ups'}` : ''
+}.`;
+---
+
+<EntryListPage title={name} eyebrow="Company" intro={intro} entries={entries} hide={['company']} />

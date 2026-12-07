@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryCard from '../components/EntryCard.astro';
+import FilterBar from '../components/FilterBar.astro';
+import { companies, getEntries } from '../lib/entries';
+
+const entries = await getEntries();
+---
+
+<BaseLayout title="Library" description="Every curated engineering post: postmortems, incidents, practices, architecture and migrations.">
+  <section class="mx-auto max-w-6xl px-5 pt-12 pb-24 sm:pt-16">
+    <h1 class="text-4xl font-medium sm:text-5xl">Library</h1>
+    <p class="mt-3 max-w-2xl text-muted">
+      Every post we've curated, each with our own summary and lessons. Filter by domain, type, company or difficulty.
+    </p>
+
+    <div class="mt-8">
+      <FilterBar target="library-list" companies={companies(entries)} />
+    </div>
+
+    <div id="library-list" class="mt-6">
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          entries.map((entry) => (
+            <li>
+              <EntryCard entry={entry} as="h2" />
+            </li>
+          ))
+        }
+      </ul>
+      <p data-empty hidden class="rounded-2xl border border-dashed border-line p-10 text-center text-muted">
+        Nothing matches those filters yet.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

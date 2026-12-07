@@ -1,0 +1,47 @@
+---
+import KindBadge from './KindBadge.astro';
+import DomainPills from './DomainPills.astro';
+import { entryHref, formatDate, companySlug, type Entry } from '../lib/entries';
+
+interface Props {
+  entry: Entry;
+  /** Heading level for the title, so cards fit the page outline. */
+  as?: 'h2' | 'h3';
+}
+const { entry, as: Heading = 'h3' } = Astro.props;
+const { data } = entry;
+---
+
+<article
+  class="group relative flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-ink/40"
+  data-entry
+  data-kind={data.kind}
+  data-domains={data.domains.join(' ')}
+  data-company={companySlug(data.company)}
+  data-difficulty={data.difficulty}
+>
+  <div class="mb-3 flex items-center justify-between gap-3">
+    <KindBadge kind={data.kind} />
+    <time datetime={data.publishedAt.toISOString()} class="font-mono text-xs text-muted">
+      {formatDate(data.publishedAt)}
+    </time>
+  </div>
+  <p class="text-sm font-medium text-muted">{data.company}</p>
+  <Heading class="mt-1 text-xl leading-snug">
+    <a href={entryHref(entry)} class="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">
+      {data.title}
+    </a>
+  </Heading>
+  <p class="mt-2 mb-4 text-sm leading-relaxed text-muted">{data.tldr}</p>
+  <div class="mt-auto">
+    <DomainPills domains={data.domains} />
+  </div>
+</article>
+
+<style>
+  /* Show focus on the whole card when its stretched link is focused. */
+  article:has(a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+---
+
+<BaseLayout title="About" description={`What ${SITE.name} is, how entries are chosen, and how to suggest a post.`}>
+  <section class="mx-auto max-w-3xl px-5 pt-12 pb-24 sm:pt-16">
+    <h1 class="text-4xl font-medium sm:text-5xl">About</h1>
+    <div class="prose mt-8 max-w-none prose-headings:font-serif prose-headings:font-medium">
+      <p>
+        Some of the best engineering writing anywhere is in company blogs: honest postmortems of outages, and detailed
+        accounts of how teams build payments systems, ML platforms, databases and networks. It's scattered across
+        hundreds of sites. {SITE.name} collects the best of it in one place, organised so you can learn from it.
+      </p>
+
+      <h2>How it works</h2>
+      <ul>
+        <li>
+          <strong>The library</strong> is hand-picked. Every entry has our own short summary, the key lessons, and for
+          incidents the root cause, impact and duration at a glance.
+        </li>
+        <li>
+          <strong>We link to the original</strong> and never republish it. The articles belong to the companies that
+          wrote them, and reading them on their own sites supports the people who wrote them.
+        </li>
+        <li>
+          <strong>Every entry also has an archived copy</strong> on the Internet Archive's Wayback Machine. Links are
+          checked regularly, and if a company moves or deletes a post, the entry points to the archived copy instead.
+        </li>
+      </ul>
+
+      <h2>Suggest a post</h2>
+      <p>
+        Know a great postmortem or engineering write-up that belongs here? <a href={`${SITE.repo}/issues/new`}
+          >Open an issue</a
+        > with the link and a sentence on why it's worth reading. Corrections to any summary are just as welcome.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

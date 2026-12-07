@@ -53,6 +53,33 @@
   }
 }
 
+/* Typography plugin colours follow our tokens, so prose works in light and dark. */
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-bullets: var(--incident);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-code: var(--ink);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--line);
+  --tw-prose-hr: var(--line);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.prose :where(code):not(:where(pre *))::before,
+.prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+.prose :where(code):not(:where(pre *)) {
+  font-weight: 500;
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.3em;
+  background: var(--accent-soft);
+}
+
 @layer base {
   html {
     @apply bg-bg text-ink font-sans antialiased;

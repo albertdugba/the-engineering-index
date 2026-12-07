@@ -1,0 +1,28 @@
+---
+import EntryListPage from '../../components/EntryListPage.astro';
+import { DOMAINS, DOMAIN_KEYS, type Domain } from '../../lib/taxonomy';
+import { getEntries, type Entry } from '../../lib/entries';
+
+// Only domains that have entries get a page, so nothing links to an empty one.
+export async function getStaticPaths() {
+  const all = await getEntries();
+  return DOMAIN_KEYS.map((domain) => ({
+    params: { domain },
+    props: { domain, entries: all.filter((e) => e.data.domains.includes(domain)) },
+  })).filter((p) => p.props.entries.length > 0);
+}
+
+interface Props {
+  domain: Domain;
+  entries: Entry[];
+}
+const { domain, entries } = Astro.props;
+---
+
+<EntryListPage
+  title={DOMAINS[domain].label}
+  eyebrow="Domain"
+  intro={DOMAINS[domain].description}
+  entries={entries}
+  hide={['domain']}
+/>
