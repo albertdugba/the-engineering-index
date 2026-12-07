@@ -4,8 +4,11 @@ import EntryCard from '../components/EntryCard.astro';
 import { SITE } from '../lib/site';
 import { DOMAINS, DOMAIN_KEYS, KINDS, KIND_KEYS } from '../lib/taxonomy';
 import { companies, entryHref, formatDate, getEntries, isIncident } from '../lib/entries';
+import { feedItems, feedSources } from '../lib/feed';
+import FeedItemRow from '../components/FeedItemRow.astro';
 
 const entries = await getEntries();
+const latestFeed = feedItems.slice(0, 6);
 const featured = entries.filter((e) => e.data.featured).slice(0, 6);
 const recentIncidents = entries
   .filter(isIncident)
@@ -58,6 +61,22 @@ const companyList = companies(entries);
         featured.map((entry) => (
           <li>
             <EntryCard entry={entry} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 pb-16" aria-labelledby="feed-heading">
+    <div class="mb-2 flex items-baseline justify-between gap-4">
+      <h2 id="feed-heading" class="text-2xl sm:text-3xl">Latest from engineering blogs</h2>
+      <a href="/feed" class="text-sm text-muted hover:text-ink">Full feed from {feedSources.length} blogs →</a>
+    </div>
+    <ul class="grid divide-y divide-line border-y border-line md:grid-cols-2 md:gap-x-10 md:divide-y-0">
+      {
+        latestFeed.map((item) => (
+          <li class="md:border-b md:border-line">
+            <FeedItemRow item={item} compact />
           </li>
         ))
       }

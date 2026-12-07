@@ -1,0 +1,243 @@
+# Company engineering blogs gathered into the /feed page by `npm run feeds`.
+#
+#   id              short, unique, kebab-case
+#   company         display name (matches curated entries' `company` where both exist)
+#   blogUrl         the blog's home page
+#   feedUrl         RSS or Atom feed
+#   defaultDomains  domains every post from this blog gets (see src/lib/taxonomy.ts)
+#   requireMatch    true for general company blogs: keep only posts whose title or summary
+#                   reads as engineering writing (see ENGINEERING in scripts/classify.ts),
+#                   to skip product launches and business news
+#
+# Blogs without a working public feed (checked Dec 2026): Uber, LinkedIn, DoorDash,
+# Coinbase, Monzo, Atlassian, X/Twitter, Anthropic, Honeycomb, incident.io.
+
+- id: cloudflare
+  company: Cloudflare
+  blogUrl: https://blog.cloudflare.com/
+  feedUrl: https://blog.cloudflare.com/rss/
+  defaultDomains: [networking]
+
+- id: github
+  company: GitHub
+  blogUrl: https://github.blog/engineering/
+  feedUrl: https://github.blog/engineering/feed/
+  defaultDomains: [infra]
+
+- id: netflix
+  company: Netflix
+  blogUrl: https://netflixtechblog.com/
+  feedUrl: https://netflixtechblog.com/feed
+  defaultDomains: []
+
+- id: stripe
+  company: Stripe
+  blogUrl: https://stripe.com/blog/engineering
+  feedUrl: https://stripe.com/blog/feed.rss
+  defaultDomains: [fintech]
+  requireMatch: true
+
+- id: slack
+  company: Slack
+  blogUrl: https://slack.engineering/
+  feedUrl: https://slack.engineering/feed/
+  defaultDomains: []
+
+- id: meta
+  company: Meta
+  blogUrl: https://engineering.fb.com/
+  feedUrl: https://engineering.fb.com/feed/
+  defaultDomains: []
+
+- id: aws-architecture
+  company: AWS
+  blogUrl: https://aws.amazon.com/blogs/architecture/
+  feedUrl: https://aws.amazon.com/blogs/architecture/feed/
+  defaultDomains: [cloud]
+
+- id: discord
+  company: Discord
+  blogUrl: https://discord.com/category/engineering
+  feedUrl: https://discord.com/blog/rss.xml
+  defaultDomains: []
+  requireMatch: true
+
+- id: dropbox
+  company: Dropbox
+  blogUrl: https://dropbox.tech/
+  feedUrl: https://dropbox.tech/feed
+  defaultDomains: []
+
+- id: airbnb
+  company: Airbnb
+  blogUrl: https://medium.com/airbnb-engineering
+  feedUrl: https://medium.com/feed/airbnb-engineering
+  defaultDomains: []
+
+- id: spotify
+  company: Spotify
+  blogUrl: https://engineering.atspotify.com/
+  feedUrl: https://engineering.atspotify.com/feed/
+  defaultDomains: []
+
+- id: shopify
+  company: Shopify
+  blogUrl: https://shopify.engineering/
+  feedUrl: https://shopify.engineering/blog.atom
+  defaultDomains: []
+
+- id: pinterest
+  company: Pinterest
+  blogUrl: https://medium.com/pinterest-engineering
+  feedUrl: https://medium.com/feed/pinterest-engineering
+  defaultDomains: []
+
+- id: grab
+  company: Grab
+  blogUrl: https://engineering.grab.com/
+  feedUrl: https://engineering.grab.com/feed.xml
+  defaultDomains: []
+
+- id: lyft
+  company: Lyft
+  blogUrl: https://eng.lyft.com/
+  feedUrl: https://eng.lyft.com/feed
+  defaultDomains: []
+
+- id: openai
+  company: OpenAI
+  blogUrl: https://openai.com/news/
+  feedUrl: https://openai.com/news/rss.xml
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: datadog
+  company: Datadog
+  blogUrl: https://www.datadoghq.com/blog/engineering/
+  feedUrl: https://www.datadoghq.com/blog/engineering/index.xml
+  defaultDomains: [ops-sre]
+
+- id: fly
+  company: Fly.io
+  blogUrl: https://fly.io/blog/
+  feedUrl: https://fly.io/blog/feed.xml
+  defaultDomains: [cloud]
+
+- id: stackoverflow
+  company: Stack Overflow
+  blogUrl: https://stackoverflow.blog/engineering/
+  feedUrl: https://stackoverflow.blog/engineering/feed/
+  defaultDomains: []
+
+- id: wise
+  company: Wise
+  blogUrl: https://medium.com/wise-engineering
+  feedUrl: https://medium.com/feed/wise-engineering
+  defaultDomains: [fintech]
+
+- id: nubank
+  company: Nubank
+  blogUrl: https://building.nubank.com/
+  feedUrl: https://building.nubank.com/feed/
+  defaultDomains: [fintech]
+
+- id: huggingface
+  company: Hugging Face
+  blogUrl: https://huggingface.co/blog
+  feedUrl: https://huggingface.co/blog/feed.xml
+  defaultDomains: [ai, ml]
+
+- id: google-research
+  company: Google
+  blogUrl: https://research.google/blog/
+  feedUrl: https://research.google/blog/rss/
+  defaultDomains: [ml]
+
+- id: instacart
+  company: Instacart
+  blogUrl: https://tech.instacart.com/
+  feedUrl: https://tech.instacart.com/feed
+  defaultDomains: []
+
+- id: zalando
+  company: Zalando
+  blogUrl: https://engineering.zalando.com/
+  feedUrl: https://engineering.zalando.com/atom.xml
+  defaultDomains: []
+
+- id: gitlab
+  company: GitLab
+  blogUrl: https://about.gitlab.com/blog/
+  feedUrl: https://about.gitlab.com/atom.xml
+  defaultDomains: [infra]
+  requireMatch: true
+
+- id: etsy
+  company: Etsy
+  blogUrl: https://www.etsy.com/codeascraft
+  feedUrl: https://www.etsy.com/codeascraft/rss
+  defaultDomains: []
+
+- id: sentry
+  company: Sentry
+  blogUrl: https://blog.sentry.io/
+  feedUrl: https://blog.sentry.io/feed.xml
+  defaultDomains: [ops-sre]
+  requireMatch: true
+
+- id: figma
+  company: Figma
+  blogUrl: https://www.figma.com/blog/engineering/
+  feedUrl: https://www.figma.com/blog/feed/atom.xml
+  defaultDomains: []
+  requireMatch: true
+
+- id: databricks
+  company: Databricks
+  blogUrl: https://www.databricks.com/blog/category/engineering
+  feedUrl: https://www.databricks.com/feed
+  defaultDomains: [data]
+  requireMatch: true
+
+- id: block
+  company: Block
+  blogUrl: https://engineering.block.xyz/
+  feedUrl: https://engineering.block.xyz/blog/rss.xml
+  defaultDomains: [fintech]
+
+- id: canva
+  company: Canva
+  blogUrl: https://www.canva.dev/blog/engineering/
+  feedUrl: https://www.canva.dev/blog/engineering/feed.xml
+  defaultDomains: []
+
+- id: salesforce
+  company: Salesforce
+  blogUrl: https://engineering.salesforce.com/
+  feedUrl: https://engineering.salesforce.com/feed/
+  defaultDomains: []
+
+- id: tailscale
+  company: Tailscale
+  blogUrl: https://tailscale.com/blog
+  feedUrl: https://tailscale.com/blog/index.xml
+  defaultDomains: [networking]
+  requireMatch: true
+
+- id: planetscale
+  company: PlanetScale
+  blogUrl: https://planetscale.com/blog
+  feedUrl: https://planetscale.com/blog/rss.xml
+  defaultDomains: [data]
+
+- id: paypal
+  company: PayPal
+  blogUrl: https://medium.com/paypal-tech
+  feedUrl: https://medium.com/feed/paypal-tech
+  defaultDomains: [fintech]
+
+- id: janestreet
+  company: Jane Street
+  blogUrl: https://blog.janestreet.com/
+  feedUrl: https://blog.janestreet.com/feed.xml
+  defaultDomains: [fintech]

@@ -11,8 +11,10 @@ interface Props {
   companies: { name: string; slug: string; count: number }[];
   /** Hide filters that don't make sense on a page (e.g. kind on an incidents-only list). */
   hide?: ('domain' | 'kind' | 'company' | 'difficulty')[];
+  /** What the counter calls the items, e.g. "entries" or "posts". */
+  noun?: string;
 }
-const { target, companies, hide = [] } = Astro.props;
+const { target, companies, hide = [], noun = 'entries' } = Astro.props;
 
 const groups = [
   { key: 'domain', label: 'Domain', options: Object.entries(DOMAINS).map(([v, d]) => ({ value: v, label: d.label })) },
@@ -26,7 +28,7 @@ const groups = [
 ].filter((g) => !hide.includes(g.key as never));
 ---
 
-<filter-bar data-target={target} class="block">
+<filter-bar data-target={target} data-noun={noun} class="block">
   <form class="flex flex-wrap items-end gap-3" aria-label="Filter entries">
     {
       groups.map((g) => (
@@ -94,8 +96,8 @@ const groups = [
       const active = Object.values(state).some(Boolean);
       this.querySelector<HTMLElement>('[data-clear]')!.hidden = !active;
       this.querySelector('[data-count]')!.textContent = active
-        ? `Showing ${shown} of ${cards.length} entries`
-        : `${cards.length} entries`;
+        ? `Showing ${shown} of ${cards.length} ${this.dataset.noun}`
+        : `${cards.length} ${this.dataset.noun}`;
       root.querySelector<HTMLElement>('[data-empty]')?.toggleAttribute('hidden', shown > 0);
 
       if (updateUrl) {
