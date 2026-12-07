@@ -1,0 +1,38 @@
+name: Suggest a post
+description: Recommend an engineering blog post, postmortem or incident write-up for the library.
+title: 'Suggest: '
+labels: [suggestion]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Link to the post
+      placeholder: https://…
+    validations:
+      required: true
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      placeholder: e.g. Cloudflare
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of post is it?
+      options:
+        - Postmortem
+        - Incident report
+        - Practice
+        - Architecture
+        - Migration
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it worth reading?
+      description: A sentence or two on what someone would learn from it.
+    validations:
+      required: true

@@ -1,0 +1,41 @@
+# Weekly: checks every curated entry's original link and fills in missing archive links.
+# Changes come as a pull request, so a person reviews every URL change before it goes live.
+name: Check links
+
+on:
+  schedule:
+    - cron: '43 7 * * 1' # Mondays, 07:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check original links
+        run: npm run links | tee links-report.txt
+      - name: Archive entries without a backup
+        # A failed archive request shouldn't block the link report.
+        run: npm run archive | tee -a links-report.txt || true
+      - name: Build to validate the changes
+        run: npm run build
+      - name: Open a pull request if anything changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/link-check
+          delete-branch: true
+          commit-message: 'chore(links): weekly link check'
+          title: 'Weekly link check'
+          add-paths: src/content/entries/**
+          body-path: links-report.txt
+          labels: links

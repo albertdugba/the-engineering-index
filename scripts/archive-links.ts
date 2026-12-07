@@ -7,34 +7,16 @@
  *
  * For each entry it asks the Wayback Machine for its latest successful capture.
  * If there is none, it requests a fresh capture (Save Page Now) and uses that.
- * Only the frontmatter is touched: `archiveUrl` and `lastChecked`.
+ * Only `archiveUrl` in the frontmatter is touched.
  */
-import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { getField, readEntryFiles, setField, sleep } from './frontmatter.ts';
 
-const ENTRIES_DIR = new URL('../src/content/entries/', import.meta.url).pathname;
 const UA = 'eng-postmortems-archiver/1.0';
 const refreshAll = process.argv.includes('--all');
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-/** Read a top-level scalar from YAML frontmatter (good enough for our simple, flat keys). */
-function getField(frontmatter: string, key: string): string | undefined {
-  const m = frontmatter.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'));
-  return m?.[1].trim().replace(/^["']|["']$/g, '');
-}
-
-/** Set or insert a top-level key, placing new keys right after `after`. */
-function setField(frontmatter: string, key: string, value: string, after: string): string {
-  const line = `${key}: ${value}`;
-  const existing = new RegExp(`^${key}:.*$`, 'm');
-  if (existing.test(frontmatter)) return frontmatter.replace(existing, line);
-  return frontmatter.replace(new RegExp(`^(${after}:.*)$`, 'm'), `$1\n${line}`);
-}
-
 async function latestCapture(url: string): Promise<string | undefined> {
   const api = `https://archive.org/wayback/available?url=${encodeURIComponent(url)}`;
-  const res = await fetch(api, { headers: { 'User-Agent': UA } });
+  const res = await fetch(api, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30_000) });
   if (!res.ok) throw new Error(`availability API ${res.status}`);
   const data = (await res.json()) as {
     archived_snapshots?: { closest?: { available: boolean; status: string; url: string } };
@@ -49,32 +31,24 @@ async function requestCapture(url: string): Promise<string | undefined> {
   const res = await fetch(`https://web.archive.org/save/${url}`, {
     headers: { 'User-Agent': UA },
     redirect: 'follow',
+    signal: AbortSignal.timeout(120_000),
   });
   if (!res.ok) return undefined;
   return res.url.includes('/web/') ? res.url.replace(/^http:/, 'https:') : undefined;
 }
 
 async function main() {
-  const files = (await readdir(ENTRIES_DIR)).filter((f) => /\.mdx?$/.test(f)).sort();
-  const today = new Date().toISOString().slice(0, 10);
+  const entries = await readEntryFiles();
   let updated = 0;
   const failed: string[] = [];
 
-  for (const file of files) {
-    const path = join(ENTRIES_DIR, file);
-    const text = await readFile(path, 'utf8');
-    const match = text.match(/^---\n([\s\S]*?)\n---\n/);
-    if (!match) {
-      failed.push(`${file}: no frontmatter`);
-      continue;
-    }
-    let fm = match[1];
-    const url = getField(fm, 'url');
+  for (const entry of entries) {
+    const url = getField(entry.frontmatter, 'url');
     if (!url) {
-      failed.push(`${file}: no url`);
+      failed.push(`${entry.file}: no url`);
       continue;
     }
-    if (getField(fm, 'archiveUrl') && !refreshAll) continue;
+    if (getField(entry.frontmatter, 'archiveUrl') && !refreshAll) continue;
 
     try {
       let archive = await latestCapture(url);
@@ -84,16 +58,13 @@ async function main() {
         how = 'captured';
       }
       if (!archive) {
-        failed.push(`${file}: no snapshot and capture failed`);
+        failed.push(`${entry.file}: no snapshot and capture failed`);
         continue;
       }
-      fm = setField(fm, 'archiveUrl', archive, 'url');
-      fm = setField(fm, 'lastChecked', today, 'archiveUrl');
-      await writeFile(path, text.replace(match[0], `---\n${fm}\n---\n`));
-      updated++;
-      console.log(`✓ ${file}  (${how})  ${archive}`);
+      if (await entry.save(setField(entry.frontmatter, 'archiveUrl', archive, 'url'))) updated++;
+      console.log(`✓ ${entry.file}  (${how})  ${archive}`);
     } catch (err) {
-      failed.push(`${file}: ${(err as Error).message}`);
+      failed.push(`${entry.file}: ${(err as Error).message}`);
     }
     await sleep(1500); // be polite to archive.org
   }

@@ -1,0 +1,17 @@
+name: Suggest a blog for the feed
+description: Recommend a company engineering blog to add to the daily feed.
+title: 'Feed: '
+labels: [feed]
+body:
+  - type: input
+    id: blog
+    attributes:
+      label: Blog address
+      placeholder: https://…
+    validations:
+      required: true
+  - type: input
+    id: feed
+    attributes:
+      label: RSS or Atom feed address, if you know it
+      placeholder: https://…/feed.xml

@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # search index copied into public/ for dev (npm run search:dev)
 public/pagefind/
+
+# wrangler local state
+.wrangler/

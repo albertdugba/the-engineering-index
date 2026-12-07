@@ -1,43 +1,72 @@
-# Astro Starter Kit: Minimal
+# Eng Postmortems
+
+How real engineering teams fail, recover and build. A reading library of company engineering
+write-ups (postmortems, incident reports, architecture and migration stories, practices across
+AI, ML, fintech, ops/SRE, cloud, data and security), plus a feed of new posts from 37
+engineering blogs.
+
+We never republish articles. Each curated entry is our own summary and key lessons, with a link
+to the original and a Wayback Machine copy for when the original disappears.
+
+## Running it
+
+Needs Node 24 (`.nvmrc`).
 
 ```sh
-npm create astro@latest -- --template minimal
+nvm use
+npm install
+npm run dev          # http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server. Run `npm run search:dev` once first if you want search to work in dev. |
+| `npm run build` | Static build to `dist/`, then the Pagefind search index. |
+| `npm run preview` | Serve `dist/` with Astro. |
+| `npm run check` | Type-check Astro and TypeScript, and validate every entry against the schema. |
+| `npm run feeds` | Fetch all blogs in `src/data/sources.yaml` and rewrite `src/data/feed.json`. |
+| `npm run links` | Check every curated entry's original URL; mark moved or broken links. |
+| `npm run archive` | Add a Wayback Machine `archiveUrl` to entries that don't have one (`-- --all` to refresh). |
+| `npm run deploy` | Build and deploy to Cloudflare with Wrangler (needs `npx wrangler login` once). |
 
-## 🚀 Project Structure
+## Adding content
 
-Inside of your Astro project, you'll see the following folders and files:
+**A curated entry:** add a markdown file to `src/content/entries/`, copying an existing one.
+The schema in `src/content.config.ts` lists the fields; categories live in
+`src/lib/taxonomy.ts`. Postmortems and incidents need an `incident` block. Then run
+`npm run archive` to fill in `archiveUrl`, and `npm run check`.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+**A blog for the feed:** add it to `src/data/sources.yaml` and run `npm run feeds`. For blogs
+that also post business news, set `requireMatch: true` so only posts that look like engineering
+(by the rules in `scripts/classify.ts`) are kept.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Readers can suggest either through the GitHub issue templates in `.github/ISSUE_TEMPLATE/`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Automation (GitHub Actions)
 
-Any static assets, like images, can be placed in the `public/` directory.
+- **`ci.yml`**: on every push and pull request, runs `check` and `build`.
+- **`feeds.yml`**: daily at 06:17 UTC (and on demand), refreshes `feed.json` and commits it to
+  `main` when posts changed. That push redeploys the site.
+- **`links.yml`**: Mondays at 07:43 UTC, runs `links` and `archive` and opens a pull request
+  (branch `chore/link-check`) when a link moved or broke, so a person reviews every change.
+  When a link is marked broken, the site points readers to the archived copy.
 
-## 🧞 Commands
+For the link-check pull requests, allow Actions to create pull requests: repo Settings →
+Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull
+requests".
 
-All commands are run from the root of the project, from a terminal:
+## Deploying to Cloudflare
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+The site is fully static and is served as Cloudflare Workers static assets (`wrangler.jsonc`).
+Unknown paths get `404.html` with a 404 status; `public/_headers` sets security and cache headers.
 
-## 👀 Want to learn more?
+1. Push the repo to GitHub.
+2. In Cloudflare: Workers & Pages → Create → Import a repository. Build command
+   `npm run build`, deploy command `npx wrangler deploy`. Set the environment variable
+   `NODE_VERSION=24`.
+3. Update `SITE.url` and `SITE.repo` in `src/lib/site.ts` (and `site` in `astro.config.mjs`) to
+   the real domain and repo, so canonical URLs, RSS, the sitemap and social previews are right.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Every push to `main`, including the daily feed commit, then redeploys automatically.
+
+To try the production build locally: `npm run build && npx wrangler dev` (http://localhost:8787).

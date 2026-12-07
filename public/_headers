@@ -1,0 +1,30 @@
+# Response headers for Cloudflare static assets (copied into dist/ at build time).
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+# Astro's built JS/CSS have content hashes in their names, so they can be cached forever.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts are hashed too.
+/_astro/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+# Search index files are content-addressed by Pagefind, except the entry script.
+/pagefind/*
+  Cache-Control: public, max-age=3600
+/pagefind/fragment/*
+  Cache-Control: public, max-age=31536000, immutable
+/pagefind/index/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Preview images change only when an entry changes; a day is plenty fresh for link previews.
+/og/*
+  Cache-Control: public, max-age=86400
+
+/rss.xml
+  Cache-Control: public, max-age=3600
