@@ -7,16 +7,18 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
     "archive": "node scripts/archive-links.ts",
-    "feeds": "node scripts/fetch-feeds.ts"
+    "feeds": "node scripts/fetch-feeds.ts",
+    "search:dev": "astro build && pagefind --site dist --output-path public/pagefind"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
@@ -27,8 +29,13 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/newsreader": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/typography": "^0.5.20",
     "fast-xml-parser": "^5.12.1",
+    "pagefind": "^1.6.0",
+    "satori": "^0.64.3",
     "typescript": "^6.0.3",
     "yaml": "^2.9.1"
   }

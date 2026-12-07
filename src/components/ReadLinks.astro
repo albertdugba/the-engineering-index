@@ -9,7 +9,7 @@ const { primary, primaryIsArchive, archive, archivedOn } = readLinks(entry);
 const site = new URL(entry.data.url).hostname.replace(/^www\./, '');
 ---
 
-<div class="flex flex-col gap-2">
+<div class="flex flex-col gap-2" data-pagefind-ignore="all">
   <a
     href={primary}
     target="_blank"

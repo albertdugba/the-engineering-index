@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page doesn't exist.">
+  <section class="mx-auto max-w-3xl px-5 pt-16 pb-24 sm:pt-24">
+    <p class="mb-4 font-mono text-xs tracking-widest text-incident uppercase">Incident · 404</p>
+    <h1 class="text-4xl leading-tight font-medium sm:text-5xl">This page is down. Probably for good.</h1>
+
+    <dl class="mt-8 grid gap-x-6 gap-y-4 rounded-2xl border border-incident/25 bg-incident-soft/50 p-5 text-sm sm:grid-cols-2">
+      <div>
+        <dt class="text-muted">Impact</dt>
+        <dd class="mt-0.5">You, looking for something that isn't here.</dd>
+      </div>
+      <div>
+        <dt class="text-muted">Likely root cause</dt>
+        <dd class="mt-0.5">A mistyped address, or a page that has moved.</dd>
+      </div>
+    </dl>
+
+    <h2 class="mt-10 text-2xl">Remediation</h2>
+    <ul class="mt-4 flex flex-wrap gap-3">
+      <li><a href="/" class="inline-block rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-bg hover:opacity-85">Go home</a></li>
+      <li><a href="/library" class="inline-block rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:border-ink">Browse the library</a></li>
+      <li>
+        <button type="button" data-search-open class="rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:border-ink">
+          Search
+        </button>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

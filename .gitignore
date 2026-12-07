@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# search index copied into public/ for dev (npm run search:dev)
+public/pagefind/

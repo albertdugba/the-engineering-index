@@ -5,7 +5,7 @@ import KindBadge from '../../components/KindBadge.astro';
 import DomainPills from '../../components/DomainPills.astro';
 import ReadLinks from '../../components/ReadLinks.astro';
 import EntryCard from '../../components/EntryCard.astro';
-import { DIFFICULTIES, SEVERITIES } from '../../lib/taxonomy';
+import { DIFFICULTIES, KINDS, SEVERITIES } from '../../lib/taxonomy';
 import { companyHref, formatDate, getEntries, relatedEntries, type Entry } from '../../lib/entries';
 import { SITE } from '../../lib/site';
 
@@ -26,9 +26,12 @@ const related = relatedEntries(entry, all);
 const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Correction: ${data.title}`)}`;
 ---
 
-<BaseLayout title={`${data.company}: ${data.title}`} description={data.tldr}>
-  <article class="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:pt-14">
-    <nav aria-label="Breadcrumb" class="mb-8 text-sm text-muted">
+<BaseLayout title={`${data.company}: ${data.title}`} description={data.tldr} image={`/og/${entry.id}.png`} ogType="article">
+  <!-- Only entry pages are indexed for search (data-pagefind-body); navigation, links and related reads are left out. -->
+  <article class="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:pt-14" data-pagefind-body>
+    <span hidden data-pagefind-meta={`company:${data.company}`}></span>
+    <span hidden data-pagefind-meta={`kind:${KINDS[data.kind].label}`}></span>
+    <nav aria-label="Breadcrumb" class="mb-8 text-sm text-muted" data-pagefind-ignore="all">
       <a href="/library" class="hover:text-ink">Library</a>
       <span aria-hidden="true" class="mx-1.5">/</span>
       <a href={companyHref(data.company)} class="hover:text-ink">{data.company}</a>
@@ -45,7 +48,7 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
               {' · '}{DIFFICULTIES[data.difficulty].label}
             </span>
           </div>
-          <h1 class="text-3xl leading-tight font-medium sm:text-5xl">{data.title}</h1>
+          <h1 class="text-3xl leading-tight font-medium sm:text-5xl" data-pagefind-meta="title">{data.title}</h1>
           <p class="mt-5 text-lg leading-relaxed text-muted">{data.tldr}</p>
           <!-- On small screens the sidebar falls below the summary, so repeat the read links up top. -->
           <div class="mt-6 lg:hidden">
@@ -87,7 +90,7 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
           <Content />
         </div>
 
-        <p class="mt-10 border-t border-line pt-6 text-sm text-muted">
+        <p class="mt-10 border-t border-line pt-6 text-sm text-muted" data-pagefind-ignore="all">
           This summary is our own. The article belongs to {data.company}.{' '}
           <a href={correctionUrl} class="underline underline-offset-4 hover:text-ink">Suggest a correction</a>.
         </p>
@@ -118,7 +121,7 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
 
     {
       related.length > 0 && (
-        <section class="mt-20" aria-labelledby="related-heading">
+        <section class="mt-20" aria-labelledby="related-heading" data-pagefind-ignore="all">
           <h2 id="related-heading" class="mb-5 text-2xl">Read next</h2>
           <ul class="grid gap-4 md:grid-cols-3">
             {related.map((r) => (
