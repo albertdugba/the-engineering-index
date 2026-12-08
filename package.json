@@ -23,7 +23,8 @@
     "search:dev": "astro build && node scripts/build-search.ts public/pagefind",
     "links": "node scripts/check-links.ts",
     "deploy": "npm run build && wrangler deploy",
-    "draft": "node scripts/draft-entry.ts"
+    "draft": "node scripts/draft-entry.ts",
+    "pick": "node scripts/pick-candidates.ts"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

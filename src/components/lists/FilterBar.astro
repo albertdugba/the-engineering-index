@@ -74,17 +74,23 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
         <p class="mt-4 text-sm text-muted" aria-live="polite" data-count />
       </>
     ) : (
-      <details class="group/filters" data-sidebar>
-        <summary class="flex cursor-pointer list-none items-center justify-between rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium lg:hidden [&::-webkit-details-marker]:hidden">
-          <span>
-            Filters <span class="font-normal text-muted" data-active-count />
-          </span>
-          <span aria-hidden="true" class="text-muted transition-transform group-open/filters:rotate-180">
-            ▾
-          </span>
-        </summary>
-        <form class="mt-4 flex flex-col gap-7 lg:mt-0" aria-label="Filter entries">
-          <div class="flex items-center justify-between">
+      <>
+        <button type="button" class="fb-trigger lg:hidden" popovertarget={`${target}-filters`} data-sheet-trigger>
+          <Icon name="filter" class="size-4" strokeWidth={1.75} />
+          <span class="font-medium">Filters</span>
+          <span class="fb-badge" data-active-count hidden />
+        </button>
+        <div popover id={`${target}-filters`} class="fb-sheet" aria-label="Filters">
+        <div class="fb-sheet-head fb-drag lg:hidden" data-drag>
+          <span class="fb-grip" aria-hidden="true" />
+          <p class="text-base font-semibold">Filters</p>
+          <button type="button" class="fb-close" popovertarget={`${target}-filters`} popovertargetaction="hide" aria-label="Close filters">
+            <Icon name="close" class="size-4" strokeWidth={1.75} />
+          </button>
+        </div>
+        <div class="fb-sheet-body">
+        <form class="flex flex-col gap-8 lg:gap-7" aria-label="Filter entries">
+          <div class="flex items-center justify-between max-lg:-mb-4 max-lg:empty:hidden">
             <p class="font-mono text-xs tracking-widest text-muted uppercase max-lg:hidden">Filter</p>
             <button
               type="reset"
@@ -97,17 +103,17 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
           </div>
           {groups.map((g) => (
             <fieldset>
-              <legend class="mb-2 text-sm font-medium">{g.label}</legend>
+              <legend class="mb-3 text-sm font-semibold lg:mb-2 lg:font-medium">{g.label}</legend>
               <div
                 class:list={[
-                  'flex flex-col',
-                  g.options.length > 12 && 'max-h-72 overflow-y-auto pr-1 [scrollbar-width:thin]',
+                  'flex flex-col gap-0.5',
+                  g.options.length > 12 && 'lg:max-h-72 lg:overflow-y-auto lg:pr-1 lg:[scrollbar-width:thin]',
                 ]}
               >
                 {[{ value: '', label: 'All' }, ...g.options].map((o) => (
-                  <label class="group/opt flex cursor-pointer items-center justify-between gap-3 rounded-md px-2 py-1 text-sm text-muted transition-colors hover:bg-line/40 hover:text-ink has-checked:bg-line/60 has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-accent">
-                    <span class="flex items-center gap-2">
-                      <input type="radio" name={g.key} value={o.value} checked={o.value === ''} class="sr-only" />
+                  <label class="group/opt flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2.5 text-[0.9375rem] text-muted lg:rounded-md lg:py-1 lg:text-sm transition-colors hover:bg-line/40 hover:text-ink has-checked:bg-line/60 has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-accent">
+                    <span class="flex items-center gap-3 lg:gap-2.5">
+                      <input type="radio" name={g.key} value={o.value} checked={o.value === ''} class="fb-radio" />
                       {o.label}
                     </span>
                     <span class="font-mono text-xs tabular-nums" data-facet={o.value ? `${g.key}:${o.value}` : undefined} />
@@ -117,37 +123,205 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
             </fieldset>
           ))}
         </form>
-      </details>
+        </div>
+        <div class="fb-sheet-foot lg:hidden">
+          <button type="button" class="fb-done" popovertarget={`${target}-filters`} popovertargetaction="hide" data-sheet-done>
+            Show results
+          </button>
+        </div>
+        </div>
+      </>
     )
   }
 </filter-bar>
 
 <style is:global>
-  .fb-trigger {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    height: 2.5rem;
+  .fb-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
     border-radius: 9999px;
-    border: 1px solid var(--color-line);
-    background: var(--color-surface);
-    padding: 0 0.85rem 0 1rem;
-    font-size: 0.875rem;
-    transition: border-color 150ms;
+    background: var(--color-brand-strong);
+    color: var(--color-on-brand);
+    padding: 0 0.3rem;
+    font-size: 0.7rem;
+    font-weight: 600;
   }
-  .fb-trigger:hover,
-  .fb-trigger[aria-expanded='true'] {
-    border-color: color-mix(in oklab, var(--color-ink) 30%, transparent);
-  }
-  .fb-value {
-    max-width: 12rem;
+
+  .fb-sheet {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    height: 85dvh;
+    margin: 0;
+    flex-direction: column;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    border: 1px solid rgb(0 0 0 / 0.06);
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    padding: 0 1.25rem;
+    box-shadow: 0 -12px 40px -12px rgb(0 0 0 / 0.25);
+  }
+  .fb-sheet {
+    --sheet-ease: cubic-bezier(0.32, 0.72, 0, 1);
+    transform: translateY(100%);
+    transition:
+      transform 500ms var(--sheet-ease),
+      overlay 500ms allow-discrete,
+      display 500ms allow-discrete;
+  }
+  .fb-sheet:popover-open {
+    display: flex;
+    transform: translateY(0);
+  }
+  .fb-sheet-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0 -1.25rem;
+    padding: 0.25rem 1.25rem 1.5rem;
+  }
+  .fb-radio {
+    appearance: none;
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    border-radius: 9999px;
+    border: 1.5px solid color-mix(in oklab, var(--color-muted) 55%, transparent);
+    background: var(--color-surface);
+    transition: border-color 150ms, border-width 150ms;
+  }
+  .fb-radio:checked {
+    border: 5px solid var(--color-brand);
+  }
+  .fb-radio:focus-visible {
+    outline: none;
+  }
+  @media (min-width: 64rem) {
+    .fb-radio {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+    .fb-radio:checked {
+      border-width: 4px;
+    }
+  }
+  .fb-sheet[data-dragging] {
+    transition: none;
+  }
+  @starting-style {
+    .fb-sheet:popover-open {
+      transform: translateY(100%);
+    }
+  }
+  .fb-sheet::backdrop {
+    background: rgb(0 0 0 / 0);
+    transition:
+      background-color 500ms var(--sheet-ease),
+      overlay 500ms allow-discrete,
+      display 500ms allow-discrete;
+  }
+  .fb-sheet:popover-open::backdrop {
+    background: rgb(0 0 0 / 0.35);
+  }
+  @starting-style {
+    .fb-sheet:popover-open::backdrop {
+      background: rgb(0 0 0 / 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fb-sheet,
+    .fb-sheet::backdrop {
+      transition-duration: 0ms;
+    }
+  }
+  .fb-grip {
+    position: absolute;
+    top: 0.55rem;
+    left: 50%;
+    translate: -50% 0;
+    width: 2.25rem;
+    height: 0.3rem;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--color-muted) 35%, transparent);
+  }
+  .fb-drag {
+    touch-action: none;
+    cursor: grab;
+  }
+  [data-theme='dark'] .fb-sheet {
+    border-color: rgb(255 255 255 / 0.08);
+  }
+  .fb-sheet-head,
+  .fb-sheet-foot {
+    flex-shrink: 0;
+    background: var(--color-surface);
+  }
+  .fb-sheet-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.6rem 0 1rem;
+  }
+  .fb-sheet-foot {
+    margin: 0 -1.25rem;
+    border-top: 1px solid color-mix(in oklab, var(--color-line) 70%, transparent);
+    padding: 0.75rem 1.25rem max(1rem, env(safe-area-inset-bottom));
+  }
+  .fb-close {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    color: var(--color-muted);
+  }
+  .fb-close:hover {
+    background: color-mix(in oklab, var(--color-line) 60%, transparent);
+    color: var(--color-ink);
+  }
+  .fb-done {
+    width: 100%;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background: var(--color-ink);
+    color: var(--color-bg);
+    font-size: 0.875rem;
     font-weight: 500;
   }
-  .fb-trigger[data-active] {
-    border-color: var(--color-ink);
+
+  @media (min-width: 64rem) {
+    [data-sheet-trigger],
+    .fb-sheet-head,
+    .fb-sheet-foot {
+      display: none;
+    }
+    .fb-sheet,
+    .fb-sheet:not(:popover-open) {
+      display: block;
+      position: static;
+      transform: none;
+      transition: none;
+      inset: auto;
+      height: auto;
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+    }
+    .fb-sheet-body {
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
   }
 </style>
 
@@ -178,14 +352,55 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
       );
       this.setupMenus();
 
-      const details = this.querySelector<HTMLDetailsElement>('[data-sidebar]');
-      if (details) {
+      const sheet = this.querySelector<HTMLElement>('.fb-sheet');
+      if (sheet) {
         const mq = matchMedia('(min-width: 64rem)');
-        const sync = () => (details.open = mq.matches);
-        sync();
-        mq.addEventListener('change', sync);
+        mq.addEventListener('change', () => mq.matches && sheet.matches(':popover-open') && sheet.hidePopover());
+        this.setupDrag(sheet);
       }
       this.apply(false);
+    }
+
+    setupDrag(sheet: HTMLElement) {
+      const handle = sheet.querySelector<HTMLElement>('[data-drag]');
+      if (!handle) return;
+      let startY = 0;
+      let lastY = 0;
+      let lastT = 0;
+      let velocity = 0;
+      let dragging = false;
+
+      const offset = () => Math.max(0, lastY - startY);
+      const end = (e: PointerEvent) => {
+        if (!dragging) return;
+        dragging = false;
+        handle.releasePointerCapture(e.pointerId);
+        sheet.removeAttribute('data-dragging');
+        const dismiss = offset() > sheet.offsetHeight * 0.25 || velocity > 0.5;
+        sheet.style.transform = '';
+        if (dismiss) sheet.hidePopover();
+      };
+
+      handle.addEventListener('pointerdown', (e) => {
+        if ((e.target as HTMLElement).closest('button')) return;
+        dragging = true;
+        startY = lastY = e.clientY;
+        lastT = e.timeStamp;
+        velocity = 0;
+        handle.setPointerCapture(e.pointerId);
+        sheet.setAttribute('data-dragging', '');
+      });
+      handle.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dt = e.timeStamp - lastT;
+        if (dt > 0) velocity = (e.clientY - lastY) / dt;
+        lastY = e.clientY;
+        lastT = e.timeStamp;
+        const y = lastY - startY;
+        sheet.style.transform = `translateY(${y >= 0 ? y : y / 4}px)`;
+      });
+      handle.addEventListener('pointerup', end);
+      handle.addEventListener('pointercancel', end);
     }
 
     setValue(key: string, value: string) {
@@ -294,8 +509,14 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
       this.syncMenus(state);
       const activeCount = Object.values(state).filter(Boolean).length;
       this.querySelector<HTMLElement>('[data-clear]')!.hidden = activeCount === 0;
-      const activeLabel = this.querySelector('[data-active-count]');
-      if (activeLabel) activeLabel.textContent = activeCount ? `(${activeCount} on)` : '';
+      const badge = this.querySelector<HTMLElement>('[data-active-count]');
+      if (badge) {
+        badge.textContent = String(activeCount);
+        badge.hidden = activeCount === 0;
+      }
+      this.querySelector('[data-sheet-trigger]')?.toggleAttribute('data-active', activeCount > 0);
+      const done = this.querySelector('[data-sheet-done]');
+      if (done) done.textContent = shown ? `Show ${shown} ${shown === 1 ? 'result' : 'results'}` : 'No results';
 
       const counter = this.querySelector('[data-count]') ?? root.querySelector('[data-count]');
       if (counter)

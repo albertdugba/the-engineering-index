@@ -1,0 +1,70 @@
+# Every day after the feed refresh, picks up to two new feed posts worth a library entry
+# (postmortems, incident reports, architecture and migration write-ups) and drafts each one
+# with AI as a pull request. Nothing goes live until a person reviews and merges it.
+# Posts that already have a draft pull request, open or closed, are never drafted again.
+# Needs the GEMINI_API_KEY repository secret.
+name: Auto-draft from feed
+
+on:
+  workflow_run:
+    workflows: [Refresh feed]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      max:
+        description: How many posts to draft (0 to 10)
+        default: '2'
+      days:
+        description: Only consider posts from the last N days
+        default: '7'
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: auto-drafts
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      picks: ${{ steps.pick.outputs.picks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: List posts already drafted
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr list --repo "$GITHUB_REPOSITORY" --label write-up --state all --limit 500 --json body --jq '.[].body' > drafted.txt
+      - name: Pick posts
+        id: pick
+        env:
+          MAX: ${{ inputs.max || '2' }}
+          DAYS: ${{ inputs.days || '7' }}
+        run: node scripts/pick-candidates.ts --max "$MAX" --days "$DAYS" --exclude drafted.txt
+
+  draft:
+    needs: pick
+    if: needs.pick.outputs.picks != '' && needs.pick.outputs.picks != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        post: ${{ fromJSON(needs.pick.outputs.picks) }}
+    uses: ./.github/workflows/draft-entry.yml
+    with:
+      url: ${{ matrix.post.url }}
+      company: ${{ matrix.post.company }}
+    secrets:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

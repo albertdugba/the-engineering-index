@@ -8,8 +8,8 @@ export const SITE = {
 } as const;
 
 export const NAV = [
+  { href: '/feed', label: 'Feed' },
   { href: '/library', label: 'Library' },
   { href: '/postmortems', label: 'Postmortems' },
-  { href: '/feed', label: 'Feed' },
   { href: '/companies', label: 'Companies' },
 ] as const;

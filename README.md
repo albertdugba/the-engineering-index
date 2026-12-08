@@ -31,6 +31,7 @@ npm run dev        # http://localhost:4321
 | `npm run feeds` | Refresh the blog feed |
 | `npm run draft -- <url>` | Draft a new entry with AI (needs `GEMINI_API_KEY`) |
 | `npm run archive` | Add archive links to entries missing one |
+| `npm run pick` | List the feed posts the daily auto-draft would pick |
 
 Others: `links` (check original links), `favicons` and `covers` (logos and preview images),
 `search:dev` (search in dev), `colors`, `icons`.
@@ -48,8 +49,14 @@ GitHub Actions in `.github/workflows/`:
 
 - **Daily**: fetches new blog posts and commits them, which redeploys the site.
 - **Weekly**: checks every original link and opens a pull request if one moved or broke.
+- **Daily, after the feed**: picks up to two new feed posts worth a write-up (incident reports,
+  architecture, migrations) and AI drafts each one as a pull request. Run it by hand from the
+  Actions tab to draft more.
 - **On request**: label a "Suggest a post" issue `write-up` and AI drafts the entry as a pull
-  request. Nothing goes live until a person reviews and merges it.
+  request.
+
+Nothing AI-drafted goes live until a person reviews and merges it. A post with a draft pull request,
+open or closed, is never drafted again, so closing a pull request rejects that post for good.
 
 To enable this, add a `GEMINI_API_KEY` repo secret, create a `write-up` label, and allow Actions to
 create pull requests (Settings → Actions → General).

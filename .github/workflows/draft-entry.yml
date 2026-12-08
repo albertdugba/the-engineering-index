@@ -1,5 +1,6 @@
 # Drafts a library entry with AI and opens it as a pull request for a person to review.
 # Start it by adding the `write-up` label to a "Suggest a post" issue, or run it by hand with a URL.
+# The daily auto-draft workflow (auto-drafts.yml) also calls it for posts it picks from the feed.
 # Needs the GEMINI_API_KEY repository secret.
 name: Draft write-up
 
@@ -14,6 +15,17 @@ on:
       company:
         description: Company name (optional; the draft works it out otherwise)
         required: false
+  workflow_call:
+    inputs:
+      url:
+        type: string
+        required: true
+      company:
+        type: string
+        required: false
+    secrets:
+      GEMINI_API_KEY:
+        required: true
 
 permissions:
   contents: write
@@ -21,11 +33,11 @@ permissions:
   issues: write
 
 concurrency:
-  group: draft-entry-${{ github.event.issue.number || github.run_id }}
+  group: draft-entry-${{ github.event.issue.number || inputs.url || github.run_id }}
 
 jobs:
   draft:
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'write-up'
+    if: inputs.url != '' || github.event.label.name == 'write-up'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -117,7 +129,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_URL: ${{ steps.pr.outputs.pull-request-url }}
           ISSUE: ${{ github.event.issue.number }}
-        run: gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "Drafted a write-up for review: $PR_URL"
+        run: |
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "Drafted a write-up for review: $PR_URL"
 
       - name: Say why it failed
         if: failure() && github.event_name == 'issues'

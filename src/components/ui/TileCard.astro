@@ -119,33 +119,59 @@ const incident = kind ? INCIDENT_KINDS.includes(kind) : false;
   }
   [data-view='list'] .tile-card {
     flex-direction: row;
-    gap: 0.25rem;
-    align-items: stretch;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 1.25rem;
     transform: none;
   }
+  /* A cropped cover reads as noise at this size: show the company logo on a quiet tile instead. */
   [data-view='list'] .tile-cover {
-    width: 6.5rem;
-    height: auto;
-    min-height: 6.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
     aspect-ratio: auto;
+    border-radius: 0.875rem;
+    background: color-mix(in oklab, var(--color-line) 45%, var(--color-surface)) !important;
   }
+  [data-view='list'] .tile-cover > img,
+  [data-view='list'] .tile-cover > picture,
   [data-view='list'] .tile-kind,
   [data-view='list'] .tile-domains {
     display: none;
   }
   [data-view='list'] .tile-logo {
-    left: 50%;
-    top: 50%;
-    bottom: auto;
-    transform: translate(-50%, -50%);
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  [data-view='list'] .tile-body {
+    min-width: 0;
+    gap: 0.35rem;
+    padding: 0;
+  }
+  [data-view='list'] .tile-meta {
+    font-size: 0.8125rem;
+  }
+  [data-view='list'] .tile-title {
+    font-size: 0.975rem;
   }
   [data-view='list'] .tile-excerpt {
-    -webkit-line-clamp: 1;
+    -webkit-line-clamp: 2;
   }
-  @media (max-width: 40rem) {
+  @media (min-width: 40rem) {
+    [data-view='list'] .tile-card {
+      align-items: center;
+      gap: 1.25rem;
+    }
     [data-view='list'] .tile-cover {
       width: 4.5rem;
-      min-height: 4.5rem;
+      height: 4.5rem;
+    }
+    [data-view='list'] .tile-excerpt {
+      -webkit-line-clamp: 1;
     }
   }
 </style>

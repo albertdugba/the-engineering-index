@@ -21,6 +21,9 @@
   --color-accent-soft: var(--accent-soft);
   --color-incident: var(--incident);
   --color-incident-soft: var(--incident-soft);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-on-brand: var(--on-brand);
 }
 
 :root {
@@ -33,6 +36,10 @@
   --accent-soft: #e8eefc;
   --incident: #c2410c;
   --incident-soft: #fdeee4;
+  /* The blue from the logo (#0052ff). White text on it is 5.75:1, so it works for fills too. */
+  --brand: #0052ff;
+  --brand-strong: #0052ff;
+  --on-brand: #ffffff;
   color-scheme: light;
 }
 
@@ -46,6 +53,9 @@
   --accent-soft: #1b2440;
   --incident: #fb923c;
   --incident-soft: #3a1f10;
+  --brand: #5b8cff;
+  --brand-strong: #5b8cff;
+  --on-brand: #0f0f0e;
   color-scheme: dark;
 }
 
@@ -60,6 +70,9 @@
     --accent-soft: #1b2440;
     --incident: #fb923c;
     --incident-soft: #3a1f10;
+  --brand: #5b8cff;
+  --brand-strong: #5b8cff;
+  --on-brand: #0f0f0e;
     color-scheme: dark;
   }
 }
@@ -99,7 +112,7 @@
     @apply font-sans font-semibold tracking-tight text-balance;
   }
   ::selection {
-    @apply bg-accent-soft;
+    background: color-mix(in oklab, var(--color-brand) 22%, transparent);
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
@@ -177,13 +190,13 @@ html {
   }
   .chip[aria-current],
   .chip[aria-pressed='true'] {
-    border-color: var(--color-ink);
-    background: var(--color-ink);
-    color: var(--color-bg);
+    border-color: var(--color-brand-strong);
+    background: var(--color-brand-strong);
+    color: var(--color-on-brand);
   }
   .chip[aria-current] .chip-count,
   .chip[aria-pressed='true'] .chip-count {
-    color: color-mix(in oklab, var(--color-bg) 65%, transparent);
+    color: color-mix(in oklab, var(--color-on-brand) 75%, transparent);
   }
   .chip-sm {
     height: auto;
@@ -324,6 +337,7 @@ html {
   .menu-check {
     width: 1rem;
     height: 1rem;
+    color: var(--color-brand);
     flex-shrink: 0;
     visibility: hidden;
   }
@@ -353,6 +367,36 @@ html {
   }
   .menu-item[aria-current] {
     background: color-mix(in oklab, var(--color-line) 50%, transparent);
+  }
+
+  .fb-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    padding: 0 0.85rem 0 1rem;
+    font-size: 0.875rem;
+    transition: border-color 150ms;
+  }
+  .fb-trigger:hover,
+  .fb-trigger[aria-expanded='true'] {
+    border-color: color-mix(in oklab, var(--color-ink) 30%, transparent);
+  }
+  .fb-value {
+    max-width: 12rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .fb-trigger[data-active] {
+    border-color: var(--color-brand);
+  }
+  .menu-item[aria-current] .menu-check {
+    visibility: visible;
   }
 
   .fade-x {
