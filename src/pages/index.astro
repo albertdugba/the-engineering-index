@@ -18,7 +18,8 @@ import { coverFor } from '../lib/covers';
 const entries = await getEntries();
 const featuredAll = entries.filter((e) => e.data.featured);
 const dayNumber = Math.floor(Date.now() / 86_400_000);
-const lead = featuredAll[dayNumber % featuredAll.length];
+// A pinned entry stays as the lead; otherwise the lead rotates daily through the featured ones.
+const lead = entries.find((e) => e.data.pinned) ?? featuredAll[dayNumber % featuredAll.length];
 const featured = featuredAll.filter((e) => e !== lead).slice(0, 6);
 const newPosts = feedItems.slice(0, 5);
 const leadCover = coverFor(lead.id);
@@ -47,7 +48,7 @@ const KIND_ICONS: Record<Kind, string> = {
 ---
 
 <BaseLayout>
-  <section class="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-12 pb-14 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+  <section class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 pt-12 pb-14 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
     <div>
       <h1 class="max-w-3xl text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[3.6rem]">
         How real engineering teams build, ship, <span class="text-brand">break</span> and learn.
@@ -86,7 +87,7 @@ const KIND_ICONS: Record<Kind, string> = {
     </aside>
   </section>
 
-  <section class="mx-auto grid max-w-6xl gap-10 px-5 pb-20 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-0">
+  <section class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-5 pb-20 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-0">
     <div class="lg:border-r lg:border-line lg:pr-10" aria-labelledby="lead-heading">
       <h2 id="lead-heading" class="mb-5 text-2xl sm:text-3xl">Featured</h2>
       <article class="group relative">
@@ -168,7 +169,7 @@ const KIND_ICONS: Record<Kind, string> = {
     </ul>
   </section>
 
-  <section class="mx-auto grid max-w-6xl gap-10 px-5 pb-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+  <section class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-5 pb-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
     <div aria-labelledby="incidents-heading">
       <SectionHeading id="incidents-heading" title="Recent incidents" href="/postmortems/" linkLabel="All incidents →" />
       <ol class="overflow-hidden rounded-2xl border border-line/70 bg-surface">

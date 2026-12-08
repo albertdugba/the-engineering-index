@@ -20,6 +20,8 @@ const entries = defineCollection({
 
       tldr: z.string().min(20).max(240),
       featured: z.boolean().default(false),
+      /** Keep this entry as the home page's lead story instead of rotating daily. */
+      pinned: z.boolean().default(false),
 
       incident: z
         .object({
