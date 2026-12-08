@@ -4,12 +4,29 @@ import EntryCard from '../components/entries/EntryCard.astro';
 import FilterBar from '../components/lists/FilterBar.astro';
 import ViewToggle from '../components/lists/ViewToggle.astro';
 import Pager from '../components/lists/Pager.astro';
-import { companies, getEntries } from '../lib/entries';
+import { companies, entryHref, getEntries } from '../lib/entries';
+import { breadcrumbs, collection } from '../lib/seo';
 
 const entries = await getEntries();
+const description =
+  'Curated engineering write-ups from real teams: postmortems, incident reports, architecture, scaling and migrations, each summarised with the key lessons.';
+const jsonLd = [
+  breadcrumbs([{ name: 'Library', path: '/library/' }]),
+  collection({
+    name: 'Library',
+    path: '/library/',
+    description,
+    items: entries.map((e) => ({ name: e.data.title, path: entryHref(e) })),
+  }),
+];
 ---
 
-<BaseLayout title="Library" description="Every curated engineering post: postmortems, incidents, practices, architecture and migrations.">
+<BaseLayout
+  title="Engineering write-ups library"
+  description={description}
+  image="/og/pages/library.png"
+  jsonLd={jsonLd}
+>
   <section class="mx-auto max-w-6xl px-5 pt-12 pb-24 sm:pt-16">
     <h1 class="text-4xl font-semibold sm:text-5xl">Library</h1>
     <p class="mt-3 max-w-2xl text-muted">

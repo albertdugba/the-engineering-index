@@ -1,5 +1,6 @@
 ---
 import Icon from '../ui/Icon.astro';
+import FilterSelect from '../react/FilterSelect';
 import { DIFFICULTIES, DOMAINS, KINDS } from '../../lib/taxonomy';
 
 interface Props {
@@ -32,36 +33,12 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
     layout === 'bar' ? (
       <>
         <form class="flex flex-wrap items-center gap-2" aria-label="Filter entries">
-          {barGroups.map((g) => {
-            const id = `${target}-${g.key}-menu`;
-            return (
-              <div class="fb-field" data-menu={g.key}>
-                <input type="hidden" name={g.key} value="" />
-                <button type="button" class="fb-trigger" popovertarget={id} aria-haspopup="listbox" aria-expanded="false">
-                  <span class="text-muted">{g.label}</span>
-                  <span class="fb-value" data-value-label>All</span>
-                  <Icon name="chevron-down" class="size-3.5 text-muted" strokeWidth={1.75} />
-                </button>
-                <div popover id={id} class="menu" aria-label={`Filter by ${g.label.toLowerCase()}`}>
-                  <p class="menu-title">{g.label}</p>
-                  <div class="menu-body">
-                  {g.options.length > 10 && (
-                    <input type="search" class="menu-search" placeholder={`Search ${g.label.toLowerCase()}`} autocomplete="off" data-menu-search />
-                  )}
-                  <div role="listbox" class="menu-options" aria-label={g.label}>
-                    {[{ value: '', label: 'All' }, ...g.options].map((o) => (
-                      <button type="button" role="option" class="menu-item" data-option={o.value} aria-selected={o.value === '' ? 'true' : 'false'}>
-                        <span class="truncate">{o.label}</span>
-                        <span class="menu-count" data-facet={o.value ? `${g.key}:${o.value}` : undefined} />
-                        <Icon name="check" class="menu-check" strokeWidth={2} />
-                      </button>
-                    ))}
-                  </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          {barGroups.map((g) => (
+            <div class="fb-field">
+              <input type="hidden" name={g.key} value="" data-values={g.options.map((o) => o.value).join(' ')} />
+              <FilterSelect client:load name={g.key} label={g.label} options={g.options} />
+            </div>
+          ))}
           <button
             type="reset"
             class="rounded-full px-3 py-2 text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
@@ -326,13 +303,15 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
 </style>
 
 <script>
-  import { anchorMenu } from '../../lib/popover';
+  import type { FilterSnapshot } from '../react/FilterSelect';
 
   type State = Record<string, string>;
 
   class FilterBar extends HTMLElement {
     form!: HTMLFormElement;
     keys: string[] = [];
+    /** The latest state and counts, for filter islands that hydrate after the first update. */
+    snapshot?: FilterSnapshot;
 
     connectedCallback() {
       this.form = this.querySelector('form')!;
@@ -350,7 +329,11 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
           this.apply(true);
         }),
       );
-      this.setupMenus();
+      this.addEventListener('filter:set', (e) => {
+        const { key, value } = (e as CustomEvent<{ key: string; value: string }>).detail;
+        this.setValue(key, value);
+        this.apply(true);
+      });
 
       const sheet = this.querySelector<HTMLElement>('.fb-sheet');
       if (sheet) {
@@ -406,8 +389,7 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
     setValue(key: string, value: string) {
       const field = this.form.elements.namedItem(key);
       if (field instanceof HTMLInputElement && field.type === 'hidden') {
-        const known = this.querySelector(`[data-menu="${key}"] [data-option="${CSS.escape(value)}"]`);
-        if (known) field.value = value;
+        if (value === '' || field.dataset.values!.split(' ').includes(value)) field.value = value;
       } else if (field instanceof HTMLSelectElement) {
         if ([...field.options].some((o) => o.value === value)) field.value = value;
       } else if (field instanceof RadioNodeList) {
@@ -430,60 +412,19 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
       );
     }
 
-    setupMenus() {
-      for (const field of this.querySelectorAll<HTMLElement>('[data-menu]')) {
-        const input = field.querySelector<HTMLInputElement>('input[type=hidden]')!;
-        const trigger = field.querySelector<HTMLButtonElement>('.fb-trigger')!;
-        const menu = field.querySelector<HTMLElement>('[popover]')!;
-        const search = menu.querySelector<HTMLInputElement>('[data-menu-search]');
-
-        const { items } = anchorMenu(trigger, menu, {
-          onOpen: () => {
-            if (search) search.focus();
-            else (menu.querySelector<HTMLElement>('[aria-selected="true"]') ?? items()[0])?.focus();
-          },
-          onClose: () => {
-            if (!search) return;
-            search.value = '';
-            for (const o of menu.querySelectorAll<HTMLElement>('[data-option]')) o.hidden = false;
-          },
-        });
-
-        menu.addEventListener('click', (e) => {
-          const option = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-option]');
-          if (!option) return;
-          input.value = option.dataset.option!;
-          menu.hidePopover();
-          trigger.focus();
-          this.apply(true);
-        });
-
-        search?.addEventListener('input', () => {
-          const q = search.value.trim().toLowerCase();
-          for (const o of menu.querySelectorAll<HTMLElement>('[data-option]'))
-            o.hidden = q !== '' && o.dataset.option !== '' && !o.textContent!.toLowerCase().includes(q);
-        });
-        search?.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            items().find((o) => o.dataset.option !== '')?.click();
-          }
-        });
-      }
-    }
-
-    syncMenus(state: State) {
-      for (const field of this.querySelectorAll<HTMLElement>('[data-menu]')) {
-        const value = state[field.dataset.menu!] ?? '';
-        let label = 'All';
-        for (const o of field.querySelectorAll<HTMLElement>('[data-option]')) {
-          const on = o.dataset.option === value;
-          o.setAttribute('aria-selected', String(on));
-          if (on) label = o.querySelector('span')!.textContent!;
+    /** For each filter, how many cards each value would show given the other filters. */
+    facets(cards: HTMLElement[], state: State) {
+      const facets: FilterSnapshot['facets'] = {};
+      for (const key of this.keys) {
+        const counts: Record<string, number> = {};
+        for (const card of cards) {
+          if (!this.fits(card, { ...state, [key]: '' })) continue;
+          const raw = key === 'domain' ? card.dataset.domains : card.dataset[key];
+          for (const v of (raw ?? '').split(' ').filter(Boolean)) counts[v] = (counts[v] ?? 0) + 1;
         }
-        for (const el of field.querySelectorAll('[data-value-label]')) el.textContent = label;
-        field.querySelector('.fb-trigger')!.toggleAttribute('data-active', value !== '');
+        facets[key] = counts;
       }
+      return facets;
     }
 
     apply(updateUrl: boolean) {
@@ -499,14 +440,15 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
         if (match) shown++;
       }
 
+      const facets = this.facets(cards, state);
       for (const el of this.querySelectorAll<HTMLElement>('[data-facet]')) {
         const [key, value] = el.dataset.facet!.split(':');
-        const n = cards.filter((c) => this.fits(c, { ...state, [key]: value })).length;
+        const n = facets[key]?.[value] ?? 0;
         el.textContent = String(n);
-        el.closest('label, [data-option]')!.classList.toggle('opacity-40', n === 0);
+        el.closest('label')!.classList.toggle('opacity-40', n === 0);
       }
-
-      this.syncMenus(state);
+      this.snapshot = { state, facets };
+      this.dispatchEvent(new CustomEvent('filter:state', { detail: this.snapshot }));
       const activeCount = Object.values(state).filter(Boolean).length;
       this.querySelector<HTMLElement>('[data-clear]')!.hidden = activeCount === 0;
       const badge = this.querySelector<HTMLElement>('[data-active-count]');

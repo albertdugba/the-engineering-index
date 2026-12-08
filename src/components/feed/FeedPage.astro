@@ -4,6 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import FeedCard from './FeedCard.astro';
 import PageLinks from '../lists/PageLinks.astro';
 import Icon from '../ui/Icon.astro';
+import LinkMenu from '../react/LinkMenu';
+import { breadcrumbs } from '../../lib/seo';
 import { DOMAINS, KINDS, slugify } from '../../lib/taxonomy';
 import { feedCompanies, feedFiltered, feedGeneratedAt, feedHref, feedItems, feedSources, type FeedItem } from '../../lib/feed';
 
@@ -63,10 +65,22 @@ const filterLabel = [domain && DOMAINS[domain as keyof typeof DOMAINS].label, ki
   .join(' · ');
 const title = ['Feed', filterLabel, page.currentPage > 1 && `page ${page.currentPage}`].filter(Boolean).join(' · ');
 const fmt = (n: number) => n.toLocaleString('en-GB');
+const feedDescription = [
+  filterLabel ? `${filterLabel} posts` : 'New posts',
+  ` from ${feedSources.length} company engineering blogs, gathered daily and tagged by topic`,
+  filterLabel ? '' : ': AI, infrastructure, data, security, reliability and more',
+  page.currentPage > 1 ? ` (page ${page.currentPage} of ${page.lastPage})` : '',
+  '.',
+].join('');
 const range = `${fmt(page.start + 1)}–${fmt(page.end + 1)} of ${fmt(page.total)} posts`;
 ---
 
-<BaseLayout title={title} description="New posts from company engineering blogs, gathered daily and tagged by topic.">
+<BaseLayout
+  title={title}
+  description={feedDescription}
+  image={domain ? `/og/pages/topic-${domain}.png` : '/og/pages/feed.png'}
+  jsonLd={[breadcrumbs([{ name: 'Feed', path: '/feed/' }, ...(filterLabel ? [{ name: filterLabel, path: Astro.url.pathname }] : [])])]}
+>
   <section class="mx-auto max-w-6xl px-5 pt-10 pb-24 sm:pt-12">
     <header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
       <div class="max-w-2xl">
@@ -123,30 +137,15 @@ const range = `${fmt(page.start + 1)}–${fmt(page.end + 1)} of ${fmt(page.total
         {
           menus.map((m) => (
             <div class:list={[m.key === 'topic' && 'lg:hidden']}>
-              <button type="button" class="fb-trigger" popovertarget={`feed-${m.key}-menu`} aria-haspopup="menu" aria-expanded="false" data-feed-menu data-active={m.current ? '' : undefined}>
-                <span class="text-muted">{m.label}</span>
-                <span class="fb-value">{m.current?.label ?? 'All'}</span>
-                <Icon name="chevron-down" class="size-3.5 text-muted" strokeWidth={1.75} />
-              </button>
-              <div popover id={`feed-${m.key}-menu`} class="menu" aria-label={`Filter by ${m.label.toLowerCase()}`}>
-                <p class="menu-title">{m.label}</p>
-                <div class="menu-body">
-                  <div class="menu-options">
-                    <a href={m.allHref} class="menu-item" aria-current={!m.current ? 'page' : undefined}>
-                      <span class="truncate">All</span>
-                      <span class="menu-count">{fmt(m.allCount)}</span>
-                      <Icon name="check" class="menu-check" strokeWidth={2} />
-                    </a>
-                    {m.options.map((o) => (
-                      <a href={o.href} class="menu-item" aria-current={o.value === m.current?.value ? 'page' : undefined}>
-                        <span class="truncate">{o.label}</span>
-                        <span class="menu-count">{fmt(o.count)}</span>
-                        <Icon name="check" class="menu-check" strokeWidth={2} />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              <LinkMenu
+                client:load
+                title={m.label}
+                active={!!m.current}
+                links={[
+                  { href: m.allHref, label: 'All', count: m.allCount, current: !m.current },
+                  ...m.options.map((o) => ({ href: o.href, label: o.label, count: o.count, current: o.value === m.current?.value })),
+                ]}
+              />
             </div>
           ))
         }
@@ -216,15 +215,6 @@ const range = `${fmt(page.start + 1)}–${fmt(page.end + 1)} of ${fmt(page.total
 </BaseLayout>
 
 <script>
-  import { anchorMenu } from '../../lib/popover';
-
-  for (const trigger of document.querySelectorAll<HTMLElement>('[data-feed-menu]')) {
-    const menu = document.getElementById(trigger.getAttribute('popovertarget')!)!;
-    const { items } = anchorMenu(trigger, menu, {
-      onOpen: () => (menu.querySelector<HTMLElement>('[aria-current]') ?? items()[0])?.focus(),
-    });
-  }
-
   // Fade whichever edge of the topic row has more pills to scroll to, and bring the active pill into view.
   const scroller = document.querySelector<HTMLElement>('[data-tab-scroller]');
   const row = scroller?.querySelector<HTMLElement>('[data-tab-row]');

@@ -7,7 +7,8 @@ import { getEntries, isIncident, type Entry } from '../../lib/entries';
 import type { FeedItem } from '../../lib/feed';
 import CompanyMark from '../../components/ui/CompanyMark.astro';
 import { DOMAINS, type Domain } from '../../lib/taxonomy';
-import { formatDate } from '../../lib/entries';
+import { entryHref, formatDate } from '../../lib/entries';
+import { breadcrumbs, collection } from '../../lib/seo';
 import Button from '../../components/ui/Button.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
 import StatGrid from '../../components/ui/StatGrid.astro';
@@ -52,9 +53,39 @@ const stats = [
   ...(latest ? [{ label: 'Latest', value: formatDate(latest) }] : []),
 ];
 const host = (url: string) => new URL(url).host.replace(/^www\./, '');
+
+const slug = Astro.params.company!;
+const path = `/companies/${slug}/`;
+const description = [
+  `Engineering write-ups from ${name}`,
+  entries.length
+    ? `: ${plural(entries.length, 'curated summary', 'curated summaries')}${incidents ? ` including ${plural(incidents, 'postmortem', 'postmortems')}` : ''} with key lessons`
+    : '',
+  posts.length ? `${entries.length ? ', and' : ':'} ${plural(posts.length, 'recent post', 'recent posts')} from the ${name} engineering blog` : '',
+  '.',
+].join('');
+const jsonLd = [
+  breadcrumbs([{ name: 'Companies', path: '/companies/' }, { name, path }]),
+  collection({
+    name: `${name} engineering write-ups`,
+    path,
+    description,
+    items: entries.map((e) => ({ name: e.data.title, path: entryHref(e) })),
+  }),
+];
 ---
 
-<EntryListPage title={name} eyebrow="Company" intro={intro} entries={entries} hide={['company']}>
+<EntryListPage
+  title={name}
+  metaTitle={incidents ? `${name} postmortems and engineering write-ups` : `${name} engineering write-ups and blog posts`}
+  eyebrow="Company"
+  intro={intro}
+  description={description}
+  image={`/og/pages/company-${slug}.png`}
+  jsonLd={jsonLd}
+  entries={entries}
+  hide={['company']}
+>
   <header slot="header" class="text-center">
     <div
       aria-hidden="true"

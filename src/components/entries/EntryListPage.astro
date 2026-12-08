@@ -4,6 +4,7 @@ import EntryCard from './EntryCard.astro';
 import FilterBar from '../lists/FilterBar.astro';
 import Pager from '../lists/Pager.astro';
 import { companies, type Entry } from '../../lib/entries';
+import type { JsonLd } from '../../lib/seo';
 
 interface Props {
   title: string;
@@ -11,11 +12,17 @@ interface Props {
   intro: string;
   entries: Entry[];
   hide?: ('domain' | 'kind' | 'company' | 'difficulty')[];
+  /** For search and link previews; defaults to the intro. */
+  description?: string;
+  /** The page title in search results and link previews, when it should differ from the heading. */
+  metaTitle?: string;
+  image?: string;
+  jsonLd?: JsonLd[];
 }
-const { title, eyebrow, intro, entries, hide = [] } = Astro.props;
+const { title, eyebrow, intro, entries, hide = [], description = intro, metaTitle = title, image, jsonLd } = Astro.props;
 ---
 
-<BaseLayout title={title} description={intro}>
+<BaseLayout title={metaTitle} description={description} image={image} jsonLd={jsonLd}>
   <section class="mx-auto max-w-6xl px-5 pt-12 pb-24 sm:pt-16">
     {
       Astro.slots.has('header') ? (

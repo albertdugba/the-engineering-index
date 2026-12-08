@@ -13,8 +13,8 @@ const COLORS = {
   line: '#e6e3db',
   incident: '#c2410c',
   incidentSoft: '#fdeee4',
-  accent: '#2f5bd3',
-  accentSoft: '#e8eefc',
+  brand: '#0052ff',
+  brandSoft: '#e6eeff',
 };
 
 const fontFile = (pkg: string, file: string) =>
@@ -45,16 +45,20 @@ export interface OgInput {
   label: string;
   incident?: boolean;
   kicker?: string;
+  /** A company logo as a data: URI, shown before the kicker. */
+  logo?: string;
   title: string;
   subtitle?: string;
   facts?: string[];
+  /** Short line at the bottom right, such as where the link goes. */
+  footer?: string;
 }
 
 export async function renderOg(input: OgInput): Promise<Buffer> {
   const titleSize = input.title.length > 80 ? 52 : input.title.length > 50 ? 62 : 72;
   const tone = input.incident
     ? { fg: COLORS.incident, bg: COLORS.incidentSoft }
-    : { fg: COLORS.accent, bg: COLORS.accentSoft };
+    : { fg: COLORS.brand, bg: COLORS.brandSoft };
 
   const tree = h(
     {
@@ -67,7 +71,7 @@ export async function renderOg(input: OgInput): Promise<Buffer> {
       backgroundColor: COLORS.bg,
       fontFamily: 'Inter',
       color: COLORS.ink,
-      borderTop: `12px solid ${COLORS.incident}`,
+      borderTop: `12px solid ${COLORS.brand}`,
     },
     [
       h({ alignItems: 'center', justifyContent: 'space-between' }, [
@@ -90,21 +94,43 @@ export async function renderOg(input: OgInput): Promise<Buffer> {
         ),
       ]),
       h({ flexDirection: 'column', gap: 18, width: 1056 }, [
-        input.kicker ? h({ fontSize: 30, fontWeight: 600, color: COLORS.muted }, input.kicker) : null,
+        input.kicker
+          ? h({ alignItems: 'center', gap: 14, fontSize: 30, fontWeight: 600, color: COLORS.muted }, [
+              input.logo
+                ? h({ width: 44, height: 44, borderRadius: 10, border: `1px solid ${COLORS.line}`, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }, [
+                    { type: 'img', props: { src: input.logo, width: 30, height: 30 } },
+                  ])
+                : null,
+              input.kicker,
+            ].filter(Boolean))
+          : null,
         h({ fontFamily: 'Newsreader', fontSize: titleSize, lineHeight: 1.08, letterSpacing: -1, width: 1056 }, input.title),
         input.subtitle ? h({ fontSize: 26, lineHeight: 1.4, color: COLORS.muted, width: 1000 }, input.subtitle) : null,
       ].filter(Boolean)),
-      h(
-        { gap: 14, borderTop: `1px solid ${COLORS.line}`, paddingTop: 24, fontSize: 22, color: COLORS.muted },
-        (input.facts ?? []).map((f, i) =>
-          h({ gap: 14, alignItems: 'center' }, i === 0 ? [f] : [h({ color: COLORS.line }, '·'), f]),
+      h({ justifyContent: 'space-between', alignItems: 'center', gap: 24, borderTop: `1px solid ${COLORS.line}`, paddingTop: 24, fontSize: 22, color: COLORS.muted }, [
+        h(
+          { gap: 14, alignItems: 'center' },
+          (input.facts ?? []).map((f, i) =>
+            h({ gap: 14, alignItems: 'center' }, i === 0 ? [f] : [h({ color: COLORS.line }, '·'), f]),
+          ),
         ),
-      ),
+        input.footer ? h({ color: COLORS.brand, fontWeight: 600, flexShrink: 0 }, input.footer) : null,
+      ].filter(Boolean)),
     ],
   );
 
   const svg = await satori(tree as never, { width: 1200, height: 630, fonts: await loadFonts() });
   return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+}
+
+/** A company's logo from public/favicons, as a data: URI, if we have one. */
+export async function companyLogo(slug: string): Promise<string | undefined> {
+  try {
+    const png = await readFile(join(process.cwd(), 'public', 'favicons', `${slug}.png`));
+    return `data:image/png;base64,${png.toString('base64')}`;
+  } catch {
+    return undefined;
+  }
 }
 
 export const clamp = (s: string, n: number) =>

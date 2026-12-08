@@ -13,7 +13,8 @@ import CompanyMark from '../../components/ui/CompanyMark.astro';
 import Button from '../../components/ui/Button.astro';
 import Icon from '../../components/ui/Icon.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
-import { DIFFICULTIES, KINDS } from '../../lib/taxonomy';
+import { DIFFICULTIES, DOMAINS, KINDS } from '../../lib/taxonomy';
+import { article, breadcrumbs } from '../../lib/seo';
 import { companyHref, entryHref, formatDate, getEntries, readLinks, relatedEntries, type Entry } from '../../lib/entries';
 import { SITE } from '../../lib/site';
 
@@ -34,10 +35,39 @@ const relatedPosts = relatedFeedPosts(data);
 const links = readLinks(entry);
 const site = new URL(data.url).hostname.replace(/^www\./, '');
 
+const path = entryHref(entry);
+const ogImage = `/og/${entry.id}.png`;
+const kindLabel = KINDS[data.kind].label;
+// Make it plain everywhere this page is shared that it's our summary of the company's own write-up.
+const description = `Summary of ${data.company}'s ${kindLabel.toLowerCase()}: ${data.tldr}`;
+const imageAlt = `Summary card for ${data.company}'s ${kindLabel.toLowerCase()} "${data.title}", on ${SITE.name}`;
+const jsonLd = [
+  breadcrumbs([
+    { name: 'Companies', path: '/companies/' },
+    { name: data.company, path: companyHref(data.company) },
+    { name: data.title, path },
+  ]),
+  article(entry, path, ogImage),
+];
+const articleMeta = {
+  publishedTime: data.addedAt,
+  modifiedTime: data.lastChecked,
+  section: kindLabel,
+  tags: [...data.domains.map((d) => DOMAINS[d].label), ...data.tags],
+};
+
 const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Correction: ${data.title}`)}`;
 ---
 
-<BaseLayout title={`${data.company}: ${data.title}`} description={data.tldr} image={`/og/${entry.id}.png`} ogType="article">
+<BaseLayout
+  title={data.title.toLowerCase().startsWith(data.company.toLowerCase()) ? data.title : `${data.company}: ${data.title}`}
+  description={description}
+  image={ogImage}
+  imageAlt={imageAlt}
+  ogType="article"
+  article={articleMeta}
+  jsonLd={jsonLd}
+>
   <div class="reading-progress" aria-hidden="true"></div>
   <article class="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:pt-14" data-pagefind-body>
     <span hidden data-pagefind-meta={`company:${data.company}`}></span>

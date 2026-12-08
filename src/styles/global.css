@@ -249,21 +249,33 @@ html {
     color: var(--color-muted);
   }
 
+  /* Base UI popups (Select, Combobox, Menu). The positioner places them; this styles the panel. */
+  .menu-positioner {
+    z-index: 50;
+    outline: none;
+  }
   .menu {
-    position: fixed;
-    inset: auto;
-    margin: 0;
     width: 17rem;
+    max-width: var(--available-width);
     border-radius: 22px;
     border: 1px solid rgb(0 0 0 / 0.06);
     background: var(--color-surface);
     color: var(--color-ink);
     padding: 0.3rem;
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 16px 36px -18px rgb(0 0 0 / 0.22);
-    transition: opacity 140ms ease-out, display 140ms allow-discrete, overlay 140ms allow-discrete;
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity 160ms ease-out,
+      scale 220ms cubic-bezier(0.32, 0.72, 0, 1);
   }
-  .menu:not(:popover-open) {
+  .menu[data-starting-style],
+  .menu[data-ending-style] {
     opacity: 0;
+    scale: 0.96;
+  }
+  .menu[data-ending-style] {
+    transition-duration: 120ms;
   }
   @media (prefers-reduced-motion: reduce) {
     .menu {
@@ -281,9 +293,6 @@ html {
     font-weight: 600;
     letter-spacing: -0.015em;
   }
-  .menu-body {
-    padding-top: 0.25rem;
-  }
   .menu-search {
     margin: 0.15rem 0.3rem 0.35rem;
     width: calc(100% - 0.6rem);
@@ -297,8 +306,17 @@ html {
   .menu-search::placeholder {
     color: var(--color-muted);
   }
+  .menu-empty {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .menu-empty:empty {
+    display: none;
+  }
   .menu-options {
-    max-height: 18rem;
+    padding-top: 0.25rem;
+    max-height: min(18rem, calc(var(--available-height, 100vh) - 5rem));
     overflow-y: auto;
     scrollbar-width: thin;
   }
@@ -316,15 +334,20 @@ html {
     letter-spacing: -0.01em;
     outline: none;
   }
-  .menu-item[hidden] {
-    display: none;
+  .menu-item {
+    cursor: default;
+    user-select: none;
   }
-  .menu-item:hover,
-  .menu-item:focus-visible {
+  a.menu-item {
+    cursor: pointer;
+  }
+  .menu-item[data-empty] {
+    opacity: 0.4;
+  }
+  .menu-item[data-highlighted] {
     background: #f5f5f1;
   }
-  [data-theme='dark'] .menu-item:hover,
-  [data-theme='dark'] .menu-item:focus-visible {
+  [data-theme='dark'] .menu-item[data-highlighted] {
     background: #2a2a2f;
   }
   .menu-count {
@@ -341,7 +364,7 @@ html {
     flex-shrink: 0;
     visibility: hidden;
   }
-  .menu-item[aria-selected='true'] .menu-check {
+  .menu-item:is([data-selected], [aria-current]) .menu-check {
     visibility: visible;
   }
 
@@ -356,7 +379,7 @@ html {
     transition: color 150ms, background-color 150ms;
   }
   .nav-link:hover,
-  .nav-link[aria-expanded='true'] {
+  .nav-link[data-popup-open] {
     color: var(--color-ink);
     background: color-mix(in oklab, var(--color-line) 45%, transparent);
   }
@@ -382,7 +405,7 @@ html {
     transition: border-color 150ms;
   }
   .fb-trigger:hover,
-  .fb-trigger[aria-expanded='true'] {
+  .fb-trigger:is([aria-expanded='true'], [data-popup-open]) {
     border-color: color-mix(in oklab, var(--color-ink) 30%, transparent);
   }
   .fb-value {
@@ -394,9 +417,8 @@ html {
   }
   .fb-trigger[data-active] {
     border-color: var(--color-brand);
-  }
-  .menu-item[aria-current] .menu-check {
-    visibility: visible;
+    /* 1px border + 0.8px inset ring = a 1.8px outline, without shifting the pill's size. */
+    box-shadow: inset 0 0 0 0.8px var(--color-brand);
   }
 
   .fade-x {

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
 import EntryCard from '../components/entries/EntryCard.astro';
 import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
@@ -51,10 +52,7 @@ const KIND_ICONS: Record<Kind, string> = {
       <h1 class="max-w-3xl text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[3.6rem]">
         How real engineering teams build, ship, <span class="text-brand">break</span> and learn.
       </h1>
-      <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-        Postmortems, architecture and AI write-ups from the teams running the world's systems, each summarised with
-        the lessons pulled out.
-      </p>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{SITE.description}</p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
         <Button href="/library/" size="lg">Browse the library <span aria-hidden="true">→</span></Button>
         <Button href="/postmortems/" size="lg" variant="secondary">Incident index</Button>
@@ -210,25 +208,32 @@ const KIND_ICONS: Record<Kind, string> = {
     <div class="flex flex-col gap-10">
       <div aria-labelledby="types-heading">
         <SectionHeading id="types-heading" title="Browse by type" href="/library/" linkLabel="Library →" />
-        <ul class="overflow-hidden rounded-2xl border border-line/70 bg-surface">
+        <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
           {
-            kinds.map((k) => (
-              <li class="border-b border-line last:border-b-0">
-                <a href={`/library?kind=${k.key}`} class="group flex items-center gap-3.5 px-4 py-3.5 transition-colors hover:bg-line/30">
-                  <span
-                    class:list={[
-                      'grid size-9 shrink-0 place-items-center rounded-xl',
-                      INCIDENT_KINDS.includes(k.key) ? 'bg-incident-soft text-incident' : 'bg-accent-soft text-accent',
-                    ]}
-                  >
-                    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={KIND_ICONS[k.key]} />
+            kinds.map((k, i) => (
+              <li class:list={[i === 0 && 'col-span-2 sm:col-span-1 lg:col-span-2']}>
+                <a
+                  href={`/library?kind=${k.key}`}
+                  class="group flex h-full flex-col rounded-2xl border border-line/70 bg-surface p-4 transition-colors hover:border-ink/25"
+                >
+                  <span class="flex items-start justify-between gap-3">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      class:list={['mt-0.5 size-[18px] shrink-0', INCIDENT_KINDS.includes(k.key) ? 'text-incident' : 'text-brand']}
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      set:html={KIND_ICONS[k.key]}
+                    />
+                    <span class="text-2xl leading-none font-semibold tracking-tight tabular-nums">{k.count}</span>
                   </span>
-                  <span class="min-w-0 flex-1">
-                    <span class="block text-[15px] font-semibold">{k.label}</span>
-                    <span class="block truncate text-sm text-muted">{k.description}</span>
+                  <span class="mt-5 text-[15px] font-semibold group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
+                    {k.label}
                   </span>
-                  <span class="rounded-full bg-line/60 px-2 py-0.5 text-xs font-medium tabular-nums text-muted">{k.count}</span>
-                  <span aria-hidden="true" class="text-muted transition-transform group-hover:translate-x-0.5">›</span>
+                  <span class="mt-1 line-clamp-2 text-[13px] leading-snug text-muted">{k.description}</span>
                 </a>
               </li>
             ))
@@ -248,7 +253,7 @@ const KIND_ICONS: Record<Kind, string> = {
                 >
                   <CompanyMark name={c.name} />
                   <span class="min-w-0 flex-1 truncate font-medium">{c.name}</span>
-                  <span class="text-xs text-muted tabular-nums">{c.count}</span>
+                  <span class="grid h-5 min-w-5 place-items-center rounded-full bg-brand/10 px-1.5 text-[11px] font-semibold text-brand tabular-nums">{c.count}</span>
                 </a>
               </li>
             ))

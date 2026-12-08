@@ -8,11 +8,26 @@ import SeverityPill from '../components/ui/SeverityPill.astro';
 import StatGrid from '../components/ui/StatGrid.astro';
 import { DOMAINS, SEVERITY_KEYS, SEVERITY_STYLE } from '../lib/taxonomy';
 import { companies, companySlug, entryHref, formatDate, getEntries, isIncident } from '../lib/entries';
+import { breadcrumbs, collection } from '../lib/seo';
 
 const incidents = (await getEntries())
   .filter(isIncident)
   .sort((a, b) => b.data.incident!.date.valueOf() - a.data.incident!.date.valueOf());
 
+const topNames = companies(incidents)
+  .sort((a, b) => b.count - a.count)
+  .slice(0, 3)
+  .map((c) => c.name);
+const description = `An index of ${incidents.length} public incident postmortems from teams like ${topNames.join(', ')}: what broke, the root cause, how long it lasted and what changed.`;
+const jsonLd = [
+  breadcrumbs([{ name: 'Postmortems', path: '/postmortems/' }]),
+  collection({
+    name: 'Postmortems',
+    path: '/postmortems/',
+    description,
+    items: incidents.map((e) => ({ name: `${e.data.company}: ${e.data.title}`, path: entryHref(e) })),
+  }),
+];
 const severityRank = (s: string) => SEVERITY_KEYS.indexOf(s as never);
 
 const count = (sev: string) => incidents.filter((e) => e.data.incident!.severity === sev).length;
@@ -34,7 +49,12 @@ const day = (d: Date) => d.toLocaleDateString('en-GB', { timeZone: 'UTC', day: '
 const month = (d: Date) => d.toLocaleDateString('en-GB', { timeZone: 'UTC', month: 'short' });
 ---
 
-<BaseLayout title="Postmortems" description="An index of public incident postmortems: what broke, why, for how long, and what changed.">
+<BaseLayout
+  title="Incident postmortems index"
+  description={description}
+  image="/og/pages/postmortems.png"
+  jsonLd={jsonLd}
+>
   <section class="mx-auto max-w-6xl px-5 pt-12 pb-24 sm:pt-16">
     <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
       <div>
@@ -140,8 +160,6 @@ const month = (d: Date) => d.toLocaleDateString('en-GB', { timeZone: 'UTC', mont
 </BaseLayout>
 
 <script>
-  import { transition } from '@remold-ui/dom';
-
   const root = document.getElementById('incident-list')!;
   const list = root.querySelector<HTMLOListElement>('[data-list]')!;
   const num = (li: HTMLElement, k: string) => Number(li.dataset[k]);
@@ -155,14 +173,8 @@ const month = (d: Date) => d.toLocaleDateString('en-GB', { timeZone: 'UTC', mont
   for (const button of buttons) {
     button.addEventListener('click', () => {
       for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
-      transition(
-        list,
-        () => {
-          list.append(...[...list.children as HTMLCollectionOf<HTMLElement>].sort(ORDER[button.dataset.sort!]));
-          root.dispatchEvent(new CustomEvent('list:change', { detail: { reset: true } }));
-        },
-        { spring: { duration: 0.45, bounce: 0 }, lift: true },
-      );
+      list.append(...[...list.children as HTMLCollectionOf<HTMLElement>].sort(ORDER[button.dataset.sort!]));
+      root.dispatchEvent(new CustomEvent('list:change', { detail: { reset: true } }));
     });
   }
 </script>

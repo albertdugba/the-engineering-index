@@ -2,7 +2,7 @@
 
 How real engineering teams build, ship, break and learn.
 
-**[theengineeringindex.dev](https://theengineeringindex.dev)**
+**[engineeringindex.dev](https://engineeringindex.dev)**
 
 - **Library**: hand-picked engineering write-ups (postmortems, architecture, migrations, practice), each with our own summary and key lessons.
 - **Postmortems**: an index of public incidents with root cause, impact, duration and severity.
@@ -67,7 +67,8 @@ The site is static and runs on Cloudflare Workers.
 
 1. In Cloudflare, import the GitHub repo. Build command `npm run build`, deploy command
    `npx wrangler deploy`, environment variable `NODE_VERSION=24`.
-2. Add `theengineeringindex.dev` as a custom domain on the Worker.
+2. The custom domain `engineeringindex.dev` is set in `wrangler.jsonc`, so the first deploy
+   attaches it. The domain must be on the same Cloudflare account.
 
 Every push to `main` redeploys.
 

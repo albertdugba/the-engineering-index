@@ -3,7 +3,8 @@ import EntryListPage from '../../components/entries/EntryListPage.astro';
 import FeedCard from '../../components/feed/FeedCard.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
 import { DOMAINS, DOMAIN_KEYS, type Domain } from '../../lib/taxonomy';
-import { getEntries, type Entry } from '../../lib/entries';
+import { entryHref, getEntries, type Entry } from '../../lib/entries';
+import { breadcrumbs, collection } from '../../lib/seo';
 import { feedFiltered, feedHref, type FeedItem } from '../../lib/feed';
 
 export async function getStaticPaths() {
@@ -27,9 +28,25 @@ const { domain, entries, posts } = Astro.props;
 const label = DOMAINS[domain].label;
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en-GB')} ${n === 1 ? one : many}`;
 const LATEST = 12;
+const path = `/domains/${domain}/`;
+const description = `${label} engineering write-ups and blog posts from real teams: ${DOMAINS[domain].description.replace(/\.$/, '').toLowerCase()}. ${plural(entries.length, 'curated summary', 'curated summaries')} and ${plural(posts.length, 'post', 'posts')}.`;
+const jsonLd = [
+  breadcrumbs([{ name: label, path }]),
+  collection({ name: `${label} engineering`, path, description, items: entries.map((e) => ({ name: e.data.title, path: entryHref(e) })) }),
+];
 ---
 
-<EntryListPage title={label} eyebrow="Topic" intro={DOMAINS[domain].description} entries={entries} hide={['domain']}>
+<EntryListPage
+  title={label}
+  metaTitle={`${label} engineering write-ups`}
+  eyebrow="Topic"
+  intro={DOMAINS[domain].description}
+  description={description}
+  image={`/og/pages/topic-${domain}.png`}
+  jsonLd={jsonLd}
+  entries={entries}
+  hide={['domain']}
+>
   <p class="mt-4 text-sm text-muted">
     {plural(entries.length, 'write-up', 'write-ups')} · {plural(posts.length, 'post', 'posts')} from engineering blogs
   </p>

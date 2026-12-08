@@ -5,15 +5,29 @@ import Pager from '../../components/lists/Pager.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { allCompanies } from '../../lib/companies';
 import { getEntries } from '../../lib/entries';
+import { breadcrumbs, collection } from '../../lib/seo';
 
 const list = allCompanies(await getEntries());
 const inLibrary = list.filter((c) => c.entries > 0).length;
+const top = [...list].sort((a, b) => b.entries - a.entries).slice(0, 4).map((c) => c.name);
+const description = `Engineering write-ups and blog posts from ${list.length} tech companies, including ${top.join(', ')}. Browse each company's postmortems, architecture and practices.`;
+const jsonLd = [
+  breadcrumbs([{ name: 'Companies', path: '/companies/' }]),
+  collection({
+    name: 'Companies',
+    path: '/companies/',
+    description,
+    items: list.map((c) => ({ name: c.name, path: `/companies/${c.slug}/` })),
+  }),
+];
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 ---
 
 <BaseLayout
   title="Companies"
-  description="Every company on the site: those with curated write-ups in the library and those whose engineering blogs we follow."
+  description={description}
+  image="/og/pages/companies.png"
+  jsonLd={jsonLd}
 >
   <section class="mx-auto max-w-6xl px-5 pt-12 pb-24 sm:pt-16">
     <h1 class="text-4xl font-semibold sm:text-5xl">Companies</h1>
