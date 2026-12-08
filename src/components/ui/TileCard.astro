@@ -19,9 +19,11 @@ interface Props {
   cover?: ImageMetadata;
   imageUrl?: string | null;
   as?: 'h2' | 'h3';
+  /** Above the fold: load the cover straight away instead of waiting for it to scroll into view. */
+  priority?: boolean;
   data: Record<string, string>;
 }
-const { href, external = false, company, date, dateLabel, title, excerpt, kind, domains, cover, imageUrl, as: Heading = 'h3', data } =
+const { href, external = false, company, date, dateLabel, title, excerpt, kind, domains, cover, imageUrl, as: Heading = 'h3', priority = false, data } =
   Astro.props;
 const incident = kind ? INCIDENT_KINDS.includes(kind) : false;
 ---
@@ -40,7 +42,8 @@ const incident = kind ? INCIDENT_KINDS.includes(kind) : false;
           widths={[320, 640]}
           sizes="(min-width: 64rem) 360px, (min-width: 40rem) 50vw, 100vw"
           class="absolute inset-0 size-full object-cover"
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchpriority={priority ? 'high' : 'auto'}
         />
       )
     }
@@ -49,7 +52,8 @@ const incident = kind ? INCIDENT_KINDS.includes(kind) : false;
         <img
           src={imageUrl}
           alt=""
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchpriority={priority ? 'high' : 'auto'}
           decoding="async"
           referrerpolicy="no-referrer"
           onerror="this.remove()"

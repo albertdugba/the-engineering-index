@@ -6,8 +6,9 @@ import { coverFor } from '../../lib/covers';
 interface Props {
   entry: Entry;
   as?: 'h2' | 'h3';
+  priority?: boolean;
 }
-const { entry, as } = Astro.props;
+const { entry, as, priority } = Astro.props;
 const { data } = entry;
 ---
 
@@ -22,6 +23,7 @@ const { data } = entry;
   domains={data.domains}
   cover={coverFor(entry.id)}
   as={as}
+  priority={priority}
   data={{
     'data-entry': '',
     'data-kind': data.kind,

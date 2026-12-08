@@ -8,6 +8,10 @@ import react from '@astrojs/react';
 
 export default defineConfig({
   site: 'https://engineeringindex.dev',
+  // Fetch a page as soon as its link is hovered, focused or touched, so the click opens it at once.
+  // In Chromium browsers clientPrerender goes further and renders it in the background.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  experimental: { clientPrerender: true },
   vite: {
     plugins: [tailwindcss()]
   },

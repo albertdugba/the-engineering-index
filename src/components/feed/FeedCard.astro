@@ -7,8 +7,9 @@ import type { FeedItem } from '../../lib/feed';
 interface Props {
   item: FeedItem;
   as?: 'h2' | 'h3';
+  priority?: boolean;
 }
-const { item, as } = Astro.props;
+const { item, as, priority } = Astro.props;
 const date = new Date(item.publishedAt);
 ---
 
@@ -24,6 +25,7 @@ const date = new Date(item.publishedAt);
   domains={item.domains}
   imageUrl={item.image}
   as={as}
+  priority={priority}
   data={{
     'data-entry': '',
     'data-kind': item.kind ?? 'article',

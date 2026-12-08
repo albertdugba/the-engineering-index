@@ -166,7 +166,7 @@ const range = `${fmt(page.start + 1)}–${fmt(page.end + 1)} of ${fmt(page.total
 
     <div class="mt-6">
       {
-        [...groups].map(([month, items]) => (
+        [...groups].map(([month, items], g) => (
           <section aria-label={month}>
             <h2 class="sticky top-0 z-10 -mx-5 flex items-center gap-3 bg-bg/90 px-5 pt-6 pb-2 text-sm font-semibold tracking-normal backdrop-blur">
               {month}
@@ -174,9 +174,9 @@ const range = `${fmt(page.start + 1)}–${fmt(page.end + 1)} of ${fmt(page.total
               <span aria-hidden="true" class="h-px flex-1 bg-line"></span>
             </h2>
             <ul class="grid gap-4 pt-2 pb-4 sm:grid-cols-2 lg:grid-cols-3">
-              {items.map((item) => (
+              {items.map((item, i) => (
                 <li>
-                  <FeedCard item={item} />
+                  <FeedCard item={item} priority={g === 0 && i < 3} />
                 </li>
               ))}
             </ul>

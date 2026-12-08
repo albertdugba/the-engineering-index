@@ -168,7 +168,7 @@ const topicLinks = topics.map((t) => ({
               ))
             }
             <li>
-              <LinkMenu client:load variant="nav" title="Topics" active={onTopic} columns={2} width="22rem" links={topicLinks} />
+              <LinkMenu client:idle variant="nav" title="Topics" active={onTopic} columns={2} width="22rem" links={topicLinks} />
             </li>
           </ul>
         </nav>
@@ -203,7 +203,7 @@ const topicLinks = topics.map((t) => ({
             ))
           }
           <li>
-            <LinkMenu client:load variant="nav" title="Topics" active={onTopic} columns={2} width="min(22rem, calc(100vw - 1rem))" links={topicLinks} />
+            <LinkMenu client:idle variant="nav" title="Topics" active={onTopic} columns={2} width="min(22rem, calc(100vw - 1rem))" links={topicLinks} />
           </li>
         </ul>
       </nav>
