@@ -1,72 +1,78 @@
-# Eng Postmortems
+# The Engineering Index
 
-How real engineering teams fail, recover and build. A reading library of company engineering
-write-ups (postmortems, incident reports, architecture and migration stories, practices across
-AI, ML, fintech, ops/SRE, cloud, data and security), plus a feed of new posts from 37
-engineering blogs.
+How real engineering teams build, ship, break and learn.
 
-We never republish articles. Each curated entry is our own summary and key lessons, with a link
-to the original and a Wayback Machine copy for when the original disappears.
+**[theengineeringindex.dev](https://theengineeringindex.dev)**
 
-## Running it
+- **Library**: hand-picked engineering write-ups (postmortems, architecture, migrations, practice), each with our own summary and key lessons.
+- **Postmortems**: an index of public incidents with root cause, impact, duration and severity.
+- **Feed**: new posts from 121 company engineering blogs, updated daily.
+- **Companies and topics**: everything by company, and by topic (AI, fintech, ops, cloud, data and more).
 
-Needs Node 24 (`.nvmrc`).
+We never republish articles. Every entry links to the original, plus an archived copy in case it disappears.
+
+## Quick start
+
+Needs Node 24.
 
 ```sh
 nvm use
 npm install
-npm run dev          # http://localhost:4321
+npm run dev        # http://localhost:4321
 ```
+
+## Commands
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Dev server. Run `npm run search:dev` once first if you want search to work in dev. |
-| `npm run build` | Static build to `dist/`, then the Pagefind search index. |
-| `npm run preview` | Serve `dist/` with Astro. |
-| `npm run check` | Type-check Astro and TypeScript, and validate every entry against the schema. |
-| `npm run feeds` | Fetch all blogs in `src/data/sources.yaml` and rewrite `src/data/feed.json`. |
-| `npm run links` | Check every curated entry's original URL; mark moved or broken links. |
-| `npm run archive` | Add a Wayback Machine `archiveUrl` to entries that don't have one (`-- --all` to refresh). |
-| `npm run deploy` | Build and deploy to Cloudflare with Wrangler (needs `npx wrangler login` once). |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Build the site and search index into `dist/` |
+| `npm run check` | Type-check and validate every entry |
+| `npm run feeds` | Refresh the blog feed |
+| `npm run draft -- <url>` | Draft a new entry with AI (needs `GEMINI_API_KEY`) |
+| `npm run archive` | Add archive links to entries missing one |
+
+Others: `links` (check original links), `favicons` and `covers` (logos and preview images),
+`search:dev` (search in dev), `colors`, `icons`.
 
 ## Adding content
 
-**A curated entry:** add a markdown file to `src/content/entries/`, copying an existing one.
-The schema in `src/content.config.ts` lists the fields; categories live in
-`src/lib/taxonomy.ts`. Postmortems and incidents need an `incident` block. Then run
-`npm run archive` to fill in `archiveUrl`, and `npm run check`.
+- **A write-up**: copy a file in `src/content/entries/`, or run `npm run draft -- <url>` and edit
+  the draft. Then run `npm run archive` and `npm run check`.
+- **A blog for the feed**: add it to `src/data/sources.yaml`.
+- **A company logo**: add its website to `src/data/companies.yaml` and run `npm run favicons`.
 
-**A blog for the feed:** add it to `src/data/sources.yaml` and run `npm run feeds`. For blogs
-that also post business news, set `requireMatch: true` so only posts that look like engineering
-(by the rules in `scripts/classify.ts`) are kept.
+## How it stays up to date
 
-Readers can suggest either through the GitHub issue templates in `.github/ISSUE_TEMPLATE/`.
+GitHub Actions in `.github/workflows/`:
 
-## Automation (GitHub Actions)
+- **Daily**: fetches new blog posts and commits them, which redeploys the site.
+- **Weekly**: checks every original link and opens a pull request if one moved or broke.
+- **On request**: label a "Suggest a post" issue `write-up` and AI drafts the entry as a pull
+  request. Nothing goes live until a person reviews and merges it.
 
-- **`ci.yml`**: on every push and pull request, runs `check` and `build`.
-- **`feeds.yml`**: daily at 06:17 UTC (and on demand), refreshes `feed.json` and commits it to
-  `main` when posts changed. That push redeploys the site.
-- **`links.yml`**: Mondays at 07:43 UTC, runs `links` and `archive` and opens a pull request
-  (branch `chore/link-check`) when a link moved or broke, so a person reviews every change.
-  When a link is marked broken, the site points readers to the archived copy.
+To enable this, add a `GEMINI_API_KEY` repo secret, create a `write-up` label, and allow Actions to
+create pull requests (Settings → Actions → General).
 
-For the link-check pull requests, allow Actions to create pull requests: repo Settings →
-Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull
-requests".
+## Deploying
 
-## Deploying to Cloudflare
+The site is static and runs on Cloudflare Workers.
 
-The site is fully static and is served as Cloudflare Workers static assets (`wrangler.jsonc`).
-Unknown paths get `404.html` with a 404 status; `public/_headers` sets security and cache headers.
+1. In Cloudflare, import the GitHub repo. Build command `npm run build`, deploy command
+   `npx wrangler deploy`, environment variable `NODE_VERSION=24`.
+2. Add `theengineeringindex.dev` as a custom domain on the Worker.
 
-1. Push the repo to GitHub.
-2. In Cloudflare: Workers & Pages → Create → Import a repository. Build command
-   `npm run build`, deploy command `npx wrangler deploy`. Set the environment variable
-   `NODE_VERSION=24`.
-3. Update `SITE.url` and `SITE.repo` in `src/lib/site.ts` (and `site` in `astro.config.mjs`) to
-   the real domain and repo, so canonical URLs, RSS, the sitemap and social previews are right.
+Every push to `main` redeploys.
 
-Every push to `main`, including the daily feed commit, then redeploys automatically.
+## Built with
 
-To try the production build locally: `npm run build && npx wrangler dev` (http://localhost:8787).
+Astro, Tailwind CSS, Pagefind for search, TanStack AI with Gemini for drafts, and Cloudflare Workers.
+
+## Contributing
+
+Suggestions are welcome as issues. See [CONTRIBUTING.md](CONTRIBUTING.md) for writing guidelines.
+
+## License
+
+The code is [MIT](LICENSE). The write-ups in `src/content/` are © The Engineering Index
+contributors, all rights reserved. Linked articles belong to their companies.

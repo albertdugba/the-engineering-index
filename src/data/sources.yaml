@@ -9,8 +9,12 @@
 #                   reads as engineering writing (see ENGINEERING in scripts/classify.ts),
 #                   to skip product launches and business news
 #
-# Blogs without a working public feed (checked Dec 2026): Uber, LinkedIn, DoorDash,
-# Coinbase, Monzo, Atlassian, X/Twitter, Anthropic, Honeycomb, incident.io.
+# Blogs without a working public feed (checked Dec 2026): Uber, LinkedIn, DoorDash, Monzo (only
+# two posts, from 2019), X/Twitter, Anthropic, incident.io, Fastly, Algolia, Asana, CockroachDB,
+# Gusto, Riot Games, Wolt, Babbel, Delivery Hero, Ocado, Auto Trader, The Guardian, Goldman Sachs,
+# JPMorgan, Robinhood, Starling, GoCardless, Paystack, Moniepoint, Kuda, Yoco, Chipper Cash,
+# M-KOPA, Wave, Andela, Interswitch, Cowrywise. Their notable posts go in the library instead.
+# Old posts are fine: the feed keeps everything it has collected, with no age limit.
 
 - id: cloudflare
   company: Cloudflare
@@ -241,3 +245,549 @@
   blogUrl: https://blog.janestreet.com/
   feedUrl: https://blog.janestreet.com/feed.xml
   defaultDomains: [fintech]
+
+# --- US ---
+
+- id: bloomberg
+  company: Bloomberg
+  blogUrl: https://www.bloomberg.com/company/stories/category/technology/
+  feedUrl: https://www.bloomberg.com/company/feed/
+  defaultDomains: [fintech]
+  requireMatch: true
+
+- id: capital-one
+  company: Capital One
+  blogUrl: https://medium.com/capital-one-tech
+  feedUrl: https://medium.com/feed/capital-one-tech
+  defaultDomains: [fintech]
+
+- id: american-express
+  company: American Express
+  blogUrl: https://www.americanexpress.io/
+  feedUrl: https://www.americanexpress.io/feed.xml
+  defaultDomains: [fintech]
+
+- id: plaid
+  company: Plaid
+  blogUrl: https://plaid.com/blog/
+  feedUrl: https://plaid.com/blog/rss.xml
+  defaultDomains: [fintech]
+  requireMatch: true
+
+- id: ramp
+  company: Ramp
+  blogUrl: https://engineering.ramp.com/
+  feedUrl: https://engineering.ramp.com/rss.xml
+  defaultDomains: [fintech]
+
+- id: walmart
+  company: Walmart
+  blogUrl: https://medium.com/walmartglobaltech
+  feedUrl: https://medium.com/feed/walmartglobaltech
+  defaultDomains: []
+
+- id: expedia
+  company: Expedia Group
+  blogUrl: https://medium.com/expedia-group-tech
+  feedUrl: https://medium.com/feed/expedia-group-tech
+  defaultDomains: []
+
+- id: yelp
+  company: Yelp
+  blogUrl: https://engineeringblog.yelp.com/
+  feedUrl: https://engineeringblog.yelp.com/feed.xml
+  defaultDomains: []
+
+- id: duolingo
+  company: Duolingo
+  blogUrl: https://blog.duolingo.com/hub/engineering/
+  feedUrl: https://blog.duolingo.com/rss/
+  defaultDomains: []
+  requireMatch: true
+
+- id: microsoft
+  company: Microsoft
+  blogUrl: https://devblogs.microsoft.com/engineering-at-microsoft/
+  feedUrl: https://devblogs.microsoft.com/engineering-at-microsoft/feed/
+  defaultDomains: []
+
+- id: twilio
+  company: Twilio
+  blogUrl: https://www.twilio.com/en-us/blog
+  feedUrl: https://www.twilio.com/en-us/blog/feed
+  defaultDomains: []
+  requireMatch: true
+
+- id: zendesk
+  company: Zendesk
+  blogUrl: https://zendesk.engineering/
+  feedUrl: https://zendesk.engineering/feed
+  defaultDomains: []
+
+- id: intercom
+  company: Intercom
+  blogUrl: https://www.intercom.com/blog/engineering/
+  feedUrl: https://www.intercom.com/blog/feed/
+  defaultDomains: []
+  requireMatch: true
+
+- id: elastic
+  company: Elastic
+  blogUrl: https://www.elastic.co/blog/category/engineering
+  feedUrl: https://www.elastic.co/blog/feed
+  defaultDomains: [data]
+  requireMatch: true
+
+- id: mongodb
+  company: MongoDB
+  blogUrl: https://www.mongodb.com/company/blog/engineering
+  feedUrl: https://www.mongodb.com/blog/rss
+  defaultDomains: [data]
+  requireMatch: true
+
+- id: confluent
+  company: Confluent
+  blogUrl: https://www.confluent.io/blog/
+  feedUrl: https://www.confluent.io/rss.xml
+  defaultDomains: [data]
+  requireMatch: true
+
+- id: hashicorp
+  company: HashiCorp
+  blogUrl: https://www.hashicorp.com/blog
+  feedUrl: https://www.hashicorp.com/blog/feed.xml
+  defaultDomains: [infra]
+  requireMatch: true
+
+- id: vercel
+  company: Vercel
+  blogUrl: https://vercel.com/blog
+  feedUrl: https://vercel.com/atom
+  defaultDomains: [frontend]
+  requireMatch: true
+
+# --- Europe ---
+
+- id: adyen
+  company: Adyen
+  blogUrl: https://medium.com/adyen
+  feedUrl: https://medium.com/feed/adyen
+  defaultDomains: [fintech]
+
+- id: ing
+  company: ING
+  blogUrl: https://medium.com/ing-blog
+  feedUrl: https://medium.com/feed/ing-blog
+  defaultDomains: [fintech]
+
+- id: klarna
+  company: Klarna
+  blogUrl: https://engineering.klarna.com/
+  feedUrl: https://engineering.klarna.com/feed
+  defaultDomains: [fintech]
+
+- id: booking
+  company: Booking.com
+  blogUrl: https://medium.com/booking-com-development
+  feedUrl: https://medium.com/feed/booking-com-development
+  defaultDomains: []
+
+- id: skyscanner
+  company: Skyscanner
+  blogUrl: https://medium.com/@SkyscannerEng
+  feedUrl: https://medium.com/feed/@SkyscannerEng
+  defaultDomains: []
+
+- id: bolt
+  company: Bolt
+  blogUrl: https://medium.com/bolt-labs
+  feedUrl: https://medium.com/feed/bolt-labs
+  defaultDomains: []
+
+- id: blablacar
+  company: BlaBlaCar
+  blogUrl: https://medium.com/blablacar
+  feedUrl: https://medium.com/feed/blablacar
+  defaultDomains: []
+
+- id: doctolib
+  company: Doctolib
+  blogUrl: https://medium.com/doctolib
+  feedUrl: https://medium.com/feed/doctolib
+  defaultDomains: []
+
+- id: criteo
+  company: Criteo
+  blogUrl: https://medium.com/criteo-engineering
+  feedUrl: https://medium.com/feed/criteo-engineering
+  defaultDomains: []
+
+- id: deliveroo
+  company: Deliveroo
+  blogUrl: https://deliveroo.engineering/
+  feedUrl: https://deliveroo.engineering/feed.xml
+  defaultDomains: []
+
+- id: back-market
+  company: Back Market
+  blogUrl: https://engineering.backmarket.com/
+  feedUrl: https://engineering.backmarket.com/feed
+  defaultDomains: []
+
+- id: trivago
+  company: trivago
+  blogUrl: https://tech.trivago.com/
+  feedUrl: https://tech.trivago.com/rss.xml
+  defaultDomains: []
+
+- id: soundcloud
+  company: SoundCloud
+  blogUrl: https://developers.soundcloud.com/blog/
+  feedUrl: https://developers.soundcloud.com/blog/blog.rss
+  defaultDomains: []
+
+- id: gov-uk
+  company: GOV.UK
+  blogUrl: https://technology.blog.gov.uk/
+  feedUrl: https://technology.blog.gov.uk/feed/
+  defaultDomains: []
+  requireMatch: true
+
+- id: jetbrains
+  company: JetBrains
+  blogUrl: https://blog.jetbrains.com/
+  feedUrl: https://blog.jetbrains.com/feed/
+  defaultDomains: []
+  requireMatch: true
+
+- id: ably
+  company: Ably
+  blogUrl: https://ably.com/blog
+  feedUrl: https://ably.com/blog/rss.xml
+  defaultDomains: [infra]
+  requireMatch: true
+
+# --- Africa ---
+
+- id: takealot
+  company: Takealot
+  blogUrl: https://medium.com/takealot-engineering
+  feedUrl: https://medium.com/feed/takealot-engineering
+  defaultDomains: []
+
+- id: africas-talking
+  company: "Africa's Talking"
+  blogUrl: https://blog.africastalking.com/
+  feedUrl: https://blog.africastalking.com/feed
+  defaultDomains: []
+  requireMatch: true
+
+- id: flutterwave
+  company: Flutterwave
+  blogUrl: https://dev.to/flutterwaveeng
+  feedUrl: https://dev.to/feed/flutterwaveeng
+  defaultDomains: [fintech]
+
+# --- US ---
+
+- id: github-availability
+  company: GitHub
+  blogUrl: https://github.blog/tag/github-availability-report/
+  feedUrl: https://github.blog/tag/github-availability-report/feed/
+  defaultDomains: [ops-sre]
+
+- id: microsoft-azure
+  company: Microsoft
+  blogUrl: https://azure.microsoft.com/en-us/blog/
+  feedUrl: https://azure.microsoft.com/en-us/blog/feed/
+  defaultDomains: [cloud]
+  requireMatch: true
+
+- id: google-cloud
+  company: Google
+  blogUrl: https://cloud.google.com/blog
+  feedUrl: https://cloudblog.withgoogle.com/rss/
+  defaultDomains: [cloud]
+  requireMatch: true
+
+- id: mozilla
+  company: Mozilla
+  blogUrl: https://hacks.mozilla.org/
+  feedUrl: https://hacks.mozilla.org/feed/
+  defaultDomains: [frontend]
+
+- id: heroku
+  company: Heroku
+  blogUrl: https://www.heroku.com/blog/category/engineering/
+  feedUrl: https://www.heroku.com/blog/category/engineering/feed/
+  defaultDomains: [cloud]
+
+- id: honeycomb
+  company: Honeycomb
+  blogUrl: https://www.honeycomb.io/blog
+  feedUrl: https://www.honeycomb.io/feed
+  defaultDomains: [ops-sre]
+  requireMatch: true
+
+- id: indeed
+  company: Indeed
+  blogUrl: https://engineering.indeedblog.com/
+  feedUrl: https://engineering.indeedblog.com/feed/
+  defaultDomains: []
+
+- id: klaviyo
+  company: Klaviyo
+  blogUrl: https://klaviyo.tech/
+  feedUrl: https://klaviyo.tech/feed
+  defaultDomains: []
+
+- id: squarespace
+  company: Squarespace
+  blogUrl: https://engineering.squarespace.com/
+  feedUrl: https://engineering.squarespace.com/blog?format=rss
+  defaultDomains: []
+
+- id: nytimes
+  company: The New York Times
+  blogUrl: https://open.nytimes.com/
+  feedUrl: https://open.nytimes.com/feed
+  defaultDomains: []
+
+- id: box
+  company: Box
+  blogUrl: https://medium.com/box-tech-blog
+  feedUrl: https://medium.com/feed/box-tech-blog
+  defaultDomains: []
+
+- id: brex
+  company: Brex
+  blogUrl: https://medium.com/brexeng
+  feedUrl: https://medium.com/feed/brexeng
+  defaultDomains: [fintech]
+
+- id: chime
+  company: Chime
+  blogUrl: https://medium.com/life-at-chime
+  feedUrl: https://medium.com/feed/life-at-chime
+  defaultDomains: [fintech]
+  requireMatch: true
+
+- id: coinbase
+  company: Coinbase
+  blogUrl: https://medium.com/the-coinbase-blog
+  feedUrl: https://medium.com/feed/the-coinbase-blog
+  defaultDomains: [fintech]
+  requireMatch: true
+
+- id: replit
+  company: Replit
+  blogUrl: https://blog.replit.com/
+  feedUrl: https://blog.replit.com/feed.xml
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: neon
+  company: Neon
+  blogUrl: https://neon.com/blog
+  feedUrl: https://neon.com/blog/rss.xml
+  defaultDomains: [data]
+  requireMatch: true
+
+- id: nvidia
+  company: NVIDIA
+  blogUrl: https://developer.nvidia.com/blog/
+  feedUrl: https://developer.nvidia.com/blog/feed/
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: apple-ml
+  company: Apple
+  blogUrl: https://machinelearning.apple.com/
+  feedUrl: https://machinelearning.apple.com/rss.xml
+  defaultDomains: [ml]
+
+# --- Europe ---
+
+- id: atlassian
+  company: Atlassian
+  blogUrl: https://www.atlassian.com/engineering
+  feedUrl: https://www.atlassian.com/engineering/feed
+  defaultDomains: []
+
+- id: deepmind
+  company: Google DeepMind
+  blogUrl: https://deepmind.google/blog/
+  feedUrl: https://deepmind.google/blog/rss.xml
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: revolut
+  company: Revolut
+  blogUrl: https://medium.com/revolut
+  feedUrl: https://medium.com/feed/revolut
+  defaultDomains: [fintech]
+
+- id: n26
+  company: N26
+  blogUrl: https://medium.com/insiden26
+  feedUrl: https://medium.com/feed/insiden26
+  defaultDomains: [fintech]
+
+- id: checkout-com
+  company: Checkout.com
+  blogUrl: https://medium.com/checkout-com-techblog
+  feedUrl: https://medium.com/feed/checkout-com-techblog
+  defaultDomains: [fintech]
+
+- id: qonto
+  company: Qonto
+  blogUrl: https://medium.com/qonto-way
+  feedUrl: https://medium.com/feed/qonto-way
+  defaultDomains: [fintech]
+
+- id: alan
+  company: Alan
+  blogUrl: https://medium.com/alan
+  feedUrl: https://medium.com/feed/alan
+  defaultDomains: []
+  requireMatch: true
+
+- id: financial-times
+  company: Financial Times
+  blogUrl: https://medium.com/ft-product-technology
+  feedUrl: https://medium.com/feed/ft-product-technology
+  defaultDomains: []
+
+- id: bbc
+  company: BBC
+  blogUrl: https://medium.com/bbc-product-technology
+  feedUrl: https://medium.com/feed/bbc-product-technology
+  defaultDomains: []
+
+- id: asos
+  company: ASOS
+  blogUrl: https://medium.com/asos-techblog
+  feedUrl: https://medium.com/feed/asos-techblog
+  defaultDomains: []
+
+- id: canonical
+  company: Canonical
+  blogUrl: https://ubuntu.com/blog
+  feedUrl: https://ubuntu.com/blog/feed
+  defaultDomains: [infra]
+  requireMatch: true
+
+- id: ovhcloud
+  company: OVHcloud
+  blogUrl: https://blog.ovhcloud.com/
+  feedUrl: https://blog.ovhcloud.com/feed/
+  defaultDomains: [cloud]
+  requireMatch: true
+
+- id: grafana
+  company: Grafana Labs
+  blogUrl: https://grafana.com/blog/
+  feedUrl: https://grafana.com/blog/index.xml
+  defaultDomains: [ops-sre]
+  requireMatch: true
+
+- id: hellofresh
+  company: HelloFresh
+  blogUrl: https://engineering.hellofresh.com/
+  feedUrl: https://engineering.hellofresh.com/feed
+  defaultDomains: []
+
+- id: just-eat-takeaway
+  company: Just Eat Takeaway
+  blogUrl: https://medium.com/justeattakeaway-tech
+  feedUrl: https://medium.com/feed/justeattakeaway-tech
+  defaultDomains: []
+
+- id: olx
+  company: OLX
+  blogUrl: https://tech.olx.com/
+  feedUrl: https://tech.olx.com/feed
+  defaultDomains: []
+
+- id: adevinta
+  company: Adevinta
+  blogUrl: https://medium.com/adevinta-tech-blog
+  feedUrl: https://medium.com/feed/adevinta-tech-blog
+  defaultDomains: []
+
+- id: picnic
+  company: Picnic
+  blogUrl: https://blog.picnic.nl/
+  feedUrl: https://medium.com/feed/picnic-engineering
+  defaultDomains: []
+
+# --- Asia and Pacific ---
+
+- id: supabase
+  company: Supabase
+  blogUrl: https://supabase.com/blog
+  feedUrl: https://supabase.com/rss.xml
+  defaultDomains: [data]
+  requireMatch: true
+
+- id: mercari
+  company: Mercari
+  blogUrl: https://engineering.mercari.com/en/blog/
+  feedUrl: https://engineering.mercari.com/en/blog/feed.xml
+  defaultDomains: []
+
+- id: ly-corporation
+  company: LY Corporation
+  blogUrl: https://techblog.lycorp.co.jp/en
+  feedUrl: https://techblog.lycorp.co.jp/en/feed/index.xml
+  defaultDomains: []
+
+- id: gojek
+  company: Gojek
+  blogUrl: https://medium.com/gojekengineering
+  feedUrl: https://medium.com/feed/gojekengineering
+  defaultDomains: []
+
+- id: agoda
+  company: Agoda
+  blogUrl: https://medium.com/agoda-engineering
+  feedUrl: https://medium.com/feed/agoda-engineering
+  defaultDomains: []
+
+- id: swiggy
+  company: Swiggy
+  blogUrl: https://bytes.swiggy.com/
+  feedUrl: https://medium.com/feed/swiggy-bytes
+  defaultDomains: []
+
+- id: flipkart
+  company: Flipkart
+  blogUrl: https://blog.flipkart.tech/
+  feedUrl: https://blog.flipkart.tech/feed
+  defaultDomains: []
+
+- id: razorpay
+  company: Razorpay
+  blogUrl: https://engineering.razorpay.com/
+  feedUrl: https://engineering.razorpay.com/feed
+  defaultDomains: [fintech]
+
+- id: zerodha
+  company: Zerodha
+  blogUrl: https://zerodha.tech/blog/
+  feedUrl: https://zerodha.tech/index.xml
+  defaultDomains: [fintech]
+
+# --- Africa (more) ---
+
+- id: jumia
+  company: Jumia
+  blogUrl: https://medium.com/jumia-tech
+  feedUrl: https://medium.com/feed/jumia-tech
+  defaultDomains: []
+
+- id: twiga
+  company: Twiga Foods
+  blogUrl: https://medium.com/twigatech
+  feedUrl: https://medium.com/feed/twigatech
+  defaultDomains: []

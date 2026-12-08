@@ -5,9 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-// https://astro.build/config
 export default defineConfig({
-  site: 'https://eng-postmortems.pages.dev',
+  site: 'https://theengineeringindex.dev',
   vite: {
     plugins: [tailwindcss()]
   },

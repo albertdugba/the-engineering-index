@@ -1,0 +1,134 @@
+# Each company's main website, used only to fetch its favicon (`npm run favicons`).
+# Blog domains often aren't the brand's (Medium, netflixtechblog.com), so list the main site.
+# A company missing here falls back to monogram initials.
+Ably: ably.com
+Adevinta: adevinta.com
+Adyen: adyen.com
+"Africa's Talking": africastalking.com
+Agoda: agoda.com
+Airbnb: airbnb.com
+Alan: alan.com
+American Express: americanexpress.com
+Anthropic: anthropic.com
+Apple: apple.com
+ASOS: asos.com
+Atlassian: atlassian.com
+AWS: aws.amazon.com
+Back Market: backmarket.com
+BBC: bbc.co.uk
+BlaBlaCar: blablacar.com
+Block: block.xyz
+Bloomberg: bloomberg.com
+Bolt: bolt.eu
+Booking.com: booking.com
+Box: box.com
+Brex: brex.com
+Canonical: canonical.com
+Canva: canva.com
+Capital One: capitalone.com
+Checkout.com: checkout.com
+Chime: chime.com
+Cloudflare: cloudflare.com
+Coinbase: coinbase.com
+Confluent: confluent.io
+Criteo: criteo.com
+CrowdStrike: crowdstrike.com
+Databricks: databricks.com
+Datadog: datadoghq.com
+Deliveroo: deliveroo.co.uk
+Discord: discord.com
+Doctolib: doctolib.fr
+Dropbox: dropbox.com
+Duolingo: duolingo.com
+Elastic: elastic.co
+Epic Games: store.epicgames.com
+Etsy: etsy.com
+Expedia Group: expediagroup.com
+Fastly: fastly.com
+Figma: figma.com
+Financial Times: ft.com
+Flipkart: flipkart.com
+Flutterwave: flutterwave.com
+Fly.io: fly.io
+GitHub: github.com
+GitLab: gitlab.com
+Gojek: gojek.com
+Google DeepMind: deepmind.google
+Google: google.com
+GOV.UK: gov.uk
+Grab: grab.com
+Grafana Labs: grafana.com
+HashiCorp: hashicorp.com
+HelloFresh: hellofresh.com
+Heroku: heroku.com
+Honeycomb: honeycomb.io
+Hugging Face: huggingface.co
+Indeed: indeed.com
+ING: ing.com
+Instacart: instacart.com
+Instapaper: instapaper.com
+Intercom: intercom.com
+Jane Street: janestreet.com
+JetBrains: jetbrains.com
+Jumia: jumia.com
+Just Eat Takeaway: justeattakeaway.com
+Klarna: klarna.com
+Klaviyo: klaviyo.com
+LY Corporation: line.me
+Lyft: lyft.com
+Mercari: mercari.com
+Meta: meta.com
+Microsoft: microsoft.com
+MongoDB: mongodb.com
+Monzo: monzo.com
+Mozilla: mozilla.org
+N26: n26.com
+Neon: neon.com
+Netflix: netflix.com
+Notion: notion.com
+Nubank: nubank.com.br
+NVIDIA: nvidia.com
+OLX: olx.com
+OpenAI: openai.com
+OVHcloud: ovhcloud.com
+PayPal: paypal.com
+Picnic: picnic.app
+Pinterest: pinterest.com
+Plaid: plaid.com
+PlanetScale: planetscale.com
+Qonto: qonto.com
+Ramp: ramp.com
+Razorpay: razorpay.com
+Replit: replit.com
+Revolut: revolut.com
+Roblox: roblox.com
+Salesforce: salesforce.com
+Segment: segment.com
+Sentry: sentry.io
+Shopify: shopify.com
+Skyscanner: skyscanner.net
+Slack: slack.com
+SoundCloud: soundcloud.com
+Spotify: spotify.com
+Squarespace: squarespace.com
+Stack Overflow: stackoverflow.com
+Stripe: stripe.com
+Supabase: supabase.com
+Swiggy: swiggy.com
+Tailscale: tailscale.com
+Takealot: takealot.com
+The New York Times: nytimes.com
+trivago: trivago.com
+Twiga Foods: twigafoods.com
+Twilio: twilio.com
+Uber: uber.com
+Vercel: vercel.com
+Walmart: walmart.com
+Wise: wise.com
+Yelp: yelp.com
+Zalando: zalando.com
+Zendesk: zendesk.com
+Zerodha: zerodha.com
+CircleCI: circleci.com
+GoCardless: gocardless.com
+Dekka: dekka.cloud

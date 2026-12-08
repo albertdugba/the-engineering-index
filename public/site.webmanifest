@@ -1,0 +1,8 @@
+{
+  "name": "The Engineering Index",
+  "short_name": "Eng Index",
+  "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }],
+  "theme_color": "#1a1a17",
+  "background_color": "#fbfaf7",
+  "display": "browser"
+}

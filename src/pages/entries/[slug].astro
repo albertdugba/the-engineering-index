@@ -1,12 +1,20 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import KindBadge from '../../components/KindBadge.astro';
-import DomainPills from '../../components/DomainPills.astro';
-import ReadLinks from '../../components/ReadLinks.astro';
-import EntryCard from '../../components/EntryCard.astro';
-import { DIFFICULTIES, KINDS, SEVERITIES } from '../../lib/taxonomy';
-import { companyHref, formatDate, getEntries, relatedEntries, type Entry } from '../../lib/entries';
+import KindBadge from '../../components/ui/KindBadge.astro';
+import DomainPills from '../../components/ui/DomainPills.astro';
+import ReadLinks from '../../components/entries/ReadLinks.astro';
+import EntryCard from '../../components/entries/EntryCard.astro';
+import FeedCard from '../../components/feed/FeedCard.astro';
+import { relatedFeedPosts } from '../../lib/feed';
+import { companyColor } from '../../lib/companies';
+import IncidentFacts from '../../components/entries/IncidentFacts.astro';
+import CompanyMark from '../../components/ui/CompanyMark.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import { DIFFICULTIES, KINDS } from '../../lib/taxonomy';
+import { companyHref, entryHref, formatDate, getEntries, readLinks, relatedEntries, type Entry } from '../../lib/entries';
 import { SITE } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -22,97 +30,145 @@ const { entry, all } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 const related = relatedEntries(entry, all);
+const relatedPosts = relatedFeedPosts(data);
+const links = readLinks(entry);
+const site = new URL(data.url).hostname.replace(/^www\./, '');
 
 const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Correction: ${data.title}`)}`;
 ---
 
 <BaseLayout title={`${data.company}: ${data.title}`} description={data.tldr} image={`/og/${entry.id}.png`} ogType="article">
-  <!-- Only entry pages are indexed for search (data-pagefind-body); navigation, links and related reads are left out. -->
+  <div class="reading-progress" aria-hidden="true"></div>
   <article class="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:pt-14" data-pagefind-body>
     <span hidden data-pagefind-meta={`company:${data.company}`}></span>
     <span hidden data-pagefind-meta={`kind:${KINDS[data.kind].label}`}></span>
+    <span hidden data-pagefind-meta={`date:${data.publishedAt.toISOString().slice(0, 10)}`}></span>
+    <span hidden data-pagefind-filter="type">Write-up</span>
+    <span hidden data-pagefind-filter="company">{data.company}</span>
     <nav aria-label="Breadcrumb" class="mb-8 text-sm text-muted" data-pagefind-ignore="all">
       <a href="/library" class="hover:text-ink">Library</a>
       <span aria-hidden="true" class="mx-1.5">/</span>
       <a href={companyHref(data.company)} class="hover:text-ink">{data.company}</a>
     </nav>
 
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
       <div class="min-w-0">
-        <header>
+        <header class="max-w-[68ch]">
           <div class="mb-4 flex flex-wrap items-center gap-3">
             <KindBadge kind={data.kind} />
-            <span class="text-sm text-muted">
-              <a href={companyHref(data.company)} class="font-medium text-ink hover:underline">{data.company}</a>
+            <span class="flex flex-wrap items-center text-sm text-muted">
+              <a href={companyHref(data.company)} class="mr-1 inline-flex items-center gap-2 font-medium text-ink hover:underline"><CompanyMark name={data.company} />{data.company}</a>
               {' · '}<time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt, 'day')}</time>
               {' · '}{DIFFICULTIES[data.difficulty].label}
             </span>
           </div>
-          <h1 class="text-3xl leading-tight font-medium sm:text-5xl" data-pagefind-meta="title">{data.title}</h1>
+          <h1 class="text-3xl leading-[1.1] font-semibold sm:text-[2.75rem]" data-pagefind-meta="title">{data.title}</h1>
           <p class="mt-5 text-lg leading-relaxed text-muted">{data.tldr}</p>
-          <!-- On small screens the sidebar falls below the summary, so repeat the read links up top. -->
           <div class="mt-6 lg:hidden">
-            <ReadLinks entry={entry} />
+            <ReadLinks entry={entry} compact />
           </div>
         </header>
 
         {
           data.incident && (
-            <section aria-label="Incident at a glance" class="mt-8 rounded-2xl border border-incident/25 bg-incident-soft/50 p-5">
-              <h2 class="mb-4 font-mono text-xs tracking-widest text-incident uppercase">Incident at a glance</h2>
-              <dl class="grid gap-x-6 gap-y-4 text-sm sm:grid-cols-3">
-                <div>
-                  <dt class="text-muted">Date</dt>
-                  <dd class="mt-0.5 font-medium">{formatDate(data.incident.date, 'day')}</dd>
-                </div>
-                <div>
-                  <dt class="text-muted">Duration</dt>
-                  <dd class="mt-0.5 font-medium">{data.incident.duration ?? 'Not stated'}</dd>
-                </div>
-                <div>
-                  <dt class="text-muted">Severity</dt>
-                  <dd class="mt-0.5 font-medium">{SEVERITIES[data.incident.severity].label}</dd>
-                </div>
-                <div class="sm:col-span-3">
-                  <dt class="text-muted">Root cause</dt>
-                  <dd class="mt-0.5">{data.incident.rootCause}</dd>
-                </div>
-                <div class="sm:col-span-3">
-                  <dt class="text-muted">Impact</dt>
-                  <dd class="mt-0.5">{data.incident.impact}</dd>
-                </div>
-              </dl>
-            </section>
+            <div class="mt-8 max-w-[68ch] lg:hidden">
+              <IncidentFacts incident={data.incident} />
+            </div>
           )
         }
 
-        <div class="prose mt-10 max-w-none prose-headings:font-serif prose-headings:font-medium">
+        <div class="prose mt-10 max-w-[68ch] border-t border-line pt-10 prose-headings:font-serif prose-headings:font-medium">
           <Content />
         </div>
 
-        <p class="mt-10 border-t border-line pt-6 text-sm text-muted" data-pagefind-ignore="all">
+        <div class="mt-10 lg:hidden" data-pagefind-ignore="all">
+          <DomainPills domains={data.domains} linked />
+        </div>
+
+        <p class="mt-10 max-w-[68ch] border-t border-line pt-6 text-sm text-muted" data-pagefind-ignore="all">
           This summary is our own. The article belongs to {data.company}.{' '}
           <a href={correctionUrl} class="underline underline-offset-4 hover:text-ink">Suggest a correction</a>.
         </p>
       </div>
 
-      <aside class="lg:sticky lg:top-8 lg:self-start">
-        <div class="flex flex-col gap-6 rounded-2xl border border-line bg-surface p-5">
-          <ReadLinks entry={entry} />
-          <div>
-            <h2 class="mb-2 font-mono text-xs tracking-widest text-muted uppercase">Domains</h2>
-            <DomainPills domains={data.domains} linked />
-          </div>
+      <aside class="hidden lg:block lg:sticky lg:top-6 lg:self-start" data-pagefind-ignore="all">
+        <div class="side flex max-h-[calc(100dvh-3rem)] flex-col gap-3 overflow-y-auto [scrollbar-width:thin]">
+          <section class="card p-2.5" aria-label="Original article">
+            <div class="relative overflow-hidden rounded-2xl p-4" style={`background-color:${companyColor(data.company)}`}>
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 to-black/25"></div>
+              <div class="relative flex items-center gap-3">
+                <span class="rounded-lg bg-white p-1"><CompanyMark name={data.company} size="md" /></span>
+                <span class="min-w-0 text-white">
+                  <span class="block truncate font-semibold">{data.company}</span>
+                  <span class="block truncate text-xs text-white/75">{site}</span>
+                </span>
+              </div>
+            </div>
+            <div class="px-1.5 pt-3 pb-1">
+              <Button href={links.primary} external size="lg" class="w-full">
+                {links.primaryIsArchive ? 'Read the archived copy' : 'Read the original'}
+              </Button>
+              {
+                links.primaryIsArchive ? (
+                  <p class="mt-2.5 text-center text-xs text-muted">The original link no longer works.</p>
+                ) : (
+                  links.archive && (
+                    <a
+                      href={links.archive}
+                      target="_blank"
+                      rel="noopener"
+                      class="mt-2.5 flex items-center justify-center gap-1.5 text-xs text-muted hover:text-ink"
+                    >
+                      <Icon name="archive" />
+                      Archived copy{links.archivedOn ? ` · ${formatDate(links.archivedOn, 'day')}` : ''}
+                      <span class="sr-only">(opens in a new tab)</span>
+                    </a>
+                  )
+                )
+              }
+            </div>
+          </section>
+
           {
-            data.tags.length > 0 && (
-              <div>
-                <h2 class="mb-2 font-mono text-xs tracking-widest text-muted uppercase">Tags</h2>
-                <ul class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted">
+            data.incident && (
+              <section class="card px-4 py-4">
+                <IncidentFacts incident={data.incident} layout="rail" />
+              </section>
+            )
+          }
+
+          <section class="card px-4 py-4" aria-labelledby="topics-heading">
+            <h2 id="topics-heading" class="side-heading">Topics</h2>
+            <DomainPills domains={data.domains} linked />
+            {
+              data.tags.length > 0 && (
+                <ul class="mt-2.5 flex flex-wrap gap-1.5 text-xs text-muted">
                   {data.tags.map((t) => (
-                    <li>#{t}</li>
+                    <li class="rounded-md bg-line/50 px-2 py-0.5">{t.replace(/-/g, ' ')}</li>
                   ))}
                 </ul>
-              </div>
+              )
+            }
+          </section>
+
+          {
+            related.length > 0 && (
+              <nav aria-labelledby="next-heading" class="card px-2.5 py-4">
+                <h2 id="next-heading" class="side-heading px-1.5">Read next</h2>
+                <ul class="flex flex-col">
+                  {related.slice(0, 3).map((r) => (
+                    <li>
+                      <a href={entryHref(r)} class="flex gap-3 rounded-xl px-1.5 py-2">
+                        <span class="pt-0.5"><CompanyMark name={r.data.company} size="md" /></span>
+                        <span class="min-w-0">
+                          <span class="block text-xs text-muted">{r.data.company}</span>
+                          <span class="line-clamp-2 text-sm leading-snug font-medium hover:underline hover:underline-offset-4">{r.data.title}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             )
           }
         </div>
@@ -120,18 +176,70 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
     </div>
 
     {
-      related.length > 0 && (
-        <section class="mt-20" aria-labelledby="related-heading" data-pagefind-ignore="all">
-          <h2 id="related-heading" class="mb-5 text-2xl">Read next</h2>
-          <ul class="grid gap-4 md:grid-cols-3">
-            {related.map((r) => (
-              <li>
-                <EntryCard entry={r} />
-              </li>
-            ))}
-          </ul>
-        </section>
+      (related.length > 0 || relatedPosts.length > 0) && (
+        <div class="mt-20 space-y-16 border-t border-line pt-12" data-pagefind-ignore="all">
+          {related.length > 0 && (
+            <section aria-labelledby="related-heading">
+              <SectionHeading id="related-heading" title="Related write-ups" href="/library/" linkLabel="Whole library →" class="mb-5" />
+              <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((r) => (
+                  <li>
+                    <EntryCard entry={r} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {relatedPosts.length > 0 && (
+            <section aria-labelledby="related-posts-heading">
+              <SectionHeading id="related-posts-heading" title="On engineering blogs" href="/feed/" linkLabel="The full feed →" class="mb-1" />
+              <p class="text-sm text-muted">Posts from the feed on the same topics. They open on each company's blog.</p>
+              <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {relatedPosts.map((item) => (
+                  <li>
+                    <FeedCard item={item} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       )
     }
+
   </article>
 </BaseLayout>
+
+<style>
+  .side-heading {
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  .reading-progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .reading-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      height: 2px;
+      z-index: 50;
+      background: var(--incident);
+      transform-origin: 0 50%;
+      animation: grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+</style>

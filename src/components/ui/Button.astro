@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  size?: 'md' | 'lg';
+  external?: boolean;
+}
+const { href, variant = 'primary', size = 'md', external = false, class: className, ...rest } = Astro.props;
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  class:list={[
+    'inline-flex items-center justify-center gap-2 rounded-xl text-sm font-medium transition',
+    size === 'lg' ? 'h-11 px-5' : 'h-10 px-4',
+    variant === 'primary' ? 'bg-ink text-bg hover:opacity-85' : 'border border-line bg-surface hover:border-ink/30',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+  {external && <span aria-hidden="true">↗</span>}
+  {external && <span class="sr-only">(opens in a new tab)</span>}
+</a>

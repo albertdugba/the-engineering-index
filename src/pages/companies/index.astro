@@ -1,28 +1,116 @@
 ---
+import CompanyMark from '../../components/ui/CompanyMark.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { companies, getEntries } from '../../lib/entries';
+import Pager from '../../components/lists/Pager.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { allCompanies } from '../../lib/companies';
+import { getEntries } from '../../lib/entries';
 
-const list = companies(await getEntries());
+const list = allCompanies(await getEntries());
+const inLibrary = list.filter((c) => c.entries > 0).length;
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 ---
 
-<BaseLayout title="Companies" description="Every company in the library, with how many of its engineering posts we've curated.">
+<BaseLayout
+  title="Companies"
+  description="Every company on the site: those with curated write-ups in the library and those whose engineering blogs we follow."
+>
   <section class="mx-auto max-w-6xl px-5 pt-12 pb-24 sm:pt-16">
-    <h1 class="text-4xl font-medium sm:text-5xl">Companies</h1>
-    <p class="mt-3 max-w-2xl text-muted">Browse the library by who wrote it.</p>
-    <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        list.map((c) => (
-          <li>
-            <a
-              href={`/companies/${c.slug}/`}
-              class="flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:border-ink/40"
-            >
-              <span class="font-medium">{c.name}</span>
-              <span class="font-mono text-xs text-muted">{c.count}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <h1 class="text-4xl font-semibold sm:text-5xl">Companies</h1>
+    <p class="mt-3 max-w-2xl text-muted">
+      {list.length} companies: {inLibrary} with curated write-ups in the library, and the rest from engineering blogs we
+      follow in the feed.
+    </p>
+
+    <company-list id="company-list" class="mt-8 block">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Show companies">
+          <button type="button" data-show="all" aria-pressed="true" class="chip">All {list.length}</button>
+          <button type="button" data-show="library" aria-pressed="false" class="chip">In the library {inLibrary}</button>
+        </div>
+        <label class="relative block sm:w-72">
+          <span class="sr-only">Search companies</span>
+          <Icon name="search" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+          <input
+            type="search"
+            data-query
+            placeholder="Search companies"
+            autocomplete="off"
+            class="h-10 w-full rounded-full border border-line bg-surface pr-4 pl-9 text-sm placeholder:text-muted focus:border-ink/40 focus:outline-none"
+          />
+        </label>
+      </div>
+
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          list.map((c) => (
+            <li data-library={c.entries > 0 ? '' : undefined} data-name={c.name.toLowerCase()}>
+              <a
+                data-entry
+                href={`/companies/${c.slug}/`}
+                class="flex h-full items-center justify-between gap-3 rounded-xl border border-line/70 bg-surface px-4 py-3 transition-colors hover:border-ink/40"
+              >
+                <span class="flex min-w-0 items-center gap-2.5">
+                  <CompanyMark name={c.name} size="md" />
+                  <span class="min-w-0">
+                    <span class="block truncate font-medium">{c.name}</span>
+                    <span class="block text-xs text-muted">
+                      {[
+                        c.entries && plural(c.entries, 'write-up', 'write-ups'),
+                        c.posts && plural(c.posts, 'blog post', 'blog posts'),
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </span>
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p data-none hidden class="mt-6 rounded-2xl border border-line/70 bg-surface p-10 text-center text-muted">
+        No companies match “<span data-none-query></span>”.
+      </p>
+      <Pager target="company-list" size={60} />
+    </company-list>
   </section>
 </BaseLayout>
+
+<script>
+  class CompanyList extends HTMLElement {
+    connectedCallback() {
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-show]')];
+      const input = this.querySelector<HTMLInputElement>('[data-query]')!;
+      const none = this.querySelector<HTMLElement>('[data-none]')!;
+      let mode = 'all';
+      const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+      const apply = () => {
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.show === mode));
+        const q = norm(input.value);
+        let shown = 0;
+        for (const li of this.querySelectorAll<HTMLElement>(':scope > ul > li')) {
+          const out = (mode === 'library' && !li.hasAttribute('data-library')) || (q !== '' && !norm(li.dataset.name!).includes(q));
+          li.toggleAttribute('data-out', out);
+          li.toggleAttribute('hidden', out);
+          if (!out) shown++;
+        }
+        none.hidden = shown > 0;
+        this.querySelector('[data-none-query]')!.textContent = input.value.trim();
+        this.dispatchEvent(new CustomEvent('list:change', { detail: { reset: true } }));
+      };
+      for (const b of buttons)
+        b.addEventListener('click', () => {
+          mode = b.dataset.show!;
+          apply();
+        });
+      input.addEventListener('input', apply);
+      input.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const visible = [...this.querySelectorAll<HTMLElement>(':scope > ul > li:not([data-out]) a')];
+        if (visible.length === 1) visible[0].click();
+      });
+    }
+  }
+  customElements.define('company-list', CompanyList);
+</script>

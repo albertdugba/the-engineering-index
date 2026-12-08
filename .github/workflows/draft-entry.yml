@@ -1,0 +1,130 @@
+# Drafts a library entry with AI and opens it as a pull request for a person to review.
+# Start it by adding the `write-up` label to a "Suggest a post" issue, or run it by hand with a URL.
+# Needs the GEMINI_API_KEY repository secret.
+name: Draft write-up
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Link to the article
+        required: true
+      company:
+        description: Company name (optional; the draft works it out otherwise)
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: draft-entry-${{ github.event.issue.number || github.run_id }}
+
+jobs:
+  draft:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'write-up'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Read the link
+        id: input
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          INPUT_URL: ${{ inputs.url }}
+          INPUT_COMPANY: ${{ inputs.company }}
+        run: |
+          if [ -n "$INPUT_URL" ]; then
+            url="$INPUT_URL"; company="$INPUT_COMPANY"
+          else
+            url=$(printf '%s\n' "$ISSUE_BODY" | awk '/^### Link to the post/{f=1;next} f&&/^https?:\/\//{print;exit}')
+            company=$(printf '%s\n' "$ISSUE_BODY" | awk '/^### Company/{f=1;next} f&&NF&&!/^###/{print;exit}')
+          fi
+          url=$(printf '%s' "$url" | tr -d '[:space:]')
+          if ! printf '%s' "$url" | grep -Eq '^https?://[^[:space:]]+$'; then
+            echo "No valid link found." >&2; exit 1
+          fi
+          { echo "url=$url"; echo "company=$company"; } >> "$GITHUB_OUTPUT"
+
+      - name: Draft the entry
+        id: draft
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          URL: ${{ steps.input.outputs.url }}
+          COMPANY: ${{ steps.input.outputs.company }}
+        run: |
+          set -o pipefail
+          if [ -n "$COMPANY" ]; then
+            npm run -s draft -- "$URL" --company "$COMPANY" 2>&1 | tee draft.log
+          else
+            npm run -s draft -- "$URL" 2>&1 | tee draft.log
+          fi
+
+      - name: Fetch logo, cover image and archive link
+        run: |
+          npm run favicons || true
+          npm run covers || true
+          npm run archive || true
+
+      - name: Check the draft builds
+        run: npm run check
+
+      - name: Write the pull request description
+        env:
+          URL: ${{ steps.draft.outputs.url }}
+          NOTES: ${{ steps.draft.outputs.notes }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          {
+            echo "AI-drafted write-up of $URL"
+            echo
+            echo "Read the original and check this summary before merging: the facts, the dates, the incident block and that nothing is copied from the article."
+            echo
+            echo "### Reviewer notes"
+            echo "$NOTES"
+            if [ -n "$ISSUE" ]; then echo; echo "Closes #$ISSUE"; fi
+          } > pr-body.md
+
+      - name: Open a pull request
+        id: pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: write-up/${{ steps.draft.outputs.slug }}
+          delete-branch: true
+          commit-message: 'content: draft ${{ steps.draft.outputs.slug }}'
+          title: 'Write-up: ${{ steps.draft.outputs.company }}: ${{ steps.draft.outputs.title }}'
+          body-path: pr-body.md
+          labels: write-up
+          add-paths: |
+            src/content/entries/**
+            src/data/companies.yaml
+            src/data/favicons.json
+            public/favicons/**
+            src/assets/covers/**
+
+      - name: Link the draft on the issue
+        if: github.event_name == 'issues' && steps.pr.outputs.pull-request-url
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "Drafted a write-up for review: $PR_URL"
+
+      - name: Say why it failed
+        if: failure() && github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          reason=$(grep -m1 '^✗' draft.log 2>/dev/null || echo "See the run log.")
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "Couldn't draft this one automatically: ${reason#✗ } ($RUN_URL)"

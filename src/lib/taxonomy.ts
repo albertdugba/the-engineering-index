@@ -1,5 +1,3 @@
-// The site's categories. Everything that lists, filters or labels entries reads from here,
-// and the content schema validates against these same lists.
 
 export const KINDS = {
   postmortem: { label: 'Postmortem', description: 'A write-up of what went wrong, why, and what changed afterwards.' },
@@ -35,6 +33,12 @@ export const SEVERITIES = {
   critical: { label: 'Critical' },
 } as const;
 
+export const SEVERITY_STYLE = {
+  critical: { pill: 'bg-incident-soft text-incident', dot: 'bg-incident' },
+  major: { pill: 'bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300', dot: 'bg-amber-500' },
+  minor: { pill: 'bg-line/60 text-muted', dot: 'bg-muted' },
+} as const;
+
 export const LINK_STATUSES = ['ok', 'redirected', 'broken'] as const;
 
 export type Kind = keyof typeof KINDS;
@@ -43,14 +47,12 @@ export type Difficulty = keyof typeof DIFFICULTIES;
 export type Severity = keyof typeof SEVERITIES;
 export type LinkStatus = (typeof LINK_STATUSES)[number];
 
-// Zod enums need a non-empty tuple of string literals.
 const keys = <T extends Record<string, unknown>>(o: T) => Object.keys(o) as [keyof T & string, ...(keyof T & string)[]];
 export const KIND_KEYS = keys(KINDS);
 export const DOMAIN_KEYS = keys(DOMAINS);
 export const DIFFICULTY_KEYS = keys(DIFFICULTIES);
 export const SEVERITY_KEYS = keys(SEVERITIES);
 
-/** Incident-style kinds, used by the /postmortems index. */
 export const INCIDENT_KINDS: readonly Kind[] = ['postmortem', 'incident'];
 
 export const slugify = (s: string) =>

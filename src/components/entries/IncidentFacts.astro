@@ -1,0 +1,46 @@
+---
+import { SEVERITIES } from '../../lib/taxonomy';
+import { formatDate, type Entry } from '../../lib/entries';
+
+interface Props {
+  incident: NonNullable<Entry['data']['incident']>;
+  layout?: 'rail' | 'inline';
+}
+const { incident, layout = 'inline' } = Astro.props;
+const rail = layout === 'rail';
+const critical = incident.severity === 'critical';
+---
+
+<section
+  aria-label="Incident at a glance"
+  class:list={[rail ? '' : 'rounded-2xl border border-incident/25 bg-incident-soft/40 p-5']}
+>
+  <h2 class:list={['mb-3 text-xs', rail ? 'font-medium text-incident' : 'font-mono tracking-widest text-incident uppercase']}>Incident at a glance</h2>
+  <dl class:list={['text-sm', rail ? 'flex flex-col gap-3' : 'grid grid-cols-3 gap-x-4 gap-y-4']}>
+    <div class:list={[rail && 'flex items-baseline justify-between gap-3']}>
+      <dt class="text-muted">Date</dt>
+      <dd class="mt-0.5 font-medium">{formatDate(incident.date, 'day')}</dd>
+    </div>
+    <div class:list={[rail && 'flex items-baseline justify-between gap-3']}>
+      <dt class="text-muted">Duration</dt>
+      <dd class:list={['mt-0.5 font-medium', rail && 'text-right']}>{incident.duration ?? 'Not stated'}</dd>
+    </div>
+    <div class:list={[rail && 'flex items-baseline justify-between gap-3']}>
+      <dt class="text-muted">Severity</dt>
+      <dd class="mt-0.5">
+        <span class:list={['inline-flex items-center gap-1.5 font-medium', critical && 'text-incident']}>
+          <span aria-hidden="true" class:list={['size-1.5 rounded-full', critical ? 'bg-incident' : 'bg-muted']}></span>
+          {SEVERITIES[incident.severity].label}
+        </span>
+      </dd>
+    </div>
+    <div class:list={[rail ? 'border-t border-line pt-3' : 'col-span-3']}>
+      <dt class="text-muted">Root cause</dt>
+      <dd class="mt-1 leading-relaxed">{incident.rootCause}</dd>
+    </div>
+    <div class:list={[!rail && 'col-span-3']}>
+      <dt class="text-muted">Impact</dt>
+      <dd class="mt-1 leading-relaxed">{incident.impact}</dd>
+    </div>
+  </dl>
+</section>

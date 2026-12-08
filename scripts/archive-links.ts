@@ -1,17 +1,6 @@
-/**
- * Fills in `archiveUrl` for curated entries that don't have one yet, so every
- * entry has a Wayback Machine backup in case the original post disappears.
- *
- *   npm run archive            # entries missing an archive link
- *   npm run archive -- --all   # refresh every entry's archive link
- *
- * For each entry it asks the Wayback Machine for its latest successful capture.
- * If there is none, it requests a fresh capture (Save Page Now) and uses that.
- * Only `archiveUrl` in the frontmatter is touched.
- */
 import { getField, readEntryFiles, setField, sleep } from './frontmatter.ts';
 
-const UA = 'eng-postmortems-archiver/1.0';
+const UA = 'engineering-index-archiver/1.0';
 const refreshAll = process.argv.includes('--all');
 
 async function latestCapture(url: string): Promise<string | undefined> {
@@ -27,7 +16,6 @@ async function latestCapture(url: string): Promise<string | undefined> {
 }
 
 async function requestCapture(url: string): Promise<string | undefined> {
-  // Anonymous Save Page Now: the response is redirected to the new snapshot.
   const res = await fetch(`https://web.archive.org/save/${url}`, {
     headers: { 'User-Agent': UA },
     redirect: 'follow',
@@ -66,7 +54,7 @@ async function main() {
     } catch (err) {
       failed.push(`${entry.file}: ${(err as Error).message}`);
     }
-    await sleep(1500); // be polite to archive.org
+    await sleep(1500);
   }
 
   console.log(`\n${updated} updated, ${failed.length} failed`);

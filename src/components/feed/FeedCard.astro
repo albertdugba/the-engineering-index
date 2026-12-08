@@ -1,0 +1,34 @@
+---
+import TileCard from '../ui/TileCard.astro';
+import { formatDate } from '../../lib/entries';
+import { slugify } from '../../lib/taxonomy';
+import type { FeedItem } from '../../lib/feed';
+
+interface Props {
+  item: FeedItem;
+  as?: 'h2' | 'h3';
+}
+const { item, as } = Astro.props;
+const date = new Date(item.publishedAt);
+---
+
+<TileCard
+  href={item.url}
+  external
+  company={item.company}
+  date={date}
+  dateLabel={formatDate(date, 'day')}
+  title={item.title}
+  excerpt={item.excerpt || undefined}
+  kind={item.kind}
+  domains={item.domains}
+  imageUrl={item.image}
+  as={as}
+  data={{
+    'data-entry': '',
+    'data-kind': item.kind ?? 'article',
+    'data-domains': item.domains.join(' '),
+    'data-company': slugify(item.company),
+    'data-difficulty': '',
+  }}
+/>

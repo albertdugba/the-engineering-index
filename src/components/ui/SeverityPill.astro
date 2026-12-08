@@ -1,0 +1,28 @@
+---
+import { SEVERITIES, SEVERITY_KEYS, SEVERITY_STYLE, type Severity } from '../../lib/taxonomy';
+
+interface Props {
+  severity: Severity;
+  class?: string;
+}
+const { severity, class: className } = Astro.props;
+const style = SEVERITY_STYLE[severity];
+const level = SEVERITY_KEYS.indexOf(severity) + 1;
+---
+
+<span
+  class:list={['inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 text-xs leading-5 font-medium whitespace-nowrap', style.pill, className]}
+  title={`${SEVERITIES[severity].label} severity`}
+>
+  <span aria-hidden="true" class="flex h-2.5 items-end gap-[2px]">
+    {
+      [1, 2, 3].map((bar) => (
+        <span
+          class:list={['w-[3px] rounded-[1px]', bar <= level ? 'bg-current' : 'bg-current opacity-25']}
+          style={`height:${bar * 33.4}%`}
+        />
+      ))
+    }
+  </span>
+  {SEVERITIES[severity].label}
+</span>

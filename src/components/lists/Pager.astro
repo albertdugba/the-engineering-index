@@ -1,0 +1,126 @@
+---
+interface Props {
+  target: string;
+  size?: number;
+  param?: string;
+}
+const { target, size = 12, param = 'page' } = Astro.props;
+---
+
+<list-pager data-target={target} data-size={size} data-param={param} class="block">
+  <nav aria-label="Pages" class="mt-8 flex flex-wrap items-center justify-between gap-3" hidden>
+    <p class="font-mono text-xs text-muted" data-range></p>
+    <ul class="flex flex-wrap items-center gap-1" data-links></ul>
+  </nav>
+</list-pager>
+
+<script>
+  const LINK =
+    'inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-3 text-sm transition-colors';
+  const IDLE = 'border-line bg-surface text-muted hover:border-ink/40 hover:text-ink';
+  const CURRENT = 'border-ink bg-ink text-bg';
+
+  function pageList(current: number, total: number): (number | null)[] {
+    const keep = new Set([1, total, current - 1, current, current + 1]);
+    const out: (number | null)[] = [];
+    for (let p = 1; p <= total; p++) {
+      if (keep.has(p)) out.push(p);
+      else if (out.at(-1) !== null) out.push(null);
+    }
+    return out;
+  }
+
+  class ListPager extends HTMLElement {
+    root!: HTMLElement;
+    page = 1;
+
+    get size() {
+      return Number(this.dataset.size);
+    }
+    get param() {
+      return this.dataset.param!;
+    }
+
+    connectedCallback() {
+      this.root = document.getElementById(this.dataset.target!)!;
+      const p = Number(new URLSearchParams(location.search).get(this.param));
+      this.page = Number.isInteger(p) && p > 0 ? p : 1;
+      this.root.addEventListener('list:change', (e) => {
+        if ((e as CustomEvent<{ reset?: boolean }>).detail?.reset) this.page = 1;
+        this.render(false);
+      });
+      this.render(false);
+    }
+
+    items() {
+      return [...this.root.querySelectorAll<HTMLElement>('[data-entry]')].map(
+        (el) => (el.closest('li, tr') as HTMLElement | null) ?? el,
+      );
+    }
+
+    go(page: number) {
+      this.page = page;
+      this.render(true);
+    }
+
+    render(scroll: boolean) {
+      const all = this.items();
+      const shown = all.filter((el) => !el.hasAttribute('data-out'));
+      const pages = Math.max(1, Math.ceil(shown.length / this.size));
+      this.page = Math.min(Math.max(this.page, 1), pages);
+      const start = (this.page - 1) * this.size;
+      const end = Math.min(start + this.size, shown.length);
+
+      for (const el of all) el.hidden = el.hasAttribute('data-out');
+      shown.forEach((el, i) => (el.hidden = i < start || i >= end));
+      for (const group of this.root.querySelectorAll<HTMLElement>('[data-group]')) {
+        group.hidden = ![...group.querySelectorAll<HTMLElement>('[data-entry]')].some(
+          (el) => !((el.closest('li, tr') as HTMLElement | null) ?? el).hidden,
+        );
+      }
+
+      const nav = this.querySelector('nav')!;
+      nav.hidden = pages <= 1;
+      this.querySelector('[data-range]')!.textContent = shown.length
+        ? `${start + 1}–${end} of ${shown.length}`
+        : '';
+
+      const links = this.querySelector('[data-links]')!;
+      links.replaceChildren();
+      const add = (label: string, page: number | null, opts: { current?: boolean; aria?: string } = {}) => {
+        const li = document.createElement('li');
+        if (page === null) {
+          li.innerHTML = `<span class="px-1 text-muted" aria-hidden="true">…</span>`;
+        } else {
+          const a = document.createElement('a');
+          const url = new URL(location.href);
+          page > 1 ? url.searchParams.set(this.param, String(page)) : url.searchParams.delete(this.param);
+          a.href = url.search || location.pathname;
+          a.textContent = label;
+          a.className = `${LINK} ${opts.current ? CURRENT : IDLE}`;
+          if (opts.current) a.setAttribute('aria-current', 'page');
+          if (opts.aria) a.setAttribute('aria-label', opts.aria);
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.go(page);
+          });
+          li.append(a);
+        }
+        links.append(li);
+      };
+      if (this.page > 1) add('←', this.page - 1, { aria: 'Previous page' });
+      for (const p of pageList(this.page, pages)) add(String(p), p, { current: p === this.page, aria: p ? `Page ${p}` : undefined });
+      if (this.page < pages) add('→', this.page + 1, { aria: 'Next page' });
+
+      const url = new URL(location.href);
+      this.page > 1 ? url.searchParams.set(this.param, String(this.page)) : url.searchParams.delete(this.param);
+      history.replaceState(null, '', url.search ? `${url.pathname}${url.search}` : url.pathname);
+
+      if (scroll) {
+        const top = this.root.getBoundingClientRect().top + scrollY - 24;
+        if (top < scrollY) window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    }
+  }
+  customElements.define('list-pager', ListPager);
+</script>

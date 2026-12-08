@@ -1,21 +1,10 @@
-// Cloudflare Workers config: the site is purely static, served from dist/ as Worker static assets.
-// No Worker code runs; Cloudflare serves the files directly from its edge.
-//
-//   npm run build && npx wrangler dev      # try the production build locally on :8787
-//   npm run deploy                         # build and deploy (needs `npx wrangler login` once)
-//
-// Or connect the GitHub repo in the Cloudflare dashboard (Workers Builds) with
-// build command `npm run build` and deploy command `npx wrangler deploy`; every push to main,
-// including the daily feed refresh, then redeploys automatically.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "eng-postmortems",
+  "name": "the-engineering-index",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    // Unknown paths get dist/404.html with a real 404 status.
     "not_found_handling": "404-page",
-    // /library and /library/ both work; canonical URLs keep the trailing slash Astro builds.
     "html_handling": "auto-trailing-slash"
   }
 }

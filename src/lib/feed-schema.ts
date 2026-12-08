@@ -1,5 +1,3 @@
-// Shape of src/data/feed.json and src/data/sources.yaml, shared by the fetch script and the site.
-// Plain Zod (no astro: imports) so it also runs under Node in scripts/.
 import { z } from 'astro/zod';
 import { DOMAIN_KEYS, KIND_KEYS } from './taxonomy.ts';
 
@@ -22,10 +20,10 @@ export const feedItemSchema = z.object({
   title: z.string().min(1),
   url: z.url(),
   publishedAt: z.iso.datetime(),
-  /** A short excerpt from the feed's own summary, never the full article. */
   excerpt: z.string().max(300),
   kind: z.enum(KIND_KEYS).nullable(),
   domains: z.array(z.enum(DOMAIN_KEYS)),
+  image: z.url().nullable().optional(),
 });
 
 export const feedFileSchema = z.object({

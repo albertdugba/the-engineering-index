@@ -1,8 +1,10 @@
-// Renders 1200×630 social preview images with Satori (layout → SVG) and resvg (SVG → PNG), at build time.
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import { iconSvg } from './brand';
+
+const MARK = `data:image/svg+xml;base64,${Buffer.from(iconSvg()).toString('base64')}`;
 
 const COLORS = {
   bg: '#fbfaf7',
@@ -15,7 +17,6 @@ const COLORS = {
   accentSoft: '#e8eefc',
 };
 
-// Satori needs TTF/OTF/WOFF (not WOFF2), so these come from the static @fontsource packages.
 const fontFile = (pkg: string, file: string) =>
   readFile(join(process.cwd(), 'node_modules', '@fontsource', pkg, 'files', file));
 
@@ -41,15 +42,11 @@ const h = (style: Record<string, unknown>, children?: unknown): Node => ({
 
 export interface OgInput {
   siteName: string;
-  /** Small label above the title, e.g. "Postmortem". */
   label: string;
   incident?: boolean;
-  /** Company name, shown above the title. */
   kicker?: string;
   title: string;
-  /** One or two lines under the title. */
   subtitle?: string;
-  /** Short facts along the bottom, e.g. ["27 minutes", "Critical"]. */
   facts?: string[];
 }
 
@@ -75,7 +72,7 @@ export async function renderOg(input: OgInput): Promise<Buffer> {
     [
       h({ alignItems: 'center', justifyContent: 'space-between' }, [
         h({ alignItems: 'center', gap: 14, fontFamily: 'Newsreader', fontSize: 34 }, [
-          h({ width: 16, height: 16, borderRadius: 16, backgroundColor: COLORS.incident }),
+          { type: 'img', props: { src: MARK, width: 40, height: 40 } },
           input.siteName,
         ]),
         h(
@@ -110,6 +107,5 @@ export async function renderOg(input: OgInput): Promise<Buffer> {
   return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
 }
 
-/** Clamp text to a length at a word boundary. */
 export const clamp = (s: string, n: number) =>
   s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n)).replace(/[,.;:]$/, '')}…`;

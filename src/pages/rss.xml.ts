@@ -1,4 +1,3 @@
-// RSS feed of curated entries, newest additions first, so readers can follow the library.
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getEntries } from '../lib/entries';

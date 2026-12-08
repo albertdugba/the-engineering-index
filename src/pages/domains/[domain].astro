@@ -1,28 +1,57 @@
 ---
-import EntryListPage from '../../components/EntryListPage.astro';
+import EntryListPage from '../../components/entries/EntryListPage.astro';
+import FeedCard from '../../components/feed/FeedCard.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
 import { DOMAINS, DOMAIN_KEYS, type Domain } from '../../lib/taxonomy';
 import { getEntries, type Entry } from '../../lib/entries';
+import { feedFiltered, feedHref, type FeedItem } from '../../lib/feed';
 
-// Only domains that have entries get a page, so nothing links to an empty one.
 export async function getStaticPaths() {
   const all = await getEntries();
   return DOMAIN_KEYS.map((domain) => ({
     params: { domain },
-    props: { domain, entries: all.filter((e) => e.data.domains.includes(domain)) },
-  })).filter((p) => p.props.entries.length > 0);
+    props: {
+      domain,
+      entries: all.filter((e) => e.data.domains.includes(domain)),
+      posts: feedFiltered(domain).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)),
+    },
+  })).filter((p) => p.props.entries.length > 0 || p.props.posts.length > 0);
 }
 
 interface Props {
   domain: Domain;
   entries: Entry[];
+  posts: FeedItem[];
 }
-const { domain, entries } = Astro.props;
+const { domain, entries, posts } = Astro.props;
+const label = DOMAINS[domain].label;
+const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en-GB')} ${n === 1 ? one : many}`;
+const LATEST = 12;
 ---
 
-<EntryListPage
-  title={DOMAINS[domain].label}
-  eyebrow="Domain"
-  intro={DOMAINS[domain].description}
-  entries={entries}
-  hide={['domain']}
-/>
+<EntryListPage title={label} eyebrow="Topic" intro={DOMAINS[domain].description} entries={entries} hide={['domain']}>
+  <p class="mt-4 text-sm text-muted">
+    {plural(entries.length, 'write-up', 'write-ups')} · {plural(posts.length, 'post', 'posts')} from engineering blogs
+  </p>
+
+  {
+    posts.length > 0 && (
+      <section slot="after" class:list={[entries.length ? 'mt-16' : 'mt-8']} aria-labelledby="blog-heading">
+        <SectionHeading
+          id="blog-heading"
+          title="Latest from engineering blogs"
+          href={feedHref(domain)}
+          linkLabel={posts.length > LATEST ? `All ${plural(posts.length, 'post', 'posts')} →` : 'Open in feed →'}
+          class="border-b border-line pb-3"
+        />
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.slice(0, LATEST).map((item) => (
+            <li>
+              <FeedCard item={item} as="h3" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</EntryListPage>

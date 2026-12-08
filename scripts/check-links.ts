@@ -1,23 +1,6 @@
-/**
- * Checks that every curated entry's original link still works.
- *
- *   npm run links
- *
- * For each entry's `url`:
- *   - 2xx                          → linkStatus: ok
- *   - permanent redirect (301/308) → url updated to the new address, linkStatus: ok
- *   - 404 / 410 / domain gone      → linkStatus: broken (the site then points readers to archiveUrl)
- *   - anything else (403, 406, 429, 5xx, timeouts) → left as it was. Many blogs block
- *     automated requests or have bad moments; we only flip to "broken" on clear evidence.
- * Files only change when a link's status or address changes (`lastChecked` records when), so
- * a week where everything still works produces no diff and no pull request.
- *
- * In CI this runs weekly and opens a pull request with any changes, so a person reviews
- * every URL change before it goes live.
- */
 import { getField, readEntryFiles, setField, sleep, today } from './frontmatter.ts';
 
-const UA = 'Mozilla/5.0 (compatible; eng-postmortems-linkcheck/1.0)';
+const UA = 'Mozilla/5.0 (compatible; engineering-index-linkcheck/1.0)';
 const MAX_HOPS = 6;
 
 type Verdict =
@@ -27,7 +10,7 @@ type Verdict =
 
 async function check(url: string): Promise<Verdict> {
   let current = url;
-  let permanent = true; // stays true only if every hop is a permanent redirect
+  let permanent = true;
   let hops = 0;
   try {
     for (;;) {
@@ -55,11 +38,6 @@ async function check(url: string): Promise<Verdict> {
   }
 }
 
-/**
- * Treat trivial differences as the same address: http→https, a trailing slash, or a
- * country/language prefix added from the checker's location (e.g. uber.com/blog/… →
- * uber.com/gb/en/blog/…). Readers elsewhere would be sent somewhere else, so it isn't a move.
- */
 function normalise(raw: string): string {
   const u = new URL(raw.replace(/^http:/, 'https:'));
   u.pathname = u.pathname.replace(/^\/[a-z]{2}(?:[-_][a-z]{2})?\/(?:[a-z]{2}(?:[-_][a-z]{2})?\/)?(?=.)/i, '/').replace(/\/$/, '');
@@ -88,7 +66,7 @@ async function main() {
         counts.moved++;
         console.log(`→ ${entry.file}  moved: ${url}\n      to ${verdict.finalUrl}`);
       } else {
-        if (status !== 'ok') mark('ok'); // it came back
+        if (status !== 'ok') mark('ok');
         counts.ok++;
         console.log(`✓ ${entry.file}${status !== 'ok' ? '  (working again)' : ''}`);
       }

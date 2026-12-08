@@ -1,0 +1,174 @@
+---
+import type { Page } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FeedCard from './FeedCard.astro';
+import PageLinks from '../lists/PageLinks.astro';
+import { DOMAINS, KINDS, slugify } from '../../lib/taxonomy';
+import { feedCompanies, feedFiltered, feedGeneratedAt, feedHref, feedItems, feedSources, type FeedItem } from '../../lib/feed';
+
+interface Props {
+  page: Page<FeedItem>;
+  domain?: string;
+  kind?: string;
+}
+const { page, domain, kind } = Astro.props;
+
+const working = feedSources.filter((s) => s.ok).length;
+const updatedShort = feedGeneratedAt.toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' });
+const updated = feedGeneratedAt.toLocaleString('en-GB', {
+  timeZone: 'UTC',
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+});
+const companySlugs = new Set(feedCompanies().map((c) => c.slug));
+
+const domainChips = Object.entries(DOMAINS)
+  .map(([value, d]) => ({ value, label: d.label, count: feedFiltered(value, kind).length }))
+  .filter((c) => c.count > 0 || c.value === domain);
+const kindChips = Object.entries(KINDS)
+  .map(([value, d]) => ({ value, label: d.label, count: feedFiltered(domain, value).length }))
+  .filter((c) => c.count > 0 || c.value === kind);
+
+const groups = new Map<string, FeedItem[]>();
+for (const item of page.data) {
+  const key = new Date(item.publishedAt).toLocaleDateString('en-GB', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+  groups.set(key, [...(groups.get(key) ?? []), item]);
+}
+
+const filterLabel = [domain && DOMAINS[domain as keyof typeof DOMAINS].label, kind && KINDS[kind as keyof typeof KINDS].label]
+  .filter(Boolean)
+  .join(' · ');
+const title = ['Feed', filterLabel, page.currentPage > 1 && `page ${page.currentPage}`].filter(Boolean).join(' · ');
+const fmt = (n: number) => n.toLocaleString('en-GB');
+const range = `${fmt(page.start + 1)}–${fmt(page.end + 1)} of ${fmt(page.total)} posts`;
+---
+
+<BaseLayout title={title} description="New posts from company engineering blogs, gathered daily and tagged by topic.">
+  <section class="mx-auto max-w-6xl px-5 pt-10 pb-24 sm:pt-12">
+    <header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+      <div class="max-w-2xl">
+        <h1 class="text-3xl font-semibold sm:text-4xl">Feed</h1>
+        <p class="mt-2 text-muted">
+          New posts from {feedSources.length} company engineering blogs, tagged by topic. Every link opens the
+          company's own blog.
+        </p>
+      </div>
+      <dl class="flex gap-6 text-sm">
+        <div>
+          <dt class="text-xs text-muted">Posts</dt>
+          <dd class="mt-0.5 font-semibold tabular-nums">{fmt(feedItems.length)}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-muted">Blogs online</dt>
+          <dd class="mt-0.5 font-semibold tabular-nums">{working}/{feedSources.length}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-muted">Updated</dt>
+          <dd class="mt-0.5 flex items-center gap-1.5 font-semibold">
+            <span aria-hidden="true" class="size-1.5 rounded-full bg-emerald-500"></span>
+            <time datetime={feedGeneratedAt.toISOString()} title={`${updated} UTC`}>{updatedShort}</time>
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <nav aria-label="Filter the feed" class="mt-10">
+      <div class="fade-x -mx-5 flex items-center gap-2 overflow-x-auto px-5 py-0.5 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:gap-1 lg:overflow-visible lg:px-0">
+        <a href={feedHref(undefined, kind)} class="chip" aria-current={!domain ? 'page' : undefined}>All</a>
+        {
+          domainChips.map((c) => (
+            <a href={feedHref(c.value, kind)} class="chip" aria-current={c.value === domain ? 'page' : undefined}>
+              {c.label}
+              <span class="chip-count">{fmt(c.count)}</span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="mt-5 flex flex-col-reverse items-start gap-3 border-t border-line pt-5 lg:flex-row lg:items-center lg:justify-between">
+        <p class="text-sm text-muted">
+          <span class="font-semibold text-ink tabular-nums">{fmt(page.total)}</span> posts{filterLabel && <> in <span class="text-ink">{filterLabel}</span></>}
+          {page.lastPage > 1 && <span> · page {page.currentPage} of {page.lastPage}</span>}
+          {(domain || kind) && (
+            <>
+              {' · '}
+              <a href="/feed/" class="underline underline-offset-4 hover:text-ink">Clear</a>
+            </>
+          )}
+        </p>
+        <div class="segmented" aria-label="Post type">
+          <a href={feedHref(domain, undefined)} aria-current={!kind ? 'page' : undefined}>All types</a>
+          {
+            kindChips.map((c) => (
+              <a href={feedHref(domain, c.value)} aria-current={c.value === kind ? 'page' : undefined}>
+                {c.label}
+                <span class="segmented-count">{fmt(c.count)}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </nav>
+
+    <div class="mt-6">
+      {
+        [...groups].map(([month, items]) => (
+          <section aria-label={month}>
+            <h2 class="sticky top-0 z-10 -mx-5 flex items-center gap-3 bg-bg/90 px-5 pt-6 pb-2 text-sm font-semibold tracking-normal backdrop-blur">
+              {month}
+              <span class="text-xs font-normal text-muted tabular-nums">{items.length} posts</span>
+              <span aria-hidden="true" class="h-px flex-1 bg-line"></span>
+            </h2>
+            <ul class="grid gap-4 pt-2 pb-4 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((item) => (
+                <li>
+                  <FeedCard item={item} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <PageLinks current={page.currentPage} total={page.lastPage} href={(n) => feedHref(domain, kind, n)} range={range} />
+
+    <details class="mt-16 rounded-2xl border border-line/70 bg-surface p-5">
+      <summary class="cursor-pointer font-medium">The {feedSources.length} blogs in this feed</summary>
+      <ul class="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+        {
+          feedSources.map((s) => (
+            <li class="flex items-baseline justify-between gap-3">
+              {companySlugs.has(slugify(s.company)) ? (
+                <a href={`/companies/${slugify(s.company)}/`} class="hover:underline">
+                  {s.company}
+                </a>
+              ) : (
+                <a href={s.blogUrl} target="_blank" rel="noopener" class="hover:underline">
+                  {s.company}
+                </a>
+              )}
+              <span class:list={['font-mono text-xs', s.ok ? 'text-muted' : 'text-incident']}>
+                {s.ok ? `${s.itemCount} posts` : `unreachable (${s.error})`}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-4 text-xs text-muted">Suggest a blog to add on the <a href="/about" class="underline">about page</a>.</p>
+    </details>
+  </section>
+</BaseLayout>
+
+<script>
+  const active = document.querySelector<HTMLElement>('.fade-x [aria-current]');
+  const row = active?.parentElement;
+  if (active && row && row.scrollWidth > row.clientWidth) {
+    const offset = active.getBoundingClientRect().left - row.getBoundingClientRect().left;
+    if (offset + active.offsetWidth > row.clientWidth) row.scrollLeft += offset - (row.clientWidth - active.offsetWidth) / 2;
+  }
+</script>
+

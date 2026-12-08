@@ -1,5 +1,8 @@
 {
-  "name": "eng-postmortems",
+  "name": "the-engineering-index",
+  "description": "How real engineering teams build, ship, break and learn: curated engineering write-ups and a feed of company engineering blogs.",
+  "license": "MIT",
+  "private": true,
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -7,15 +10,20 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && node scripts/build-search.ts",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
     "archive": "node scripts/archive-links.ts",
     "feeds": "node scripts/fetch-feeds.ts",
-    "search:dev": "astro build && pagefind --site dist --output-path public/pagefind",
+    "favicons": "node scripts/fetch-favicons.ts",
+    "colors": "node scripts/company-colors.ts",
+    "covers": "node scripts/fetch-covers.ts",
+    "icons": "node scripts/make-icons.ts",
+    "search:dev": "astro build && node scripts/build-search.ts public/pagefind",
     "links": "node scripts/check-links.ts",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "draft": "node scripts/draft-entry.ts"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
@@ -25,9 +33,13 @@
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
+    "@remold-ui/dom": "^0.2.2",
     "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/ai": "^1.12.0",
+    "@tanstack/ai-gemini": "^1.4.1",
     "astro": "^7.4.14",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

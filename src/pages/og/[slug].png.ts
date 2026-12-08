@@ -1,4 +1,3 @@
-// One social preview image per entry (/og/<entry-id>.png), plus /og/default.png for every other page.
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getEntries, formatDate, isIncident, type Entry } from '../../lib/entries';
 import { DIFFICULTIES, DOMAINS, KINDS, SEVERITIES } from '../../lib/taxonomy';

@@ -1,0 +1,45 @@
+---
+interface Props {
+  target: string;
+}
+const { target } = Astro.props;
+const views = [
+  { value: 'grid', label: 'Grid', icon: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
+  { value: 'list', label: 'List', icon: 'M3 5h18M3 12h18M3 19h18' },
+];
+---
+
+<view-toggle data-target={target} class="inline-flex rounded-lg border border-line bg-surface p-0.5" role="group" aria-label="Layout">
+  {
+    views.map((v) => (
+      <button
+        type="button"
+        data-view={v.value}
+        aria-pressed={v.value === 'grid' ? 'true' : 'false'}
+        class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs text-muted transition-colors hover:text-ink aria-pressed:bg-line/70 aria-pressed:text-ink"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2">
+          <path d={v.icon} />
+        </svg>
+        {v.label}
+      </button>
+    ))
+  }
+</view-toggle>
+
+<script>
+  class ViewToggle extends HTMLElement {
+    connectedCallback() {
+      const target = document.getElementById(this.dataset.target!)!;
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('button')];
+      const set = (view: string, save: boolean) => {
+        target.dataset.view = view;
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.view === view));
+        if (save) localStorage.setItem('view', view);
+      };
+      set(localStorage.getItem('view') === 'list' ? 'list' : 'grid', false);
+      for (const b of buttons) b.addEventListener('click', () => set(b.dataset.view!, true));
+    }
+  }
+  customElements.define('view-toggle', ViewToggle);
+</script>

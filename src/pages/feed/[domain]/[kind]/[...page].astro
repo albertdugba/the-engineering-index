@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from 'astro';
+import FeedPage from '../../../../components/feed/FeedPage.astro';
+import { FEED_PAGE_SIZE, feedFiltered } from '../../../../lib/feed';
+import { DOMAIN_KEYS, KIND_KEYS } from '../../../../lib/taxonomy';
+
+export const getStaticPaths = (({ paginate }) =>
+  DOMAIN_KEYS.flatMap((domain) =>
+    KIND_KEYS.flatMap((kind) => {
+      const items = feedFiltered(domain, kind);
+      return items.length
+        ? paginate(items, { pageSize: FEED_PAGE_SIZE, params: { domain, kind }, props: { domain, kind } })
+        : [];
+    }),
+  )) satisfies GetStaticPaths;
+const { page, domain, kind } = Astro.props;
+---
+
+<FeedPage page={page} domain={domain} kind={kind} />

@@ -1,0 +1,37 @@
+---
+import favicons from '../../data/favicons.json';
+import { slugify } from '../../lib/taxonomy';
+
+interface Props {
+  name: string;
+  size?: 'sm' | 'md' | 'xl';
+}
+const { name, size = 'sm' } = Astro.props;
+const slug = slugify(name);
+const icon = (favicons as string[]).includes(slug) ? `/favicons/${slug}.png` : undefined;
+const px = { sm: 20, md: 28, xl: 88 }[size];
+const inset = size === 'xl' ? 24 : 6;
+
+const words = name.replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean);
+const initials = (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
+---
+
+{
+  icon ? (
+    <span
+      aria-hidden="true"
+      class:list={['inline-grid shrink-0 place-items-center overflow-hidden bg-white', size === 'xl' ? 'rounded-3xl' : 'rounded-md']}
+      style={`width:${px}px;height:${px}px`}
+    >
+      <img src={icon} alt="" width={px - inset} height={px - inset} loading={size === 'xl' ? 'eager' : 'lazy'} decoding="async" class="block" />
+    </span>
+  ) : (
+    <span
+      aria-hidden="true"
+      class:list={['inline-grid shrink-0 place-items-center bg-line font-semibold text-muted', size === 'xl' ? 'rounded-3xl text-3xl' : 'rounded-md font-mono text-[9px]']}
+      style={`width:${px}px;height:${px}px`}
+    >
+      {initials}
+    </span>
+  )
+}

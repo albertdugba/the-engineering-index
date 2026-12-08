@@ -1,0 +1,23 @@
+---
+import { DOMAINS, type Domain } from '../../lib/taxonomy';
+import { domainHref } from '../../lib/entries';
+
+interface Props {
+  domains: Domain[];
+  linked?: boolean;
+}
+const { domains, linked = false } = Astro.props;
+const Tag = linked ? 'a' : 'span';
+---
+
+<ul class="flex flex-wrap gap-1.5" aria-label="Domains">
+  {
+    domains.map((d) => (
+      <li>
+        <Tag href={linked ? domainHref(d) : undefined} class="domain-tag" data-domain={d}>
+          {DOMAINS[d].label}
+        </Tag>
+      </li>
+    ))
+  }
+</ul>

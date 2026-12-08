@@ -1,15 +1,3 @@
-/**
- * Gathers recent posts from the blogs in src/data/sources.yaml into src/data/feed.json.
- *
- *   npm run feeds
- *
- * - RSS 2.0 and Atom, fetched 6 at a time with a timeout.
- * - Keeps at most PER_SOURCE recent posts per blog, from the last MAX_AGE_DAYS.
- * - Stores only a short excerpt of each post, never the article itself.
- * - Auto-tags each post with scripts/classify.ts.
- * - If a blog fails, its posts from the last successful run are kept.
- * - Writes the file only when the posts or source health actually changed.
- */
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { XMLParser } from 'fast-xml-parser';
@@ -19,19 +7,15 @@ import { feedFileSchema, sourcesSchema, type FeedFile, type FeedItem, type Sourc
 
 const SOURCES_PATH = new URL('../src/data/sources.yaml', import.meta.url);
 const FEED_PATH = new URL('../src/data/feed.json', import.meta.url);
-const PER_SOURCE = 15;
-const MAX_AGE_DAYS = 365;
-const MAX_ITEMS = 500;
+const PER_SOURCE = 50;
 const CONCURRENCY = 6;
 const TIMEOUT_MS = 20_000;
 const EXCERPT_CHARS = 240;
-const UA = 'Mozilla/5.0 (compatible; eng-postmortems-feeds/1.0)';
-
-// ---------- small helpers ----------
+const UA = 'Mozilla/5.0 (compatible; engineering-index-feeds/1.0)';
+const IMAGE_LOOKUPS = process.argv.includes('--images=all') ? Infinity : 400;
 
 const asArray = <T>(x: T | T[] | undefined | null): T[] => (x == null ? [] : Array.isArray(x) ? x : [x]);
 
-/** Text content of a parsed XML node, whatever shape the parser gave us. */
 function text(node: unknown): string {
   if (node == null) return '';
   if (typeof node === 'string' || typeof node === 'number') return String(node);
@@ -67,19 +51,16 @@ function plainText(html: string): string {
     .trim();
 }
 
-// Bylines ("Jane Doe | Staff Engineer", "Authors: …", "By: …") that Medium-style feeds put first.
 const BYLINE = /\||\bAuthors?\s*:|\bBy\s*:/;
 
 function excerpt(s: string, title: string): string {
   let clean = s
-    .replace(/Continue reading on .*$/i, '') // Medium
-    .replace(/The post .* appeared first on .*$/i, '') // WordPress
+    .replace(/Continue reading on .*$/i, '')
+    .replace(/The post .* appeared first on .*$/i, '')
     .replace(/\[(…|\.\.\.)\]|Read More\.*$/gi, '')
     .replace(/\s+/g, ' ')
     .trim();
-  // Some feeds repeat the title at the start of the content.
   if (clean.toLowerCase().startsWith(title.toLowerCase())) clean = clean.slice(title.length).trim();
-  // Skip leading sentences that are bylines, then drop a byline that follows the first sentence.
   if (BYLINE.test(clean.slice(0, 160))) {
     const sentences = clean.split(/(?<=[.!?])\s+/);
     const start = sentences.findIndex((x) => x.length >= 40 && !BYLINE.test(x));
@@ -91,7 +72,6 @@ function excerpt(s: string, title: string): string {
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,.;:\s]+$/, '')}…`;
 }
 
-/** Drop tracking parameters so the same post from two runs dedupes. */
 function cleanUrl(raw: string): string | null {
   try {
     const u = new URL(raw.trim());
@@ -108,13 +88,26 @@ function cleanUrl(raw: string): string | null {
 
 const idFor = (url: string) => createHash('sha1').update(url).digest('hex').slice(0, 12);
 
-// ---------- parsing ----------
-
 interface RawPost {
   title: string;
   url: string;
   date: Date;
   summary: string;
+  image?: string;
+}
+
+const NOT_A_PREVIEW = /\/_\/stat\?|feedburner|pixel|gravatar|\.gif(\?|$)|emoji|\/avatar|1x1|spacer/i;
+
+function feedImage(it: Record<string, any>, html: string): string | undefined {
+  const candidates: string[] = [];
+  for (const m of [...asArray(it['media:content']), ...asArray(it['media:group']?.['media:content'])]) {
+    if (!m['@_medium'] || m['@_medium'] === 'image' || /^image\//.test(m['@_type'] ?? '')) candidates.push(m['@_url']);
+  }
+  for (const t of asArray(it['media:thumbnail'])) candidates.push(t['@_url']);
+  for (const e of asArray(it.enclosure)) if (/^image\//.test(e['@_type'] ?? '')) candidates.push(e['@_url']);
+  if (it['itunes:image']?.['@_href']) candidates.push(it['itunes:image']['@_href']);
+  for (const m of html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) candidates.push(decodeEntities(m[1]));
+  return candidates.find((c) => typeof c === 'string' && /^https?:\/\//.test(c) && !NOT_A_PREVIEW.test(c));
 }
 
 const parser = new XMLParser({
@@ -140,11 +133,13 @@ function parseFeed(xml: string): RawPost[] {
   const posts: RawPost[] = [];
   for (const it of rssItems) {
     const link = text(it.link) || (it.guid?.['@_isPermaLink'] !== 'false' ? text(it.guid) : '');
+    const html = text(it.description) || text(it['content:encoded']);
     posts.push({
       title: plainText(text(it.title)),
       url: link,
       date: new Date(text(it.pubDate) || text(it['dc:date'])),
-      summary: plainText(text(it.description) || text(it['content:encoded'])),
+      summary: plainText(html),
+      image: feedImage(it, `${text(it['content:encoded'])} ${text(it.description)}`),
     });
   }
   for (const e of atomEntries) {
@@ -153,12 +148,11 @@ function parseFeed(xml: string): RawPost[] {
       url: atomLink(e.link),
       date: new Date(text(e.published) || text(e.updated)),
       summary: plainText(text(e.summary) || text(e.content)),
+      image: feedImage(e, `${text(e.content)} ${text(e.summary)}`),
     });
   }
   return posts;
 }
-
-// ---------- fetching ----------
 
 interface SourceResult {
   source: Source;
@@ -166,23 +160,44 @@ interface SourceResult {
   error?: string;
 }
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+const hostQueues = new Map<string, Promise<unknown>>();
+const HOST_GAP_MS = 1500;
+
+function politeFetch(url: string): Promise<Response> {
+  const host = new URL(url).host;
+  const run = async () => {
+    for (let attempt = 0; ; attempt++) {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': UA, Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5' },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+        redirect: 'follow',
+      });
+      if (res.status !== 429 || attempt >= 2) return res;
+      await res.body?.cancel();
+      const wait = Number(res.headers.get('retry-after')) * 1000 || 5000 * 2 ** attempt;
+      await sleep(Math.min(wait, 30_000));
+    }
+  };
+  const previous = hostQueues.get(host) ?? Promise.resolve();
+  const result = previous.then(run, run);
+  hostQueues.set(host, result.then(() => sleep(HOST_GAP_MS), () => sleep(HOST_GAP_MS)));
+  return result;
+}
+
 async function fetchSource(source: Source): Promise<SourceResult> {
   try {
-    const res = await fetch(source.feedUrl, {
-      headers: { 'User-Agent': UA, Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5' },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      redirect: 'follow',
-    });
+    const res = await politeFetch(source.feedUrl);
     if (!res.ok) return { source, error: `HTTP ${res.status}` };
     const posts = parseFeed(await res.text());
     if (posts.length === 0) return { source, error: 'no posts found in feed' };
 
-    const cutoff = Date.now() - MAX_AGE_DAYS * 86_400_000;
     const items: FeedItem[] = [];
     for (const p of posts) {
       const url = cleanUrl(p.url);
-      if (!url || !p.title || Number.isNaN(p.date.valueOf()) || p.date.valueOf() < cutoff) continue;
-      if (p.date.valueOf() > Date.now() + 86_400_000) continue; // ignore bogus future dates
+      if (!url || !p.title || Number.isNaN(p.date.valueOf())) continue;
+      if (p.date.valueOf() > Date.now() + 86_400_000) continue;
       const ex = excerpt(p.summary, p.title);
       const c = classify(p.title, ex, source.defaultDomains);
       if (source.requireMatch && !c.engineering) continue;
@@ -196,6 +211,7 @@ async function fetchSource(source: Source): Promise<SourceResult> {
         excerpt: ex,
         kind: c.kind,
         domains: c.domains,
+        ...(p.image ? { image: cleanUrl(p.image) ?? undefined } : {}),
       });
     }
     items.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
@@ -220,7 +236,50 @@ async function pool<T, R>(inputs: T[], limit: number, fn: (x: T) => Promise<R>):
   return out;
 }
 
-// ---------- main ----------
+async function pageImage(url: string): Promise<string | null> {
+  try {
+    const res = await politeFetch(url);
+    if (!res.ok || !res.headers.get('content-type')?.includes('html')) {
+      await res.body?.cancel();
+      return null;
+    }
+    const reader = res.body!.getReader();
+    let html = '';
+    while (html.length < 300_000 && !/<\/head>/i.test(html)) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      html += new TextDecoder().decode(value);
+    }
+    await reader.cancel();
+    for (const tag of html.match(/<meta[^>]+>/gi) ?? []) {
+      if (!/(property|name)=["'](og:image|og:image:url|twitter:image)["']/i.test(tag)) continue;
+      const content = tag.match(/content=["']([^"']+)["']/i)?.[1];
+      if (!content) continue;
+      const abs = cleanUrl(new URL(decodeEntities(content), res.url || url).toString());
+      if (abs && !NOT_A_PREVIEW.test(abs)) return abs;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+async function fillImages(items: FeedItem[]) {
+  const todo = items.filter((i) => i.image === undefined).slice(0, IMAGE_LOOKUPS);
+  if (todo.length) console.log(`Looking up preview images for ${todo.length} posts…`);
+  await pool(todo, 24, async (item) => {
+    item.image = await pageImage(item.url);
+  });
+
+  const bySource = new Map<string, Map<string, number>>();
+  for (const i of items) {
+    if (!i.image) continue;
+    const counts = bySource.get(i.sourceId) ?? new Map<string, number>();
+    counts.set(i.image, (counts.get(i.image) ?? 0) + 1);
+    bySource.set(i.sourceId, counts);
+  }
+  for (const i of items) if (i.image && (bySource.get(i.sourceId)?.get(i.image) ?? 0) >= 3) i.image = null;
+}
 
 async function loadPrevious(): Promise<FeedFile | null> {
   try {
@@ -241,7 +300,11 @@ async function main() {
   const health: FeedFile['sources'] = [];
   for (const r of results) {
     const prevHealth = previous?.sources.find((s) => s.id === r.source.id);
-    const kept = r.items ?? previous?.items.filter((i) => i.sourceId === r.source.id) ?? [];
+    const earlier = previous?.items.filter((i) => i.sourceId === r.source.id) ?? [];
+    const earlierImage = new Map(earlier.map((i) => [i.id, i.image]));
+    const fresh = (r.items ?? []).map((i) => (i.image || !earlierImage.has(i.id) ? i : { ...i, image: earlierImage.get(i.id) }));
+    const ids = new Set(fresh.map((i) => i.id));
+    const kept = [...fresh, ...earlier.filter((i) => !ids.has(i.id))];
     items.push(...kept);
     health.push({
       id: r.source.id,
@@ -254,24 +317,21 @@ async function main() {
     });
   }
 
-  // Dedupe by id (same URL), newest first, capped.
   const seen = new Set<string>();
   const finalItems = items
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .filter((i) => (seen.has(i.id) ? false : (seen.add(i.id), true)))
-    .slice(0, MAX_ITEMS);
+    .filter((i) => (seen.has(i.id) ? false : (seen.add(i.id), true)));
+  await fillImages(finalItems);
 
   const next = feedFileSchema.parse({ generatedAt: now, sources: health, items: finalItems });
 
-  // Report.
   const pad = (s: string, n: number) => s.padEnd(n);
   for (const s of health) {
-    console.log(`${s.ok ? '✓' : '✗'} ${pad(s.company, 16)} ${String(s.itemCount).padStart(3)} posts${s.error ? `  (${s.error}${s.itemCount ? ', kept previous' : ''})` : ''}`);
+    console.log(`${s.ok ? '✓' : '✗'} ${pad(s.company, 16)} ${String(s.itemCount).padStart(3)} posts${s.error ? `  (${s.error}${s.itemCount ? ', kept earlier posts' : ''})` : ''}`);
   }
   const failed = health.filter((s) => !s.ok).length;
   console.log(`\n${finalItems.length} posts from ${health.length - failed}/${health.length} blogs`);
 
-  // Only rewrite when something real changed, so the daily job doesn't commit noise.
   const strip = (f: FeedFile | null) =>
     f && JSON.stringify({ items: f.items, sources: f.sources.map(({ lastSuccess: _, ...s }) => s) });
   if (strip(previous) === strip(next)) {

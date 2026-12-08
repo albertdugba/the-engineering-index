@@ -1,0 +1,340 @@
+---
+import CompanyMark from '../ui/CompanyMark.astro';
+import Icon from '../ui/Icon.astro';
+import favicons from '../../data/favicons.json';
+import { entryHref, getEntries } from '../../lib/entries';
+import { feedItems } from '../../lib/feed';
+
+const entries = await getEntries();
+const picks = entries.filter((e) => e.data.featured).slice(0, 4);
+const fresh = feedItems.slice(0, 4);
+const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Incident', 'Migration', 'Rust'];
+---
+
+<button
+  type="button"
+  data-search-open
+  class="inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-2 rounded-md border border-line bg-surface px-2 text-sm lg:px-2.5 text-muted transition-colors hover:border-ink/40 hover:text-ink"
+  aria-haspopup="dialog"
+>
+  <Icon name="search" class="size-4" strokeWidth={1.6} />
+  <span class="sr-only lg:not-sr-only">Search</span>
+  <kbd class="hidden rounded border border-line px-1.5 font-mono text-[10px] lg:inline" data-search-shortcut>⌘K</kbd>
+</button>
+
+<dialog
+  data-search-dialog
+  data-favicons={JSON.stringify(favicons)}
+  aria-label="Search"
+  class="m-auto mt-[10vh] w-[min(640px,calc(100vw-2rem))] max-w-none rounded-2xl border border-line/70 bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-sm"
+>
+  <div class="flex items-center gap-3 border-b border-line px-4">
+    <Icon name="search" class="size-5 text-muted" strokeWidth={1.6} />
+    <input
+      type="search"
+      data-search-input
+      placeholder="Search write-ups, blog posts, companies…"
+      aria-label="Search"
+      aria-controls="search-results"
+      autocomplete="off"
+      spellcheck="false"
+      class="h-14 w-full bg-transparent text-base outline-none placeholder:text-muted"
+    />
+    <button type="button" data-search-close class="rounded px-2 py-1 font-mono text-xs text-muted hover:text-ink">Esc</button>
+  </div>
+  <div role="tablist" aria-label="Result type" class="flex gap-1 border-b border-line px-3 pt-1" data-search-tabs hidden>
+    <button type="button" role="tab" data-type="" aria-selected="true" class="search-tab">All <span data-count></span></button>
+    <button type="button" role="tab" data-type="Write-up" aria-selected="false" class="search-tab">Write-ups <span data-count></span></button>
+    <button type="button" role="tab" data-type="Blog post" aria-selected="false" class="search-tab">Blog posts <span data-count></span></button>
+  </div>
+  <p data-search-status class="px-5 py-4 text-sm text-muted" aria-live="polite" hidden></p>
+
+  <div data-search-empty class="max-h-[60vh] overflow-y-auto px-2 pt-4 pb-3">
+    <p class="px-3 text-xs font-medium text-muted">Try searching for</p>
+    <div class="mt-2 flex flex-wrap gap-1.5 px-3">
+      {
+        SUGGESTIONS.map((q) => (
+          <button type="button" data-suggest={q} class="chip">
+            {q}
+          </button>
+        ))
+      }
+    </div>
+
+    <p class="mt-5 px-3 text-xs font-medium text-muted">Featured write-ups</p>
+    <ul class="mt-1">
+      {
+        picks.map((e) => (
+          <li>
+            <a href={entryHref(e)} class="flex items-center gap-3 rounded-xl px-3 py-2 outline-none hover:bg-bg focus-visible:bg-accent-soft">
+              <CompanyMark name={e.data.company} size="md" />
+              <span class="min-w-0 flex-1">
+                <span class="block truncate text-sm font-semibold">{e.data.title}</span>
+                <span class="block text-xs text-muted">{e.data.company}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-4 px-3 text-xs font-medium text-muted">New on engineering blogs</p>
+    <ul class="mt-1">
+      {
+        fresh.map((item) => (
+          <li>
+            <a href={item.url} target="_blank" rel="noopener" class="flex items-center gap-3 rounded-xl px-3 py-2 outline-none hover:bg-bg focus-visible:bg-accent-soft">
+              <CompanyMark name={item.company} size="md" />
+              <span class="min-w-0 flex-1">
+                <span class="block truncate text-sm font-semibold">
+                  {item.title} <span aria-hidden="true" class="font-normal text-muted">↗</span>
+                </span>
+                <span class="block text-xs text-muted">{item.company}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="max-h-[60vh] overflow-y-auto px-2 pb-2" data-search-scroll hidden>
+    <ul id="search-results" data-search-results></ul>
+    <button type="button" data-search-more hidden class="mx-auto my-2 block rounded-lg border border-line px-4 py-2 text-sm text-muted hover:border-ink/30 hover:text-ink">
+      Show more results
+    </button>
+  </div>
+</dialog>
+
+<style>
+  .search-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.6rem 0.65rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .search-tab:hover,
+  .search-tab[aria-selected='true'] {
+    color: var(--ink);
+  }
+  .search-tab[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.65rem -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+  }
+  .search-tab [data-count]:not(:empty) {
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--line) 70%, transparent);
+    padding: 0 0.4rem;
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  [data-search-results] :global(mark) {
+    background: var(--incident-soft);
+    color: var(--ink);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+</style>
+
+<script>
+  type PagefindResult = {
+    url: string;
+    excerpt: string;
+    meta: Record<string, string>;
+  };
+  type Search = {
+    results: { data: () => Promise<PagefindResult> }[];
+    filters?: Record<string, Record<string, number>>;
+    unfilteredResultCount?: number;
+  };
+  type Pagefind = {
+    options: (o: Record<string, unknown>) => Promise<void>;
+    debouncedSearch: (q: string, opts?: unknown, ms?: number) => Promise<Search | null>;
+    search: (q: string, opts?: unknown) => Promise<Search>;
+    filters: () => Promise<Record<string, Record<string, number>>>;
+  };
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]')!;
+  const input = dialog.querySelector<HTMLInputElement>('[data-search-input]')!;
+  const list = dialog.querySelector<HTMLUListElement>('[data-search-results]')!;
+  const status = dialog.querySelector<HTMLElement>('[data-search-status]')!;
+  const more = dialog.querySelector<HTMLButtonElement>('[data-search-more]')!;
+  const tabs = [...dialog.querySelectorAll<HTMLButtonElement>('[data-search-tabs] [role="tab"]')];
+  const PAGE = 10;
+  let type = '';
+  let current: { q: string; results: Search['results']; shown: number } | null = null;
+  const empty = dialog.querySelector<HTMLElement>('[data-search-empty]')!;
+  const scroller = dialog.querySelector<HTMLElement>('[data-search-scroll]')!;
+  const tablist = dialog.querySelector<HTMLElement>('[data-search-tabs]')!;
+  const favicons = new Set<string>(JSON.parse(dialog.dataset.favicons ?? '[]'));
+  const slugify = (s: string) =>
+    s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  function mark(company: string) {
+    const slug = slugify(company);
+    if (favicons.has(slug))
+      return `<span aria-hidden="true" class="mt-0.5 inline-grid size-7 shrink-0 place-items-center overflow-hidden rounded-md bg-white"><img src="/favicons/${slug}.png" alt="" width="22" height="22" /></span>`;
+    const initials = company.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+    return `<span aria-hidden="true" class="mt-0.5 inline-grid size-7 shrink-0 place-items-center rounded-md bg-line font-mono text-[9px] font-semibold text-muted">${escapeText(initials)}</span>`;
+  }
+  const escapeText = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+  for (const k of document.querySelectorAll('[data-search-shortcut]')) k.textContent = isMac ? '⌘K' : 'Ctrl K';
+
+  let pagefind: Pagefind | null | undefined;
+
+  async function loadPagefind() {
+    if (pagefind !== undefined) return pagefind;
+    try {
+      const nativeImport = new Function('url', 'return import(url)') as (url: string) => Promise<unknown>;
+      pagefind = (await nativeImport(new URL('/pagefind/pagefind.js', location.origin).href)) as Pagefind;
+      await pagefind.options({ excerptLength: 24 });
+      await pagefind.filters();
+    } catch {
+      pagefind = null;
+    }
+    return pagefind;
+  }
+
+  function open() {
+    if (dialog.open) return;
+    dialog.showModal();
+    input.select();
+    void loadPagefind();
+  }
+
+  const escape = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  const prettyDate = (iso: string) =>
+    new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
+  const typeLabel = (r: PagefindResult) => (r.meta.external ? 'Blog post' : r.meta.kind ?? '');
+
+  function render(r: PagefindResult) {
+    const external = !!r.meta.external;
+    return `<li>
+      <a href="${escape(r.url)}"${external ? ' target="_blank" rel="noopener"' : ''} class="flex gap-3 rounded-xl px-3 py-3 outline-none hover:bg-bg focus-visible:bg-accent-soft">
+        ${mark(r.meta.company ?? '')}
+        <span class="min-w-0 flex-1">
+          <span class="flex items-center gap-1.5 text-xs text-muted">
+            <span class="font-medium text-ink">${escape(r.meta.company ?? '')}</span>
+            <span aria-hidden="true">·</span>
+            <span class="rounded-full px-1.5 ${external ? 'bg-line/70' : 'bg-accent-soft text-accent'}">${escape(typeLabel(r))}</span>
+            ${r.meta.date ? `<span aria-hidden="true">·</span><span>${escape(prettyDate(r.meta.date))}</span>` : ''}
+          </span>
+          <span class="mt-1 block text-[15px] font-semibold leading-snug">${escape(r.meta.title ?? r.url)}${external ? ' <span aria-hidden="true" class="text-sm font-normal text-muted">↗</span>' : ''}</span>
+          <span class="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted">${r.excerpt}</span>
+        </span>
+      </a>
+    </li>`;
+  }
+
+  async function showMore() {
+    if (!current) return;
+    const { q, results } = current;
+    const next = await Promise.all(results.slice(current.shown, current.shown + PAGE).map((r) => r.data()));
+    if (current?.q !== q || input.value.trim() !== q) return;
+    list.insertAdjacentHTML('beforeend', next.map(render).join(''));
+    current.shown += next.length;
+    more.hidden = current.shown >= results.length;
+  }
+
+  async function run(immediate = false) {
+    const q = input.value.trim();
+    if (!q) {
+      list.replaceChildren();
+      more.hidden = true;
+      current = null;
+      for (const t of tabs) t.querySelector('[data-count]')!.textContent = '';
+      status.hidden = true;
+      empty.hidden = false;
+      scroller.hidden = true;
+      tablist.hidden = true;
+      return;
+    }
+    empty.hidden = true;
+    scroller.hidden = false;
+    tablist.hidden = false;
+    const pf = await loadPagefind();
+    if (!pf) {
+      status.hidden = false;
+      status.textContent =
+        'Search isn’t available here yet: its index is generated when the site is built (npm run build, or npm run search:dev locally).';
+      return;
+    }
+    const opts = type ? { filters: { type } } : {};
+    const search = immediate ? await pf.search(q, opts) : await pf.debouncedSearch(q, opts, 150);
+    if (search === null || input.value.trim() !== q) return;
+
+    const totals = (type ? (await pf.search(q)).filters : search.filters)?.type ?? {};
+    const all = Object.values(totals).reduce((a, b) => a + b, 0);
+    for (const t of tabs) {
+      const n = t.dataset.type ? (totals[t.dataset.type] ?? 0) : all;
+      t.querySelector('[data-count]')!.textContent = n ? String(n) : '';
+    }
+
+    list.replaceChildren();
+    current = { q, results: search.results, shown: 0 };
+    status.hidden = search.results.length > 0;
+    status.textContent = search.results.length ? '' : `Nothing matches “${q}”${type ? ` in ${type.toLowerCase()}s` : ''}.`;
+    await showMore();
+    dialog.querySelector('[data-search-scroll]')!.scrollTop = 0;
+  }
+
+  more.addEventListener('click', () => void showMore());
+  for (const b of dialog.querySelectorAll<HTMLButtonElement>('[data-suggest]')) {
+    b.addEventListener('click', () => {
+      input.value = b.dataset.suggest!;
+      input.focus();
+      void run(true);
+    });
+  }
+  for (const t of tabs) {
+    t.addEventListener('click', () => {
+      type = t.dataset.type ?? '';
+      for (const o of tabs) o.setAttribute('aria-selected', String(o === t));
+      void run(true);
+      input.focus();
+    });
+  }
+
+  input.addEventListener('input', () => void run());
+
+  dialog.addEventListener('keydown', (e) => {
+    const links = [...list.querySelectorAll<HTMLAnchorElement>('a')];
+    const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      links[Math.min(i + 1, links.length - 1)]?.focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (i <= 0) input.focus();
+      else links[i - 1].focus();
+    } else if (e.key === 'Enter' && document.activeElement === input && links[0]) {
+      e.preventDefault();
+      links[0].click();
+    }
+  });
+
+  document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', open));
+  dialog.querySelector('[data-search-close]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const typing = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable]');
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
+      e.preventDefault();
+      open();
+    }
+  });
+</script>

@@ -1,0 +1,32 @@
+---
+import TileCard from '../ui/TileCard.astro';
+import { entryHref, formatDate, companySlug, type Entry } from '../../lib/entries';
+import { coverFor } from '../../lib/covers';
+
+interface Props {
+  entry: Entry;
+  as?: 'h2' | 'h3';
+}
+const { entry, as } = Astro.props;
+const { data } = entry;
+---
+
+<TileCard
+  href={entryHref(entry)}
+  company={data.company}
+  date={data.publishedAt}
+  dateLabel={formatDate(data.publishedAt)}
+  title={data.title}
+  excerpt={data.tldr}
+  kind={data.kind}
+  domains={data.domains}
+  cover={coverFor(entry.id)}
+  as={as}
+  data={{
+    'data-entry': '',
+    'data-kind': data.kind,
+    'data-domains': data.domains.join(' '),
+    'data-company': companySlug(data.company),
+    'data-difficulty': data.difficulty,
+  }}
+/>
