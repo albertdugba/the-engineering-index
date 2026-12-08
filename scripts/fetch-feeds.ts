@@ -13,6 +13,9 @@ const TIMEOUT_MS = 20_000;
 const EXCERPT_CHARS = 240;
 const UA = 'Mozilla/5.0 (compatible; engineering-index-feeds/1.0)';
 const IMAGE_LOOKUPS = process.argv.includes('--images=all') ? Infinity : 400;
+// `--only=id,id` fetches just those blogs and leaves every other blog's posts as they were,
+// e.g. to add new sources or retry ones that were rate-limited.
+const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice('--only='.length).split(',').filter(Boolean);
 
 const asArray = <T>(x: T | T[] | undefined | null): T[] => (x == null ? [] : Array.isArray(x) ? x : [x]);
 
@@ -158,6 +161,8 @@ interface SourceResult {
   source: Source;
   items?: FeedItem[];
   error?: string;
+  /** Not fetched this run (see --only): keep what the last run had. */
+  skipped?: boolean;
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -294,13 +299,22 @@ async function main() {
   const previous = await loadPrevious();
   const now = new Date().toISOString();
 
-  const results = await pool(sources, CONCURRENCY, fetchSource);
+  const unknown = ONLY?.filter((id) => !sources.some((s) => s.id === id)) ?? [];
+  if (unknown.length) throw new Error(`--only: no source with id ${unknown.join(', ')}`);
+  const fetched = await pool(ONLY ? sources.filter((s) => ONLY.includes(s.id)) : sources, CONCURRENCY, fetchSource);
+  const byId = new Map(fetched.map((r) => [r.source.id, r]));
+  const results: SourceResult[] = sources.map((source) => byId.get(source.id) ?? { source, skipped: true });
 
   const items: FeedItem[] = [];
   const health: FeedFile['sources'] = [];
   for (const r of results) {
     const prevHealth = previous?.sources.find((s) => s.id === r.source.id);
     const earlier = previous?.items.filter((i) => i.sourceId === r.source.id) ?? [];
+    if (r.skipped) {
+      items.push(...earlier);
+      if (prevHealth) health.push(prevHealth);
+      continue;
+    }
     const earlierImage = new Map(earlier.map((i) => [i.id, i.image]));
     const fresh = (r.items ?? []).map((i) => (i.image || !earlierImage.has(i.id) ? i : { ...i, image: earlierImage.get(i.id) }));
     const ids = new Set(fresh.map((i) => i.id));

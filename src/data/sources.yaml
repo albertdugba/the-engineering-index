@@ -88,7 +88,7 @@
   company: Shopify
   blogUrl: https://shopify.engineering/
   feedUrl: https://shopify.engineering/blog.atom
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: pinterest
   company: Pinterest
@@ -161,13 +161,13 @@
   company: Instacart
   blogUrl: https://tech.instacart.com/
   feedUrl: https://tech.instacart.com/feed
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: zalando
   company: Zalando
   blogUrl: https://engineering.zalando.com/
   feedUrl: https://engineering.zalando.com/atom.xml
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: gitlab
   company: GitLab
@@ -180,7 +180,7 @@
   company: Etsy
   blogUrl: https://www.etsy.com/codeascraft
   feedUrl: https://www.etsy.com/codeascraft/rss
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: sentry
   company: Sentry
@@ -284,7 +284,7 @@
   company: Walmart
   blogUrl: https://medium.com/walmartglobaltech
   feedUrl: https://medium.com/feed/walmartglobaltech
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: expedia
   company: Expedia Group
@@ -426,13 +426,13 @@
   company: Deliveroo
   blogUrl: https://deliveroo.engineering/
   feedUrl: https://deliveroo.engineering/feed.xml
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: back-market
   company: Back Market
   blogUrl: https://engineering.backmarket.com/
   feedUrl: https://engineering.backmarket.com/feed
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: trivago
   company: trivago
@@ -473,7 +473,7 @@
   company: Takealot
   blogUrl: https://medium.com/takealot-engineering
   feedUrl: https://medium.com/feed/takealot-engineering
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: africas-talking
   company: "Africa's Talking"
@@ -668,7 +668,7 @@
   company: ASOS
   blogUrl: https://medium.com/asos-techblog
   feedUrl: https://medium.com/feed/asos-techblog
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: canonical
   company: Canonical
@@ -695,31 +695,31 @@
   company: HelloFresh
   blogUrl: https://engineering.hellofresh.com/
   feedUrl: https://engineering.hellofresh.com/feed
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: just-eat-takeaway
   company: Just Eat Takeaway
   blogUrl: https://medium.com/justeattakeaway-tech
   feedUrl: https://medium.com/feed/justeattakeaway-tech
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: olx
   company: OLX
   blogUrl: https://tech.olx.com/
   feedUrl: https://tech.olx.com/feed
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: adevinta
   company: Adevinta
   blogUrl: https://medium.com/adevinta-tech-blog
   feedUrl: https://medium.com/feed/adevinta-tech-blog
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: picnic
   company: Picnic
   blogUrl: https://blog.picnic.nl/
   feedUrl: https://medium.com/feed/picnic-engineering
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 # --- Asia and Pacific ---
 
@@ -734,7 +734,7 @@
   company: Mercari
   blogUrl: https://engineering.mercari.com/en/blog/
   feedUrl: https://engineering.mercari.com/en/blog/feed.xml
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: ly-corporation
   company: LY Corporation
@@ -758,13 +758,13 @@
   company: Swiggy
   blogUrl: https://bytes.swiggy.com/
   feedUrl: https://medium.com/feed/swiggy-bytes
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: flipkart
   company: Flipkart
   blogUrl: https://blog.flipkart.tech/
   feedUrl: https://blog.flipkart.tech/feed
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: razorpay
   company: Razorpay
@@ -784,10 +784,386 @@
   company: Jumia
   blogUrl: https://medium.com/jumia-tech
   feedUrl: https://medium.com/feed/jumia-tech
-  defaultDomains: []
+  defaultDomains: [commerce]
 
 - id: twiga
   company: Twiga Foods
   blogUrl: https://medium.com/twigatech
   feedUrl: https://medium.com/feed/twigatech
+  defaultDomains: [commerce]
+
+# Added Dec 2026: engineering blogs on Medium (or Medium-hosted custom domains). Some have
+# gone quiet, but the feed keeps their latest ten posts, which is why they're still worth having.
+
+- id: adobe
+  company: Adobe
+  blogUrl: https://medium.com/adobetech
+  feedUrl: https://medium.com/feed/adobetech
+  defaultDomains: []
+  requireMatch: true
+
+- id: bukalapak
+  company: Bukalapak
+  blogUrl: https://medium.com/bukalapak-data
+  feedUrl: https://medium.com/feed/bukalapak-data
+  defaultDomains: [commerce, data]
+
+- id: bumble
+  company: Bumble
+  blogUrl: https://medium.com/bumble-tech
+  feedUrl: https://medium.com/feed/bumble-tech
+  defaultDomains: []
+
+- id: coursera
+  company: Coursera
+  blogUrl: https://medium.com/coursera-engineering
+  feedUrl: https://medium.com/feed/coursera-engineering
+  defaultDomains: []
+
+- id: cred
+  company: CRED
+  blogUrl: https://engineering.cred.club/
+  feedUrl: https://engineering.cred.club/feed
+  defaultDomains: [fintech]
+
+- id: dailymotion
+  company: Dailymotion
+  blogUrl: https://medium.com/dailymotion
+  feedUrl: https://medium.com/feed/dailymotion
+  defaultDomains: []
+
+- id: disney-streaming
+  company: Disney Streaming
+  blogUrl: https://medium.com/disney-streaming
+  feedUrl: https://medium.com/feed/disney-streaming
+  defaultDomains: []
+
+- id: dream11
+  company: Dream11
+  blogUrl: https://blog.dream11engineering.com/
+  feedUrl: https://blog.dream11engineering.com/feed
+  defaultDomains: []
+
+- id: faire
+  company: Faire
+  blogUrl: https://craft.faire.com/
+  feedUrl: https://craft.faire.com/feed
+  defaultDomains: [commerce]
+
+- id: getir
+  company: Getir
+  blogUrl: https://medium.com/getir
+  feedUrl: https://medium.com/feed/getir
+  defaultDomains: [commerce]
+  requireMatch: true
+
+- id: glovo
+  company: Glovo
+  blogUrl: https://medium.com/glovo-engineering
+  feedUrl: https://medium.com/feed/glovo-engineering
+  defaultDomains: [commerce]
+
+- id: groww
+  company: Groww
+  blogUrl: https://medium.com/groww-engineering
+  feedUrl: https://medium.com/feed/groww-engineering
+  defaultDomains: [fintech]
+
+- id: hepsiburada
+  company: Hepsiburada
+  blogUrl: https://medium.com/hepsiburadatech
+  feedUrl: https://medium.com/feed/hepsiburadatech
+  defaultDomains: [commerce]
+
+- id: ifood
+  company: iFood
+  blogUrl: https://medium.com/ifood-tech
+  feedUrl: https://medium.com/feed/ifood-tech
+  defaultDomains: [commerce]
+
+- id: intuit
+  company: Intuit
+  blogUrl: https://medium.com/intuit-engineering
+  feedUrl: https://medium.com/feed/intuit-engineering
+  defaultDomains: [fintech]
+
+- id: jiohotstar
+  company: JioHotstar
+  blogUrl: https://blog.hotstar.com/
+  feedUrl: https://blog.hotstar.com/feed
+  defaultDomains: []
+
+- id: khan-academy
+  company: Khan Academy
+  blogUrl: https://blog.khanacademy.org/engineering/
+  feedUrl: https://blog.khanacademy.org/engineering/feed/
+  defaultDomains: []
+
+- id: medium
+  company: Medium
+  blogUrl: https://medium.engineering/
+  feedUrl: https://medium.engineering/feed
+  defaultDomains: []
+
+- id: meesho
+  company: Meesho
+  blogUrl: https://medium.com/meesho-tech
+  feedUrl: https://medium.com/feed/meesho-tech
+  defaultDomains: [commerce]
+
+- id: mercado-libre
+  company: Mercado Libre
+  blogUrl: https://medium.com/mercadolibre-tech
+  feedUrl: https://medium.com/feed/mercadolibre-tech
+  defaultDomains: [commerce]
+
+- id: miro
+  company: Miro
+  blogUrl: https://medium.com/miro-engineering
+  feedUrl: https://medium.com/feed/miro-engineering
+  defaultDomains: []
+
+- id: myntra
+  company: Myntra
+  blogUrl: https://medium.com/myntra-engineering
+  feedUrl: https://medium.com/feed/myntra-engineering
+  defaultDomains: [commerce]
+
+- id: nextdoor
+  company: Nextdoor
+  blogUrl: https://engblog.nextdoor.com/
+  feedUrl: https://engblog.nextdoor.com/feed
+  defaultDomains: []
+
+- id: outbrain
+  company: Outbrain
+  blogUrl: https://medium.com/outbrain-engineering
+  feedUrl: https://medium.com/feed/outbrain-engineering
+  defaultDomains: []
+
+- id: riskified
+  company: Riskified
+  blogUrl: https://medium.com/riskified-technology
+  feedUrl: https://medium.com/feed/riskified-technology
+  defaultDomains: [fintech]
+
+- id: scribd
+  company: Scribd
+  blogUrl: https://tech.scribd.com/
+  feedUrl: https://tech.scribd.com/feed.xml
+  defaultDomains: []
+
+- id: shopee
+  company: Shopee
+  blogUrl: https://medium.com/shopee
+  feedUrl: https://medium.com/feed/shopee
+  defaultDomains: [commerce]
+
+- id: square
+  company: Square
+  blogUrl: https://developer.squareup.com/blog/
+  feedUrl: https://developer.squareup.com/blog/rss.xml
+  defaultDomains: [fintech]
+  requireMatch: true
+
+- id: strava
+  company: Strava
+  blogUrl: https://medium.com/strava-engineering
+  feedUrl: https://medium.com/feed/strava-engineering
+  defaultDomains: []
+
+- id: tinder
+  company: Tinder
+  blogUrl: https://medium.com/tinder
+  feedUrl: https://medium.com/feed/tinder
+  defaultDomains: []
+
+- id: tokopedia
+  company: Tokopedia
+  blogUrl: https://medium.com/tokopedia-engineering
+  feedUrl: https://medium.com/feed/tokopedia-engineering
+  defaultDomains: [commerce]
+
+- id: traveloka
+  company: Traveloka
+  blogUrl: https://medium.com/traveloka-engineering
+  feedUrl: https://medium.com/feed/traveloka-engineering
+  defaultDomains: []
+
+- id: trendyol
+  company: Trendyol
+  blogUrl: https://medium.com/trendyol-tech
+  feedUrl: https://medium.com/feed/trendyol-tech
+  defaultDomains: [commerce]
+
+- id: udemy
+  company: Udemy
+  blogUrl: https://medium.com/udemy-engineering
+  feedUrl: https://medium.com/feed/udemy-engineering
+  defaultDomains: []
+
+- id: wix
+  company: Wix
+  blogUrl: https://medium.com/wix-engineering
+  feedUrl: https://medium.com/feed/wix-engineering
+  defaultDomains: []
+
+- id: zepto
+  company: Zepto
+  blogUrl: https://blog.zeptonow.com/
+  feedUrl: https://blog.zeptonow.com/feed
+  defaultDomains: [commerce]
+
+# Added Dec 2026: AI companies and developer-tool startups. Most mix engineering posts with
+# launches and pricing, so requireMatch keeps only the engineering ones. Checked without a working
+# feed: Anthropic, Cursor (only 8 posts from 2024), Perplexity, Cohere, LlamaIndex, Fireworks,
+# Baseten, Groq, Cerebras, Scale AI, Harvey, Glean, Runway, Weights & Biases, Windsurf, xAI.
+
+- id: augment-code
+  company: Augment Code
+  blogUrl: https://www.augmentcode.com/blog
+  feedUrl: https://www.augmentcode.com/blog/rss.xml
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: stackblitz
+  company: StackBlitz
+  blogUrl: https://blog.stackblitz.com/
+  feedUrl: https://blog.stackblitz.com/rss.xml
+  defaultDomains: [ai, frontend]
+  requireMatch: true
+
+- id: character-ai
+  company: Character.AI
+  blogUrl: https://blog.character.ai/
+  feedUrl: https://blog.character.ai/rss/
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: coderabbit
+  company: CodeRabbit
+  blogUrl: https://www.coderabbit.ai/blog
+  feedUrl: https://www.coderabbit.ai/feed
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: cognition
+  company: Cognition
+  blogUrl: https://cognition.ai/blog
+  feedUrl: https://devin.ai/rss.xml
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: elevenlabs
+  company: ElevenLabs
+  blogUrl: https://elevenlabs.io/blog
+  feedUrl: https://elevenlabs.io/blog/rss.xml
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: factory
+  company: Factory
+  blogUrl: https://factory.ai/news
+  feedUrl: https://factory.com/news/rss
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: graphite
+  company: Graphite
+  blogUrl: https://graphite.dev/blog
+  feedUrl: https://graphite.dev/feed.xml
+  defaultDomains: []
+  requireMatch: true
+
+- id: langchain
+  company: LangChain
+  blogUrl: https://blog.langchain.com/
+  feedUrl: https://blog.langchain.com/rss.xml
+  defaultDomains: [ai]
+
+- id: linear
+  company: Linear
+  blogUrl: https://linear.app/now
+  feedUrl: https://linear.app/rss/blog.xml
+  defaultDomains: []
+  requireMatch: true
+
+- id: lovable
+  company: Lovable
+  blogUrl: https://lovable.dev/blog
+  feedUrl: https://lovable.dev/blog/rss.xml
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: mistral
+  company: Mistral AI
+  blogUrl: https://mistral.ai/news
+  feedUrl: https://mistral.ai/rss.xml
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: modal
+  company: Modal
+  blogUrl: https://modal.com/blog
+  feedUrl: https://modal.com/blog/atom.xml
+  defaultDomains: [ai, infra]
+
+- id: openrouter
+  company: OpenRouter
+  blogUrl: https://openrouter.ai/announcements
+  feedUrl: https://openrouter.ai/blog/feed.xml
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: pinecone
+  company: Pinecone
+  blogUrl: https://www.pinecone.io/blog/
+  feedUrl: https://www.pinecone.io/blog/rss.xml
+  defaultDomains: [ai, data]
+  requireMatch: true
+
+- id: replicate
+  company: Replicate
+  blogUrl: https://replicate.com/blog
+  feedUrl: https://replicate.com/blog/rss
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: sierra
+  company: Sierra
+  blogUrl: https://sierra.ai/blog
+  feedUrl: https://sierra.ai/rss.xml
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: sourcegraph
+  company: Sourcegraph
+  blogUrl: https://sourcegraph.com/blog
+  feedUrl: https://sourcegraph.com/blog/rss.xml
+  defaultDomains: []
+
+- id: temporal
+  company: Temporal
+  blogUrl: https://temporal.io/blog
+  feedUrl: https://temporal.io/blog/feed.xml
+  defaultDomains: [infra]
+
+- id: together-ai
+  company: Together AI
+  blogUrl: https://www.together.ai/blog
+  feedUrl: https://www.together.ai/blog/rss.xml
+  defaultDomains: [ai]
+  requireMatch: true
+
+- id: weaviate
+  company: Weaviate
+  blogUrl: https://weaviate.io/blog
+  feedUrl: https://weaviate.io/blog/rss.xml
+  defaultDomains: [ai, data]
+  requireMatch: true
+
+- id: zed
+  company: Zed
+  blogUrl: https://zed.dev/blog
+  feedUrl: https://zed.dev/blog.rss
   defaultDomains: []

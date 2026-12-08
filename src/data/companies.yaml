@@ -3,6 +3,7 @@
 # A company missing here falls back to monogram initials.
 Ably: ably.com
 Adevinta: adevinta.com
+Adobe: adobe.com
 Adyen: adyen.com
 "Africa's Talking": africastalking.com
 Agoda: agoda.com
@@ -13,6 +14,7 @@ Anthropic: anthropic.com
 Apple: apple.com
 ASOS: asos.com
 Atlassian: atlassian.com
+Augment Code: augmentcode.com
 AWS: aws.amazon.com
 Back Market: backmarket.com
 BBC: bbc.co.uk
@@ -23,112 +25,168 @@ Bolt: bolt.eu
 Booking.com: booking.com
 Box: box.com
 Brex: brex.com
+Bukalapak: bukalapak.com
+Bumble: bumble.com
 Canonical: canonical.com
 Canva: canva.com
 Capital One: capitalone.com
+Character.AI: character.ai
 Checkout.com: checkout.com
 Chime: chime.com
+CircleCI: circleci.com
 Cloudflare: cloudflare.com
+CodeRabbit: coderabbit.ai
+Cognition: cognition.ai
 Coinbase: coinbase.com
 Confluent: confluent.io
+Coursera: coursera.org
+CRED: cred.club
 Criteo: criteo.com
 CrowdStrike: crowdstrike.com
+Dailymotion: dailymotion.com
 Databricks: databricks.com
 Datadog: datadoghq.com
+Dekka: dekka.cloud
 Deliveroo: deliveroo.co.uk
 Discord: discord.com
+Disney Streaming: disneystreaming.com
 Doctolib: doctolib.fr
+DoorDash: doordash.com
 Dropbox: dropbox.com
 Duolingo: duolingo.com
 Elastic: elastic.co
+ElevenLabs: elevenlabs.io
 Epic Games: store.epicgames.com
 Etsy: etsy.com
 Expedia Group: expediagroup.com
+Factory: factory.ai
+Faire: faire.com
 Fastly: fastly.com
 Figma: figma.com
 Financial Times: ft.com
 Flipkart: flipkart.com
 Flutterwave: flutterwave.com
 Fly.io: fly.io
+Getir: getir.com
 GitHub: github.com
 GitLab: gitlab.com
+Glovo: glovoapp.com
+GoCardless: gocardless.com
 Gojek: gojek.com
-Google DeepMind: deepmind.google
 Google: google.com
+Google DeepMind: deepmind.google
 GOV.UK: gov.uk
 Grab: grab.com
 Grafana Labs: grafana.com
+Graphite: graphite.dev
+Groww: groww.in
 HashiCorp: hashicorp.com
 HelloFresh: hellofresh.com
+Hepsiburada: hepsiburada.com
 Heroku: heroku.com
 Honeycomb: honeycomb.io
 Hugging Face: huggingface.co
+iFood: ifood.com.br
 Indeed: indeed.com
 ING: ing.com
 Instacart: instacart.com
 Instapaper: instapaper.com
 Intercom: intercom.com
+Intuit: intuit.com
 Jane Street: janestreet.com
 JetBrains: jetbrains.com
+JioHotstar: hotstar.com
 Jumia: jumia.com
 Just Eat Takeaway: justeattakeaway.com
+Khan Academy: khanacademy.org
 Klarna: klarna.com
 Klaviyo: klaviyo.com
+LangChain: langchain.com
+Linear: linear.app
+Lovable: lovable.dev
 LY Corporation: line.me
 Lyft: lyft.com
+Medium: medium.com
+Meesho: meesho.com
+Mercado Libre: mercadolibre.com
 Mercari: mercari.com
 Meta: meta.com
 Microsoft: microsoft.com
+Miro: miro.com
+Mistral AI: mistral.ai
+Modal: modal.com
 MongoDB: mongodb.com
 Monzo: monzo.com
 Mozilla: mozilla.org
+Myntra: myntra.com
 N26: n26.com
 Neon: neon.com
 Netflix: netflix.com
+Nextdoor: nextdoor.com
 Notion: notion.com
 Nubank: nubank.com.br
 NVIDIA: nvidia.com
 OLX: olx.com
 OpenAI: openai.com
+OpenRouter: openrouter.ai
+Outbrain: outbrain.com
 OVHcloud: ovhcloud.com
 PayPal: paypal.com
 Picnic: picnic.app
+Pinecone: pinecone.io
 Pinterest: pinterest.com
 Plaid: plaid.com
 PlanetScale: planetscale.com
 Qonto: qonto.com
 Ramp: ramp.com
 Razorpay: razorpay.com
+Replicate: replicate.com
 Replit: replit.com
 Revolut: revolut.com
+Riskified: riskified.com
 Roblox: roblox.com
 Salesforce: salesforce.com
+Scribd: scribd.com
 Segment: segment.com
 Sentry: sentry.io
+Shopee: shopee.sg
 Shopify: shopify.com
+Sierra: sierra.ai
 Skyscanner: skyscanner.net
 Slack: slack.com
 SoundCloud: soundcloud.com
+Sourcegraph: sourcegraph.com
 Spotify: spotify.com
+Square: squareup.com
 Squarespace: squarespace.com
 Stack Overflow: stackoverflow.com
+StackBlitz: stackblitz.com
+Strava: strava.com
 Stripe: stripe.com
 Supabase: supabase.com
 Swiggy: swiggy.com
 Tailscale: tailscale.com
 Takealot: takealot.com
+Temporal: temporal.io
 The New York Times: nytimes.com
+Tinder: tinder.com
+Together AI: together.ai
+Tokopedia: tokopedia.com
+Traveloka: traveloka.com
+Trendyol: trendyol.com
 trivago: trivago.com
 Twiga Foods: twigafoods.com
 Twilio: twilio.com
 Uber: uber.com
+Udemy: udemy.com
 Vercel: vercel.com
 Walmart: walmart.com
+Weaviate: weaviate.io
 Wise: wise.com
+Wix: wix.com
 Yelp: yelp.com
 Zalando: zalando.com
+Zed: zed.dev
 Zendesk: zendesk.com
+Zepto: zeptonow.com
 Zerodha: zerodha.com
-CircleCI: circleci.com
-GoCardless: gocardless.com
-Dekka: dekka.cloud
