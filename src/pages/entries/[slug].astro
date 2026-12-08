@@ -73,8 +73,10 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
     <span hidden data-pagefind-meta={`company:${data.company}`}></span>
     <span hidden data-pagefind-meta={`kind:${KINDS[data.kind].label}`}></span>
     <span hidden data-pagefind-meta={`date:${data.publishedAt.toISOString().slice(0, 10)}`}></span>
-    <span hidden data-pagefind-filter="type">Write-up</span>
-    <span hidden data-pagefind-filter="company">{data.company}</span>
+    <span hidden data-pagefind-ignore data-pagefind-sort="date">{data.publishedAt.toISOString().slice(0, 10)}</span>
+    <span hidden data-pagefind-ignore data-pagefind-filter="type">Write-up</span>
+    <span hidden data-pagefind-ignore data-pagefind-filter="company">{data.company}</span>
+    {data.domains.map((d) => <span hidden data-pagefind-ignore data-pagefind-filter="topic">{DOMAINS[d].label}</span>)}
     <nav aria-label="Breadcrumb" class="mb-8 text-sm text-muted" data-pagefind-ignore="all">
       <a href="/library" class="hover:text-ink">Library</a>
       <span aria-hidden="true" class="mx-1.5">/</span>
@@ -84,7 +86,7 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
       <div class="min-w-0">
         <header class="max-w-[68ch]">
-          <div class="mb-4 flex flex-wrap items-center gap-3">
+          <div class="mb-4 flex flex-wrap items-center gap-3" data-pagefind-ignore>
             <KindBadge kind={data.kind} />
             <span class="flex flex-wrap items-center text-sm text-muted">
               <a href={companyHref(data.company)} class="mr-1 inline-flex items-center gap-2 font-medium text-ink hover:underline"><CompanyMark name={data.company} />{data.company}</a>

@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import * as pagefind from 'pagefind';
-import { KINDS } from '../src/lib/taxonomy.ts';
+import { DOMAINS, KINDS } from '../src/lib/taxonomy.ts';
 import type { FeedFile } from '../src/lib/feed-schema.ts';
 
 const outputPath = process.argv[2] ?? 'dist/pagefind';
@@ -31,7 +31,7 @@ for (const item of feed.items) {
       external: 'true',
       ...(item.image ? { image: item.image } : {}),
     },
-    filters: { type: ['Blog post'], company: [item.company] },
+    filters: { type: ['Blog post'], company: [item.company], topic: item.domains.map((d) => DOMAINS[d].label) },
     sort: { date: item.publishedAt },
   });
   if (res.errors.length) fail(`adding ${item.url}`, res.errors);
