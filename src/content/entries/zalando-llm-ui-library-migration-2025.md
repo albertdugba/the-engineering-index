@@ -6,7 +6,7 @@ company: Zalando
 publishedAt: 2025-02-20
 addedAt: 2026-12-07
 kind: migration
-domains: [ai, frontend]
+domains: [commerce, ai, frontend]
 tags: [llm, code-migrations, prompt-engineering, design-systems]
 difficulty: intro
 tldr: Zalando moved 15 internal apps between two UI component libraries with a small GPT-4o script, reaching over 90% accuracy after five rounds of prompt changes, for under $40 per repo.

@@ -6,7 +6,7 @@ company: Shopify
 publishedAt: 2019-02-21
 addedAt: 2026-12-07
 kind: architecture
-domains: [infra]
+domains: [commerce, infra]
 tags: [modular-monolith, rails, microservices, code-boundaries]
 difficulty: intro
 tldr: Instead of breaking its huge Rails app into microservices, Shopify kept one app and split it into components with enforced boundaries, a "modular monolith".

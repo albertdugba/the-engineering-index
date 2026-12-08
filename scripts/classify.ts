@@ -12,6 +12,8 @@ const DOMAIN_RULES: [Domain, RegExp][] = [
   ['ai', /\bAI\b|\b(llms?|gpt|genai|generative|agents?|agentic|rag|embeddings?|prompts?|chatgpt|copilot|transformers?|foundation models?)\b/i],
   ['ml', /machine learning|\bml\b|\bmodel (training|serving)|\b(training|inference|recommendations?|recommender|ranking|feature stores?|neural|deep learning)\b/i],
   ['fintech', /\b(payments?|ledgers?|banking|banks?|fraud|money movement|checkout|billing|trading|financial|fintech|card (payments|issuing|networks?))\b/i],
+  // Strong signals only: "marketplace", "retail" and "checkout" alone also mean app stores, retail banking and Checkout.com.
+  ['commerce', /\b(e-?commerce|(agentic|social|quick|online) commerce|online (shops?|stores?|retail)|shopping|shoppers?|shopping carts?|retailers?|grocer(y|ies)|food delivery|delivery apps?|last[- ]mile|couriers?|dashers?|restaurants?|storefronts?|merchants?|sellers? (tools|platform|experience)|product (search|listings?|pages?|catalogu?es?|recommendations?)|(online|two-sided) marketplaces?|black friday|cyber monday)\b/i],
   ['ops-sre', /\b(incidents?|outages?|on-?call|sre|reliability|observability|monitoring|alerting|post-?mortems?|slos?|resilien(ce|t)|chaos)\b/i],
   ['cloud', /\b(aws|gcp|azure|cloud|kubernetes|k8s|serverless|lambda|ec2|s3)\b/i],
   ['data', /\b(database|postgres(ql)?|mysql|kafka|data (pipeline|platform|warehouse|lake)|spark|cassandra|redis|storage|sql|sharding|replication|indexes?|queries)\b/i],

@@ -11,6 +11,7 @@ export const DOMAINS = {
   ai: { label: 'AI', description: 'LLMs, AI products and the systems that serve them.' },
   ml: { label: 'ML', description: 'Machine learning platforms, training, features and models in production.' },
   fintech: { label: 'Fintech', description: 'Payments, banking, ledgers and money movement.' },
+  commerce: { label: 'Commerce', description: 'Marketplaces, online shops, delivery and the catalogues, search and checkout behind them.' },
   'ops-sre': { label: 'Ops & SRE', description: 'Reliability, on-call, incident response and operations.' },
   cloud: { label: 'Cloud', description: 'Cloud providers and the platforms built on them.' },
   data: { label: 'Data', description: 'Databases, storage, streaming and data pipelines.' },

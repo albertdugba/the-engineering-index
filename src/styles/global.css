@@ -156,6 +156,7 @@ html {
   .domain-tag[data-domain='ai'] { --tag: var(--color-violet-600); }
   .domain-tag[data-domain='ml'] { --tag: var(--color-fuchsia-600); }
   .domain-tag[data-domain='fintech'] { --tag: var(--color-emerald-600); }
+  .domain-tag[data-domain='commerce'] { --tag: var(--color-pink-600); }
   .domain-tag[data-domain='ops-sre'] { --tag: var(--color-orange-600); }
   .domain-tag[data-domain='cloud'] { --tag: var(--color-sky-600); }
   .domain-tag[data-domain='data'] { --tag: var(--color-blue-600); }
