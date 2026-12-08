@@ -4,6 +4,7 @@ import Icon from '../ui/Icon.astro';
 import favicons from '../../data/favicons.json';
 import { entryHref, getEntries } from '../../lib/entries';
 import { feedItems } from '../../lib/feed';
+import { DOMAINS } from '../../lib/taxonomy';
 
 const entries = await getEntries();
 const picks = entries.filter((e) => e.data.featured).slice(0, 4);
@@ -41,6 +42,16 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
       class="h-14 w-full bg-transparent text-base outline-none placeholder:text-muted"
     />
     <button type="button" data-search-close class="rounded px-2 py-1 font-mono text-xs text-muted hover:text-ink">Esc</button>
+  </div>
+  <div class="topic-row flex gap-1.5 overflow-x-auto border-b border-line px-4 py-2.5" role="group" aria-label="Filter by topic" data-search-topics>
+    <button type="button" data-topic="" aria-pressed="true" class="topic-chip">All topics</button>
+    {
+      Object.values(DOMAINS).map((d) => (
+        <button type="button" data-topic={d.label} aria-pressed="false" class="topic-chip">
+          {d.label} <span data-count />
+        </button>
+      ))
+    }
   </div>
   <div role="tablist" aria-label="Result type" class="flex gap-1 border-b border-line px-3 pt-1" data-search-tabs hidden>
     <button type="button" role="tab" data-type="" aria-selected="true" class="search-tab">All <span data-count></span></button>
@@ -108,6 +119,7 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
 <style>
   .search-tab {
     position: relative;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -134,6 +146,37 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
     font-size: 0.7rem;
     font-variant-numeric: tabular-nums;
     color: var(--muted);
+  }
+  .topic-row {
+    scrollbar-width: none;
+  }
+  .topic-row::-webkit-scrollbar {
+    display: none;
+  }
+  .topic-chip {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.3rem;
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+  .topic-chip:hover {
+    border-color: color-mix(in oklab, var(--ink) 35%, transparent);
+    color: var(--ink);
+  }
+  .topic-chip[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .topic-chip [data-count] {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
   }
   [data-search-results] :global(mark) {
     background: var(--incident-soft);
@@ -168,7 +211,9 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
   const more = dialog.querySelector<HTMLButtonElement>('[data-search-more]')!;
   const tabs = [...dialog.querySelectorAll<HTMLButtonElement>('[data-search-tabs] [role="tab"]')];
   const PAGE = 10;
+  const topicChips = [...dialog.querySelectorAll<HTMLButtonElement>('[data-search-topics] [data-topic]')];
   let type = '';
+  let topic = '';
   let current: { q: string; results: Search['results']; shown: number } | null = null;
   const empty = dialog.querySelector<HTMLElement>('[data-search-empty]')!;
   const scroller = dialog.querySelector<HTMLElement>('[data-search-scroll]')!;
@@ -247,13 +292,32 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
     more.hidden = current.shown >= results.length;
   }
 
+  const filtersFor = (withType: boolean, withTopic: boolean) => {
+    const f: Record<string, string> = {};
+    if (withType && type) f.type = type;
+    if (withTopic && topic) f.topic = topic;
+    return Object.keys(f).length ? { filters: f } : {};
+  };
+
+  function setCounts(els: HTMLElement[], key: 'type' | 'topic', totals: Record<string, number>, hideEmpty: boolean) {
+    const all = Object.values(key === 'type' ? totals : {}).reduce((a, b) => a + b, 0);
+    for (const el of els) {
+      const value = el.dataset[key] ?? '';
+      const n = value ? (totals[value] ?? 0) : all;
+      const count = el.querySelector('[data-count]');
+      if (count) count.textContent = n ? String(n) : '';
+      if (key === 'topic' && value) el.hidden = hideEmpty && n === 0 && value !== topic;
+    }
+  }
+
   async function run(immediate = false) {
     const q = input.value.trim();
-    if (!q) {
+    if (!q && !topic) {
       list.replaceChildren();
       more.hidden = true;
       current = null;
-      for (const t of tabs) t.querySelector('[data-count]')!.textContent = '';
+      setCounts(tabs, 'type', {}, false);
+      setCounts(topicChips, 'topic', {}, false);
       status.hidden = true;
       empty.hidden = false;
       scroller.hidden = true;
@@ -270,23 +334,29 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
         'Search isn’t available here yet: its index is generated when the site is built (npm run build, or npm run search:dev locally).';
       return;
     }
-    const opts = type ? { filters: { type } } : {};
-    const search = immediate ? await pf.search(q, opts) : await pf.debouncedSearch(q, opts, 150);
+    // With no words but a topic picked, list that topic newest first.
+    const term = q || null;
+    const sort = q ? {} : { sort: { date: 'desc' } };
+    const opts = { ...filtersFor(true, true), ...sort };
+    const search = immediate || !q ? await pf.search(term as string, opts) : await pf.debouncedSearch(q, opts, 150);
     if (search === null || input.value.trim() !== q) return;
 
-    const totals = (type ? (await pf.search(q)).filters : search.filters)?.type ?? {};
-    const all = Object.values(totals).reduce((a, b) => a + b, 0);
-    for (const t of tabs) {
-      const n = t.dataset.type ? (totals[t.dataset.type] ?? 0) : all;
-      t.querySelector('[data-count]')!.textContent = n ? String(n) : '';
-    }
+    // Tab counts ignore the type filter; topic counts ignore the topic filter.
+    const [byType, byTopic] = await Promise.all([
+      pf.search(term as string, filtersFor(false, true)),
+      pf.search(term as string, filtersFor(true, false)),
+    ]);
+    if (input.value.trim() !== q) return;
+    setCounts(tabs, 'type', byType.filters?.type ?? {}, false);
+    setCounts(topicChips, 'topic', q ? (byTopic.filters?.topic ?? {}) : {}, !!q);
 
     list.replaceChildren();
     current = { q, results: search.results, shown: 0 };
     status.hidden = search.results.length > 0;
-    status.textContent = search.results.length ? '' : `Nothing matches “${q}”${type ? ` in ${type.toLowerCase()}s` : ''}.`;
+    const where = [topic, type && `${type.toLowerCase()}s`].filter(Boolean).join(' ');
+    status.textContent = search.results.length ? '' : `Nothing matches “${q}”${where ? ` in ${where}` : ''}.`;
     await showMore();
-    dialog.querySelector('[data-search-scroll]')!.scrollTop = 0;
+    scroller.scrollTop = 0;
   }
 
   more.addEventListener('click', () => void showMore());
@@ -303,6 +373,15 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
       for (const o of tabs) o.setAttribute('aria-selected', String(o === t));
       void run(true);
       input.focus();
+    });
+  }
+
+  for (const c of topicChips) {
+    c.addEventListener('click', () => {
+      topic = topic === c.dataset.topic ? '' : (c.dataset.topic ?? '');
+      for (const o of topicChips) o.setAttribute('aria-pressed', String((o.dataset.topic ?? '') === topic));
+      c.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      void run(true);
     });
   }
 
