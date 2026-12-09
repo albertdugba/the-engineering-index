@@ -26,6 +26,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # A broken parser could quietly empty or garble the feed: don't refresh with one.
+      - run: npm test
       - run: npm run feeds
       # Icons for any company newly added to src/data/companies.yaml (existing ones are kept).
       - run: npm run favicons || true

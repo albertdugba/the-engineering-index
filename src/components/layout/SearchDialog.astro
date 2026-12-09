@@ -522,6 +522,8 @@ const SUGGESTIONS = [
 </style>
 
 <script>
+  import { escapeHtml as escape, highlight } from '../../lib/highlight';
+
   type PagefindResult = {
     url: string;
     excerpt: string;
@@ -601,9 +603,6 @@ const SUGGESTIONS = [
     void loadPagefind();
   }
 
-  const escape = (s: string) =>
-    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-
   const prettyDate = (iso: string) =>
     new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
   const typeLabel = (r: PagefindResult) => (r.meta.external ? 'Blog post' : r.meta.kind ?? '');
@@ -613,22 +612,7 @@ const SUGGESTIONS = [
   function preview(r: PagefindResult) {
     // A blog post with no summary has only its title and keywords indexed: show no preview.
     if (!r.meta.summary) return r.meta.external ? '' : r.excerpt;
-    const words = input.value
-      .trim()
-      .split(/\s+/)
-      .filter((w) => w.length > 1)
-      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-    const text = r.meta.summary;
-    if (!words.length) return escape(text);
-    // Match on the raw text and escape each piece, so a word like "amp" never lands inside "&amp;".
-    const re = new RegExp(`\\b(${words.join('|')})[\\p{L}\\p{N}]*`, 'giu');
-    let out = '';
-    let last = 0;
-    for (const m of text.matchAll(re)) {
-      out += escape(text.slice(last, m.index)) + `<mark>${escape(m[0])}</mark>`;
-      last = m.index + m[0].length;
-    }
-    return out + escape(text.slice(last));
+    return highlight(r.meta.summary, input.value);
   }
 
   function render(r: PagefindResult) {

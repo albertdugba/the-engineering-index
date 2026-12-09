@@ -14,6 +14,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "archive": "node scripts/archive-links.ts",
     "feeds": "node scripts/fetch-feeds.ts",
     "favicons": "node scripts/fetch-favicons.ts",
@@ -57,6 +59,7 @@
     "pagefind": "^1.6.0",
     "satori": "^0.64.3",
     "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
     "wrangler": "^4.171.1",
     "yaml": "^2.9.1"
   }
