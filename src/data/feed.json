@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T10:44:48.416Z",
+  "generatedAt": "2026-12-09T14:45:34.522Z",
   "sources": [
     {
       "id": "cloudflare",
@@ -1628,6 +1628,46 @@
       "ok": true,
       "itemCount": 10,
       "lastSuccess": "2026-12-09T10:13:10.562Z"
+    },
+    {
+      "id": "target",
+      "company": "Target",
+      "blogUrl": "https://tech.target.com/blog",
+      "ok": true,
+      "itemCount": 50,
+      "lastSuccess": "2026-12-09T14:45:34.522Z"
+    },
+    {
+      "id": "sainsburys",
+      "company": "Sainsbury's",
+      "blogUrl": "https://medium.com/sainsburys-engineering",
+      "ok": true,
+      "itemCount": 10,
+      "lastSuccess": "2026-12-09T14:45:34.522Z"
+    },
+    {
+      "id": "john-lewis",
+      "company": "John Lewis",
+      "blogUrl": "https://medium.com/john-lewis-software-engineering",
+      "ok": true,
+      "itemCount": 10,
+      "lastSuccess": "2026-12-09T14:45:34.522Z"
+    },
+    {
+      "id": "jpmorgan-chase",
+      "company": "JPMorgan Chase",
+      "blogUrl": "https://medium.com/next-at-chase",
+      "ok": true,
+      "itemCount": 2,
+      "lastSuccess": "2026-12-09T14:45:34.522Z"
+    },
+    {
+      "id": "kraken",
+      "company": "Kraken",
+      "blogUrl": "https://blog.kraken.com/category/product/engineering",
+      "ok": true,
+      "itemCount": 7,
+      "lastSuccess": "2026-12-09T14:45:34.522Z"
     }
   ],
   "items": [
@@ -7783,6 +7823,23 @@
         "ai"
       ],
       "image": "https://devin.ai/images/blog/cognition-mckinsey-alliance/cover.png"
+    },
+    {
+      "id": "4f15bb4e9981",
+      "sourceId": "jpmorgan-chase",
+      "company": "JPMorgan Chase",
+      "title": "Building a Faster, More Efficient Platform for Open-Weight AI Models",
+      "url": "https://medium.com/next-at-chase/building-a-faster-more-efficient-platform-for-open-weight-ai-models-eb3d2c5474b0",
+      "publishedAt": "2026-11-16T16:44:44.000Z",
+      "excerpt": "To solve for this need, we invested in an internal solution that hosts open-weight models for production use, optimized for lower latency and better cost efficiency as usage scales. We built the platform on an open-source, Kubernetes-based…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "ai",
+        "cloud",
+        "performance"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*nmt-VAwK9iBGzz0xnHYknQ.png"
     },
     {
       "id": "e268c131bdbe",
@@ -19828,6 +19885,20 @@
       "image": "https://openrouter.ai/blog/images/governing-team-ai-spend.png"
     },
     {
+      "id": "38db04c238cc",
+      "sourceId": "kraken",
+      "company": "Kraken",
+      "title": "War games: how we built Kraken to handle 10x the load",
+      "url": "https://blog.kraken.com/product/engineering/10x-the-load",
+      "publishedAt": "2026-08-06T00:00:00.000Z",
+      "excerpt": "Because the quality and stability of our platform IS the product.",
+      "kind": "architecture",
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://assets-cms.kraken.com/images/51n36hrp/facade/62a1b36cfe90ce4d80a60552e444ee3c93ae2359-3070x1400.png"
+    },
+    {
       "id": "2de518e8da7e",
       "sourceId": "razorpay",
       "company": "Razorpay",
@@ -21473,6 +21544,22 @@
         "commerce"
       ],
       "image": "https://cdn.shopify.com/b/shopify-brochure2-assets/6262edb37adb4fa4f3243334b935d565.png"
+    },
+    {
+      "id": "4c031cdadf2c",
+      "sourceId": "jpmorgan-chase",
+      "company": "JPMorgan Chase",
+      "title": "Resiliency at Chase, Part 3: APIs and Microservices That Refuse to Quit",
+      "url": "https://medium.com/next-at-chase/resiliency-at-chase-part-3-apis-and-microservices-that-refuse-to-quit-c3d2503bec63",
+      "publishedAt": "2026-07-14T13:49:56.000Z",
+      "excerpt": "We discussed how data must be backed up, replicated and protected. But resilient data sitting in a fortress of backups doesn’t help anyone if the applications and APIs that access it fall over at the first sign of trouble. So, let’s talk…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "infra",
+        "ops-sre"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*TUWu3eieoCHLq7IwYTaxvQ.png"
     },
     {
       "id": "8a35717131c3",
@@ -24207,6 +24294,21 @@
       "image": null
     },
     {
+      "id": "7eefae2be170",
+      "sourceId": "john-lewis",
+      "company": "John Lewis",
+      "title": "Building for Our Users: Data-Driven Personas to Shape Our Platform",
+      "url": "https://medium.com/john-lewis-software-engineering/building-for-our-users-data-driven-personas-to-shape-our-platform-f8670726b666",
+      "publishedAt": "2026-06-03T11:29:45.000Z",
+      "excerpt": "Introduction Hi, I’m Adam Strawson! I work as a Cloud Platform Engineer here at John Lewis Partnership. I work on the Enterprise Cloud Platform (ECP) — launched in 2024 as part of JLP’s modernisation strategy, ECP hosts everything from…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "cloud"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*0Uyw1ckIFt4W06sApsmG4A.png"
+    },
+    {
       "id": "a32f7cbb8541",
       "sourceId": "mercari",
       "company": "Mercari",
@@ -24265,6 +24367,22 @@
         "databases"
       ],
       "image": "https://www.pinecone.io/api/og/?title=Inside%20AskData%3A%20How%20We%20Slashed%20Token%20Consumption%20by%20Over%2090%25"
+    },
+    {
+      "id": "b7f2828f88f0",
+      "sourceId": "john-lewis",
+      "company": "John Lewis",
+      "title": "Quality Beyond the Happy Path: My Approach as a QE",
+      "url": "https://medium.com/john-lewis-software-engineering/quality-beyond-the-happy-path-my-approach-as-a-qe-436efaaf9fe2",
+      "publishedAt": "2026-06-02T10:47:46.000Z",
+      "excerpt": "In the fast-paced world of mobile app development, it’s easy to get caught up in the momentum of shipping features. As a Quality Engineer, I see my role not as a gatekeeper, but as a coach and champion for a deeper kind of excellence. For…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "testing",
+        "mobile"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*OpdO8CwWZBxP_RU9hYU3xA.jpeg"
     },
     {
       "id": "474e69956a6e",
@@ -25588,6 +25706,22 @@
       "image": "https://zhfonblqamxferhoguzj.supabase.co/functions/v1/generate-og?template=announcement&layout=horizontal&copy=Realtime+or+Pipelines%0A%5BHow+to+choose+the+right+tool%5D&icon=icon-realtime.svg&v=1796721453662"
     },
     {
+      "id": "b61e9b0efe47",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "More Than the Sum of Its Parts: Rethinking Android Performance at Target",
+      "url": "https://tech.target.com/blog/rethinking-android-performance",
+      "publishedAt": "2026-05-05T05:00:00.000Z",
+      "excerpt": "The biggest performance wins happen when individual optimizations operate as one connected system.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "performance",
+        "mobile"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_48efb99e-9876-469a-a5b1-74d39df5a73e?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "f59f895bf9e0",
       "sourceId": "flipkart",
       "company": "Flipkart",
@@ -25987,6 +26121,34 @@
       "kind": null,
       "domains": [],
       "image": "https://images.zed.dev/blog/one-point-zero/thumbnail.webp"
+    },
+    {
+      "id": "7ad3661bffe6",
+      "sourceId": "john-lewis",
+      "company": "John Lewis",
+      "title": "Migrating John Lewis Digital away from Ingress NGINX: Part 2",
+      "url": "https://medium.com/john-lewis-software-engineering/migrating-john-lewis-digital-away-from-ingress-nginx-part-2-ce5f3d56add5",
+      "publishedAt": "2026-04-28T12:52:47.000Z",
+      "excerpt": "Overview In this part I talk about the planning, implementation and lessons learnt from migrating our internet ingress from Ingres NGINX to Envoy Gateway. Part 1 gives the background about why we are migrating and the details of our design…",
+      "kind": "migration",
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*tImnwIp6JkRYnmuXTB4O8Q.png"
+    },
+    {
+      "id": "072bc276c37f",
+      "sourceId": "john-lewis",
+      "company": "John Lewis",
+      "title": "Migrating John Lewis Digital away from Ingress NGINX: Part 1",
+      "url": "https://medium.com/john-lewis-software-engineering/migrating-john-lewis-digital-away-from-ingress-nginx-part-1-8b2c819688e1",
+      "publishedAt": "2026-04-28T12:52:10.000Z",
+      "excerpt": "Overview In this blog I talk about how we overcame the challenge of the Ingress NGINX project becoming end of life by migrating to Envoy Gateway and providing an abstraction to simplify configuration for our tenants and future proof…",
+      "kind": "migration",
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*1meLG9sxLEJZPPv3z4ZFDQ.png"
     },
     {
       "id": "203d22a20363",
@@ -26963,6 +27125,36 @@
       "image": "https://supabase.com/images/blog/2026-04-07-supabase-agent-skills/og.png"
     },
     {
+      "id": "d171ceff4788",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Scaling Marketing Campaign Forecasting with Generative AI",
+      "url": "https://tech.target.com/blog/scaling-marketing-campaign-forecasting-ai",
+      "publishedAt": "2026-04-09T05:00:00.000Z",
+      "excerpt": "A retrieval-augmented approach allows us to reduce manual intervention and improve offer forecasting.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "ai"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_1f60b1cd-2c84-47c3-8a93-cd7962ebaddb?scl=1&qlt=80&fmt=png"
+    },
+    {
+      "id": "c592ab3b6dfc",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "What If Your Page Layout Could Learn? Optimizing with Bandits",
+      "url": "https://tech.target.com/blog/page-layout-optimization-bandits",
+      "publishedAt": "2026-04-09T05:00:00.000Z",
+      "excerpt": "We built an AI-powered, learning-based layout system that uses contextual bandits to personalize the page for each guest.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "ai"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_beb987c2-716e-46d1-b544-40c0b3fbebab?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "225568f0852b",
       "sourceId": "zed",
       "company": "Zed",
@@ -27279,6 +27471,23 @@
       "kind": null,
       "domains": [],
       "image": "https://cdn.sanity.io/images/599r6htc/regionalized/433ea0598e3499b9ba90d2b5079143b761b15c45-2400x1260.png?w=1200&q=70&fit=max&auto=format"
+    },
+    {
+      "id": "fbd10df6cbcb",
+      "sourceId": "john-lewis",
+      "company": "John Lewis",
+      "title": "Turning Storybook into a visual testing platform",
+      "url": "https://medium.com/john-lewis-software-engineering/turning-storybook-into-a-visual-testing-platform-ff1f7db24c00",
+      "publishedAt": "2026-04-01T11:21:14.000Z",
+      "excerpt": "Hello! I’m Alistair Bancroft, a Product Engineer based in London, currently working on the Checkout team at John Lewis Partnership. In modern front-end engineering, we already write unit tests, story-level examples, and integration tests…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "testing",
+        "fintech",
+        "frontend"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*2G7DgxuBoHVRpneC7tudog.png"
     },
     {
       "id": "0bb273f9e22b",
@@ -31191,6 +31400,22 @@
       "image": "https://images.zed.dev/blog/secure-by-default/zed_security_medium.png"
     },
     {
+      "id": "a4c11b0944b1",
+      "sourceId": "kraken",
+      "company": "Kraken",
+      "title": "Preventing mobile performance regressions with Maestro",
+      "url": "https://blog.kraken.com/product/engineering/preventing-mobile-performance-regressions-with-maestro",
+      "publishedAt": "2025-12-17T00:00:00.000Z",
+      "excerpt": "We strive to build the best experience possible for our customers, so making our beautiful, snappy apps is non-negotiable. The hard part is keeping things fast while rapidly moving forward and shipping new features in our big and complex…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "performance",
+        "mobile"
+      ],
+      "image": "https://assets-cms.kraken.com/images/51n36hrp/facade/6c6a94ff250196783c349ef08ca8d852f1872ce0-3070x1400.png"
+    },
+    {
       "id": "8093b840af37",
       "sourceId": "zalando",
       "company": "Zalando",
@@ -31232,6 +31457,21 @@
         "commerce"
       ],
       "image": "https://engineering.mercari.com/_static/prd-engineering-asset/2025/11/cf9f9e27-adventcalendar2025_merpaymercoin.png"
+    },
+    {
+      "id": "186f147eb48b",
+      "sourceId": "john-lewis",
+      "company": "John Lewis",
+      "title": "JLP data pipelines use building blocks",
+      "url": "https://medium.com/john-lewis-software-engineering/jlp-data-pipelines-use-building-blocks-8a1b0c41b0ec",
+      "publishedAt": "2025-12-16T09:50:22.000Z",
+      "excerpt": "Hello, I am a Data Engineer in the John Lewis Partnership and this post is a shout out to our tooling squad. The data engineers at JLP are split into several squads that are each responsible for their own data pipelines serving a given…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "data"
+      ],
+      "image": null
     },
     {
       "id": "52427419ba18",
@@ -31303,6 +31543,21 @@
         "testing"
       ],
       "image": "https://factory.com/static/cover-b0f5ab.png"
+    },
+    {
+      "id": "e79db60be9a0",
+      "sourceId": "kraken",
+      "company": "Kraken",
+      "title": "Oxidizing Kraken, Part 2: from bet to backbone",
+      "url": "https://blog.kraken.com/product/engineering/rust-part-2-from-bet-to-backbone",
+      "publishedAt": "2025-12-16T00:00:00.000Z",
+      "excerpt": "Four years ago – in Oxidizing Kraken: improving Kraken infrastructure – I explained how Kraken began transforming its backend by leveraging Rust. Nearly four years later, how did that early bet turn out?",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "infra"
+      ],
+      "image": "https://assets-cms.kraken.com/images/51n36hrp/facade/b9709b5f2289e304a4cc4b23036b1561933e3025-3070x1400.png"
     },
     {
       "id": "cbb125605712",
@@ -31470,6 +31725,21 @@
         "security"
       ],
       "image": null
+    },
+    {
+      "id": "b4cff889b263",
+      "sourceId": "john-lewis",
+      "company": "John Lewis",
+      "title": "Copilot can be a great code reviewer",
+      "url": "https://medium.com/john-lewis-software-engineering/copilot-can-be-a-great-code-reviewer-81a4a7861f92",
+      "publishedAt": "2025-12-09T15:41:24.000Z",
+      "excerpt": ". I’ve been exploring ways to get more benefits out of our existing AI tooling — it turns out that GitHub Copilot can be an excellent code reviewer. Discovering this has given me instant access to functionality that I had been craving —…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "ai"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/106/1*3wHujCahtRqW4qj3Bl-hQg.png"
     },
     {
       "id": "c91bc7ed57d0",
@@ -32983,6 +33253,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/0*v_FWVO8mT1JDGUxb"
     },
     {
+      "id": "b2eca786d550",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Cybersecurity Beyond Our Walls: Lessons from Minnesota’s Collaborative Approach",
+      "url": "https://tech.target.com/blog/Minnesota-cybersecurity-task-force",
+      "publishedAt": "2025-10-22T05:00:00.000Z",
+      "excerpt": "In Minnesota, public and private partners are proving that teamwork is key to protecting people and data from cyber threats everywhere.",
+      "kind": "practice",
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_a49d95c0-c774-4157-b971-6ba7c61e5f04?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "b580fe2f253d",
       "sourceId": "fly",
       "company": "Fly.io",
@@ -33229,6 +33513,23 @@
       "image": "https://sierra.ai/-/cdn/image?src=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fca4jck6w%2Fproduction%2F11f92361e4ff6f74b23fafb91b6ac46f6d6cc6f9-2400x1260.png&width=1200&quality=75"
     },
     {
+      "id": "fd85e2867e5a",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Accelerating Developer Velocity with Database-as-a-Service (DBaaS)",
+      "url": "https://tech.target.com/blog/accelerating-developer-velocity-dbaas",
+      "publishedAt": "2025-10-13T05:00:00.000Z",
+      "excerpt": "Discover how Target’s DBaaS platform transforms the developer experience—making database infrastructure invisible, reliable, and fast.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "databases",
+        "infra",
+        "developer-experience"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_13286199-9d19-4474-89c8-4b0277369518?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "ffac293462c8",
       "sourceId": "squarespace",
       "company": "Squarespace",
@@ -33435,6 +33736,20 @@
         "testing"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*yTfaYg1VbHtTuRE7OjRwAA.png"
+    },
+    {
+      "id": "31eebcdd5ffe",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Target deepens open source ties with Linux Foundation, OpenSSF",
+      "url": "https://tech.target.com/blog/Linux-Foundation-OpenSSF-2025",
+      "publishedAt": "2025-10-07T05:00:00.000Z",
+      "excerpt": "Through these industry partnerships, Target continues to invest in the open source communities shaping the future of retail technology.",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_2d0afd6c-15ef-4dd2-aa75-ad5d2cc0af55?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "175ea1796da7",
@@ -34613,6 +34928,21 @@
       "image": "https://builders.ramp.com/articles/automating-automation/automating-automation-thumbnail.png"
     },
     {
+      "id": "566a1718d5ce",
+      "sourceId": "john-lewis",
+      "company": "John Lewis",
+      "title": "GitHub Copilot in Practice: Lessons I’ve Learned",
+      "url": "https://medium.com/john-lewis-software-engineering/github-copilot-in-practice-lessons-ive-learned-ba6fd9742f94",
+      "publishedAt": "2025-08-12T12:42:56.000Z",
+      "excerpt": "Here at John Lewis & Partners we’re always looking for ways to improve how we work so we can provide better service to our customers. I’ve been using Github Copilot as an AI assistant to help with development for a few months now. In this…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "ai"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/106/1*3wHujCahtRqW4qj3Bl-hQg.png"
+    },
+    {
       "id": "7db83d683805",
       "sourceId": "datadog",
       "company": "Datadog",
@@ -34906,6 +35236,22 @@
         "ai"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*mbsd9CPMJ5FFAS8iVbnn1Q.jpeg"
+    },
+    {
+      "id": "912342fbf954",
+      "sourceId": "john-lewis",
+      "company": "John Lewis",
+      "title": "Make your React projects faster and smarter with React Suspense",
+      "url": "https://medium.com/john-lewis-software-engineering/make-your-react-projects-faster-and-smarter-with-react-suspense-ed55f9a3dfc6",
+      "publishedAt": "2025-07-23T11:22:54.000Z",
+      "excerpt": "Hello! I’m Alistair Bancroft, a Product Engineer based in London, currently working on the Checkout team at John Lewis Partnership. With over 16 years of experience in front-end development — and having been with the Partnership since…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "frontend",
+        "fintech"
+      ],
+      "image": null
     },
     {
       "id": "0bc92377fd10",
@@ -35322,6 +35668,22 @@
         "ai"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*64cmdY91XrAhhB8i9fqcSg.jpeg"
+    },
+    {
+      "id": "8de23e84edf1",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Improving Accessory Recommendations with LLMs at Target",
+      "url": "https://tech.target.com/blog/accessory-recommendations-with-llms",
+      "publishedAt": "2025-07-01T05:00:00.000Z",
+      "excerpt": "This GenAI-based algorithm makes it easier than ever to pair the right accessory with the right product.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "ai",
+        "ml"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_2066092a-10e9-4f8e-af2e-841c76660173?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "d18ff828ea5c",
@@ -36577,6 +36939,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*cjmxgjel17KyJZJGGQtd6g.png"
     },
     {
+      "id": "3f82e61ec763",
+      "sourceId": "john-lewis",
+      "company": "John Lewis",
+      "title": "Pair programming is hard (and that’s ok)",
+      "url": "https://medium.com/john-lewis-software-engineering/pair-programming-is-hard-and-thats-ok-ceaa06753772",
+      "publishedAt": "2025-04-29T13:32:27.000Z",
+      "excerpt": "Hi, I’m Jemma Wells, and I’m a backend engineer in the John Lewis Partnership. Pair programming is something we love at JLP, and I’d like to share some honest insights from my pairing experiences over the last 6 years. I find it…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/640/1*08raHKENq729EyMTMi7Akw.jpeg"
+    },
+    {
       "id": "6eeeb54e3fc7",
       "sourceId": "soundcloud",
       "company": "SoundCloud",
@@ -36675,6 +37051,20 @@
         "frontend"
       ],
       "image": null
+    },
+    {
+      "id": "c5b4afd457b6",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "How Infra Showback Is Shaping Target’s Engineering Culture at Scale",
+      "url": "https://tech.target.com/blog/infra-showback",
+      "publishedAt": "2025-04-17T05:00:00.000Z",
+      "excerpt": "A practical approach to engineering excellence through tech fundamentals.",
+      "kind": "architecture",
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_1e9b3780-b255-4ff8-becc-1773f098b16a?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "5bf6879230af",
@@ -38070,6 +38460,36 @@
       "image": "https://cdn-images-1.medium.com/max/1024/0*TiNEGix6Vq-IARwv"
     },
     {
+      "id": "c585c33bf3e6",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "A Deep Dive into Data Replication Mechanisms",
+      "url": "https://tech.target.com/blog/Data-Replication-Mechanisms",
+      "publishedAt": "2025-01-31T06:00:00.000Z",
+      "excerpt": "In today's tech world, it's crucial for businesses to avoid data loss and system slowdowns. Data replication is one method that can help.",
+      "kind": "architecture",
+      "domains": [
+        "commerce",
+        "databases"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_6ca22182-32b7-404f-ae07-a7e6ef4243c7?scl=1&qlt=80&fmt=jpeg"
+    },
+    {
+      "id": "a1deb84fda41",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Simplify Your Cassandra Database with User Defined Types (UDTs)",
+      "url": "https://tech.target.com/blog/Simplify-Your-Cassandra-Database-with-UDTs",
+      "publishedAt": "2025-01-31T06:00:00.000Z",
+      "excerpt": "UDTs provide a powerful way to organize and structure your data more meaningfully.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "databases"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_ff123499-2187-440e-b2eb-2b8c17f4e03b?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "4b630a43c0bf",
       "sourceId": "replit",
       "company": "Replit",
@@ -38972,6 +39392,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*R38gLbg9HLnFRLR8FBqvCA.png"
     },
     {
+      "id": "aedfe6b720f3",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "From Minneapolis to Bengaluru: Inside the 2024 Principal Community Summits",
+      "url": "https://tech.target.com/blog/the_2024_Principal_Community_Summits",
+      "publishedAt": "2024-12-04T06:00:00.000Z",
+      "excerpt": "When innovation meets collaboration, powerful things happen.",
+      "kind": "architecture",
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_afab255b-7e88-4826-a92d-576a58e303db?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "2442723859ce",
       "sourceId": "lovable",
       "company": "Lovable",
@@ -38984,6 +39418,21 @@
         "ai"
       ],
       "image": "https://assets.lovable.dev/content/news/covers/3-rebrand.png"
+    },
+    {
+      "id": "cd987f34e685",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Implementing TLSH Based Detection to Identify Malware Variants",
+      "url": "https://tech.target.com/blog/implementing_TLSH_based_detection",
+      "publishedAt": "2024-12-03T06:00:00.000Z",
+      "excerpt": "TLSH is a fuzzy hashing algorithm that focuses on identifying similarities between files.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "security"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_80419c55-4d86-403f-bae5-139b90e95bd5?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "3a5b4511f7fe",
@@ -39580,6 +40029,23 @@
       "image": "https://hacks.mozilla.org/wp-content/uploads/2024/10/llamafile_8.1.14_release_image.png"
     },
     {
+      "id": "4030e6a115a2",
+      "sourceId": "kraken",
+      "company": "Kraken",
+      "title": "How Kraken fixed performance issues via incremental adoption of the React Native New Architecture",
+      "url": "https://blog.kraken.com/product/engineering/how-kraken-fixed-performance-issues-via-incremental-adoption-of-the-react-native-new-architecture",
+      "publishedAt": "2024-10-16T00:00:00.000Z",
+      "excerpt": "By Ben Irving, Kraken Sr. Software Engineer Performance pain can make developers go the extra mile. In this blog post, you can learn from the performance issues we experienced at Kraken and how we embarked on a New Architecture adoption…",
+      "kind": "architecture",
+      "domains": [
+        "fintech",
+        "performance",
+        "frontend",
+        "mobile"
+      ],
+      "image": "https://assets-cms.kraken.com/images/51n36hrp/facade/0c8c912eee3bd71b21cd05b61fda1d2d188574f4-1535x700.png"
+    },
+    {
       "id": "4786129707a0",
       "sourceId": "adobe",
       "company": "Adobe",
@@ -39593,6 +40059,20 @@
         "security"
       ],
       "image": "https://cdn-images-1.medium.com/max/672/1*bMhtFJK7bty6eAuGKdK8Dw.jpeg"
+    },
+    {
+      "id": "290c906311f1",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Visualizing File Analysis with the Strelka UI",
+      "url": "https://tech.target.com/blog/visualizing_file_analysis_with_strelka",
+      "publishedAt": "2024-10-11T05:00:00.000Z",
+      "excerpt": "This open-source tool conceived at Target plays a pivotal role in streamlining file analysis for enhanced threat detection.",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_108b64f7-efef-4b49-9cb7-dd44cbee2d52?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "44ab3bce9698",
@@ -39624,6 +40104,21 @@
       "image": "https://cdn-images-1.medium.com/max/1024/0*IdsCNqU1lXenpvgO"
     },
     {
+      "id": "01981e7c392a",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Boost Detection Confidence: Lessons from Target's Rule Management Strategy",
+      "url": "https://tech.target.com/blog/boost_detection_confidence",
+      "publishedAt": "2024-10-07T05:00:00.000Z",
+      "excerpt": "Strategies on how to manage rulesets to achieve a more confident security posture.",
+      "kind": "practice",
+      "domains": [
+        "commerce",
+        "security"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_e7e85b2d-1a0b-42ee-9dfa-7d558a109c0f?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "5906cce1a747",
       "sourceId": "janestreet",
       "company": "Jane Street",
@@ -39636,6 +40131,23 @@
         "fintech"
       ],
       "image": "https://blog.janestreet.com/developer-education-at-jane-street-index/classroom.png"
+    },
+    {
+      "id": "1d7919651aed",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Platform Engineering Playbook: A Kafka Journey on Automation, Efficiency, and Developer Experience",
+      "url": "https://tech.target.com/blog/platform-engineering-playbook",
+      "publishedAt": "2024-10-03T05:00:00.000Z",
+      "excerpt": "We’re sharing lessons learned in exploring platform engineering.",
+      "kind": "practice",
+      "domains": [
+        "commerce",
+        "data",
+        "infra",
+        "developer-experience"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_8565dfae-2903-4758-9328-7a7edf18e180?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "3214edfae611",
@@ -41153,6 +41665,20 @@
       "image": "https://engineering.zalando.com/posts/2024/05/images/zds-theming.jpg"
     },
     {
+      "id": "ca645497d52f",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "The Inclusive Vision",
+      "url": "https://tech.target.com/blog/the-inclusive-vision",
+      "publishedAt": "2024-05-10T05:00:00.000Z",
+      "excerpt": "Create a more inclusive culture on your engineering team with these tips",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_d1ee040d-cded-41d7-823b-0d1e5173d8cb?scl=1&qlt=100&fmt=png"
+    },
+    {
       "id": "3035481535da",
       "sourceId": "heroku",
       "company": "Heroku",
@@ -41487,6 +42013,21 @@
       "image": "https://cdn.sanity.io/images/bj34pdbp/migration/a6b73c288560e4bda13ec5d5979b3b369bbef5e9-1920x960.png"
     },
     {
+      "id": "f31310ef0d0f",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Make Python DevEx",
+      "url": "https://tech.target.com/blog/make-python-devex",
+      "publishedAt": "2024-03-29T05:00:00.000Z",
+      "excerpt": "How a 47+ year old tool can MAKE Python developer experience easier.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "developer-experience"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_2f5fe078-5d90-4c56-8fd2-e9c4fcc269c8/?scl=1&qlt=100&fmt=png"
+    },
+    {
       "id": "17fe76c1def0",
       "sourceId": "heroku",
       "company": "Heroku",
@@ -41602,6 +42143,20 @@
       "image": "https://cdn.sanity.io/images/bj34pdbp/migration/d19481b5267eeba40a91649dd083576c3fe96615-2024x1012.png"
     },
     {
+      "id": "aee1d0453aee",
+      "sourceId": "sainsburys",
+      "company": "Sainsbury's",
+      "title": "Why “soft skills” are more important than they might seem",
+      "url": "https://medium.com/sainsburys-engineering/why-soft-skills-are-more-important-than-they-might-seem-4cfc429c2cea",
+      "publishedAt": "2024-03-15T11:12:01.000Z",
+      "excerpt": "The truth is they have always been important. But in the last few years, they have become some of the leading values for succeeding in the business world and providing a pleasant environment in the workplace. Because soft skills are what…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*DTEtg_Ed71cbzD98R3z_Uw.png"
+    },
+    {
       "id": "052d07a9cef3",
       "sourceId": "outbrain",
       "company": "Outbrain",
@@ -41714,6 +42269,20 @@
         "languages"
       ],
       "image": null
+    },
+    {
+      "id": "85e95103d3e3",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Target's Cyber Fusion Center Highlights Open Source Projects",
+      "url": "https://tech.target.com/blog/cyber-fusion-center-open-source",
+      "publishedAt": "2024-02-27T06:00:00.000Z",
+      "excerpt": "Status of current open source projects from Target's cybersecurity team.",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_fd3737f9-f0f1-4cff-b3ca-c0788621c350/?scl=1&qlt=100&fmt=png"
     },
     {
       "id": "f5a9759d6ce6",
@@ -42352,6 +42921,20 @@
       "image": "https://exafunction.github.io/public/hero/hero_human_tool_interface.png"
     },
     {
+      "id": "aeb9564faad6",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Cultivating a Strong Product Engineering Culture Through Feature Documents",
+      "url": "https://tech.target.com/blog/feature-documents-in-product-engineering",
+      "publishedAt": "2023-12-19T06:00:00.000Z",
+      "excerpt": "How Feature Docs can improve communication between teams and shrink onboarding times",
+      "kind": "practice",
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_393fe4fd-64f6-4224-88de-0d3b2ebae52b?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "cd2d0f703634",
       "sourceId": "graphite",
       "company": "Graphite",
@@ -42615,6 +43198,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*xVflOy5xgdNVBDbIRR9qHg.png"
     },
     {
+      "id": "78713f703c8f",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Self-Management for Software Engineers",
+      "url": "https://tech.target.com/blog/self-management-career",
+      "publishedAt": "2023-12-05T06:00:00.000Z",
+      "excerpt": "Read tips on how to take control of your career path.",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_95760d5e-f6e8-40fc-8ba8-ddb8d211ab1a?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "19f01c52803d",
       "sourceId": "replicate",
       "company": "Replicate",
@@ -42772,6 +43369,21 @@
       "kind": null,
       "domains": [],
       "image": "https://images.squarespace-cdn.com/content/v1/56ab961ecbced617ccd2461e/1698952880196-O7DNNAEZ3K9OEU86UC4G/chalkboard-content-types.png?format=1500w"
+    },
+    {
+      "id": "10a3dd5983dc",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Firmware Updates: What They Are and Why They Matter",
+      "url": "https://tech.target.com/blog/firmware-updates",
+      "publishedAt": "2023-11-14T06:00:00.000Z",
+      "excerpt": "Learn how Target Infrastructure engineers built a fully automated firmware update system.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "infra"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_b6554d08-8f6f-413d-a3be-b4228bd8ca8b?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "2d9ee5d93fed",
@@ -43587,6 +44199,20 @@
       "image": "https://cdn-images-1.medium.com/max/612/0*YnmWWqSiO4gDIpLL"
     },
     {
+      "id": "5c78f5bdcd48",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Designing Engineering",
+      "url": "https://tech.target.com/blog/designing-engineering",
+      "publishedAt": "2023-08-08T05:00:00.000Z",
+      "excerpt": "How art and design principles are applied to designing tech repositories at Target.",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_e88f93e3-5891-4c70-9420-dd3f3dff8123?scl=1&qlt=100&fmt=png"
+    },
+    {
       "id": "b4af760fe7f8",
       "sourceId": "slack-design",
       "company": "Slack",
@@ -43670,6 +44296,21 @@
         "commerce"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*0bHiZ7qWbEk50OPWRqXt-Q.jpeg"
+    },
+    {
+      "id": "8e9c6d351f5e",
+      "sourceId": "sainsburys",
+      "company": "Sainsbury's",
+      "title": "A large-scale upheaval of Argos’ Basket System from Monolithic to Microservice",
+      "url": "https://medium.com/sainsburys-engineering/a-large-scale-upheaval-of-argos-basket-system-from-monolithic-to-microservice-f8071460baeb",
+      "publishedAt": "2023-07-21T11:08:39.000Z",
+      "excerpt": "The importance of a basket: Of all the different parts of the digital ecosystem, the basket is perhaps the most crucial element to its success. Whilst there are certainly a multitude of components that all factor into the success of a…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "infra"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/904/1*y7jvixCkn1bVzQDTGZ6-XQ.png"
     },
     {
       "id": "c9381789d65e",
@@ -44028,6 +44669,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*DNi9hkE_q5U12RWeB9kUvA.png"
     },
     {
+      "id": "37d6cbf5dea1",
+      "sourceId": "sainsburys",
+      "company": "Sainsbury's",
+      "title": "Women in tech: We need more!",
+      "url": "https://medium.com/sainsburys-engineering/women-in-tech-we-need-more-5d4decbc742c",
+      "publishedAt": "2023-05-26T07:42:32.000Z",
+      "excerpt": "There are an increasing number of us in the tech and digital sector, but it stubbornly remains a male-dominated industry. Asked to picture a software developer working away at a busy desk, the vast majority of our population would still…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*aaeyJlvU__awufr_.jpeg"
+    },
+    {
       "id": "adecd2b3bdb7",
       "sourceId": "janestreet",
       "company": "Jane Street",
@@ -44190,6 +44845,21 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*cIOBW3yJunyqZqMktL99NQ.png"
     },
     {
+      "id": "bb9a54213708",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "What is Edge Computing and How Can it Improve Your Website’s Performance?",
+      "url": "https://tech.target.com/blog/edge-computing",
+      "publishedAt": "2023-05-18T05:00:00.000Z",
+      "excerpt": "Deep dive on edge computing and edge functions and how they can be used.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "performance"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_c051c670-8ad1-43dd-b839-eed149abb067?scl=1&qlt=100&fmt=png"
+    },
+    {
       "id": "470d5aca8921",
       "sourceId": "trivago",
       "company": "trivago",
@@ -44214,6 +44884,22 @@
         "design"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*2mY6599ZJMi_3Iw1JtFNgw.png"
+    },
+    {
+      "id": "a3d0cd19c4f8",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Real-Time Personalization Using Microservices",
+      "url": "https://tech.target.com/blog/real-time-personalization",
+      "publishedAt": "2023-05-11T05:00:00.000Z",
+      "excerpt": "How Target's Personalization team uses microservices to improve our guest experience",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "infra",
+        "search"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_22a5fcbc-86be-4d7c-90e9-949928855a20?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "6747e75fd096",
@@ -44531,6 +45217,20 @@
         "infra"
       ],
       "image": "https://cdn.sanity.io/images/bj34pdbp/migration/c136e9f837beba1022fca813e78572dbca929733-2136x800.png"
+    },
+    {
+      "id": "162070794ee2",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Moving from \"Or\" to \"And\"",
+      "url": "https://tech.target.com/blog/identity-management-moving-from-or-to-and",
+      "publishedAt": "2023-04-11T05:00:00.000Z",
+      "excerpt": "Interview with Senior Director Tom Sheffield to explore what Identity Management means at Target.",
+      "kind": "migration",
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_2ba76b06-d175-4bc2-be46-a7937b8fc201?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "bd378812c38c",
@@ -44949,6 +45649,22 @@
         "fintech"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/0*mt_v5ahQYU26vVut"
+    },
+    {
+      "id": "f0dfa474f773",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "CI/CD Pipeline Incident Response",
+      "url": "https://tech.target.com/blog/cicd-pipeline-incident-response",
+      "publishedAt": "2023-02-16T06:00:00.000Z",
+      "excerpt": "An actionable incident response playbook for your CI/CD pipeline.",
+      "kind": "incident",
+      "domains": [
+        "commerce",
+        "ops-sre",
+        "infra"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_797b4ac7-8205-4664-b95a-9d6fb47b293a?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "d856f99eca13",
@@ -45535,6 +46251,22 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*EBOgkr6cyuYrR5-U7BgBAQ.png"
     },
     {
+      "id": "b65996a473ee",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Target’s ECCO Platform: Achieving Resiliency and High Availability",
+      "url": "https://tech.target.com/blog/ecco-platform",
+      "publishedAt": "2022-12-01T06:00:00.000Z",
+      "excerpt": "A deep dive on Target's Enterprise Cart & Checkout (ECCO) platform - the underlying technology that powers our checkout experience across Target.com, the Target mobile app, and nearly 2,000 stores.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "fintech",
+        "mobile"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_a16e6cc1-4419-4a8c-82f6-36847f5bbea3?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "23c50f9bddb4",
       "sourceId": "meesho",
       "company": "Meesho",
@@ -45792,6 +46524,21 @@
       "image": null
     },
     {
+      "id": "daf14cd5f83b",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Chaos Leads to Resilience",
+      "url": "https://tech.target.com/blog/chaos-leads-to-resilience",
+      "publishedAt": "2022-11-10T06:00:00.000Z",
+      "excerpt": "How Target uses chaos experiments to test the resilience of our architecture.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "ops-sre"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_67be8237-58d1-4250-8120-825e26e25fc7?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "be38b00efc60",
       "sourceId": "strava",
       "company": "Strava",
@@ -45907,6 +46654,21 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*5lrjoM2o2UW1Dp1bgWRb6w.png"
     },
     {
+      "id": "8ecf2c106598",
+      "sourceId": "sainsburys",
+      "company": "Sainsbury's",
+      "title": "Step Functions Overview: A beginner’s viewpoint",
+      "url": "https://medium.com/sainsburys-engineering/step-functions-overview-a-beginners-viewpoint-b76f3ad6f5d2",
+      "publishedAt": "2022-10-26T15:51:25.000Z",
+      "excerpt": "Recently, I had an opportunity to work on AWS Step Functions. Learning Step Functions was quite interesting because of its visual features. It also sparked me to think about how our serverless journey can be enhanced by moving to step…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "cloud"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/904/1*Hfg6De6hHZ0St5K_Q3TLlw.png"
+    },
+    {
       "id": "e6f09a1a30da",
       "sourceId": "soundcloud",
       "company": "SoundCloud",
@@ -45931,6 +46693,21 @@
         "languages"
       ],
       "image": null
+    },
+    {
+      "id": "2ad38fb56159",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Target’s Cloud Journey",
+      "url": "https://tech.target.com/blog/targets-cloud-journey",
+      "publishedAt": "2022-10-21T05:00:00.000Z",
+      "excerpt": "Target began its cloud journey nearly a decade ago. Since then, Target tech teams have expanded our technology footprint to a hybrid-multi-cloud architecture.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "cloud"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_e81f9298-0cd7-4ad8-9fc9-65a5960e90e2?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "861b7eb12c6e",
@@ -46497,6 +47274,20 @@
       "image": "https://blog.janestreet.com/graduate-research-fellowship/GRF.png"
     },
     {
+      "id": "46ed910b2bc4",
+      "sourceId": "sainsburys",
+      "company": "Sainsbury's",
+      "title": "Removing bottleneck with SNS/SQS Fan-Out",
+      "url": "https://medium.com/sainsburys-engineering/removing-bottleneck-with-sns-sqs-fan-out-dd357cc263e4",
+      "publishedAt": "2022-08-26T09:20:10.000Z",
+      "excerpt": "Managing customers' online orders require processing a few events. With each order generating at least five different events, and 100K orders processed daily, the total number of events processed during a day can reach upwards of 600K. Add…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*Omc0il3T7eD8pcO2D79-cQ.png"
+    },
+    {
       "id": "92f405a88fc4",
       "sourceId": "janestreet",
       "company": "Jane Street",
@@ -46524,6 +47315,22 @@
         "ops-sre"
       ],
       "image": null
+    },
+    {
+      "id": "be171fdfb7b4",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Strelka: Real-Time Threat Hunting Scanner",
+      "url": "https://tech.target.com/blog/strelka",
+      "publishedAt": "2022-08-24T05:00:00.000Z",
+      "excerpt": "Strelka is a real-time, container-based, file scanning system used for threat hunting, threat detection, and incident response, built by our Target cybersecurity team.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "ops-sre",
+        "infra"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_dbe39a19-27f0-42e3-8376-b15a4a0d8bb4?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "aae1631c87c8",
@@ -46638,6 +47445,34 @@
       "image": "https://images.squarespace-cdn.com/content/v1/56ab961ecbced617ccd2461e/dae5b05c-8daa-4d9f-9c9d-5eaafa06e40a/image12.png?format=1000w"
     },
     {
+      "id": "a9fd28dc7170",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "How Target's Ryse Coaching Team Brings Learning Close in a Virtual World",
+      "url": "https://tech.target.com/blog/ryse-bringing-learning-close",
+      "publishedAt": "2022-08-08T05:00:00.000Z",
+      "excerpt": "Ryse software engineering coaches empower Target tech team members with the knowledge and enterprise tools they need to build the future of retail technology. Ryse coaches are engineers, developers, advocates, instructors, facilitators…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_b1762547-bfa5-4478-b944-93381dedf3c9?scl=1&qlt=80&fmt=png"
+    },
+    {
+      "id": "a332860bc7fb",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Developing JupyterLab Extensions",
+      "url": "https://tech.target.com/blog/developing-jupyterlab-extensions",
+      "publishedAt": "2022-08-02T05:00:00.000Z",
+      "excerpt": "Target’s technologists are encouraged to take advantage of “50 Days of Learning,” a program that enables engineers to spend time exploring new technologies or learning new languages and systems. I wanted to learn more about developing my…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_5f60595c-2dcd-42db-aa59-8d5ec1725856?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "0abfeb459a50",
       "sourceId": "soundcloud",
       "company": "SoundCloud",
@@ -46662,6 +47497,35 @@
         "frontend"
       ],
       "image": null
+    },
+    {
+      "id": "6cfed32a540a",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "👍 Custom Emoji Management: How Target enhances its tech culture with creativity 🎨 and technology 🕹",
+      "url": "https://tech.target.com/blog/custom-emoji-management",
+      "publishedAt": "2022-07-28T05:00:00.000Z",
+      "excerpt": "When Target HQ first started to use chat systems, those systems allowed simple emoji usage, quickly turning :-) into 😀, and a few other simple faces. As chat technology evolved, Unicode standardized more sophisticated emoji. Eventually…",
+      "kind": "practice",
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_99d7cbb8-b41c-4b73-aead-db9b66ae49e0?scl=1&qlt=80&fmt=png"
+    },
+    {
+      "id": "282b472266af",
+      "sourceId": "sainsburys",
+      "company": "Sainsbury's",
+      "title": "Things I’ve learned working as a developer on a design system",
+      "url": "https://medium.com/sainsburys-engineering/things-ive-learned-working-as-a-developer-on-a-design-system-cdd6f6ddb7ba",
+      "publishedAt": "2022-07-25T09:54:45.000Z",
+      "excerpt": "I’ve been working as a Software Engineer on Design Systems at Sainsbury’s Tech for a little over 3 years. In this time we’ve created whole raft of design, code and documentation . Working on a design system is much more than maintaining a…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "design"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*8kONIEUXPlzSSq8j"
     },
     {
       "id": "325394fe2d90",
@@ -46788,6 +47652,34 @@
       "image": "https://cdn-images-1.medium.com/max/626/0*h6JjDo7SFx_yJltk.jpg"
     },
     {
+      "id": "214ce37105a5",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Hardening the Registers: A Cascading Failure of Edge Induced Fault Tolerance",
+      "url": "https://tech.target.com/blog/hardening-the-registers",
+      "publishedAt": "2022-06-22T05:00:00.000Z",
+      "excerpt": "In 2017, Target announced that we had prioritized stores at the center of how we serve our guests – no matter how they choose to shop. To make this store-as-hubs model work, we spent several years redesigning operations and modernizing how…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_16d8d520-5bc9-4b12-b00e-3dd6d47c2bc2?scl=1&qlt=80&fmt=png"
+    },
+    {
+      "id": "711d074641d8",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Triaging in Target’s Distributed Point of Sale Ecosystem",
+      "url": "https://tech.target.com/blog/point-of-sale-ecosystem",
+      "publishedAt": "2022-06-09T05:00:00.000Z",
+      "excerpt": "Across Target.com and nearly 2,000 stores, we run a complex and highly distributed point of sale (POS) ecosystem. And as we invest heavily in a great omnichannel POS experience, we continue to develop and scale new features for a variety…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/pos_dbview-220307-1646667039670?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "0a9c71343418",
       "sourceId": "bukalapak",
       "company": "Bukalapak",
@@ -46904,6 +47796,21 @@
       "image": "https://replicate.com/blog/hello-world.png"
     },
     {
+      "id": "cfd840d3f634",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "The Journey of Building a Self-Service Platform for Aggregated APIs",
+      "url": "https://tech.target.com/blog/empowering-clients-api",
+      "publishedAt": "2022-05-13T05:00:00.000Z",
+      "excerpt": "The digital catalog team at Target is responsible for a collection of nearly 100 aggregated APIs to provide browse data for Target.com and mobile app platforms. In early 2019, we were just coming off a large backend migration which meant…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "mobile"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/Redsky_API_diagram-220509-1652116101695?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "f76653c888a8",
       "sourceId": "snap",
       "company": "Snap",
@@ -46944,6 +47851,21 @@
         "design"
       ],
       "image": "https://zerodha.tech/static/images/user-disengagement.png"
+    },
+    {
+      "id": "ebac77afc9fc",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Product Engineering @ Target: Engaging With Our ‘Why'",
+      "url": "https://tech.target.com/blog/product-engineering-conference-2022",
+      "publishedAt": "2022-05-02T05:00:00.000Z",
+      "excerpt": "Our product engineering organization builds a large proportion of the applications that our millions of guests and 350,000+ team members use, from the mobile app and website to our point-of-sale software, to the HQ systems supporting our…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "mobile"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/PE-Conf-2022-Blog-Header-220502-1651498852188?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "17ef9c8c4bdd",
@@ -47055,6 +47977,34 @@
       "kind": null,
       "domains": [],
       "image": "https://blog.khanacademy.org/wp-content/uploads/2022/04/KA_Blog_GoAtKA.png"
+    },
+    {
+      "id": "c6672083d265",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Executing a Documentation Workflow",
+      "url": "https://tech.target.com/blog/executing-a-documentation-workflow",
+      "publishedAt": "2022-04-06T05:00:00.000Z",
+      "excerpt": "This post is the second in a two-part series about creating a documentation workflow for data scientists and engineers. Click here to read the first post. This is an adaptation of a presentation delivered to conferences including Write the…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/pandoc_wordcloud-220404-1649080089739?scl=1&qlt=80&fmt=png"
+    },
+    {
+      "id": "4951327b51ee",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Requirements for Creating a Documentation Workflow Loved by Both Data Scientists and Engineers",
+      "url": "https://tech.target.com/blog/requirements-for-creating-a-documentation-workflow",
+      "publishedAt": "2022-04-06T05:00:00.000Z",
+      "excerpt": "This is an adaptation of a presentation delivered to conferences including Write the Docs Portland 2020, Ohio Linuxfest OpenLibreFree 2020, and FOSDEM 2021. The presentation source is available at GitHub and recordings are available on…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/reviewdocumentationfiles-220404-1649079818580?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "a3494b0bad7e",
@@ -47173,6 +48123,21 @@
       "image": "https://images.ctfassets.net/1wryd5vd9xez/7zPyDSQJC5ERKiSfa3BKtp/fee5a10501e0308f24b0f497362b699c/20220323_thecorner_heroimage_DependenTree_MC.png?w=4000&h=1097&q=100&fm=png"
     },
     {
+      "id": "39fb5f50f0a2",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Using BERT Model to Generate Real-time Embeddings",
+      "url": "https://tech.target.com/blog/bert-model",
+      "publishedAt": "2022-03-23T05:00:00.000Z",
+      "excerpt": "How we chose and implemented an effective model to generate embeddings in real-time. Target has been exploring, leveraging, and releasing open source software for several years now, and we are seeing positive impact to how we work together…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "ai"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/model_latency-220321-1647881849515?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "e2f2d8d6df72",
       "sourceId": "replit",
       "company": "Replit",
@@ -47216,6 +48181,20 @@
         "design"
       ],
       "image": "https://slack.design/wp-content/uploads/sites/8/2022/03/Blog-Post-Inline-1@2x.png?w=1024"
+    },
+    {
+      "id": "4c9fd8ec03a1",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "myTime for Target: Built for Target by Target",
+      "url": "https://tech.target.com/blog/my-time-for-target",
+      "publishedAt": "2022-03-17T05:00:00.000Z",
+      "excerpt": "Target has spent the last several years modernizing our technology stack and advancing our in-house development capabilities. We’ve grown to a global team of over 4,500 incredibly talented technologists and created a culture of testing…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/mytime_app-220222-1645550895727?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "4de7bf5b8e24",
@@ -47328,6 +48307,21 @@
       "image": "https://cdn-images-1.medium.com/max/1024/0*Xj9RNDua6l4tP1Np"
     },
     {
+      "id": "6b1259ba9095",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "The Journey to a Hybrid-Multi-Cloud",
+      "url": "https://tech.target.com/blog/journey-to-a-hybrid-multi-cloud",
+      "publishedAt": "2022-02-17T06:00:00.000Z",
+      "excerpt": "Target's cloud journey started about a decade ago. First there was Amazon Web Services (AWS). Followed by IBM Cloud. Then Google Cloud Platform (GCP). We have since expanded to a Hybrid-Multi-Cloud architecture with GCP and Microsoft Azure.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "cloud"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/TargetHybridMultiCloud-220216-1645035116558?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "07eb0bbeb21a",
       "sourceId": "bbc",
       "company": "BBC",
@@ -47380,6 +48374,20 @@
       "kind": null,
       "domains": [],
       "image": "https://cdn-images-1.medium.com/max/1024/1*pMLcgalMPvtPpkZwuSpGYw.jpeg"
+    },
+    {
+      "id": "ab06128cfc64",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Behind the Scenes of Merry Maker",
+      "url": "https://tech.target.com/blog/behind-the-scenes-of-merry-maker",
+      "publishedAt": "2022-02-01T06:00:00.000Z",
+      "excerpt": "We recently introduced Target’s cybersecurity tool “Merry Maker” and open sourced the framework to help others protect against digital skimming.",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_bc2e85c1-0c45-4b19-8a06-139981432770?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "064af386da46",
@@ -47481,6 +48489,20 @@
         "mobile"
       ],
       "image": "https://zerodha.tech/static/images/native-reactnative-flutter.png"
+    },
+    {
+      "id": "32adf6205b8e",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Review Scrutiny",
+      "url": "https://tech.target.com/blog/review-scrutiny",
+      "publishedAt": "2022-01-11T06:00:00.000Z",
+      "excerpt": "Our team within Engineering Enablement serves our engineers so they can build the technology products that are used every day by our guests, team members, and partners.",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/28388400-6e0f-11ec-8d68-92299d38cdb9-220110-1641853805144?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "cb62e679a007",
@@ -47699,6 +48721,20 @@
       "image": null
     },
     {
+      "id": "bfdf3fb9fbad",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Redefining Traditional Pathways to Engineering Careers at Target",
+      "url": "https://tech.target.com/blog/redefining-traditional-pathways-to-engineering-careers-at-target",
+      "publishedAt": "2021-11-12T06:00:00.000Z",
+      "excerpt": "This past July, Target tech celebrated the first 24 team members to complete our Emerging Engineers Program.",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/Redefining-211112-1636722655501?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "ac0ba7e2e968",
       "sourceId": "slack-design",
       "company": "Slack",
@@ -47740,6 +48776,20 @@
         "data"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*vbjhvBCGp2JSkFvtjTQLVw.jpeg"
+    },
+    {
+      "id": "17db82a355c9",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Modernizing Data Sources Using Shims",
+      "url": "https://tech.target.com/blog/modernizing-data-source-using-shims",
+      "publishedAt": "2021-10-26T05:00:00.000Z",
+      "excerpt": "At Target we’re always evolving our business to meet the needs of our guests and team members — which means we’re also always evolving how we build technology.",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/modernizing-data-diagram-1image_upload-210901_1630524100183?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "87d36f6689d6",
@@ -48100,6 +49150,20 @@
         "cloud"
       ],
       "image": "https://images.ctfassets.net/1wryd5vd9xez/5HMAXk6exel0Fm6CtDhtme/ba294cc87662a5154bad745984f0e1a7/20210729_thecorner_blog_imagery_threathunting_v2.png?w=2916&h=800&q=100&fm=png"
+    },
+    {
+      "id": "23087e413e8f",
+      "sourceId": "kraken",
+      "company": "Kraken",
+      "title": "Testing Crypto Payments & Staking at Kraken",
+      "url": "https://blog.kraken.com/product/engineering/testing-crypto-payments-staking-at-kraken",
+      "publishedAt": "2021-07-30T00:00:00.000Z",
+      "excerpt": "When Kraken launched almost a decade ago, only four cryptocurre",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://assets-cms.kraken.com/images/51n36hrp/facade/1ecf68927977ee630b3df8ff21360bec00a1c8b9-1536x701.jpg"
     },
     {
       "id": "658c35245ba5",
@@ -48468,6 +49532,20 @@
       "image": null
     },
     {
+      "id": "d1a85d2c6999",
+      "sourceId": "sainsburys",
+      "company": "Sainsbury's",
+      "title": "My ID is bringing our products closer together",
+      "url": "https://medium.com/sainsburys-engineering/my-id-is-bringing-our-products-closer-together-fdbc988a0103",
+      "publishedAt": "2021-03-11T09:30:35.000Z",
+      "excerpt": "Log-in and sign-up are among the most basic features of any application. They are often the first things that get built .They are so common that often development frameworks will provide this stuff for free. Customise a template, run a few…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/500/1*Q6ROlfOihOhZlh_fALCvhA.jpeg"
+    },
+    {
       "id": "9f2c690910c0",
       "sourceId": "soundcloud",
       "company": "SoundCloud",
@@ -48521,6 +49599,37 @@
         "design"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*BqRR1wCyT7fMGguQViWdNQ.jpeg"
+    },
+    {
+      "id": "042858a1b5d8",
+      "sourceId": "kraken",
+      "company": "Kraken",
+      "title": "Welcome to Kraken Engineering",
+      "url": "https://blog.kraken.com/product/engineering/welcome-to-the-kraken-engineering-blog",
+      "publishedAt": "2021-02-19T00:00:00.000Z",
+      "excerpt": "At Kraken, Engineering and technology innovation have been the lifeblood of our business since our inception. For more than ten years, Kraken has been committed to building a crypto platform with the highest standards for security…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "security"
+      ],
+      "image": "https://assets-cms.kraken.com/images/51n36hrp/facade/7a56ff10578bafd633d2a8a7b4c1b573549e7812-3150x1400.png"
+    },
+    {
+      "id": "fce39411b6ba",
+      "sourceId": "kraken",
+      "company": "Kraken",
+      "title": "Oxidizing Kraken: Improving Kraken Infrastructure Using Rust",
+      "url": "https://blog.kraken.com/product/engineering/oxidizing-kraken-improving-kraken-infrastructure-using-rust",
+      "publishedAt": "2021-02-19T00:00:00.000Z",
+      "excerpt": "Simon Chemouil – Director of Engineering, Core Backend For more than two years now, Kraken’s Core Backend team has been using Rust to modernize services originally written in PHP, while building new products, expanding the feature set and…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "infra",
+        "languages"
+      ],
+      "image": "https://assets-cms.kraken.com/images/51n36hrp/facade/5541ddf84d41afea9322a0cece5cb50c28edd2f5-1536x701.jpg"
     },
     {
       "id": "144d091ed7c6",
@@ -48658,6 +49767,21 @@
       "image": "https://cdn-images-1.medium.com/max/964/1*-E2GOzuImgIIRfUQHGc0eg.png"
     },
     {
+      "id": "5797744065a8",
+      "sourceId": "sainsburys",
+      "company": "Sainsbury's",
+      "title": "It’s good to talk…",
+      "url": "https://medium.com/sainsburys-engineering/its-good-to-talk-a2ce7e81d57d",
+      "publishedAt": "2020-12-18T16:41:33.000Z",
+      "excerpt": "Having been at Sainsbury’s for more years than I’d like to say, I have built up a network of people across many different teams. I’ve always worked in “IT” but have moved around a fair bit, now residing in “Digital”. I’m loving my last…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "networking"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/620/1*9Mt_DoYINPFXofhR3wlpoA.jpeg"
+    },
+    {
       "id": "2a29d06d22a7",
       "sourceId": "coursera",
       "company": "Coursera",
@@ -48782,6 +49906,21 @@
       "image": "https://cdn-images-1.medium.com/max/1012/1*uT2NyUjgv_i6wraLM7VYZg.png"
     },
     {
+      "id": "4d181e06e1a0",
+      "sourceId": "sainsburys",
+      "company": "Sainsbury's",
+      "title": "Ways DevOps helps with tech debt",
+      "url": "https://medium.com/sainsburys-engineering/ways-devops-helps-with-tech-debt-34379e6a4a45",
+      "publishedAt": "2020-10-26T10:59:21.000Z",
+      "excerpt": "Many organisations uncover mountains of tech debt (or technical debt) during their journey to the cloud. What is tech debt and how can DevOps help deal with it? In this post, we discuss a couple of ways DevOps can grind down your tech debt…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "cloud"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/806/1*1H3Nq-WW0wE2MlaHlz1B_w.png"
+    },
+    {
       "id": "06837535c57c",
       "sourceId": "n26",
       "company": "N26",
@@ -48849,6 +49988,20 @@
         "design"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*2NXE9qfNnI2pfTDqNigYRg.jpeg"
+    },
+    {
+      "id": "a819ed24eafa",
+      "sourceId": "sainsburys",
+      "company": "Sainsbury's",
+      "title": "Sainsbury’s — Where Diversity is valued",
+      "url": "https://medium.com/sainsburys-engineering/sainsburys-where-diversity-is-valued-565b4dd2eda",
+      "publishedAt": "2020-10-08T11:32:07.000Z",
+      "excerpt": "It was sometime in the first half of the 2000’s, after modding my favourite video game for the first time, that I decided I wanted to work in tech. Without knowing much about computer science, I decided to accomplish this dream, becoming a…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*gH-bm1gjvxEBq3UQ"
     },
     {
       "id": "ed88413ddc0d",
@@ -49616,6 +50769,21 @@
       "image": "https://images.ctfassets.net/1wryd5vd9xez/4PpPGhBqHs1bbpAlUd6rs6/69d2b930efb9bb3d8480158ce347b537/chasing-swallowed-exceptions-02.jpg?w=4000&h=1097&fl=progressive&q=100&fm=jpg"
     },
     {
+      "id": "60743e229738",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "50 Days of Learning: One Week as an Engineer",
+      "url": "https://tech.target.com/blog/50-days-of-learning-one-week-as-an-engineer",
+      "publishedAt": "2019-08-09T05:00:00.000Z",
+      "excerpt": "How embedding as a software engineer results in learning and empathy.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "ai"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_6d7393c5-7016-4372-8546-896d3330f981?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "0d2e5b26e893",
       "sourceId": "square",
       "company": "Square",
@@ -49657,6 +50825,23 @@
         "fintech"
       ],
       "image": "https://images.ctfassets.net/1wryd5vd9xez/4AVzkNPWx3GbqJsHIOtJnd/102108e47fea9628ad0a4a7d99d8ec8e/Spanish-Language-Detection-Data-Corner-Blog-updated-02.png?w=4000&h=1097&q=100&fm=png"
+    },
+    {
+      "id": "d46824616ec5",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Using Drone for Automated Integration Testing",
+      "url": "https://tech.target.com/blog/using-drone-for-automated-integration-testing",
+      "publishedAt": "2019-05-20T05:00:00.000Z",
+      "excerpt": "Our team developed a service that reads from a Kafka topic, interacts with a Postgres database using basic CRUD operations, and calls APIs on an external service.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "testing",
+        "data",
+        "databases"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/drone_kafka_serviceimage_upload-211003_1633264219301?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "782054402970",
@@ -49720,6 +50905,21 @@
       "image": "https://images.ctfassets.net/1wryd5vd9xez/743C3uFVwBUvRLxjl1YgXN/37c9555553505e9f91ad166ac6e11b3c/thecorner_heroimage_caviar-loading_v3_20190408.jpg?w=2916&h=800&fl=progressive&q=100&fm=jpg"
     },
     {
+      "id": "8a9473ed43de",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Target Finds Cross-Site Scripting in Microsoft SharePoint",
+      "url": "https://tech.target.com/blog/target-finds-cross-site-scripting-in-microsoft-sharepoint",
+      "publishedAt": "2019-03-15T05:00:00.000Z",
+      "excerpt": "During a recent penetration test, Target's Security Testing Services team found that Microsoft's SharePoint was vulnerable to a unique attack that, unlike typical cross-site scripting, could be exploited without any interaction from the…",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "security"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_6478dd9b-fa89-4188-a3fc-afc54e2d65d5?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "ecf6d7668e39",
       "sourceId": "square",
       "company": "Square",
@@ -49732,6 +50932,21 @@
         "fintech"
       ],
       "image": "https://images.ctfassets.net/1wryd5vd9xez/tXIlmZJv1KfLLztSd5cEF/1dc7865dc84c8854b56fdfa09d50df83/https___cdn-images-1.medium.com_1_NX77V0WcywzPK7Dzev6QiA.jpeg?w=2000&h=1000&fl=progressive&q=100&fm=jpg"
+    },
+    {
+      "id": "dd6193207f41",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "GoAlert - Your Future Open Source, On-Call Notification Product",
+      "url": "https://tech.target.com/blog/goalert-your-future-open-source-on-call-notification-product",
+      "publishedAt": "2019-02-25T06:00:00.000Z",
+      "excerpt": "A few years ago, Target started a journey to move into a product-based organization with dedicated, durable, full-stack teams.",
+      "kind": "practice",
+      "domains": [
+        "commerce",
+        "ops-sre"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/measuremintimage_upload-210827_1630082238600?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "2343207f526e",

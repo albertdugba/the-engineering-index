@@ -95,6 +95,7 @@ describe('classify: engineering filter', () => {
   it('passes engineering posts', () => {
     expect(c('How we scaled our database').engineering).toBe(true);
     expect(c('Postmortem: login errors').engineering).toBe(true);
+    expect(c('Resiliency at Chase, Part 3: APIs and Microservices That Refuse to Quit').engineering).toBe(true);
   });
 
   it('rejects marketing and announcement posts even when they mention engineering words', () => {
@@ -102,5 +103,7 @@ describe('classify: engineering filter', () => {
     expect(c('Join our webinar on Kubernetes performance').engineering).toBe(false);
     expect(c('Acme announces new pricing').engineering).toBe(false);
     expect(c("eBay Honored at Fast Company's Innovation by Design Awards").engineering).toBe(false);
+    expect(c('Next at Chase Connect — December 2026').engineering).toBe(false);
+    expect(c('"Friday Five" Featuring Kaylee Edwards, Senior Engineer').engineering).toBe(false);
   });
 });
