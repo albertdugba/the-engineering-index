@@ -14,6 +14,7 @@ import FeedItemRow from '../components/feed/FeedItemRow.astro';
 import CompanyMark from '../components/ui/CompanyMark.astro';
 import { Image } from 'astro:assets';
 import { coverFor } from '../lib/covers';
+import { allCompanies } from '../lib/companies';
 
 const entries = await getEntries();
 const featuredAll = entries.filter((e) => e.data.featured);
@@ -35,6 +36,7 @@ const kinds = KIND_KEYS.map((key) => ({
 })).filter((k) => k.count > 0);
 
 const companyList = companies(entries);
+const companyCount = allCompanies(entries).length;
 const heroCompanies = [...companyList].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 5);
 const topCompanies = [...companyList].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 18);
 
@@ -104,7 +106,7 @@ const KIND_ICONS: Record<Kind, string> = {
             .slice(0, 3)
             .map((c) => c.name)
             .join(', ')}{' '}
-          and {companyList.length - 3} more
+          and {companyCount - 3} more
         </p>
       </div>
     </aside>
@@ -289,7 +291,7 @@ const KIND_ICONS: Record<Kind, string> = {
           id="companies-heading"
           title="Companies"
           href="/companies/"
-          linkLabel={`All ${companyList.length} →`}
+          linkLabel={`All ${companyCount} →`}
         />
         <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
           {topCompanies.map((c) => (
