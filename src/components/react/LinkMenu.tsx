@@ -46,7 +46,12 @@ export default function LinkMenu({ title, links, variant = 'pill', label, active
             <p className="menu-title">{title}</p>
             <div className={columns === 2 ? 'menu-options grid grid-cols-2' : 'menu-options'}>
               {links.map((l) => (
-                <Menu.LinkItem key={l.href} href={l.href} className="menu-item" aria-current={l.current ? 'page' : undefined}>
+                <Menu.LinkItem
+                  key={l.href}
+                  href={l.href}
+                  className="menu-item"
+                  aria-current={l.current ? 'page' : undefined}
+                >
                   <span className="truncate">{l.label}</span>
                   {l.count !== undefined && <span className="menu-count">{fmt(l.count)}</span>}
                   {variant === 'pill' && <Check />}

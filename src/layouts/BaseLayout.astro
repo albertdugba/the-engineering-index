@@ -75,11 +75,17 @@ const year = new Date().getFullYear();
 const topicColumns = DOMAIN_GROUPS.map((groups) =>
   groups
     .map((g) => ({
-    title: g.title,
-    links: topics
-      .filter((t) => g.domains.includes(t.key))
-      .sort((a, b) => g.domains.indexOf(a.key) - g.domains.indexOf(b.key))
-      .map((t) => ({ key: t.key, href: `/domains/${t.key}/`, label: t.label, count: t.count, current: path.startsWith(`/domains/${t.key}/`) })),
+      title: g.title,
+      links: topics
+        .filter((t) => g.domains.includes(t.key))
+        .sort((a, b) => g.domains.indexOf(a.key) - g.domains.indexOf(b.key))
+        .map((t) => ({
+          key: t.key,
+          href: `/domains/${t.key}/`,
+          label: t.label,
+          count: t.count,
+          current: path.startsWith(`/domains/${t.key}/`),
+        })),
     }))
     .filter((g) => g.links.length),
 ).filter((col) => col.length);
@@ -102,7 +108,9 @@ const topicColumns = DOMAIN_GROUPS.map((groups) =>
     <meta property="og:site_name" content={SITE.name} />
     <meta
       name="robots"
-      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+      content={
+        noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      }
     />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:type" content={ogType} />
@@ -115,16 +123,16 @@ const topicColumns = DOMAIN_GROUPS.map((groups) =>
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={imageDescription} />
-    {
-      article && (
-        <>
-          <meta property="article:published_time" content={article.publishedTime.toISOString()} />
-          {article.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime.toISOString()} />}
-          <meta property="article:section" content={article.section} />
-          {article.tags.map((t) => <meta property="article:tag" content={t} />)}
-        </>
-      )
-    }
+    {article && (
+      <>
+        <meta property="article:published_time" content={article.publishedTime.toISOString()} />
+        {article.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime.toISOString()} />}
+        <meta property="article:section" content={article.section} />
+        {article.tags.map((t) => (
+          <meta property="article:tag" content={t} />
+        ))}
+      </>
+    )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={socialTitle} />
     <meta name="twitter:description" content={description} />
@@ -155,22 +163,23 @@ const topicColumns = DOMAIN_GROUPS.map((groups) =>
 
     <header class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
       <div class="mx-auto flex h-16 max-w-6xl items-center gap-3 px-5 sm:gap-8">
-        <a href="/" class="flex shrink-0 items-center gap-2.5 text-[17px] font-semibold tracking-tight whitespace-nowrap">
+        <a
+          href="/"
+          class="flex shrink-0 items-center gap-2.5 text-[17px] font-semibold tracking-tight whitespace-nowrap"
+        >
           <LogoMark />
           {SITE.name}
         </a>
 
         <nav aria-label="Primary" class="hidden lg:block">
           <ul class="flex items-center gap-0.5 text-sm">
-            {
-              NAV.map((item) => (
-                <li>
-                  <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class="nav-link">
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
+            {NAV.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class="nav-link">
+                  {item.label}
+                </a>
+              </li>
+            ))}
             <li>
               <TopicsMenu client:idle active={onTopic} columns={topicColumns} />
             </li>
@@ -208,21 +217,18 @@ const topicColumns = DOMAIN_GROUPS.map((groups) =>
 
       <nav aria-label="Primary" class="border-t border-line lg:hidden">
         <ul class="mx-auto flex max-w-6xl gap-0.5 overflow-x-auto px-3 py-1.5 text-sm whitespace-nowrap [scrollbar-width:none]">
-          {
-            NAV.map((item) => (
-              <li>
-                <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class="nav-link">
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
+          {NAV.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class="nav-link">
+                {item.label}
+              </a>
+            </li>
+          ))}
           <li>
             <TopicsMenu client:idle active={onTopic} columns={topicColumns} />
           </li>
         </ul>
       </nav>
-
     </header>
 
     <script>
@@ -248,30 +254,30 @@ const topicColumns = DOMAIN_GROUPS.map((groups) =>
             rel="noopener"
             class="mt-5 inline-flex h-9 items-center gap-2 rounded-full border border-line px-3.5 text-sm font-medium transition-colors hover:border-ink/30"
           >
-            <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={GITHUB_PATH} /></svg>
+            <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d={GITHUB_PATH} />
+            </svg>
             Star on GitHub
           </a>
         </div>
-        {
-          footerColumns.map((col) => (
-            <nav aria-label={col.title}>
-              <p class="text-xs font-semibold tracking-wide text-muted uppercase">{col.title}</p>
-              <ul class="mt-4 flex flex-col gap-2.5 text-sm">
-                {col.links.map((l) => (
-                  <li>
-                    <a
-                      href={l.href}
-                      class="text-ink/80 transition-colors hover:text-ink"
-                      {...('external' in l && l.external ? { target: '_blank', rel: 'noopener' } : {})}
-                    >
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))
-        }
+        {footerColumns.map((col) => (
+          <nav aria-label={col.title}>
+            <p class="text-xs font-semibold tracking-wide text-muted uppercase">{col.title}</p>
+            <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+              {col.links.map((l) => (
+                <li>
+                  <a
+                    href={l.href}
+                    class="text-ink/80 transition-colors hover:text-ink"
+                    {...('external' in l && l.external ? { target: '_blank', rel: 'noopener' } : {})}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
       <div class="border-t border-line">
         <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 text-xs text-muted sm:flex-row sm:items-start sm:justify-between sm:gap-10">
@@ -279,7 +285,9 @@ const topicColumns = DOMAIN_GROUPS.map((groups) =>
             Summaries and notes are our own. Every article belongs to its company and links to the original, with an
             archived copy as a backup.
           </p>
-          <p class="shrink-0">© {year} {SITE.name} · Code under MIT</p>
+          <p class="shrink-0">
+            © {year} {SITE.name} · Code under MIT
+          </p>
         </div>
       </div>
     </footer>

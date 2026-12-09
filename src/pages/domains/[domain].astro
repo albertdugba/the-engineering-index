@@ -32,7 +32,12 @@ const path = `/domains/${domain}/`;
 const description = `${label} engineering write-ups and blog posts from real teams: ${DOMAINS[domain].description.replace(/\.$/, '').toLowerCase()}. ${plural(entries.length, 'curated summary', 'curated summaries')} and ${plural(posts.length, 'post', 'posts')}.`;
 const jsonLd = [
   breadcrumbs([{ name: label, path }]),
-  collection({ name: `${label} engineering`, path, description, items: entries.map((e) => ({ name: e.data.title, path: entryHref(e) })) }),
+  collection({
+    name: `${label} engineering`,
+    path,
+    description,
+    items: entries.map((e) => ({ name: e.data.title, path: entryHref(e) })),
+  }),
 ];
 ---
 
@@ -51,24 +56,22 @@ const jsonLd = [
     {plural(entries.length, 'write-up', 'write-ups')} · {plural(posts.length, 'post', 'posts')} from engineering blogs
   </p>
 
-  {
-    posts.length > 0 && (
-      <section slot="after" class:list={[entries.length ? 'mt-16' : 'mt-8']} aria-labelledby="blog-heading">
-        <SectionHeading
-          id="blog-heading"
-          title="Latest from engineering blogs"
-          href={feedHref(domain)}
-          linkLabel={posts.length > LATEST ? `All ${plural(posts.length, 'post', 'posts')} →` : 'Open in feed →'}
-          class="border-b border-line pb-3"
-        />
-        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.slice(0, LATEST).map((item) => (
-            <li>
-              <FeedCard item={item} as="h3" />
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
+  {posts.length > 0 && (
+    <section slot="after" class:list={[entries.length ? 'mt-16' : 'mt-8']} aria-labelledby="blog-heading">
+      <SectionHeading
+        id="blog-heading"
+        title="Latest from engineering blogs"
+        href={feedHref(domain)}
+        linkLabel={posts.length > LATEST ? `All ${plural(posts.length, 'post', 'posts')} →` : 'Open in feed →'}
+        class="border-b border-line pb-3"
+      />
+      <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.slice(0, LATEST).map((item) => (
+          <li>
+            <FeedCard item={item} as="h3" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </EntryListPage>

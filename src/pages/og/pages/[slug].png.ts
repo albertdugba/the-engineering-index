@@ -35,7 +35,8 @@ export const getStaticPaths = (async () => {
         ...base,
         label: 'Library',
         title: 'Engineering write-ups, summarised',
-        subtitle: 'Postmortems, architecture, scaling and migrations from real teams, each with the key lessons pulled out.',
+        subtitle:
+          'Postmortems, architecture, scaling and migrations from real teams, each with the key lessons pulled out.',
         facts: [plural(entries.length, 'write-up', 'write-ups'), DOMAIN_LINE],
       },
     },
@@ -47,7 +48,10 @@ export const getStaticPaths = (async () => {
         incident: true,
         title: 'What broke, why, and what changed',
         subtitle: 'An index of public incident postmortems with root cause, impact, duration and severity.',
-        facts: [plural(incidents.length, 'incident', 'incidents'), plural(new Set(incidents.map((e) => e.data.company)).size, 'company', 'companies')],
+        facts: [
+          plural(incidents.length, 'incident', 'incidents'),
+          plural(new Set(incidents.map((e) => e.data.company)).size, 'company', 'companies'),
+        ],
       },
     },
     {

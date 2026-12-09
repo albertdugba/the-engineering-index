@@ -24,68 +24,78 @@ interface Props {
   priority?: boolean;
   data: Record<string, string>;
 }
-const { href, external = false, company, date, dateLabel, title, excerpt, kind, domains, cover, imageUrl, as: Heading = 'h3', priority = false, data } =
-  Astro.props;
+const {
+  href,
+  external = false,
+  company,
+  date,
+  dateLabel,
+  title,
+  excerpt,
+  kind,
+  domains,
+  cover,
+  imageUrl,
+  as: Heading = 'h3',
+  priority = false,
+  data,
+} = Astro.props;
 const incident = kind ? INCIDENT_KINDS.includes(kind) : false;
 ---
 
-<article
-  class="tile-card relative flex h-full flex-col rounded-3xl border border-line/70 bg-surface p-2.5"
-  {...data}
->
-  <div class="tile-cover relative aspect-[1.91/1] shrink-0 overflow-hidden rounded-2xl" style={`background-color:${companyColor(company)}`}>
-    {
-      cover && (
-        <Image
-          src={cover}
-          alt=""
-          width={640}
-          widths={[320, 640]}
-          sizes="(min-width: 64rem) 360px, (min-width: 40rem) 50vw, 100vw"
-          class="absolute inset-0 size-full object-cover"
-          loading={priority ? 'eager' : 'lazy'}
-          fetchpriority={priority ? 'high' : 'auto'}
-          onerror="this.remove()"
-        />
-      )
-    }
-    {
-      !cover && imageUrl && (
-        <img
-          src={imageUrl}
-          alt=""
-          loading={priority ? 'eager' : 'lazy'}
-          fetchpriority={priority ? 'high' : 'auto'}
-          decoding="async"
-          referrerpolicy="no-referrer"
-          onerror="this.remove()"
-          class="absolute inset-0 size-full object-cover"
-        />
-      )
-    }
+<article class="tile-card relative flex h-full flex-col rounded-3xl border border-line/70 bg-surface p-2.5" {...data}>
+  <div
+    class="tile-cover relative aspect-[1.91/1] shrink-0 overflow-hidden rounded-2xl"
+    style={`background-color:${companyColor(company)}`}
+  >
+    {cover && (
+      <Image
+        src={cover}
+        alt=""
+        width={640}
+        widths={[320, 640]}
+        sizes="(min-width: 64rem) 360px, (min-width: 40rem) 50vw, 100vw"
+        class="absolute inset-0 size-full object-cover"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        onerror="this.remove()"
+      />
+    )}
+    {!cover && imageUrl && (
+      <img
+        src={imageUrl}
+        alt=""
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        decoding="async"
+        referrerpolicy="no-referrer"
+        onerror="this.remove()"
+        class="absolute inset-0 size-full object-cover"
+      />
+    )}
     <span class="tile-logo absolute bottom-3 left-3 rounded-lg bg-white p-1 shadow-sm">
       <CompanyMark name={company} size="md" />
     </span>
-    {
-      kind && (
-        <span
-          class:list={[
-            'tile-kind absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm',
-            incident ? 'bg-incident/90' : 'bg-black/45',
-          ]}
-        >
-          {incident && <span aria-hidden="true" class="size-1.5 rounded-full bg-white" />}
-          {KINDS[kind].label}
-        </span>
-      )
-    }
+    {kind && (
+      <span
+        class:list={[
+          'tile-kind absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm',
+          incident ? 'bg-incident/90' : 'bg-black/45',
+        ]}
+      >
+        {incident && <span aria-hidden="true" class="size-1.5 rounded-full bg-white" />}
+        {KINDS[kind].label}
+      </span>
+    )}
   </div>
 
   <div class="tile-body flex flex-1 flex-col gap-2 px-2.5 pt-4 pb-2.5">
     <p class="tile-meta flex items-center gap-1.5 text-sm text-muted">
       <span class="truncate font-medium text-ink">{company}</span>
       <span aria-hidden="true">·</span>
-      <time datetime={date.toISOString()} class="shrink-0">{dateLabel}</time>
+      <time datetime={date.toISOString()} class="shrink-0">
+        {dateLabel}
+      </time>
       <SaveButton
         class="ml-auto"
         href={href}
@@ -105,18 +115,20 @@ const incident = kind ? INCIDENT_KINDS.includes(kind) : false;
         class="after:absolute after:inset-0 focus-visible:outline-none"
       >
         {title}
-        {external && <span aria-hidden="true" class="ml-0.5 text-sm font-normal text-muted">↗</span>}
+        {external && (
+          <span aria-hidden="true" class="ml-0.5 text-sm font-normal text-muted">
+            ↗
+          </span>
+        )}
         {external && <span class="sr-only">(opens {company}'s blog in a new tab)</span>}
       </a>
     </Heading>
     {excerpt && <p class="tile-excerpt line-clamp-3 text-sm leading-relaxed text-muted">{excerpt}</p>}
-    {
-      domains.length > 0 && (
-        <div class="tile-domains mt-auto pt-2">
-          <DomainPills domains={domains} />
-        </div>
-      )
-    }
+    {domains.length > 0 && (
+      <div class="tile-domains mt-auto pt-2">
+        <DomainPills domains={domains} />
+      </div>
+    )}
   </div>
 </article>
 

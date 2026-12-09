@@ -36,8 +36,8 @@ export default function TopicsMenu({ columns, active }: Props) {
               <span className="text-xs text-muted">{total} topics</span>
             </div>
             <div className="topics-cols">
-              {columns.map((groups, i) => (
-                <div key={i} className="topics-col">
+              {columns.map((groups) => (
+                <div key={groups.map((g) => g.title).join()} className="topics-col">
                   {groups.map((g) => (
                     <Menu.Group key={g.title} className="topics-group">
                       <Menu.GroupLabel className="topics-label">{g.title}</Menu.GroupLabel>

@@ -24,7 +24,10 @@ export function feedFiltered(domain?: string, kind?: string) {
 }
 
 export function feedHref(domain?: string, kind?: string, page = 1) {
-  return '/feed/' + [domain, kind, page > 1 ? String(page) : undefined].filter(Boolean).map((p) => `${p}/`).join('');
+  return `/feed/${[domain, kind, page > 1 ? String(page) : undefined]
+    .filter(Boolean)
+    .map((p) => `${p}/`)
+    .join('')}`;
 }
 
 export function relatedFeedPosts(

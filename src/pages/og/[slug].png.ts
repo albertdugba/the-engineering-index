@@ -20,7 +20,11 @@ async function forEntry(e: Entry): Promise<OgInput> {
         ...(data.incident.duration ? [clamp(data.incident.duration, 28)] : []),
         `${SEVERITIES[data.incident.severity].label} severity`,
       ]
-    : [formatDate(data.publishedAt), DIFFICULTIES[data.difficulty].label, ...data.domains.slice(0, 1).map((d) => DOMAINS[d].label)];
+    : [
+        formatDate(data.publishedAt),
+        DIFFICULTIES[data.difficulty].label,
+        ...data.domains.slice(0, 1).map((d) => DOMAINS[d].label),
+      ];
   return {
     siteName: SITE.name,
     label: 'Summary',

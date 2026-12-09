@@ -13,7 +13,11 @@ function hsl(r: number, g: number, b: number) {
 }
 
 async function brandColor(file: URL): Promise<string | undefined> {
-  const { data, info } = await sharp(file.pathname).resize(32, 32, { fit: 'fill' }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(file.pathname)
+    .resize(32, 32, { fit: 'fill' })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
   const buckets = new Map<string, { n: number; r: number; g: number; b: number }>();
   for (let i = 0; i < data.length; i += info.channels) {
     const [r, g, b, a] = [data[i], data[i + 1], data[i + 2], data[i + 3]];
@@ -30,7 +34,10 @@ async function brandColor(file: URL): Promise<string | undefined> {
   }
   const best = [...buckets.values()].sort((a, b) => b.n - a.n)[0];
   if (!best || best.n < 12) return undefined;
-  const hex = (v: number) => Math.round(v / best.n).toString(16).padStart(2, '0');
+  const hex = (v: number) =>
+    Math.round(v / best.n)
+      .toString(16)
+      .padStart(2, '0');
   return `#${hex(best.r)}${hex(best.g)}${hex(best.b)}`;
 }
 
@@ -39,5 +46,5 @@ for (const f of (await readdir(dir)).filter((f) => f.endsWith('.png')).sort()) {
   const color = await brandColor(new URL(f, dir));
   if (color) colors[f.replace(/\.png$/, '')] = color;
 }
-await writeFile(new URL('src/data/company-colors.json', root), JSON.stringify(colors, null, 2) + '\n');
+await writeFile(new URL('src/data/company-colors.json', root), `${JSON.stringify(colors, null, 2)}\n`);
 console.log(`${Object.keys(colors).length} companies have a brand colour`);

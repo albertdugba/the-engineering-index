@@ -40,7 +40,9 @@ async function check(url: string): Promise<Verdict> {
 
 function normalise(raw: string): string {
   const u = new URL(raw.replace(/^http:/, 'https:'));
-  u.pathname = u.pathname.replace(/^\/[a-z]{2}(?:[-_][a-z]{2})?\/(?:[a-z]{2}(?:[-_][a-z]{2})?\/)?(?=.)/i, '/').replace(/\/$/, '');
+  u.pathname = u.pathname
+    .replace(/^\/[a-z]{2}(?:[-_][a-z]{2})?\/(?:[a-z]{2}(?:[-_][a-z]{2})?\/)?(?=.)/i, '/')
+    .replace(/\/$/, '');
   return `${u.host}${u.pathname}${u.search}`;
 }
 const same = (a: string, b: string) => normalise(a) === normalise(b);
@@ -72,7 +74,9 @@ async function main() {
       }
     } else if (verdict.kind === 'broken') {
       counts.broken++;
-      console.log(`✗ ${entry.file}  BROKEN (${verdict.reason})${getField(fm, 'archiveUrl') ? '' : '  and no archive link!'}`);
+      console.log(
+        `✗ ${entry.file}  BROKEN (${verdict.reason})${getField(fm, 'archiveUrl') ? '' : '  and no archive link!'}`,
+      );
       if (status !== 'broken') mark('broken');
     } else {
       counts.unknown++;

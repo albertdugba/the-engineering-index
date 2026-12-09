@@ -15,8 +15,7 @@ const { target, size = 12, param = 'page' } = Astro.props;
 </list-pager>
 
 <script>
-  const LINK =
-    'inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-3 text-sm transition-colors';
+  const LINK = 'inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-3 text-sm transition-colors';
   const IDLE = 'border-line bg-surface text-muted hover:border-ink/40 hover:text-ink';
   const CURRENT = 'border-brand-strong bg-brand-strong text-on-brand';
 
@@ -81,9 +80,7 @@ const { target, size = 12, param = 'page' } = Astro.props;
 
       const nav = this.querySelector('nav')!;
       nav.hidden = pages <= 1;
-      this.querySelector('[data-range]')!.textContent = shown.length
-        ? `${start + 1}–${end} of ${shown.length}`
-        : '';
+      this.querySelector('[data-range]')!.textContent = shown.length ? `${start + 1}–${end} of ${shown.length}` : '';
 
       const links = this.querySelector('[data-links]')!;
       links.replaceChildren();
@@ -109,7 +106,8 @@ const { target, size = 12, param = 'page' } = Astro.props;
         links.append(li);
       };
       if (this.page > 1) add('←', this.page - 1, { aria: 'Previous page' });
-      for (const p of pageList(this.page, pages)) add(String(p), p, { current: p === this.page, aria: p ? `Page ${p}` : undefined });
+      for (const p of pageList(this.page, pages))
+        add(String(p), p, { current: p === this.page, aria: p ? `Page ${p}` : undefined });
       if (this.page < pages) add('→', this.page + 1, { aria: 'Next page' });
 
       const url = new URL(location.href);
@@ -118,7 +116,11 @@ const { target, size = 12, param = 'page' } = Astro.props;
 
       if (scroll) {
         const top = this.root.getBoundingClientRect().top + scrollY - 24;
-        if (top < scrollY) window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        if (top < scrollY)
+          window.scrollTo({
+            top,
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          });
       }
     }
   }

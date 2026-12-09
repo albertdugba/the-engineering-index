@@ -18,7 +18,10 @@ export function allCompanies(all: Entry[]): Company[] {
   const get = (name: string) => {
     const slug = companySlug(name);
     let c = map.get(slug);
-    if (!c) map.set(slug, (c = { name, slug, entries: 0, posts: 0 }));
+    if (!c) {
+      c = { name, slug, entries: 0, posts: 0 };
+      map.set(slug, c);
+    }
     return c;
   };
   for (const e of all) get(e.data.company).entries++;

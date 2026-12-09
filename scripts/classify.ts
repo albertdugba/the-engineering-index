@@ -1,34 +1,82 @@
 import type { Domain, Kind } from '../src/lib/taxonomy.ts';
 
 const KIND_RULES: [Kind, RegExp][] = [
-  ['postmortem', /\bpost-?mortem|post-incident|incident (review|report|analysis)|root cause|\brca\b|what went wrong|lessons from (an|the|our) (outage|incident)/i],
+  [
+    'postmortem',
+    /\bpost-?mortem|post-incident|incident (review|report|analysis)|root cause|\brca\b|what went wrong|lessons from (an|the|our) (outage|incident)/i,
+  ],
   ['incident', /\boutage|\bincident\b|service disruption|downtime|degraded (service|performance)/i],
-  ['migration', /\bmigrat(e|ed|ing|ion)|moving (from|to|off)|switch(ed|ing)? (from|to)|replac(ed|ing) .{1,40} with|rewr(ote|iting) .{1,40} in\b/i],
-  ['architecture', /\barchitecture|how we built|how we build|under the hood|inside (our|the)|design(ing|ed)? (a|our|the)|deep dive|at scale\b/i],
-  ['practice', /\bhow we (work|run|do|handle|approach|manage|test|review)|on-?call|best practices|culture|lessons (learned|from)|playbook|guide to\b/i],
+  [
+    'migration',
+    /\bmigrat(e|ed|ing|ion)|moving (from|to|off)|switch(ed|ing)? (from|to)|replac(ed|ing) .{1,40} with|rewr(ote|iting) .{1,40} in\b/i,
+  ],
+  [
+    'architecture',
+    /\barchitecture|how we built|how we build|under the hood|inside (our|the)|design(ing|ed)? (a|our|the)|deep dive|at scale\b/i,
+  ],
+  [
+    'practice',
+    /\bhow we (work|run|do|handle|approach|manage|test|review)|on-?call|best practices|culture|lessons (learned|from)|playbook|guide to\b/i,
+  ],
 ];
 
 const DOMAIN_RULES: [Domain, RegExp][] = [
-  ['ai', /\bAI\b|\b(llms?|gpt|genai|generative|agents?|agentic|rag|embeddings?|prompts?|chatgpt|copilot|transformers?|foundation models?)\b/i],
-  ['ml', /machine learning|\bml\b|\bmodel (training|serving)|\b(training|inference|recommendations?|recommender|ranking|feature stores?|neural|deep learning)\b/i],
-  ['fintech', /\b(payments?|ledgers?|banking|banks?|fraud|money movement|checkout|billing|trading|financial|fintech|card (payments|issuing|networks?))\b/i],
+  [
+    'ai',
+    /\bAI\b|\b(llms?|gpt|genai|generative|agents?|agentic|rag|embeddings?|prompts?|chatgpt|copilot|transformers?|foundation models?)\b/i,
+  ],
+  [
+    'ml',
+    /machine learning|\bml\b|\bmodel (training|serving)|\b(training|inference|recommendations?|recommender|ranking|feature stores?|neural|deep learning)\b/i,
+  ],
+  [
+    'fintech',
+    /\b(payments?|ledgers?|banking|banks?|fraud|money movement|checkout|billing|trading|financial|fintech|card (payments|issuing|networks?))\b/i,
+  ],
   // Strong signals only: "marketplace", "retail" and "checkout" alone also mean app stores, retail banking and Checkout.com.
-  ['commerce', /\b(e-?commerce|(agentic|social|quick|online) commerce|online (shops?|stores?|retail)|shopping|shoppers?|shopping carts?|retailers?|grocer(y|ies)|food delivery|delivery apps?|last[- ]mile|couriers?|dashers?|restaurants?|storefronts?|merchants?|sellers? (tools|platform|experience)|product (search|listings?|pages?|catalogu?es?|recommendations?)|(online|two-sided) marketplaces?|black friday|cyber monday)\b/i],
+  [
+    'commerce',
+    /\b(e-?commerce|(agentic|social|quick|online) commerce|online (shops?|stores?|retail)|shopping|shoppers?|shopping carts?|retailers?|grocer(y|ies)|food delivery|delivery apps?|last[- ]mile|couriers?|dashers?|restaurants?|storefronts?|merchants?|sellers? (tools|platform|experience)|product (search|listings?|pages?|catalogu?es?|recommendations?)|(online|two-sided) marketplaces?|black friday|cyber monday)\b/i,
+  ],
   ['ops-sre', /\b(incidents?|outages?|on-?call|sre|reliability|post-?mortems?|slos?|resilien(ce|t)|chaos)\b/i],
   ['cloud', /\b(aws|gcp|azure|cloud|kubernetes|k8s|serverless|lambda|ec2|s3)\b/i],
-  ['data', /\b(kafka|data (pipelines?|platforms?|warehouses?|lakes?|lakehouses?|engineering|quality|contracts?)|spark|flink|airflow|dbt|etl|streaming data|stream processing|analytics|bigquery|snowflake|iceberg)\b/i],
-  ['databases', /\b(databases?|postgres(ql)?|mysql|sqlite|dynamodb|cassandra|scylla(db)?|redis|valkey|mongodb|cockroachdb|vitess|tidb|spanner|clickhouse|sql|sharding|shards?|(database|data) replication|indexes|query planner|key-value stores?)\b/i],
+  [
+    'data',
+    /\b(kafka|data (pipelines?|platforms?|warehouses?|lakes?|lakehouses?|engineering|quality|contracts?)|spark|flink|airflow|dbt|etl|streaming data|stream processing|analytics|bigquery|snowflake|iceberg)\b/i,
+  ],
+  [
+    'databases',
+    /\b(databases?|postgres(ql)?|mysql|sqlite|dynamodb|cassandra|scylla(db)?|redis|valkey|mongodb|cockroachdb|vitess|tidb|spanner|clickhouse|sql|sharding|shards?|(database|data) replication|indexes|query planner|key-value stores?)\b/i,
+  ],
   // "Faster" and "optimise" alone are too loose: everything ships faster.
-  ['performance', /\b(performance|latency|p9[59]|throughput|memory (usage|leaks?|footprint)|cpu (usage|time)|(cpu|memory|continuous|performance) profiling|profilers?|benchmark(s|ing)?|cold starts?|\d+(\.\d+)?(x|%) faster)\b/i],
-  ['observability', /\b(observability|monitoring|distributed tracing|tracing|opentelemetry|otel|alerting|telemetry|prometheus|grafana|logging|log (search|storage|pipelines?)|metrics (pipelines?|platforms?|storage|layer))\b/i],
+  [
+    'performance',
+    /\b(performance|latency|p9[59]|throughput|memory (usage|leaks?|footprint)|cpu (usage|time)|(cpu|memory|continuous|performance) profiling|profilers?|benchmark(s|ing)?|cold starts?|\d+(\.\d+)?(x|%) faster)\b/i,
+  ],
+  [
+    'observability',
+    /\b(observability|monitoring|distributed tracing|tracing|opentelemetry|otel|alerting|telemetry|prometheus|grafana|logging|log (search|storage|pipelines?)|metrics (pipelines?|platforms?|storage|layer))\b/i,
+  ],
   // Plain "testing" also means pen testing and A/B testing.
-  ['testing', /\b((unit|integration|end-to-end|e2e|load|snapshot|regression|mutation|automated|ui|contract|visual|browser|flaky) (tests?|testing)|test(-driven development| suites?| coverage| automation| infrastructure| flakiness)|tdd|flaky|flakiness|code reviews?|continuous integration|qa|quality engineer(s|ing)?|fuzz(ing)?|property-based|playwright|cypress|selenium)\b/i],
-  ['security', /\b(security|vulnerabilit(y|ies)|cve|authentication|authorization|encryption|zero trust|attacks?|ddos|phishing|malware|exploit|secrets?)\b/i],
+  [
+    'testing',
+    /\b((unit|integration|end-to-end|e2e|load|snapshot|regression|mutation|automated|ui|contract|visual|browser|flaky) (tests?|testing)|test(-driven development| suites?| coverage| automation| infrastructure| flakiness)|tdd|flaky|flakiness|code reviews?|continuous integration|qa|quality engineer(s|ing)?|fuzz(ing)?|property-based|playwright|cypress|selenium)\b/i,
+  ],
+  [
+    'security',
+    /\b(security|vulnerabilit(y|ies)|cve|authentication|authorization|encryption|zero trust|attacks?|ddos|phishing|malware|exploit|secrets?)\b/i,
+  ],
   ['networking', /\b(network(ing)?|dns|bgp|cdn|tcp|udp|quic|http\/?[23]|load balanc(er|ing)|routing|ipv6|tls)\b/i],
-  ['infra', /\b(infrastructure|deploy(s|ment|ments)?|ci\/cd|continuous delivery|build (system|times?)|compute|containers?|platform engineering|monorepo|microservices?)\b/i],
+  [
+    'infra',
+    /\b(infrastructure|deploy(s|ment|ments)?|ci\/cd|continuous delivery|build (system|times?)|compute|containers?|platform engineering|monorepo|microservices?)\b/i,
+  ],
   // "Design" alone also means system design, so it needs a design-team word next to it. "Figma" and
   // "prototype" are left out: Figma's own engineering posts and AI "prototype to production" aren't design.
-  ['design', /\b(design systems?|designers?|ux|user experience|ui design|product design|interaction design|visual design|motion design|design tokens|typography|accessibility|a11y|usability|user research|wireframes?|iconography)\b/i],
+  [
+    'design',
+    /\b(design systems?|designers?|ux|user experience|ui design|product design|interaction design|visual design|motion design|design tokens|typography|accessibility|a11y|usability|user research|wireframes?|iconography)\b/i,
+  ],
   ['frontend', /\b(frontend|front-end|react|css|javascript|typescript|browsers?|web performance|webassembly|wasm)\b/i],
   ['mobile', /\b(ios|android|mobile|swift(ui)?|kotlin|react native)\b/i],
 ];
@@ -37,7 +85,7 @@ const ENGINEERING =
   /\b(engineer(ing|s)?|how we|we built|we rebuilt|under the hood|architecture|infrastructure|at scale|scal(ed|ing)|latency|throughput|database|migrat(e|ed|ing|ion)|outage|incident|reliab(le|ility)|open[- ]sourc(e|ed|ing)|compiler|performance|kubernetes|distributed|testing|deploy(s|ed|ing|ment)?|observability|post-?mortem|rust|golang|python|typescript|benchmark|profiling|kernel|ebpf|protocol|cryptograph(y|ic)|algorithm|evals?|inference|training)\b/i;
 
 const NOT_ENGINEERING =
-  /\b(named a leader|gartner|forrester|magic quadrant|partner(s|ship)? with|webinar|customer stor(y|ies)|case study|survey|trends (from|in|reshaping)|letter to|joint statement|funding|acquir(es|ed|ing)|acquisition|now available|generally available|pricing|event recap|conference|summit|award|announc(e|es|ing)|introduc(es|ing)|what'?s new|now supports|adds|expand(s|ing) (its|our)|footprint|guide to|partner growth|q[1-4]'?\d{2}|hackathons?)\b/i;
+  /\b(named a leader|gartner|forrester|magic quadrant|partner(s|ship)? with|webinar|customer stor(y|ies)|case study|survey|trends (from|in|reshaping)|letter to|joint statement|funding|acquir(es|ed|ing)|acquisition|now available|generally available|pricing|event recap|conference|summit|awards?|honou?red|announc(e|es|ing)|introduc(es|ing)|what'?s new|now supports|adds|expand(s|ing) (its|our)|footprint|guide to|partner growth|q[1-4]'?\d{2}|hackathons?)\b/i;
 
 export interface Classification {
   kind: Kind | null;

@@ -1168,6 +1168,54 @@
   feedUrl: https://zed.dev/blog.rss
   defaultDomains: []
 
+# Added Dec 2026: more US companies. Checked without a usable feed: Chipper Cash, UPS, FedEx,
+# Gopuff, Flexport, Shipt, Venmo (last post 2015), LinkedIn, Reddit, Target, Asana, Marqeta, SoFi,
+# Home Depot. Paystack, DoorDash, Gusto and Zillow serve bot checks to feed readers. Onfleet's blog
+# is delivery marketing, not engineering.
+
+- id: snap
+  company: Snap
+  blogUrl: https://eng.snap.com
+  feedUrl: https://eng.snap.com/feed
+  defaultDomains: []
+
+- id: affirm
+  company: Affirm
+  blogUrl: https://tech.affirm.com
+  feedUrl: https://tech.affirm.com/feed
+  defaultDomains: [fintech]
+
+- id: cash-app
+  company: Cash App
+  blogUrl: https://code.cash.app
+  feedUrl: https://code.cash.app/feed.xml
+  defaultDomains: [fintech]
+
+- id: robinhood
+  company: Robinhood
+  blogUrl: https://medium.com/robinhood-engineering
+  feedUrl: https://medium.com/feed/robinhood-engineering
+  defaultDomains: [fintech]
+
+- id: carta
+  company: Carta
+  blogUrl: https://medium.com/building-carta
+  feedUrl: https://medium.com/feed/building-carta
+  defaultDomains: [fintech]
+
+- id: thumbtack
+  company: Thumbtack
+  blogUrl: https://medium.com/thumbtack-engineering
+  feedUrl: https://medium.com/feed/thumbtack-engineering
+  defaultDomains: []
+
+- id: ebay
+  company: eBay
+  blogUrl: https://innovation.ebayinc.com/stories/
+  feedUrl: https://innovation.ebayinc.com/stories/rss/
+  defaultDomains: [commerce]
+  requireMatch: true
+
 # Design teams. Most publish on Medium; some have gone quiet, but their posts stay in the feed.
 # No working feed (checked Dec 2026): Spotify Design's own site, Shopify UX, Google Design's own
 # site, Wise Design, Intercom, Booking.com, Pinterest. GitHub's design category feed returns its

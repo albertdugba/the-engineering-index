@@ -13,7 +13,7 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   experimental: { clientPrerender: true },
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
   },
 
   integrations: [
@@ -23,5 +23,5 @@ export default defineConfig({
       filter: (page) => !/\/feed\/(.+\/)?\d+\/$/.test(new URL(page).pathname) && !page.endsWith('/404/'),
     }),
     react(),
-  ]
+  ],
 });

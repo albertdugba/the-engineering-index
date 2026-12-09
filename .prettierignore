@@ -1,0 +1,10 @@
+dist/
+.astro/
+.wrangler/
+node_modules/
+public/
+package-lock.json
+
+# Content and generated data: formatted by hand or written by scripts.
+src/content/
+src/data/

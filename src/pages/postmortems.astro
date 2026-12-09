@@ -61,95 +61,98 @@ const month = (d: Date) => d.toLocaleDateString('en-GB', { timeZone: 'UTC', mont
         <p class="mb-3 font-mono text-xs tracking-widest text-incident uppercase">Incident index</p>
         <h1 class="text-4xl font-semibold sm:text-5xl">Postmortems</h1>
         <p class="mt-3 max-w-xl text-muted">
-          Public write-ups of real outages: what broke, why, and for how long. Open any incident for the full
-          timeline, impact and lessons.
+          Public write-ups of real outages: what broke, why, and for how long. Open any incident for the full timeline,
+          impact and lessons.
         </p>
       </div>
       <StatGrid stats={stats} class="grid-cols-4 lg:w-[26rem]" />
     </div>
 
     <div class="relative mt-10">
-      <FilterBar target="incident-list" companies={companies(incidents)} hide={['kind', 'difficulty']} noun="incidents" />
+      <FilterBar
+        target="incident-list"
+        companies={companies(incidents)}
+        hide={['kind', 'difficulty']}
+        noun="incidents"
+      />
       <div class="mt-4 sm:absolute sm:right-0 sm:bottom-0 sm:mt-0">
         <div class="segmented" role="group" aria-label="Sort incidents" data-sorter>
           <span class="segmented-label">Sort</span>
-          {
-            SORTS.map((s) => (
-              <button type="button" data-sort={s.key} aria-pressed={s.key === 'newest' ? 'true' : 'false'}>
-                {s.label}
-              </button>
-            ))
-          }
+          {SORTS.map((s) => (
+            <button type="button" data-sort={s.key} aria-pressed={s.key === 'newest' ? 'true' : 'false'}>
+              {s.label}
+            </button>
+          ))}
         </div>
       </div>
     </div>
 
     <div id="incident-list" class="mt-4">
       <ol class="overflow-hidden rounded-2xl border border-line/70 bg-surface" data-list>
-        {
-          incidents.map((e) => {
-            const i = e.data.incident!;
-            return (
-              <li
-                class="border-b border-line last:border-b-0"
-                data-sort-date={i.date.valueOf()}
-                data-sort-company={e.data.company.toLowerCase()}
-                data-sort-severity={severityRank(i.severity)}
+        {incidents.map((e) => {
+          const i = e.data.incident!;
+          return (
+            <li
+              class="border-b border-line last:border-b-0"
+              data-sort-date={i.date.valueOf()}
+              data-sort-company={e.data.company.toLowerCase()}
+              data-sort-severity={severityRank(i.severity)}
+            >
+              <a
+                href={entryHref(e)}
+                data-entry
+                data-kind={e.data.kind}
+                data-domains={e.data.domains.join(' ')}
+                data-company={companySlug(e.data.company)}
+                data-difficulty={e.data.difficulty}
+                class="group grid gap-x-6 gap-y-2 p-5 transition-colors hover:bg-line/25 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:px-6"
               >
-                <a
-                  href={entryHref(e)}
-                  data-entry
-                  data-kind={e.data.kind}
-                  data-domains={e.data.domains.join(' ')}
-                  data-company={companySlug(e.data.company)}
-                  data-difficulty={e.data.difficulty}
-                  class="group grid gap-x-6 gap-y-2 p-5 transition-colors hover:bg-line/25 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:px-6"
+                <time
+                  datetime={i.date.toISOString()}
+                  class="hidden flex-col items-start border-r border-line pr-4 sm:flex"
+                  title={formatDate(i.date, 'day')}
                 >
-                  <time
-                    datetime={i.date.toISOString()}
-                    class="hidden flex-col items-start border-r border-line pr-4 sm:flex"
-                    title={formatDate(i.date, 'day')}
-                  >
-                    <span class="text-2xl leading-none font-semibold tabular-nums">{day(i.date)}</span>
-                    <span class="mt-1 text-xs whitespace-nowrap text-muted">
-                      {month(i.date)} {i.date.getUTCFullYear()}
-                    </span>
-                  </time>
+                  <span class="text-2xl leading-none font-semibold tabular-nums">{day(i.date)}</span>
+                  <span class="mt-1 text-xs whitespace-nowrap text-muted">
+                    {month(i.date)} {i.date.getUTCFullYear()}
+                  </span>
+                </time>
 
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-                      <CompanyMark name={e.data.company} />
-                      <span class="font-medium">{e.data.company}</span>
-                      <span class="text-muted sm:hidden">· {formatDate(i.date, 'day')}</span>
-                      <SeverityPill severity={i.severity} class="ml-auto sm:hidden" />
-                    </div>
-                    <h2 class="mt-2 text-base leading-snug font-semibold group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
-                      {e.data.title}
-                    </h2>
-                    <p class="mt-1.5 line-clamp-2 max-w-3xl text-sm leading-relaxed text-muted">{i.rootCause}</p>
-                    <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
-                      {i.duration && (
-                        <span class="inline-flex max-w-full items-center gap-1.5">
-                          <Icon name="clock" />
-                          <span class="truncate">{i.duration}</span>
-                        </span>
-                      )}
-                      <span class="flex flex-wrap gap-1.5">
-                        {e.data.domains.slice(0, 3).map((d) => (
-                          <span class="domain-tag" data-domain={d}>{DOMAINS[d].label}</span>
-                        ))}
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                    <CompanyMark name={e.data.company} />
+                    <span class="font-medium">{e.data.company}</span>
+                    <span class="text-muted sm:hidden">· {formatDate(i.date, 'day')}</span>
+                    <SeverityPill severity={i.severity} class="ml-auto sm:hidden" />
+                  </div>
+                  <h2 class="mt-2 text-base leading-snug font-semibold group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
+                    {e.data.title}
+                  </h2>
+                  <p class="mt-1.5 line-clamp-2 max-w-3xl text-sm leading-relaxed text-muted">{i.rootCause}</p>
+                  <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
+                    {i.duration && (
+                      <span class="inline-flex max-w-full items-center gap-1.5">
+                        <Icon name="clock" />
+                        <span class="truncate">{i.duration}</span>
                       </span>
-                    </div>
+                    )}
+                    <span class="flex flex-wrap gap-1.5">
+                      {e.data.domains.slice(0, 3).map((d) => (
+                        <span class="domain-tag" data-domain={d}>
+                          {DOMAINS[d].label}
+                        </span>
+                      ))}
+                    </span>
                   </div>
+                </div>
 
-                  <div class="hidden items-start justify-end sm:flex">
-                    <SeverityPill severity={i.severity} />
-                  </div>
-                </a>
-              </li>
-            );
-          })
-        }
+                <div class="hidden items-start justify-end sm:flex">
+                  <SeverityPill severity={i.severity} />
+                </div>
+              </a>
+            </li>
+          );
+        })}
       </ol>
       <p data-empty hidden class="rounded-2xl border border-line/70 bg-surface p-10 text-center text-muted">
         No incidents match those filters yet.
@@ -167,13 +170,14 @@ const month = (d: Date) => d.toLocaleDateString('en-GB', { timeZone: 'UTC', mont
     newest: (a, b) => num(b, 'sortDate') - num(a, 'sortDate'),
     oldest: (a, b) => num(a, 'sortDate') - num(b, 'sortDate'),
     severity: (a, b) => num(b, 'sortSeverity') - num(a, 'sortSeverity') || num(b, 'sortDate') - num(a, 'sortDate'),
-    company: (a, b) => a.dataset.sortCompany!.localeCompare(b.dataset.sortCompany!) || num(b, 'sortDate') - num(a, 'sortDate'),
+    company: (a, b) =>
+      a.dataset.sortCompany!.localeCompare(b.dataset.sortCompany!) || num(b, 'sortDate') - num(a, 'sortDate'),
   };
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-sorter] [data-sort]')];
   for (const button of buttons) {
     button.addEventListener('click', () => {
       for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
-      list.append(...[...list.children as HTMLCollectionOf<HTMLElement>].sort(ORDER[button.dataset.sort!]));
+      list.append(...[...(list.children as HTMLCollectionOf<HTMLElement>)].sort(ORDER[button.dataset.sort!]));
       root.dispatchEvent(new CustomEvent('list:change', { detail: { reset: true } }));
     });
   }

@@ -29,87 +29,100 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
 ---
 
 <filter-bar data-target={target} data-noun={noun} class="block">
-  {
-    layout === 'bar' ? (
-      <>
-        <form class="flex flex-wrap items-center gap-2" aria-label="Filter entries">
-          {barGroups.map((g) => (
-            <div class="fb-field">
-              <input type="hidden" name={g.key} value="" data-values={g.options.map((o) => o.value).join(' ')} />
-              <FilterSelect client:load name={g.key} label={g.label} options={g.options} />
-            </div>
-          ))}
-          <button
-            type="reset"
-            class="rounded-full px-3 py-2 text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
-            data-clear
-            hidden
-          >
-            Clear filters
-          </button>
-        </form>
-        <p class="mt-4 text-sm text-muted" aria-live="polite" data-count />
-      </>
-    ) : (
-      <>
-        <button type="button" class="fb-trigger lg:hidden" popovertarget={`${target}-filters`} data-sheet-trigger>
-          <Icon name="filter" class="size-4" strokeWidth={1.75} />
-          <span class="font-medium">Filters</span>
-          <span class="fb-badge" data-active-count hidden />
+  {layout === 'bar' ? (
+    <>
+      <form class="flex flex-wrap items-center gap-2" aria-label="Filter entries">
+        {barGroups.map((g) => (
+          <div class="fb-field">
+            <input type="hidden" name={g.key} value="" data-values={g.options.map((o) => o.value).join(' ')} />
+            <FilterSelect client:load name={g.key} label={g.label} options={g.options} />
+          </div>
+        ))}
+        <button
+          type="reset"
+          class="rounded-full px-3 py-2 text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
+          data-clear
+          hidden
+        >
+          Clear filters
         </button>
-        <div popover id={`${target}-filters`} class="fb-sheet" aria-label="Filters">
+      </form>
+      <p class="mt-4 text-sm text-muted" aria-live="polite" data-count />
+    </>
+  ) : (
+    <>
+      <button type="button" class="fb-trigger lg:hidden" popovertarget={`${target}-filters`} data-sheet-trigger>
+        <Icon name="filter" class="size-4" strokeWidth={1.75} />
+        <span class="font-medium">Filters</span>
+        <span class="fb-badge" data-active-count hidden />
+      </button>
+      <div popover id={`${target}-filters`} class="fb-sheet" aria-label="Filters">
         <div class="fb-sheet-head fb-drag lg:hidden" data-drag>
           <span class="fb-grip" aria-hidden="true" />
           <p class="text-base font-semibold">Filters</p>
-          <button type="button" class="fb-close" popovertarget={`${target}-filters`} popovertargetaction="hide" aria-label="Close filters">
+          <button
+            type="button"
+            class="fb-close"
+            popovertarget={`${target}-filters`}
+            popovertargetaction="hide"
+            aria-label="Close filters"
+          >
             <Icon name="close" class="size-4" strokeWidth={1.75} />
           </button>
         </div>
         <div class="fb-sheet-body">
-        <form class="flex flex-col gap-8 lg:gap-7" aria-label="Filter entries">
-          <div class="flex items-center justify-between max-lg:-mb-4 max-lg:empty:hidden">
-            <p class="font-mono text-xs tracking-widest text-muted uppercase max-lg:hidden">Filter</p>
-            <button
-              type="reset"
-              class="text-xs text-muted underline-offset-4 hover:text-ink hover:underline"
-              data-clear
-              hidden
-            >
-              Clear all
-            </button>
-          </div>
-          {groups.map((g) => (
-            <fieldset>
-              <legend class="mb-3 text-sm font-semibold lg:mb-2 lg:font-medium">{g.label}</legend>
-              <div
-                class:list={[
-                  'flex flex-col gap-0.5',
-                  g.options.length > 12 && 'lg:max-h-72 lg:overflow-y-auto lg:pr-1 lg:[scrollbar-width:thin]',
-                ]}
+          <form class="flex flex-col gap-8 lg:gap-7" aria-label="Filter entries">
+            <div class="flex items-center justify-between max-lg:-mb-4 max-lg:empty:hidden">
+              <p class="font-mono text-xs tracking-widest text-muted uppercase max-lg:hidden">Filter</p>
+              <button
+                type="reset"
+                class="text-xs text-muted underline-offset-4 hover:text-ink hover:underline"
+                data-clear
+                hidden
               >
-                {[{ value: '', label: 'All' }, ...g.options].map((o) => (
-                  <label class="group/opt flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2.5 text-[0.9375rem] text-muted lg:rounded-md lg:py-1 lg:text-sm transition-colors hover:bg-line/40 hover:text-ink has-checked:bg-line/60 has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-accent">
-                    <span class="flex items-center gap-3 lg:gap-2.5">
-                      <input type="radio" name={g.key} value={o.value} checked={o.value === ''} class="fb-radio" />
-                      {o.label}
-                    </span>
-                    <span class="font-mono text-xs tabular-nums" data-facet={o.value ? `${g.key}:${o.value}` : undefined} />
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          ))}
-        </form>
+                Clear all
+              </button>
+            </div>
+            {groups.map((g) => (
+              <fieldset>
+                <legend class="mb-3 text-sm font-semibold lg:mb-2 lg:font-medium">{g.label}</legend>
+                <div
+                  class:list={[
+                    'flex flex-col gap-0.5',
+                    g.options.length > 12 && 'lg:max-h-72 lg:overflow-y-auto lg:pr-1 lg:[scrollbar-width:thin]',
+                  ]}
+                >
+                  {[{ value: '', label: 'All' }, ...g.options].map((o) => (
+                    <label class="group/opt flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2.5 text-[0.9375rem] text-muted lg:rounded-md lg:py-1 lg:text-sm transition-colors hover:bg-line/40 hover:text-ink has-checked:bg-line/60 has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-accent">
+                      <span class="flex items-center gap-3 lg:gap-2.5">
+                        <input type="radio" name={g.key} value={o.value} checked={o.value === ''} class="fb-radio" />
+                        {o.label}
+                      </span>
+                      <span
+                        class="font-mono text-xs tabular-nums"
+                        data-facet={o.value ? `${g.key}:${o.value}` : undefined}
+                      />
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+          </form>
         </div>
         <div class="fb-sheet-foot lg:hidden">
-          <button type="button" class="fb-done" popovertarget={`${target}-filters`} popovertargetaction="hide" data-sheet-done>
+          <button
+            type="button"
+            class="fb-done"
+            popovertarget={`${target}-filters`}
+            popovertargetaction="hide"
+            data-sheet-done
+          >
             Show results
           </button>
         </div>
-        </div>
-      </>
-    )
-  }
+      </div>
+    </>
+  )}
 </filter-bar>
 
 <style is:global>
@@ -171,7 +184,9 @@ const barGroups = ['domain', 'kind', 'company', 'difficulty']
     border-radius: 9999px;
     border: 1.5px solid color-mix(in oklab, var(--color-muted) 55%, transparent);
     background: var(--color-surface);
-    transition: border-color 150ms, border-width 150ms;
+    transition:
+      border-color 150ms,
+      border-width 150ms;
   }
   .fb-radio:checked {
     border: 5px solid var(--color-brand);

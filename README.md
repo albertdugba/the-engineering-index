@@ -23,15 +23,15 @@ npm run dev        # http://localhost:4321
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run build` | Build the site and search index into `dist/` |
-| `npm run check` | Type-check and validate every entry |
-| `npm run feeds` | Refresh the blog feed |
-| `npm run draft -- <url>` | Draft a new entry with AI (needs `GEMINI_API_KEY`) |
-| `npm run archive` | Add archive links to entries missing one |
-| `npm run pick` | List the feed posts the daily auto-draft would pick |
+| Command                  | What it does                                        |
+| ------------------------ | --------------------------------------------------- |
+| `npm run dev`            | Start the dev server                                |
+| `npm run build`          | Build the site and search index into `dist/`        |
+| `npm run check`          | Type-check and validate every entry                 |
+| `npm run feeds`          | Refresh the blog feed                               |
+| `npm run draft -- <url>` | Draft a new entry with AI (needs `GEMINI_API_KEY`)  |
+| `npm run archive`        | Add archive links to entries missing one            |
+| `npm run pick`           | List the feed posts the daily auto-draft would pick |
 
 Others: `links` (check original links), `favicons` and `covers` (logos and preview images),
 `search:dev` (search in dev), `colors`, `icons`.

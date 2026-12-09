@@ -9,14 +9,17 @@ import { ENTRIES_DIR, getField, readEntryFiles, today } from './frontmatter.ts';
 const MODEL = 'gemini-3.8-flash';
 const MAX_ARTICLE_CHARS = 80_000;
 const UA = 'Mozilla/5.0 (compatible; engineering-index-drafter/1.0)';
-const SHARED_HOSTS = /(^|\.)(medium\.com|substack\.com|dev\.to|github\.io|hashnode\.dev|tumblr\.com|blogspot\.com|wordpress\.com)$/;
+const SHARED_HOSTS =
+  /(^|\.)(medium\.com|substack\.com|dev\.to|github\.io|hashnode\.dev|tumblr\.com|blogspot\.com|wordpress\.com)$/;
 const COMPANIES_FILE = new URL('../src/data/companies.yaml', import.meta.url);
 const EXAMPLE_FILE = new URL('../src/content/entries/github-oct21-incident-2018.md', import.meta.url);
 
 const Draft = z.object({
   title: z.string().describe("The article's own published title, unchanged."),
   company: z.string().describe('The company that published it, as people usually write the name.'),
-  publishedAt: z.string().describe('Publish date of the article as YYYY-MM-DD, or an empty string if the page does not say.'),
+  publishedAt: z
+    .string()
+    .describe('Publish date of the article as YYYY-MM-DD, or an empty string if the page does not say.'),
   kind: z.enum(KIND_KEYS),
   domains: z.array(z.enum(DOMAIN_KEYS)).describe('One to three topics, most relevant first.'),
   tags: z.array(z.string()).describe('Three to six lowercase-kebab-case tags for specific technologies or ideas.'),
@@ -34,7 +37,11 @@ const Draft = z.object({
     .describe('Required for postmortem and incident kinds, null for everything else.'),
   summary: z.array(z.string()).describe('Two or three paragraphs of plain prose.'),
   lessons: z.array(z.string()).describe('Three to five lessons, one sentence each.'),
-  reviewerNotes: z.string().describe('Anything the reviewer should check: facts the article left unclear, guesses you made, or reasons this may not fit the library.'),
+  reviewerNotes: z
+    .string()
+    .describe(
+      'Anything the reviewer should check: facts the article left unclear, guesses you made, or reasons this may not fit the library.',
+    ),
 });
 type Draft = z.infer<typeof Draft>;
 
@@ -69,7 +76,21 @@ function parseArgs(argv: string[]) {
   return args;
 }
 
-const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', hellip: '…', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
+const ENTITIES: Record<string, string> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  mdash: '—',
+  ndash: '–',
+  hellip: '…',
+  rsquo: '’',
+  lsquo: '‘',
+  rdquo: '”',
+  ldquo: '“',
+};
 const decode = (s: string) =>
   s.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e: string) => {
     if (e[0] === '#') {
@@ -87,11 +108,18 @@ function meta(html: string, key: string): string | undefined {
   return undefined;
 }
 
-const textLength = (s: string) => s.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').length;
+const textLength = (s: string) =>
+  s
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ').length;
 
 function mainContent(html: string): string {
   const page = html.match(/<body\b[\s\S]*<\/body>/i)?.[0] ?? html;
-  const candidates = [...(page.match(/<article\b[\s\S]*?<\/article>/gi) ?? []), ...(page.match(/<main\b[\s\S]*?<\/main>/gi) ?? [])];
+  const candidates = [
+    ...(page.match(/<article\b[\s\S]*?<\/article>/gi) ?? []),
+    ...(page.match(/<main\b[\s\S]*?<\/main>/gi) ?? []),
+  ];
   const best = candidates.sort((a, b) => textLength(b) - textLength(a))[0];
   return best && textLength(best) > 1500 ? best : page;
 }
@@ -118,12 +146,16 @@ async function fetchArticle(url: string) {
     signal: AbortSignal.timeout(30_000),
   });
   if (!res.ok) throw new Error(`The page returned HTTP ${res.status}. Write this one by hand.`);
-  if (!res.headers.get('content-type')?.includes('html')) throw new Error(`The page is not HTML (${res.headers.get('content-type')}).`);
+  if (!res.headers.get('content-type')?.includes('html'))
+    throw new Error(`The page is not HTML (${res.headers.get('content-type')}).`);
   const html = await res.text();
   const text = toText(html);
-  if (text.length < 1500) throw new Error(`Only ${text.length} characters of text found; the page may need JavaScript or a login.`);
+  if (text.length < 1500)
+    throw new Error(`Only ${text.length} characters of text found; the page may need JavaScript or a login.`);
   const published =
-    meta(html, 'article:published_time') ?? meta(html, 'datepublished') ?? html.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1];
+    meta(html, 'article:published_time') ??
+    meta(html, 'datepublished') ??
+    html.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1];
   return {
     finalUrl: res.url,
     title: decode(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim(),
@@ -164,7 +196,13 @@ function render(d: Draft, url: string, publishedAt: string): string {
   };
   if (d.incident) {
     const { duration, ...rest } = d.incident;
-    fm.incident = { date: rest.date, ...(duration ? { duration } : {}), severity: rest.severity, rootCause: rest.rootCause, impact: rest.impact };
+    fm.incident = {
+      date: rest.date,
+      ...(duration ? { duration } : {}),
+      severity: rest.severity,
+      rootCause: rest.rootCause,
+      impact: rest.impact,
+    };
   }
   const doc = new Document(fm);
   for (const key of ['domains', 'tags']) (doc.get(key, true) as YAMLSeq).flow = true;
@@ -175,10 +213,13 @@ function render(d: Draft, url: string, publishedAt: string): string {
 
 async function addCompany(company: string, url: string) {
   const text = await readFile(COMPANIES_FILE, 'utf8');
-  const listed = text.split('\n').some((line) => line.replace(/^"|"?:.*$/g, '').toLowerCase() === company.toLowerCase());
+  const listed = text
+    .split('\n')
+    .some((line) => line.replace(/^"|"?:.*$/g, '').toLowerCase() === company.toLowerCase());
   if (listed) return undefined;
   const host = new URL(url).hostname.replace(/^www\./, '');
-  if (SHARED_HOSTS.test(host)) return `${company} is not in src/data/companies.yaml; add its main website so it gets a logo.`;
+  if (SHARED_HOSTS.test(host))
+    return `${company} is not in src/data/companies.yaml; add its main website so it gets a logo.`;
   const domain = host.replace(/^(blog|blogs|engineering|eng|tech|techblog|developers?|dev|research|news)\./, '');
   await appendFile(COMPANIES_FILE, `${/[:'"#]/.test(company) ? JSON.stringify(company) : company}: ${domain}\n`);
   return `Added ${company} to src/data/companies.yaml as ${domain}; check that's their main website.`;
@@ -202,7 +243,9 @@ async function main() {
   if (same) throw new Error(`Already in the library as ${same.file}.`);
 
   const article = await fetchArticle(args.url);
-  console.log(`Fetched "${article.title}" (${article.text.length.toLocaleString('en-GB')} characters${article.truncated ? ', truncated' : ''})`);
+  console.log(
+    `Fetched "${article.title}" (${article.text.length.toLocaleString('en-GB')} characters${article.truncated ? ', truncated' : ''})`,
+  );
 
   const example = await readFile(EXAMPLE_FILE, 'utf8');
   const prompt = `Draft a library entry for this article.
@@ -221,7 +264,9 @@ ${article.text}
 </article>`;
 
   if (args.dryRun) {
-    console.log(`\n--- system ---\n${SYSTEM}\n\n--- prompt (${prompt.length.toLocaleString('en-GB')} characters) ---\n${prompt.slice(0, Number(process.env.DRY_RUN_CHARS ?? 3000))}\n…`);
+    console.log(
+      `\n--- system ---\n${SYSTEM}\n\n--- prompt (${prompt.length.toLocaleString('en-GB')} characters) ---\n${prompt.slice(0, Number(process.env.DRY_RUN_CHARS ?? 3000))}\n…`,
+    );
     return;
   }
 
@@ -248,18 +293,28 @@ ${article.text}
   await writeFile(path, render(draft, article.finalUrl, publishedAt));
 
   const notes = [draft.reviewerNotes.trim(), ...problems.map((p) => `Check: ${p}.`)];
-  if (!draft.publishedAt && !article.published) notes.push('The page gave no publish date; publishedAt is a guess, so check it.');
+  if (!draft.publishedAt && !article.published)
+    notes.push('The page gave no publish date; publishedAt is a guess, so check it.');
   if (article.truncated) notes.push('The article was long and only the first part was read.');
   const companyNote = await addCompany(draft.company, article.finalUrl);
   if (companyNote) notes.push(companyNote);
 
-  console.log(`\nWrote src/content/entries/${slug}.md\n\nReviewer notes:\n${notes.filter(Boolean).map((n) => `- ${n}`).join('\n')}`);
+  console.log(
+    `\nWrote src/content/entries/${slug}.md\n\nReviewer notes:\n${notes
+      .filter(Boolean)
+      .map((n) => `- ${n}`)
+      .join('\n')}`,
+  );
   await setOutput({
     slug,
     title: draft.title,
     company: draft.company,
     url: article.finalUrl,
-    notes: notes.filter(Boolean).map((n) => `- ${n}`).join('\n') || '- Nothing flagged.',
+    notes:
+      notes
+        .filter(Boolean)
+        .map((n) => `- ${n}`)
+        .join('\n') || '- Nothing flagged.',
   });
 }
 

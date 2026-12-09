@@ -13,7 +13,7 @@ const COLORS = {
   line: '#e6e3db',
   incident: '#c2410c',
   incidentSoft: '#fdeee4',
-  brand: '#0052ff',
+  brand: '#0000c8',
   brandSoft: '#e6eeff',
 };
 
@@ -93,29 +93,60 @@ export async function renderOg(input: OgInput): Promise<Buffer> {
           input.label,
         ),
       ]),
-      h({ flexDirection: 'column', gap: 18, width: 1056 }, [
-        input.kicker
-          ? h({ alignItems: 'center', gap: 14, fontSize: 30, fontWeight: 600, color: COLORS.muted }, [
-              input.logo
-                ? h({ width: 44, height: 44, borderRadius: 10, border: `1px solid ${COLORS.line}`, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }, [
-                    { type: 'img', props: { src: input.logo, width: 30, height: 30 } },
-                  ])
-                : null,
-              input.kicker,
-            ].filter(Boolean))
-          : null,
-        h({ fontFamily: 'Newsreader', fontSize: titleSize, lineHeight: 1.08, letterSpacing: -1, width: 1056 }, input.title),
-        input.subtitle ? h({ fontSize: 26, lineHeight: 1.4, color: COLORS.muted, width: 1000 }, input.subtitle) : null,
-      ].filter(Boolean)),
-      h({ justifyContent: 'space-between', alignItems: 'center', gap: 24, borderTop: `1px solid ${COLORS.line}`, paddingTop: 24, fontSize: 22, color: COLORS.muted }, [
-        h(
-          { gap: 14, alignItems: 'center' },
-          (input.facts ?? []).map((f, i) =>
-            h({ gap: 14, alignItems: 'center' }, i === 0 ? [f] : [h({ color: COLORS.line }, '·'), f]),
+      h(
+        { flexDirection: 'column', gap: 18, width: 1056 },
+        [
+          input.kicker
+            ? h(
+                { alignItems: 'center', gap: 14, fontSize: 30, fontWeight: 600, color: COLORS.muted },
+                [
+                  input.logo
+                    ? h(
+                        {
+                          width: 44,
+                          height: 44,
+                          borderRadius: 10,
+                          border: `1px solid ${COLORS.line}`,
+                          backgroundColor: '#fff',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        },
+                        [{ type: 'img', props: { src: input.logo, width: 30, height: 30 } }],
+                      )
+                    : null,
+                  input.kicker,
+                ].filter(Boolean),
+              )
+            : null,
+          h(
+            { fontFamily: 'Newsreader', fontSize: titleSize, lineHeight: 1.08, letterSpacing: -1, width: 1056 },
+            input.title,
           ),
-        ),
-        input.footer ? h({ color: COLORS.brand, fontWeight: 600, flexShrink: 0 }, input.footer) : null,
-      ].filter(Boolean)),
+          input.subtitle
+            ? h({ fontSize: 26, lineHeight: 1.4, color: COLORS.muted, width: 1000 }, input.subtitle)
+            : null,
+        ].filter(Boolean),
+      ),
+      h(
+        {
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 24,
+          borderTop: `1px solid ${COLORS.line}`,
+          paddingTop: 24,
+          fontSize: 22,
+          color: COLORS.muted,
+        },
+        [
+          h(
+            { gap: 14, alignItems: 'center' },
+            (input.facts ?? []).map((f, i) =>
+              h({ gap: 14, alignItems: 'center' }, i === 0 ? [f] : [h({ color: COLORS.line }, '·'), f]),
+            ),
+          ),
+          input.footer ? h({ color: COLORS.brand, fontWeight: 600, flexShrink: 0 }, input.footer) : null,
+        ].filter(Boolean),
+      ),
     ],
   );
 

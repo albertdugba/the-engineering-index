@@ -1,0 +1,82 @@
+---
+import CompanyMark from '../ui/CompanyMark.astro';
+import { entryHref, getEntries } from '../../lib/entries';
+import { feedItems } from '../../lib/feed';
+
+const SUGGESTIONS = [
+  'AI agents',
+  'LLM',
+  'RAG',
+  'Postgres',
+  'Sharding',
+  'Kafka',
+  'Kubernetes',
+  'Caching',
+  'Latency',
+  'DNS',
+  'Outage',
+  'Postmortem',
+  'Migration',
+  'Monorepo',
+  'Flaky tests',
+  'Observability',
+  'Payments',
+  'Fraud',
+  'Design systems',
+  'Accessibility',
+  'Rust',
+];
+
+const picks = (await getEntries()).filter((e) => e.data.featured).slice(0, 4);
+const fresh = feedItems.slice(0, 4);
+---
+
+<div data-search-empty class="search-body px-3 pt-4 pb-3">
+  <p class="search-heading">Try searching for</p>
+  <div class="mt-2.5 flex flex-wrap gap-1.5 px-2">
+    {SUGGESTIONS.map((q) => (
+      <button type="button" data-suggest={q} class="suggest-chip">
+        {q}
+      </button>
+    ))}
+  </div>
+
+  <p class="search-heading mt-6">Featured write-ups</p>
+  <ul class="mt-1.5">
+    {picks.map((e) => (
+      <li>
+        <a href={entryHref(e)} class="search-row items-center">
+          <span class="search-logo">
+            <CompanyMark name={e.data.company} size="md" />
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[15px] font-medium">{e.data.title}</span>
+            <span class="mt-0.5 block text-[13px] text-muted">{e.data.company}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <p class="search-heading mt-5">New on engineering blogs</p>
+  <ul class="mt-1.5">
+    {fresh.map((item) => (
+      <li>
+        <a href={item.url} target="_blank" rel="noopener" class="search-row items-center">
+          <span class="search-logo">
+            <CompanyMark name={item.company} size="md" />
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[15px] font-medium">
+              {item.title}{' '}
+              <span aria-hidden="true" class="font-normal text-muted">
+                ↗
+              </span>
+            </span>
+            <span class="mt-0.5 block text-[13px] text-muted">{item.company}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

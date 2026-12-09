@@ -14,6 +14,7 @@ import FeedItemRow from '../components/feed/FeedItemRow.astro';
 import CompanyMark from '../components/ui/CompanyMark.astro';
 import { Image } from 'astro:assets';
 import { coverFor } from '../lib/covers';
+import { allCompanies } from '../lib/companies';
 
 const entries = await getEntries();
 const featuredAll = entries.filter((e) => e.data.featured);
@@ -35,11 +36,13 @@ const kinds = KIND_KEYS.map((key) => ({
 })).filter((k) => k.count > 0);
 
 const companyList = companies(entries);
+const companyCount = allCompanies(entries).length;
 const heroCompanies = [...companyList].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 5);
 const topCompanies = [...companyList].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 18);
 
 const KIND_ICONS: Record<Kind, string> = {
-  postmortem: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  postmortem:
+    '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
   incident: '<path d="M12 4 3 19h18z"/><path d="M12 10v4M12 17h.01"/>',
   practice: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
   architecture: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
@@ -51,14 +54,18 @@ const KIND_ICONS: Record<Kind, string> = {
   <section class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 pt-12 pb-14 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
     <div>
       <a href={SITE.repo} target="_blank" rel="noopener" class="star-pill mb-6">
-        <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={GITHUB_PATH} /></svg>
+        <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d={GITHUB_PATH} />
+        </svg>
         <span class="text-muted">Open source</span>
         <span aria-hidden="true" class="h-3.5 w-px bg-line"></span>
         <svg class="star-icon size-3.5" viewBox="0 0 16 16" aria-hidden="true">
           <path d="m8 1.6 1.98 4.02 4.43.64-3.2 3.12.75 4.41L8 11.71l-3.96 2.08.75-4.41-3.2-3.12 4.43-.64z" />
         </svg>
         <span class="font-medium">Star on GitHub</span>
-        <span aria-hidden="true" class="star-arrow text-muted">→</span>
+        <span aria-hidden="true" class="star-arrow text-muted">
+          →
+        </span>
         <span class="sr-only">(opens in a new tab)</span>
       </a>
       <h1 class="max-w-3xl text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[3.6rem]">
@@ -66,8 +73,12 @@ const KIND_ICONS: Record<Kind, string> = {
       </h1>
       <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{SITE.description}</p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        <Button href="/library/" size="lg">Browse the library <span aria-hidden="true">→</span></Button>
-        <Button href="/postmortems/" size="lg" variant="secondary">Incident index</Button>
+        <Button href="/library/" size="lg">
+          Browse the library <span aria-hidden="true">→</span>
+        </Button>
+        <Button href="/postmortems/" size="lg" variant="secondary">
+          Incident index
+        </Button>
       </div>
     </div>
 
@@ -83,16 +94,19 @@ const KIND_ICONS: Record<Kind, string> = {
       />
       <div class="mt-5 flex items-center gap-3">
         <ul class="flex -space-x-2" aria-hidden="true">
-          {
-            heroCompanies.map((c) => (
-              <li class="rounded-lg ring-2 ring-surface">
-                <CompanyMark name={c.name} size="md" />
-              </li>
-            ))
-          }
+          {heroCompanies.map((c) => (
+            <li class="rounded-lg ring-2 ring-surface">
+              <CompanyMark name={c.name} size="md" />
+            </li>
+          ))}
         </ul>
         <p class="text-sm leading-snug text-muted">
-          From {heroCompanies.slice(0, 3).map((c) => c.name).join(', ')} and {companyList.length - 3} more
+          From{' '}
+          {heroCompanies
+            .slice(0, 3)
+            .map((c) => c.name)
+            .join(', ')}{' '}
+          and {companyCount - 3} more
         </p>
       </div>
     </aside>
@@ -100,22 +114,23 @@ const KIND_ICONS: Record<Kind, string> = {
 
   <section class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-5 pb-20 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-0">
     <div class="lg:border-r lg:border-line lg:pr-10" aria-labelledby="lead-heading">
-      <h2 id="lead-heading" class="mb-5 text-2xl sm:text-3xl">Featured</h2>
+      <h2 id="lead-heading" class="mb-5 text-2xl sm:text-3xl">
+        Featured
+      </h2>
       <article class="group relative">
-        {
-          leadCover ? (
-            <div class="overflow-hidden rounded-3xl bg-white ring-1 ring-line">
-              <Image
-                src={leadCover}
-                alt=""
-                widths={[640, 960, 1280]}
-                sizes="(min-width: 1024px) 680px, 100vw"
-                class="aspect-[1.91/1] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
-                loading="eager"
-                fetchpriority="high"
-              />
-            </div>
-          ) : (
+        {leadCover ? (
+          <div class="overflow-hidden rounded-3xl bg-white ring-1 ring-line">
+            <Image
+              src={leadCover}
+              alt=""
+              widths={[640, 960, 1280]}
+              sizes="(min-width: 1024px) 680px, 100vw"
+              class="aspect-[1.91/1] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        ) : (
           <div
             class:list={[
               'grid aspect-[16/10] lg:aspect-[2/1] sm:grid-cols-[minmax(0,1fr)_auto] overflow-hidden rounded-3xl',
@@ -133,11 +148,12 @@ const KIND_ICONS: Record<Kind, string> = {
               </span>
             </div>
             <ul class="hidden flex-col justify-end gap-1.5 border-l-[10px] sm:flex border-ink/85 p-5 font-mono text-[11px] tracking-wide uppercase sm:p-7">
-              {lead.data.domains.map((d) => <li>{DOMAINS[d].label}</li>)}
+              {lead.data.domains.map((d) => (
+                <li>{DOMAINS[d].label}</li>
+              ))}
             </ul>
           </div>
-          )
-        }
+        )}
         <p class="mt-5 flex items-center gap-2 text-sm text-muted">
           <CompanyMark name={lead.data.company} />
           {lead.data.company}
@@ -145,7 +161,10 @@ const KIND_ICONS: Record<Kind, string> = {
           {KINDS[lead.data.kind].label}
         </p>
         <h3 class="mt-1 text-3xl leading-tight font-semibold sm:text-4xl">
-          <a href={entryHref(lead)} class="after:absolute after:inset-0 group-hover:underline group-hover:decoration-line group-hover:underline-offset-[6px]">
+          <a
+            href={entryHref(lead)}
+            class="after:absolute after:inset-0 group-hover:underline group-hover:decoration-line group-hover:underline-offset-[6px]"
+          >
             {lead.data.title}
           </a>
         </h3>
@@ -156,65 +175,77 @@ const KIND_ICONS: Record<Kind, string> = {
     <div class="lg:pl-10" aria-labelledby="new-heading">
       <SectionHeading id="new-heading" title="New" href="/feed/" linkLabel="Full feed →" size="lg" class="mb-2" />
       <ul class="divide-y divide-line">
-        {
-          newPosts.map((item) => (
-            <li>
-              <FeedItemRow item={item} compact />
-            </li>
-          ))
-        }
+        {newPosts.map((item) => (
+          <li>
+            <FeedItemRow item={item} compact />
+          </li>
+        ))}
       </ul>
       <p class="mt-2 text-xs text-muted">From {feedSources.length} engineering blogs, refreshed daily.</p>
     </div>
   </section>
 
   <section class="mx-auto max-w-6xl px-5 pb-16" aria-labelledby="featured-heading">
-    <SectionHeading id="featured-heading" title="Start here" href="/library/" linkLabel={`All ${entries.length} posts →`} size="lg" class="mb-5 border-t border-line pt-10" />
+    <SectionHeading
+      id="featured-heading"
+      title="Start here"
+      href="/library/"
+      linkLabel={`All ${entries.length} posts →`}
+      size="lg"
+      class="mb-5 border-t border-line pt-10"
+    />
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        featured.map((entry) => (
-          <li>
-            <EntryCard entry={entry} />
-          </li>
-        ))
-      }
+      {featured.map((entry) => (
+        <li>
+          <EntryCard entry={entry} />
+        </li>
+      ))}
     </ul>
   </section>
 
   <section class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-5 pb-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
     <div aria-labelledby="incidents-heading">
-      <SectionHeading id="incidents-heading" title="Recent incidents" href="/postmortems/" linkLabel="All incidents →" />
+      <SectionHeading
+        id="incidents-heading"
+        title="Recent incidents"
+        href="/postmortems/"
+        linkLabel="All incidents →"
+      />
       <ol class="overflow-hidden rounded-2xl border border-line/70 bg-surface">
-        {
-          recentIncidents.map((e) => {
-            const inc = e.data.incident!;
-            return (
-              <li class="border-b border-line last:border-b-0">
-                <a href={entryHref(e)} class="group flex gap-4 p-4 transition-colors hover:bg-line/30 sm:px-5">
-                  <span class="pt-0.5"><CompanyMark name={e.data.company} size="md" /></span>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-                      <span class="font-medium">{e.data.company}</span>
-                      <span aria-hidden="true" class="text-line">•</span>
-                      <time datetime={inc.date.toISOString()} class="text-muted">{formatDate(inc.date, 'day')}</time>
-                      <SeverityPill severity={inc.severity} class="ml-auto" />
-                    </div>
-                    <p class="mt-1.5 leading-snug font-semibold group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
-                      {e.data.title}
-                    </p>
-                    <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{inc.rootCause}</p>
-                    {inc.duration && (
-                      <p class="mt-2 inline-flex max-w-full items-center gap-1.5 text-xs text-muted">
-                        <Icon name="clock" />
-                        <span class="truncate">{inc.duration}</span>
-                      </p>
-                    )}
+        {recentIncidents.map((e) => {
+          const inc = e.data.incident!;
+          return (
+            <li class="border-b border-line last:border-b-0">
+              <a href={entryHref(e)} class="group flex gap-4 p-4 transition-colors hover:bg-line/30 sm:px-5">
+                <span class="pt-0.5">
+                  <CompanyMark name={e.data.company} size="md" />
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                    <span class="font-medium">{e.data.company}</span>
+                    <span aria-hidden="true" class="text-line">
+                      •
+                    </span>
+                    <time datetime={inc.date.toISOString()} class="text-muted">
+                      {formatDate(inc.date, 'day')}
+                    </time>
+                    <SeverityPill severity={inc.severity} class="ml-auto" />
                   </div>
-                </a>
-              </li>
-            );
-          })
-        }
+                  <p class="mt-1.5 leading-snug font-semibold group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
+                    {e.data.title}
+                  </p>
+                  <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{inc.rootCause}</p>
+                  {inc.duration && (
+                    <p class="mt-2 inline-flex max-w-full items-center gap-1.5 text-xs text-muted">
+                      <Icon name="clock" />
+                      <span class="truncate">{inc.duration}</span>
+                    </p>
+                  )}
+                </div>
+              </a>
+            </li>
+          );
+        })}
       </ol>
     </div>
 
@@ -222,55 +253,61 @@ const KIND_ICONS: Record<Kind, string> = {
       <div aria-labelledby="types-heading">
         <SectionHeading id="types-heading" title="Browse by type" href="/library/" linkLabel="Library →" />
         <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
-          {
-            kinds.map((k, i) => (
-              <li class:list={[i === 0 && 'col-span-2 sm:col-span-1 lg:col-span-2']}>
-                <a
-                  href={`/library?kind=${k.key}`}
-                  class="group flex h-full flex-col rounded-2xl border border-line/70 bg-surface p-4 transition-colors hover:border-ink/25"
-                >
-                  <span class="flex items-start justify-between gap-3">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      class:list={['mt-0.5 size-[18px] shrink-0', INCIDENT_KINDS.includes(k.key) ? 'text-incident' : 'text-brand']}
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      set:html={KIND_ICONS[k.key]}
-                    />
-                    <span class="text-2xl leading-none font-semibold tracking-tight tabular-nums">{k.count}</span>
-                  </span>
-                  <span class="mt-5 text-[15px] font-semibold group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
-                    {k.label}
-                  </span>
-                  <span class="mt-1 line-clamp-2 text-[13px] leading-snug text-muted">{k.description}</span>
-                </a>
-              </li>
-            ))
-          }
+          {kinds.map((k, i) => (
+            <li class:list={[i === 0 && 'col-span-2 sm:col-span-1 lg:col-span-2']}>
+              <a
+                href={`/library?kind=${k.key}`}
+                class="group flex h-full flex-col rounded-2xl border border-line/70 bg-surface p-4 transition-colors hover:border-ink/25"
+              >
+                <span class="flex items-start justify-between gap-3">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    class:list={[
+                      'mt-0.5 size-[18px] shrink-0',
+                      INCIDENT_KINDS.includes(k.key) ? 'text-incident' : 'text-brand',
+                    ]}
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    set:html={KIND_ICONS[k.key]}
+                  />
+                  <span class="text-2xl leading-none font-semibold tracking-tight tabular-nums">{k.count}</span>
+                </span>
+                <span class="mt-5 text-[15px] font-semibold group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
+                  {k.label}
+                </span>
+                <span class="mt-1 line-clamp-2 text-[13px] leading-snug text-muted">{k.description}</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 
       <div aria-labelledby="companies-heading">
-        <SectionHeading id="companies-heading" title="Companies" href="/companies/" linkLabel={`All ${companyList.length} →`} />
+        <SectionHeading
+          id="companies-heading"
+          title="Companies"
+          href="/companies/"
+          linkLabel={`All ${companyCount} →`}
+        />
         <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
-          {
-            topCompanies.map((c) => (
-              <li>
-                <a
-                  href={`/companies/${c.slug}/`}
-                  class="flex items-center gap-2.5 rounded-xl border border-line/70 bg-surface px-2.5 py-2 text-sm transition-colors hover:border-ink/25"
-                >
-                  <CompanyMark name={c.name} />
-                  <span class="min-w-0 flex-1 truncate font-medium">{c.name}</span>
-                  <span class="grid h-5 min-w-5 place-items-center rounded-full bg-brand/10 px-1.5 text-[11px] font-semibold text-brand tabular-nums">{c.count}</span>
-                </a>
-              </li>
-            ))
-          }
+          {topCompanies.map((c) => (
+            <li>
+              <a
+                href={`/companies/${c.slug}/`}
+                class="flex items-center gap-2.5 rounded-xl border border-line/70 bg-surface px-2.5 py-2 text-sm transition-colors hover:border-ink/25"
+              >
+                <CompanyMark name={c.name} />
+                <span class="min-w-0 flex-1 truncate font-medium">{c.name}</span>
+                <span class="grid h-5 min-w-5 place-items-center rounded-full bg-brand/10 px-1.5 text-[11px] font-semibold text-brand tabular-nums">
+                  {c.count}
+                </span>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
