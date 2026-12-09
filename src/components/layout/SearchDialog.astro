@@ -240,6 +240,7 @@ const SUGGESTIONS = [
     width: min(680px, calc(100vw - 1.5rem));
     max-width: none;
     max-height: 82vh;
+    max-height: 82dvh;
     overflow: hidden;
     border-radius: 1.5rem;
     border: 1px solid color-mix(in oklab, var(--color-line) 80%, transparent);
@@ -486,7 +487,9 @@ const SUGGESTIONS = [
 
   .search-body {
     min-height: 0;
-    flex: 1;
+    /* auto, not 0%: Safari sizes a 0% basis to nothing when the dialog has only a max-height,
+       which left the results area empty on iPhones. It still shrinks and scrolls inside 82dvh. */
+    flex: 1 1 auto;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
