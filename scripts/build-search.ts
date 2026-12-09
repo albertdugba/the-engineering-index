@@ -58,4 +58,6 @@ for (const item of feed.items) {
 const written = await index.writeFiles({ outputPath });
 if (written.errors.length) fail('writing files', written.errors);
 await pagefind.close();
-console.log(`Search index: write-up pages from ${pages.page_count} scanned + ${feed.items.length} blog posts → ${outputPath}`);
+console.log(
+  `Search index: write-up pages from ${pages.page_count} scanned + ${feed.items.length} blog posts → ${outputPath}`,
+);

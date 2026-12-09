@@ -17,14 +17,29 @@ export function text(node: unknown): string {
   if (Array.isArray(node)) return text(node[0]);
   if (typeof node === 'object') {
     const o = node as Record<string, unknown>;
-    return text(o['#text'] ?? o['__cdata'] ?? '');
+    return text(o['#text'] ?? o.__cdata ?? '');
   }
   return '';
 }
 
 const NAMED: Record<string, string> = {
-  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–',
-  rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', copy: '©', reg: '®', trade: '™', middot: '·',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  hellip: '…',
+  mdash: '—',
+  ndash: '–',
+  rsquo: '’',
+  lsquo: '‘',
+  rdquo: '”',
+  ldquo: '“',
+  copy: '©',
+  reg: '®',
+  trade: '™',
+  middot: '·',
 };
 export function decodeEntities(s: string): string {
   return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
@@ -38,9 +53,7 @@ export function decodeEntities(s: string): string {
 
 export function plainText(html: string): string {
   return decodeEntities(
-    html
-      .replace(/<(script|style|figure|figcaption|pre)[\s\S]*?<\/\1>/gi, ' ')
-      .replace(/<[^>]+>/g, ' '),
+    html.replace(/<(script|style|figure|figcaption|pre)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' '),
   )
     .replace(/\s+/g, ' ')
     .trim();
@@ -244,7 +257,9 @@ export function mergeFeed(
       continue;
     }
     const earlierImage = new Map(earlier.map((i) => [i.id, i.image]));
-    const fresh = (r.items ?? []).map((i) => (i.image || !earlierImage.has(i.id) ? i : { ...i, image: earlierImage.get(i.id) }));
+    const fresh = (r.items ?? []).map((i) =>
+      i.image || !earlierImage.has(i.id) ? i : { ...i, image: earlierImage.get(i.id) },
+    );
     const ids = new Set(fresh.map((i) => i.id));
     const kept = [...fresh, ...earlier.filter((i) => !ids.has(i.id))];
     items.push(...kept);
@@ -262,6 +277,10 @@ export function mergeFeed(
   const seen = new Set<string>();
   const finalItems = items
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .filter((i) => (seen.has(i.id) ? false : (seen.add(i.id), true)));
+    .filter((i) => {
+      if (seen.has(i.id)) return false;
+      seen.add(i.id);
+      return true;
+    });
   return { items: finalItems, health };
 }

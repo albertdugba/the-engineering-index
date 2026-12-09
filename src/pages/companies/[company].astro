@@ -44,7 +44,10 @@ const latest = [...entries.map((e) => e.data.publishedAt), ...posts.map((p) => n
 const domainCounts = new Map<Domain, number>();
 for (const d of [...entries.flatMap((e) => e.data.domains), ...posts.flatMap((p) => p.domains)])
   domainCounts.set(d, (domainCounts.get(d) ?? 0) + 1);
-const topDomains = [...domainCounts].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([d]) => d);
+const topDomains = [...domainCounts]
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 5)
+  .map(([d]) => d);
 
 const stats = [
   { label: 'Write-ups', value: entries.length },
@@ -61,11 +64,16 @@ const description = [
   entries.length
     ? `: ${plural(entries.length, 'curated summary', 'curated summaries')}${incidents ? ` including ${plural(incidents, 'postmortem', 'postmortems')}` : ''} with key lessons`
     : '',
-  posts.length ? `${entries.length ? ', and' : ':'} ${plural(posts.length, 'recent post', 'recent posts')} from the ${name} engineering blog` : '',
+  posts.length
+    ? `${entries.length ? ', and' : ':'} ${plural(posts.length, 'recent post', 'recent posts')} from the ${name} engineering blog`
+    : '',
   '.',
 ].join('');
 const jsonLd = [
-  breadcrumbs([{ name: 'Companies', path: '/companies/' }, { name, path }]),
+  breadcrumbs([
+    { name: 'Companies', path: '/companies/' },
+    { name, path },
+  ]),
   collection({
     name: `${name} engineering write-ups`,
     path,
@@ -77,7 +85,9 @@ const jsonLd = [
 
 <EntryListPage
   title={name}
-  metaTitle={incidents ? `${name} postmortems and engineering write-ups` : `${name} engineering write-ups and blog posts`}
+  metaTitle={
+    incidents ? `${name} postmortems and engineering write-ups` : `${name} engineering write-ups and blog posts`
+  }
   eyebrow="Company"
   intro={intro}
   description={description}
@@ -87,11 +97,7 @@ const jsonLd = [
   hide={['company']}
 >
   <header slot="header" class="text-center">
-    <div
-      aria-hidden="true"
-      class="profile-banner h-36 rounded-3xl sm:h-44"
-      style={`--brand:${color}`}
-    />
+    <div aria-hidden="true" class="profile-banner h-36 rounded-3xl sm:h-44" style={`--brand:${color}`} />
     <div class="-mt-12 flex justify-center sm:-mt-14">
       <span class="rounded-[1.75rem] bg-bg p-1.5 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.35)]">
         <CompanyMark name={name} size="xl" />
@@ -100,52 +106,50 @@ const jsonLd = [
     <h1 class="mt-4 text-4xl font-semibold sm:text-5xl">{name}</h1>
     <p class="mx-auto mt-3 max-w-xl text-muted">{intro}</p>
 
-    {
-      (links.website || links.blog) && (
-        <div class="mt-5 flex flex-wrap justify-center gap-2">
-          {links.blog && (
-            <Button href={links.blog} external>Engineering blog</Button>
-          )}
-          {links.website && (
-            <Button href={links.website} external variant="secondary">{host(links.website)}</Button>
-          )}
-        </div>
-      )
-    }
+    {(links.website || links.blog) && (
+      <div class="mt-5 flex flex-wrap justify-center gap-2">
+        {links.blog && (
+          <Button href={links.blog} external>
+            Engineering blog
+          </Button>
+        )}
+        {links.website && (
+          <Button href={links.website} external variant="secondary">
+            {host(links.website)}
+          </Button>
+        )}
+      </div>
+    )}
 
     <StatGrid stats={stats} class="mx-auto mt-8 max-w-2xl grid-cols-2 sm:grid-cols-4" />
 
-    {
-      topDomains.length > 0 && (
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-1.5">
-          <span class="mr-1 text-xs text-muted">Writes about</span>
-          {topDomains.map((d) => (
-            <a href={`/domains/${d}/`} class="domain-tag" data-domain={d}>
-              {DOMAINS[d].label}
-            </a>
-          ))}
-        </div>
-      )
-    }
+    {topDomains.length > 0 && (
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-1.5">
+        <span class="mr-1 text-xs text-muted">Writes about</span>
+        {topDomains.map((d) => (
+          <a href={`/domains/${d}/`} class="domain-tag" data-domain={d}>
+            {DOMAINS[d].label}
+          </a>
+        ))}
+      </div>
+    )}
   </header>
 
-  {
-    posts.length > 0 && (
-      <section slot="after" class:list={[entries.length ? 'mt-16' : 'mt-8']} aria-labelledby="blog-heading">
-        <SectionHeading id="blog-heading" title={`From ${name}'s blog`} class="border-b border-line pb-3">
-          <span class="shrink-0 text-xs text-muted">{plural(posts.length, 'post', 'posts')}</span>
-        </SectionHeading>
-        <ul id="blog-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-5">
-          {posts.map((item) => (
-            <li>
-              <FeedCard item={item} />
-            </li>
-          ))}
-        </ul>
-        <Pager target="blog-list" size={20} param="posts" />
-      </section>
-    )
-  }
+  {posts.length > 0 && (
+    <section slot="after" class:list={[entries.length ? 'mt-16' : 'mt-8']} aria-labelledby="blog-heading">
+      <SectionHeading id="blog-heading" title={`From ${name}'s blog`} class="border-b border-line pb-3">
+        <span class="shrink-0 text-xs text-muted">{plural(posts.length, 'post', 'posts')}</span>
+      </SectionHeading>
+      <ul id="blog-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-5">
+        {posts.map((item) => (
+          <li>
+            <FeedCard item={item} />
+          </li>
+        ))}
+      </ul>
+      <Pager target="blog-list" size={20} param="posts" />
+    </section>
+  )}
 </EntryListPage>
 
 <style>
@@ -154,6 +158,8 @@ const jsonLd = [
     background-image:
       radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.22) 1px, transparent 0),
       linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(0 0 0 / 0.18));
-    background-size: 18px 18px, 100% 100%;
+    background-size:
+      18px 18px,
+      100% 100%;
   }
 </style>

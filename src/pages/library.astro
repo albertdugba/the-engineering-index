@@ -40,17 +40,17 @@ const jsonLd = [
 
       <div id="library-list" class="min-w-0">
         <div class="mb-4 flex items-center justify-between gap-4">
-          <p class="text-sm text-muted" aria-live="polite" data-count>{entries.length} entries</p>
+          <p class="text-sm text-muted" aria-live="polite" data-count>
+            {entries.length} entries
+          </p>
           <ViewToggle target="library-list" />
         </div>
         <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {
-            entries.map((entry, i) => (
-              <li>
-                <EntryCard entry={entry} as="h2" priority={i < 3} />
-              </li>
-            ))
-          }
+          {entries.map((entry, i) => (
+            <li>
+              <EntryCard entry={entry} as="h2" priority={i < 3} />
+            </li>
+          ))}
         </ul>
         <p data-empty hidden class="rounded-2xl border border-dashed border-line p-10 text-center text-muted">
           Nothing matches those filters yet.

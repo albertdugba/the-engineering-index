@@ -1,6 +1,14 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { parse as parseYaml } from 'yaml';
-import { dropSharedImages, failedFirst, mergeFeed, metaImage, parseFeed, toItems, type SourceResult } from './feed-parse.ts';
+import {
+  dropSharedImages,
+  failedFirst,
+  mergeFeed,
+  metaImage,
+  parseFeed,
+  toItems,
+  type SourceResult,
+} from './feed-parse.ts';
 import { feedFileSchema, sourcesSchema, type FeedFile, type FeedItem, type Source } from '../src/lib/feed-schema.ts';
 
 const SOURCES_PATH = new URL('../src/data/sources.yaml', import.meta.url);
@@ -11,8 +19,11 @@ const UA = 'Mozilla/5.0 (compatible; engineering-index-feeds/1.0)';
 const IMAGE_LOOKUPS = process.argv.includes('--images=all') ? Infinity : 400;
 // `--only=id,id` fetches just those blogs and leaves every other blog's posts as they were,
 // e.g. to add new sources or retry ones that were rate-limited.
-const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice('--only='.length).split(',').filter(Boolean);
-
+const ONLY = process.argv
+  .find((a) => a.startsWith('--only='))
+  ?.slice('--only='.length)
+  .split(',')
+  .filter(Boolean);
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -35,7 +46,10 @@ function politeFetch(url: string): Promise<Response> {
   const run = async () => {
     for (let attempt = 0; ; attempt++) {
       const res = await fetch(url, {
-        headers: { 'User-Agent': UA, Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5' },
+        headers: {
+          'User-Agent': UA,
+          Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5',
+        },
         signal: AbortSignal.timeout(TIMEOUT_MS),
         redirect: 'follow',
       });
@@ -49,7 +63,13 @@ function politeFetch(url: string): Promise<Response> {
   };
   const previous = hostQueues.get(host) ?? Promise.resolve();
   const result = previous.then(run, run);
-  hostQueues.set(host, result.then(() => sleep(gap), () => sleep(gap)));
+  hostQueues.set(
+    host,
+    result.then(
+      () => sleep(gap),
+      () => sleep(gap),
+    ),
+  );
   return result;
 }
 
@@ -132,7 +152,10 @@ async function main() {
   if (unknown.length) throw new Error(`--only: no source with id ${unknown.join(', ')}`);
   const wanted = ONLY ? sources.filter((s) => ONLY.includes(s.id)) : sources;
   // Medium blogs that failed last time (or never loaded) go first, so the same ones don't miss out every day.
-  const mediumSources = failedFirst(wanted.filter((s) => isMedium(s.feedUrl)), previous);
+  const mediumSources = failedFirst(
+    wanted.filter((s) => isMedium(s.feedUrl)),
+    previous,
+  );
   const otherSources = wanted.filter((s) => !isMedium(s.feedUrl));
   const [mediumResults, otherResults] = await Promise.all([
     pool(mediumSources, 1, fetchSource),
@@ -146,7 +169,9 @@ async function main() {
 
   const pad = (s: string, n: number) => s.padEnd(n);
   for (const s of health) {
-    console.log(`${s.ok ? '✓' : '✗'} ${pad(s.company, 16)} ${String(s.itemCount).padStart(3)} posts${s.error ? `  (${s.error}${s.itemCount ? ', kept earlier posts' : ''})` : ''}`);
+    console.log(
+      `${s.ok ? '✓' : '✗'} ${pad(s.company, 16)} ${String(s.itemCount).padStart(3)} posts${s.error ? `  (${s.error}${s.itemCount ? ', kept earlier posts' : ''})` : ''}`,
+    );
   }
   const failed = health.filter((s) => !s.ok).length;
   console.log(`\n${finalItems.length} posts from ${health.length - failed}/${health.length} blogs`);

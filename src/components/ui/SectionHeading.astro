@@ -11,7 +11,13 @@ const { id, title, href, linkLabel, size = 'md', class: className = 'mb-4' } = A
 ---
 
 <div class:list={['flex items-baseline justify-between gap-4', className]}>
-  <h2 id={id} class:list={[size === 'lg' ? 'text-2xl sm:text-3xl' : 'text-2xl']}>{title}</h2>
-  {href && <a href={href} class="shrink-0 text-sm text-muted hover:text-ink">{linkLabel}</a>}
+  <h2 id={id} class:list={[size === 'lg' ? 'text-2xl sm:text-3xl' : 'text-2xl']}>
+    {title}
+  </h2>
+  {href && (
+    <a href={href} class="shrink-0 text-sm text-muted hover:text-ink">
+      {linkLabel}
+    </a>
+  )}
   <slot />
 </div>

@@ -14,15 +14,13 @@ const format = (v: string | number) => (typeof v === 'number' ? v.toLocaleString
 ---
 
 <dl class:list={['grid gap-px overflow-hidden rounded-2xl border border-line/70 bg-line/70', className]}>
-  {
-    stats.map((s) => (
-      <div class="bg-surface px-4 py-3">
-        <dt class="flex items-center gap-1.5 text-xs text-muted">
-          {s.dot && <span aria-hidden="true" class:list={['size-1.5 rounded-full', s.dot]} />}
-          {s.label}
-        </dt>
-        <dd class="mt-0.5 text-xl font-semibold tracking-tight tabular-nums">{format(s.value)}</dd>
-      </div>
-    ))
-  }
+  {stats.map((s) => (
+    <div class="bg-surface px-4 py-3">
+      <dt class="flex items-center gap-1.5 text-xs text-muted">
+        {s.dot && <span aria-hidden="true" class:list={['size-1.5 rounded-full', s.dot]} />}
+        {s.label}
+      </dt>
+      <dd class="mt-0.5 text-xl font-semibold tracking-tight tabular-nums">{format(s.value)}</dd>
+    </div>
+  ))}
 </dl>

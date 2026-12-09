@@ -1,7 +1,5 @@
-/* The search dialog (components/layout/SearchDialog.astro). Global, not scoped: the result rows are
-   built in the browser (lib/search-results.ts), outside Astro's scoping. */
+/* Global, not scoped: the result rows are built in the browser (lib/search-results.ts). */
 
-/* The header button: a quiet search field on wide screens, an icon on phones. */
 .search-trigger {
   display: inline-flex;
   flex-shrink: 0;
@@ -13,7 +11,10 @@
   border-radius: 9999px;
   border: 1px solid transparent;
   color: var(--color-muted);
-  transition: background-color 150ms, border-color 150ms, color 150ms;
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    color 150ms;
 }
 .search-trigger:hover {
   background: var(--color-accent-soft);
@@ -46,7 +47,6 @@
   }
 }
 
-/* A key cap, for ⌘K, Esc and the footer hints. */
 .search-key {
   display: inline-flex;
   min-width: 1.35rem;
@@ -98,8 +98,7 @@
   backdrop-filter: blur(3px);
 }
 
-/* Open: fades in and settles down from slightly above, slightly smaller. Close: a quicker fade
-   back up. `display` and `overlay` transition too, so the closing frames still render. */
+/* `display` and `overlay` transition too, so the closing frames still render. */
 .search-dialog {
   transform-origin: 50% 0;
   opacity: 0;
@@ -165,7 +164,6 @@
   display: none;
 }
 
-/* Company, Type and topics: one row of equal-height pills that scrolls sideways. */
 .search-filters {
   display: flex;
   flex-shrink: 0;
@@ -194,7 +192,6 @@
   width: 0.8rem;
   height: 0.8rem;
 }
-/* Same look as the site's buttons: soft blue, and solid blue when selected. */
 .topic-chip {
   display: inline-flex;
   flex-shrink: 0;
@@ -208,7 +205,10 @@
   font-weight: 500;
   white-space: nowrap;
   color: var(--color-accent);
-  transition: background-color 150ms, color 150ms, filter 150ms;
+  transition:
+    background-color 150ms,
+    color 150ms,
+    filter 150ms;
 }
 .topic-chip:hover {
   background: color-mix(in oklab, var(--color-accent) 15%, var(--color-accent-soft));
@@ -224,7 +224,6 @@
 .topic-chip[aria-pressed='true']:hover {
   filter: brightness(1.1);
 }
-/* Empty and error states inside the results area. */
 .search-state {
   display: flex;
   flex-direction: column;
@@ -280,7 +279,6 @@
   opacity: 0.65;
 }
 
-/* All / Write-ups / Blog posts: a segmented control. */
 .search-tabs-row {
   flex-shrink: 0;
   padding: 0.75rem 1.25rem 0.25rem;
@@ -302,7 +300,9 @@
   font-size: 0.8125rem;
   white-space: nowrap;
   color: var(--color-muted);
-  transition: background-color 150ms, color 150ms;
+  transition:
+    background-color 150ms,
+    color 150ms;
 }
 .search-tab:hover {
   color: var(--color-ink);
@@ -354,7 +354,6 @@
   background: color-mix(in oklab, var(--color-line) 85%, transparent);
 }
 
-/* One result: logo, then meta, title and summary. Hover and keyboard focus look the same. */
 .search-row {
   display: flex;
   gap: 0.875rem;

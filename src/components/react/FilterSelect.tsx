@@ -45,9 +45,7 @@ function useFilterBar(name: string) {
   }, []);
 
   const set = (value: string) =>
-    ref.current
-      ?.closest(HOST)
-      ?.dispatchEvent(new CustomEvent('filter:set', { detail: { key: name, value } }));
+    ref.current?.closest(HOST)?.dispatchEvent(new CustomEvent('filter:set', { detail: { key: name, value } }));
 
   const counts = snapshot?.facets[name];
   return {
@@ -100,7 +98,12 @@ export default function FilterSelect({ name, label, options }: Props) {
           {trigger}
         </Combobox.Trigger>
         <Combobox.Portal container={filter.container}>
-          <Combobox.Positioner className="menu-positioner" align="start" sideOffset={6} positionMethod={filter.container ? 'fixed' : 'absolute'}>
+          <Combobox.Positioner
+            className="menu-positioner"
+            align="start"
+            sideOffset={6}
+            positionMethod={filter.container ? 'fixed' : 'absolute'}
+          >
             <Combobox.Popup className="menu" aria-label={`Filter by ${label.toLowerCase()}`}>
               <p className="menu-title">{label}</p>
               <Combobox.Input className="menu-search" placeholder={`Search ${label.toLowerCase()}`} />
@@ -130,7 +133,13 @@ export default function FilterSelect({ name, label, options }: Props) {
         {trigger}
       </Select.Trigger>
       <Select.Portal container={filter.container}>
-        <Select.Positioner className="menu-positioner" align="start" sideOffset={6} positionMethod={filter.container ? 'fixed' : 'absolute'} alignItemWithTrigger={false}>
+        <Select.Positioner
+          className="menu-positioner"
+          align="start"
+          sideOffset={6}
+          positionMethod={filter.container ? 'fixed' : 'absolute'}
+          alignItemWithTrigger={false}
+        >
           <Select.Popup className="menu" aria-label={`Filter by ${label.toLowerCase()}`}>
             <p className="menu-title">{label}</p>
             <Select.List className="menu-options">

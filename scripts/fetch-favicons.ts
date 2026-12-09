@@ -40,7 +40,7 @@ async function main() {
   }
 
   const manifest = [...existing].filter((s) => Object.keys(sites).some((c) => slugify(c) === s)).sort();
-  await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
+  await writeFile(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
   console.log(`\n${manifest.length} companies have icons, ${failed.length} failed`);
   for (const f of failed) console.log(`✗ ${f}`);
 }

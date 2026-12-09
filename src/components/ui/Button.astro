@@ -17,7 +17,9 @@ const { href, variant = 'primary', size = 'md', external = false, class: classNa
   class:list={[
     'inline-flex items-center justify-center gap-2 rounded-xl text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
     size === 'lg' ? 'h-11 px-5' : 'h-10 px-4',
-    variant === 'primary' ? 'bg-accent text-surface shadow-sm hover:brightness-110' : 'bg-accent-soft text-accent hover:bg-accent/15',
+    variant === 'primary'
+      ? 'bg-accent text-surface shadow-sm hover:brightness-110'
+      : 'bg-accent-soft text-accent hover:bg-accent/15',
     className,
   ]}
   {...rest}

@@ -13,12 +13,18 @@ const SKIP = new Set([
   'github-write-outages-october-2026',
   'heroku-june-10-outage-2025',
 ]);
-const EXT: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/avif': 'avif' };
+const EXT: Record<string, string> = {
+  'image/png': 'png',
+  'image/jpeg': 'jpg',
+  'image/webp': 'webp',
+  'image/avif': 'avif',
+};
 
 function previewImage(html: string, pageUrl: string): string | undefined {
   for (const tag of html.match(/<meta\b[^>]*>/gi) ?? []) {
     const key = tag.match(/\b(?:property|name)\s*=\s*["']([^"']+)["']/i)?.[1].toLowerCase();
-    if (key !== 'og:image' && key !== 'og:image:url' && key !== 'og:image:secure_url' && key !== 'twitter:image') continue;
+    if (key !== 'og:image' && key !== 'og:image:url' && key !== 'og:image:secure_url' && key !== 'twitter:image')
+      continue;
     const content = tag.match(/\bcontent\s*=\s*["']([^"']+)["']/i)?.[1];
     if (content) return new URL(content.replace(/&amp;/g, '&'), pageUrl).toString();
   }

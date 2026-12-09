@@ -1,16 +1,16 @@
-@import "tailwindcss";
-@plugin "@tailwindcss/typography";
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/newsreader";
-@import "@fontsource-variable/jetbrains-mono";
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/jetbrains-mono';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -70,9 +70,9 @@
     --accent-soft: #17173f;
     --incident: #fb923c;
     --incident-soft: #3a1f10;
-  --brand: #7a7aff;
-  --brand-strong: #7a7aff;
-  --on-brand: #0f0f0e;
+    --brand: #7a7aff;
+    --brand-strong: #7a7aff;
+    --on-brand: #0f0f0e;
     color-scheme: dark;
   }
 }
@@ -105,10 +105,12 @@
 
 @layer base {
   html {
-    @apply bg-bg text-ink font-sans antialiased;
+    @apply bg-bg font-sans text-ink antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     @apply font-sans font-semibold tracking-tight text-balance;
   }
   ::selection {
@@ -153,23 +155,57 @@ html {
     background: color-mix(in oklab, var(--tag) 16%, var(--color-surface));
     color: color-mix(in oklab, var(--tag) 55%, var(--color-ink));
   }
-  :is(.domain-tag, .topic-dot)[data-domain='ai'] { --tag: var(--color-violet-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='ml'] { --tag: var(--color-fuchsia-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='fintech'] { --tag: var(--color-emerald-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='commerce'] { --tag: var(--color-pink-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='ops-sre'] { --tag: var(--color-orange-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='cloud'] { --tag: var(--color-sky-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='data'] { --tag: var(--color-blue-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='databases'] { --tag: var(--color-cyan-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='performance'] { --tag: var(--color-green-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='observability'] { --tag: var(--color-indigo-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='testing'] { --tag: var(--color-yellow-700); }
-  :is(.domain-tag, .topic-dot)[data-domain='security'] { --tag: var(--color-rose-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='networking'] { --tag: var(--color-teal-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='infra'] { --tag: var(--color-slate-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='design'] { --tag: var(--color-red-500); }
-  :is(.domain-tag, .topic-dot)[data-domain='frontend'] { --tag: var(--color-amber-600); }
-  :is(.domain-tag, .topic-dot)[data-domain='mobile'] { --tag: var(--color-lime-600); }
+  :is(.domain-tag, .topic-dot)[data-domain='ai'] {
+    --tag: var(--color-violet-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='ml'] {
+    --tag: var(--color-fuchsia-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='fintech'] {
+    --tag: var(--color-emerald-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='commerce'] {
+    --tag: var(--color-pink-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='ops-sre'] {
+    --tag: var(--color-orange-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='cloud'] {
+    --tag: var(--color-sky-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='data'] {
+    --tag: var(--color-blue-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='databases'] {
+    --tag: var(--color-cyan-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='performance'] {
+    --tag: var(--color-green-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='observability'] {
+    --tag: var(--color-indigo-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='testing'] {
+    --tag: var(--color-yellow-700);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='security'] {
+    --tag: var(--color-rose-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='networking'] {
+    --tag: var(--color-teal-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='infra'] {
+    --tag: var(--color-slate-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='design'] {
+    --tag: var(--color-red-500);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='frontend'] {
+    --tag: var(--color-amber-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='mobile'] {
+    --tag: var(--color-lime-600);
+  }
 
   .chip {
     display: inline-flex;
@@ -184,7 +220,10 @@ html {
     font-size: 0.8125rem;
     color: var(--color-ink);
     white-space: nowrap;
-    transition: border-color 150ms, background-color 150ms, color 150ms;
+    transition:
+      border-color 150ms,
+      background-color 150ms,
+      color 150ms;
   }
   .chip:hover {
     border-color: color-mix(in oklab, var(--color-ink) 35%, transparent);
@@ -233,7 +272,9 @@ html {
     font-size: 0.8125rem;
     color: var(--color-muted);
     white-space: nowrap;
-    transition: color 150ms, background-color 150ms;
+    transition:
+      color 150ms,
+      background-color 150ms;
   }
   .segmented > :is(a, button):hover {
     color: var(--color-ink);
@@ -268,7 +309,9 @@ html {
     background: var(--color-surface);
     color: var(--color-ink);
     padding: 0.3rem;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 16px 36px -18px rgb(0 0 0 / 0.22);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.05),
+      0 16px 36px -18px rgb(0 0 0 / 0.22);
     outline: none;
     transform-origin: var(--transform-origin);
     transition:
@@ -291,7 +334,9 @@ html {
   [data-theme='dark'] .menu {
     border-color: rgb(255 255 255 / 0.07);
     background: #1c1c1f;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.28), 0 16px 36px -18px rgb(0 0 0 / 0.6);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.28),
+      0 16px 36px -18px rgb(0 0 0 / 0.6);
   }
   .menu-title {
     padding: 0.65rem 0.9rem 0.3rem;
@@ -382,7 +427,9 @@ html {
     border-radius: 0.6rem;
     padding: 0 0.75rem;
     color: var(--color-muted);
-    transition: color 150ms, background-color 150ms;
+    transition:
+      color 150ms,
+      background-color 150ms;
   }
   .nav-link:hover,
   .nav-link[data-popup-open] {
@@ -449,7 +496,9 @@ html {
     margin: -0.4rem -0.35rem -0.4rem 0;
     border-radius: 9999px;
     color: var(--color-muted);
-    transition: color 0.15s, background-color 0.15s;
+    transition:
+      color 0.15s,
+      background-color 0.15s;
   }
   .save-btn:hover {
     background: var(--color-accent-soft);
@@ -560,7 +609,9 @@ html {
     padding: 0 0.85rem 0 0.7rem;
     font-size: 0.8125rem;
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
-    transition: border-color 150ms, box-shadow 150ms;
+    transition:
+      border-color 150ms,
+      box-shadow 150ms;
   }
   .star-pill:hover {
     border-color: color-mix(in oklab, var(--color-ink) 25%, transparent);
@@ -575,7 +626,9 @@ html {
     stroke: currentColor;
     stroke-width: 1.4;
     stroke-linejoin: round;
-    transition: fill 150ms, color 150ms;
+    transition:
+      fill 150ms,
+      color 150ms;
   }
   .star-pill:hover .star-icon {
     fill: #e3b341;
@@ -607,7 +660,9 @@ html {
     padding: 0 0.5rem;
     border-radius: 0.375rem;
     color: var(--color-muted);
-    transition: background-color 150ms, color 150ms;
+    transition:
+      background-color 150ms,
+      color 150ms;
   }
   .saved-link:hover,
   .saved-link[aria-current='page'] {
@@ -634,9 +689,16 @@ html {
     animation: saved-bump 320ms cubic-bezier(0.23, 1, 0.32, 1);
   }
   @keyframes saved-bump {
-    0% { transform: scale(1); }
-    35% { transform: scale(1.35); color: var(--color-accent); }
-    100% { transform: scale(1); }
+    0% {
+      transform: scale(1);
+    }
+    35% {
+      transform: scale(1.35);
+      color: var(--color-accent);
+    }
+    100% {
+      transform: scale(1);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .saved-count.is-bump {

@@ -13,22 +13,34 @@ const inset = size === 'xl' ? 24 : 6;
 const initials = initialsOf(name);
 ---
 
-{
-  icon ? (
-    <span
-      aria-hidden="true"
-      class:list={['inline-grid shrink-0 place-items-center overflow-hidden bg-white', size === 'xl' ? 'rounded-3xl' : 'rounded-md']}
-      style={`width:${px}px;height:${px}px`}
-    >
-      <img src={icon} alt="" width={px - inset} height={px - inset} loading={size === 'xl' ? 'eager' : 'lazy'} decoding="async" class="block" />
-    </span>
-  ) : (
-    <span
-      aria-hidden="true"
-      class:list={['inline-grid shrink-0 place-items-center bg-line font-semibold text-muted', size === 'xl' ? 'rounded-3xl text-3xl' : 'rounded-md font-mono text-[9px]']}
-      style={`width:${px}px;height:${px}px`}
-    >
-      {initials}
-    </span>
-  )
-}
+{icon ? (
+  <span
+    aria-hidden="true"
+    class:list={[
+      'inline-grid shrink-0 place-items-center overflow-hidden bg-white',
+      size === 'xl' ? 'rounded-3xl' : 'rounded-md',
+    ]}
+    style={`width:${px}px;height:${px}px`}
+  >
+    <img
+      src={icon}
+      alt=""
+      width={px - inset}
+      height={px - inset}
+      loading={size === 'xl' ? 'eager' : 'lazy'}
+      decoding="async"
+      class="block"
+    />
+  </span>
+) : (
+  <span
+    aria-hidden="true"
+    class:list={[
+      'inline-grid shrink-0 place-items-center bg-line font-semibold text-muted',
+      size === 'xl' ? 'rounded-3xl text-3xl' : 'rounded-md font-mono text-[9px]',
+    ]}
+    style={`width:${px}px;height:${px}px`}
+  >
+    {initials}
+  </span>
+)}

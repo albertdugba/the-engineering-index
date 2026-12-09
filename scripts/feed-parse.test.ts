@@ -88,7 +88,9 @@ describe('parseFeed: RSS 2.0', () => {
   });
 
   it('does not use a guid marked isPermaLink="false" as the link', () => {
-    const [p] = parseFeed(`<rss><channel><item><title>T</title><guid isPermaLink="false">abc-123</guid></item></channel></rss>`);
+    const [p] = parseFeed(
+      `<rss><channel><item><title>T</title><guid isPermaLink="false">abc-123</guid></item></channel></rss>`,
+    );
     expect(p.url).toBe('');
   });
 });
@@ -112,12 +114,15 @@ describe('parseFeed: Atom and RSS 1.0', () => {
   });
 
   it('falls back to the updated date when an Atom entry has no published date', () => {
-    const [e] = parseFeed(`<feed><entry><title>T</title><link href="https://acme.dev/t"/><updated>2026-11-25T08:00:00Z</updated></entry></feed>`);
+    const [e] = parseFeed(
+      `<feed><entry><title>T</title><link href="https://acme.dev/t"/><updated>2026-11-25T08:00:00Z</updated></entry></feed>`,
+    );
     expect(e.date.toISOString()).toBe('2026-11-25T08:00:00.000Z');
   });
 
   it('reads RSS 1.0 (RDF) items with dc:date', () => {
-    const [p] = parseFeed(`<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    const [p] =
+      parseFeed(`<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/">
       <item><title>RDF post</title><link>https://acme.dev/rdf</link><dc:date>2026-10-01T00:00:00Z</dc:date></item>
     </rdf:RDF>`);
     expect(p.title).toBe('RDF post');
@@ -136,7 +141,8 @@ describe('decodeEntities and plainText', () => {
   });
 
   it('strips tags and drops scripts, styles, figures and code blocks entirely', () => {
-    const html = '<p>Hello <a href="#">world</a></p><style>p{}</style><figure><img><figcaption>cap</figcaption></figure><pre>code()</pre><p>bye</p>';
+    const html =
+      '<p>Hello <a href="#">world</a></p><style>p{}</style><figure><img><figcaption>cap</figcaption></figure><pre>code()</pre><p>bye</p>';
     expect(plainText(html)).toBe('Hello world bye');
   });
 });
@@ -148,7 +154,9 @@ describe('excerpt', () => {
   });
 
   it('drops the title when the summary repeats it', () => {
-    expect(excerpt('How we scaled Postgres We sharded the database.', 'How we scaled Postgres')).toBe('We sharded the database.');
+    expect(excerpt('How we scaled Postgres We sharded the database.', 'How we scaled Postgres')).toBe(
+      'We sharded the database.',
+    );
   });
 
   it('skips a byline at the start', () => {
@@ -191,7 +199,9 @@ describe('feedImage and metaImage', () => {
   });
 
   it('ignores non-image enclosures such as podcast audio', () => {
-    expect(feedImage({ enclosure: { '@_url': 'https://acme.dev/ep.mp3', '@_type': 'audio/mpeg' } }, '')).toBeUndefined();
+    expect(
+      feedImage({ enclosure: { '@_url': 'https://acme.dev/ep.mp3', '@_type': 'audio/mpeg' } }, ''),
+    ).toBeUndefined();
   });
 
   it('reads og:image in either attribute order and makes it absolute', () => {
@@ -205,7 +215,9 @@ describe('feedImage and metaImage', () => {
 
   it('returns null when the page has no usable preview', () => {
     expect(metaImage('<meta property="og:title" content="Hi">', 'https://acme.dev/')).toBeNull();
-    expect(metaImage('<meta property="og:image" content="https://acme.dev/pixel.gif">', 'https://acme.dev/')).toBeNull();
+    expect(
+      metaImage('<meta property="og:image" content="https://acme.dev/pixel.gif">', 'https://acme.dev/'),
+    ).toBeNull();
   });
 });
 
@@ -248,7 +260,11 @@ describe('toItems', () => {
     const items = toItems(
       source({ requireMatch: true }),
       [
-        post({ title: 'Acme named a leader in the Gartner Magic Quadrant', url: 'https://acme.dev/gartner', summary: 'Big news.' }),
+        post({
+          title: 'Acme named a leader in the Gartner Magic Quadrant',
+          url: 'https://acme.dev/gartner',
+          summary: 'Big news.',
+        }),
         post(),
       ],
       now,
@@ -257,7 +273,9 @@ describe('toItems', () => {
   });
 
   it('keeps at most 50 posts per blog', () => {
-    const many = Array.from({ length: 60 }, (_, n) => post({ url: `https://acme.dev/p/${n}`, date: new Date(now - n * 3600_000) }));
+    const many = Array.from({ length: 60 }, (_, n) =>
+      post({ url: `https://acme.dev/p/${n}`, date: new Date(now - n * 3600_000) }),
+    );
     expect(toItems(source(), many, now)).toHaveLength(50);
   });
 });
@@ -272,7 +290,13 @@ describe('dropSharedImages', () => {
       item({ id: '5', sourceId: 'other', image: 'https://acme.dev/banner.png' }),
     ];
     dropSharedImages(items);
-    expect(items.map((i) => i.image)).toEqual([null, null, null, 'https://acme.dev/unique.png', 'https://acme.dev/banner.png']);
+    expect(items.map((i) => i.image)).toEqual([
+      null,
+      null,
+      null,
+      'https://acme.dev/unique.png',
+      'https://acme.dev/banner.png',
+    ]);
   });
 });
 
@@ -289,10 +313,17 @@ describe('failedFirst', () => {
   it('puts blogs that never loaded first, then the longest since their last success', () => {
     const previous: FeedFile = {
       generatedAt: '2026-12-09T00:00:00.000Z',
-      sources: [health('a', '2026-12-09T06:00:00.000Z'), health('b', '2026-12-01T06:00:00.000Z'), health('c', null, false)],
+      sources: [
+        health('a', '2026-12-09T06:00:00.000Z'),
+        health('b', '2026-12-01T06:00:00.000Z'),
+        health('c', null, false),
+      ],
       items: [],
     };
-    const order = failedFirst([source({ id: 'a' }), source({ id: 'b' }), source({ id: 'c' }), source({ id: 'new' })], previous);
+    const order = failedFirst(
+      [source({ id: 'a' }), source({ id: 'b' }), source({ id: 'c' }), source({ id: 'new' })],
+      previous,
+    );
     expect(order.map((s) => s.id)).toEqual(['c', 'new', 'b', 'a']);
   });
 });
@@ -312,9 +343,22 @@ describe('mergeFeed', () => {
   };
 
   it('keeps earlier posts and the last success time for a blog that failed', () => {
-    const { items, health: h } = mergeFeed([a, b], [{ source: a, items: [] }, { source: b, error: 'HTTP 429' }], previous, now);
+    const { items, health: h } = mergeFeed(
+      [a, b],
+      [
+        { source: a, items: [] },
+        { source: b, error: 'HTTP 429' },
+      ],
+      previous,
+      now,
+    );
     expect(items.map((i) => i.id)).toContain('b-old');
-    expect(h.find((s) => s.id === 'b')).toMatchObject({ ok: false, error: 'HTTP 429', itemCount: 1, lastSuccess: '2026-12-08T06:00:00.000Z' });
+    expect(h.find((s) => s.id === 'b')).toMatchObject({
+      ok: false,
+      error: 'HTTP 429',
+      itemCount: 1,
+      lastSuccess: '2026-12-08T06:00:00.000Z',
+    });
   });
 
   it("keeps a skipped blog's posts and health exactly as they were", () => {

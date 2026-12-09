@@ -14,7 +14,15 @@ interface Props {
   class?: string;
 }
 const { href, external = false, title, company, date, kind, excerpt, labelled = false, class: className } = Astro.props;
-const item = { href, external, title, company, date: date.toISOString().slice(0, 10), kind, ...(excerpt ? { excerpt } : {}) };
+const item = {
+  href,
+  external,
+  title,
+  company,
+  date: date.toISOString().slice(0, 10),
+  kind,
+  ...(excerpt ? { excerpt } : {}),
+};
 ---
 
 <button

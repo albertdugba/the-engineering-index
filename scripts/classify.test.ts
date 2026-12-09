@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { classify } from './classify.ts';
 
-const c = (title: string, summary = '', defaults: Parameters<typeof classify>[2] = []) => classify(title, summary, defaults);
+const c = (title: string, summary = '', defaults: Parameters<typeof classify>[2] = []) =>
+  classify(title, summary, defaults);
 
 describe('classify: kind (from the title only)', () => {
   it.each([

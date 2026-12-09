@@ -15,7 +15,18 @@ interface Group {
 
 const GROUPS: Group[] = [
   // Incidents and reliability
-  { terms: ['postmortem', 'post-mortem', 'post mortem', 'incident review', 'incident report', 'post-incident', 'root cause analysis', 'rca'] },
+  {
+    terms: [
+      'postmortem',
+      'post-mortem',
+      'post mortem',
+      'incident review',
+      'incident report',
+      'post-incident',
+      'root cause analysis',
+      'rca',
+    ],
+  },
   { terms: ['outage', 'downtime', 'service disruption', 'went down', 'degraded service', 'incident'] },
   { terms: ['sre', 'site reliability', 'site reliability engineering', 'reliability engineering'] },
   { terms: ['on-call', 'oncall', 'on call', 'pager', 'pagerduty', 'incident response'] },
@@ -29,9 +40,29 @@ const GROUPS: Group[] = [
   { terms: ['circuit breaker', 'circuit breakers', 'bulkhead'] },
 
   // AI and ML
-  { terms: ['llm', 'llms', 'large language model', 'large language models', 'gpt', 'chatgpt', 'claude', 'gemini', 'foundation model'] },
+  {
+    terms: [
+      'llm',
+      'llms',
+      'large language model',
+      'large language models',
+      'gpt',
+      'chatgpt',
+      'claude',
+      'gemini',
+      'foundation model',
+    ],
+  },
   { terms: ['ai agent', 'ai agents', 'agentic', 'coding agent', 'coding agents', 'autonomous agent'] },
-  { terms: ['rag', 'retrieval augmented generation', 'retrieval-augmented generation', 'vector search', 'semantic search'] },
+  {
+    terms: [
+      'rag',
+      'retrieval augmented generation',
+      'retrieval-augmented generation',
+      'vector search',
+      'semantic search',
+    ],
+  },
   { terms: ['embedding', 'embeddings', 'vector database', 'vector db', 'vector store', 'pgvector'] },
   { terms: ['prompt engineering', 'prompts', 'prompting', 'system prompt'] },
   { terms: ['evals', 'eval', 'evaluation', 'llm evaluation', 'benchmarks'] },
@@ -39,7 +70,17 @@ const GROUPS: Group[] = [
   { terms: ['inference', 'model serving', 'serving models', 'gpu inference', 'vllm'] },
   { terms: ['machine learning', 'ml', 'deep learning', 'neural network', 'neural networks'] },
   { terms: ['artificial intelligence', 'ai', 'genai', 'generative ai'] },
-  { terms: ['recommendation', 'recommendations', 'recommender', 'recommender system', 'personalisation', 'personalization', 'ranking'] },
+  {
+    terms: [
+      'recommendation',
+      'recommendations',
+      'recommender',
+      'recommender system',
+      'personalisation',
+      'personalization',
+      'ranking',
+    ],
+  },
   { terms: ['feature store', 'feature stores', 'feature engineering'] },
   { terms: ['mcp', 'model context protocol'] },
   { terms: ['transformer', 'transformers'], also: ['attention'] },
@@ -50,15 +91,44 @@ const GROUPS: Group[] = [
   { terms: ['postgres', 'postgresql', 'psql', 'pg'] },
   { terms: ['mysql', 'mariadb', 'innodb'] },
   { terms: ['database', 'databases', 'db', 'dbs', 'datastore', 'data store', 'rdbms'] },
-  { terms: ['nosql', 'key-value', 'key value store', 'document database', 'dynamodb', 'cassandra', 'scylladb', 'mongodb'] },
+  {
+    terms: [
+      'nosql',
+      'key-value',
+      'key value store',
+      'document database',
+      'dynamodb',
+      'cassandra',
+      'scylladb',
+      'mongodb',
+    ],
+  },
   { terms: ['sharding', 'shard', 'shards', 'horizontal partitioning', 'partitioning', 'vitess', 'citus'] },
   { terms: ['replication', 'replica', 'replicas', 'read replica', 'leader election', 'failover'], also: ['primary'] },
   { terms: ['redis', 'memcached', 'valkey', 'cache', 'caching', 'cdn cache'] },
-  { terms: ['kafka', 'event streaming', 'message queue', 'message broker', 'pub/sub', 'pubsub', 'rabbitmq', 'kinesis', 'sqs'] },
+  {
+    terms: [
+      'kafka',
+      'event streaming',
+      'message queue',
+      'message broker',
+      'pub/sub',
+      'pubsub',
+      'rabbitmq',
+      'kinesis',
+      'sqs',
+    ],
+  },
   { terms: ['data pipeline', 'data pipelines', 'etl', 'elt', 'batch processing', 'airflow', 'dbt'] },
   { terms: ['stream processing', 'flink', 'spark streaming', 'real-time data'], also: ['streaming'] },
-  { terms: ['data warehouse', 'snowflake', 'bigquery', 'redshift', 'lakehouse', 'data lake', 'iceberg', 'delta lake'], also: ['warehouse'] },
-  { terms: ['sql', 'query planner', 'query optimisation', 'query optimization', 'indexes', 'indexing'], also: ['query', 'queries', 'index'] },
+  {
+    terms: ['data warehouse', 'snowflake', 'bigquery', 'redshift', 'lakehouse', 'data lake', 'iceberg', 'delta lake'],
+    also: ['warehouse'],
+  },
+  {
+    terms: ['sql', 'query planner', 'query optimisation', 'query optimization', 'indexes', 'indexing'],
+    also: ['query', 'queries', 'index'],
+  },
   { terms: ['schema migration', 'schema change', 'online schema change', 'ddl'] },
   { terms: ['transaction', 'transactions', 'acid', 'isolation level'], also: ['consistency'] },
   { terms: ['clickhouse', 'olap', 'analytics database', 'columnar'] },
@@ -72,8 +142,21 @@ const GROUPS: Group[] = [
   { terms: ['azure', 'microsoft azure'] },
   { terms: ['serverless', 'functions as a service', 'faas', 'cloud functions', 'edge functions'], also: ['workers'] },
   { terms: ['infrastructure as code', 'iac', 'terraform', 'pulumi', 'cloudformation'] },
-  { terms: ['ci/cd', 'cicd', 'continuous integration', 'continuous delivery', 'continuous deployment', 'deploy pipeline', 'build pipeline'] },
-  { terms: ['deploy', 'deploys', 'deployment', 'deployments', 'rollout', 'canary', 'blue-green', 'blue green'], also: ['release', 'releases'] },
+  {
+    terms: [
+      'ci/cd',
+      'cicd',
+      'continuous integration',
+      'continuous delivery',
+      'continuous deployment',
+      'deploy pipeline',
+      'build pipeline',
+    ],
+  },
+  {
+    terms: ['deploy', 'deploys', 'deployment', 'deployments', 'rollout', 'canary', 'blue-green', 'blue green'],
+    also: ['release', 'releases'],
+  },
   { terms: ['feature flag', 'feature flags', 'feature toggle', 'feature toggles', 'launchdarkly'] },
   { terms: ['microservices', 'microservice', 'service-oriented', 'soa'] },
   { terms: ['monolith', 'monoliths', 'modular monolith'] },
@@ -83,7 +166,10 @@ const GROUPS: Group[] = [
   { terms: ['autoscaling', 'auto scaling', 'autoscaler', 'scale up', 'scale out', 'capacity planning'] },
   { terms: ['cloud cost', 'cloud costs', 'finops', 'cost savings'], also: ['cost', 'costs', 'spend'] },
   { terms: ['distributed systems', 'distributed system', 'consensus', 'raft', 'paxos'] },
-  { terms: ['multi-tenant', 'multitenant', 'multi tenancy', 'tenant isolation', 'cell-based architecture'], also: ['cells'] },
+  {
+    terms: ['multi-tenant', 'multitenant', 'multi tenancy', 'tenant isolation', 'cell-based architecture'],
+    also: ['cells'],
+  },
 
   // Networking
   { terms: ['dns', 'domain name system', 'resolver', 'nameserver'] },
@@ -98,7 +184,21 @@ const GROUPS: Group[] = [
   // Security
   { terms: ['security', 'appsec', 'application security', 'infosec', 'cybersecurity'] },
   { terms: ['vulnerability', 'vulnerabilities', 'cve', 'exploit', 'zero-day', 'zero day'] },
-  { terms: ['authentication', 'auth', 'login', 'sso', 'single sign-on', 'oauth', 'oidc', 'saml', 'passkeys', 'mfa', '2fa'] },
+  {
+    terms: [
+      'authentication',
+      'auth',
+      'login',
+      'sso',
+      'single sign-on',
+      'oauth',
+      'oidc',
+      'saml',
+      'passkeys',
+      'mfa',
+      '2fa',
+    ],
+  },
   { terms: ['authorization', 'authorisation', 'permissions', 'access control', 'rbac', 'abac'] },
   { terms: ['encryption', 'encrypt', 'cryptography', 'kms', 'key management'] },
   { terms: ['secrets', 'secret management', 'vault', 'credentials', 'api keys'] },
@@ -162,7 +262,9 @@ const GROUPS: Group[] = [
   { terms: ['migration', 'migrations', 'migrate', 'migrating', 'moving off', 'replatforming'] },
   { terms: ['architecture', 'system design', 'software architecture', 'design doc', 'rfc'] },
   { terms: ['developer experience', 'devex', 'dx', 'developer productivity', 'engineering productivity'] },
-  { terms: ['engineering culture', 'engineering management', 'engineering leadership', 'team structure', 'org design'] },
+  {
+    terms: ['engineering culture', 'engineering management', 'engineering leadership', 'team structure', 'org design'],
+  },
   { terms: ['hiring', 'interviews', 'interviewing', 'onboarding', 'career ladder', 'promotions'] },
   { terms: ['open source', 'open-source', 'oss', 'open sourced', 'open sourcing'] },
 
@@ -177,9 +279,9 @@ const GROUPS: Group[] = [
   { terms: ['search ranking', 'product search', 'catalogue', 'catalog', 'listings'] },
 ];
 
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 const compiled = GROUPS.map((g) => ({
-  re: new RegExp(`(^|[^\\p{L}\\p{N}])(${g.terms.map(escape).join('|')})(?=$|[^\\p{L}\\p{N}])`, 'iu'),
+  re: new RegExp(`(^|[^\\p{L}\\p{N}])(${g.terms.map(escapeRegex).join('|')})(?=$|[^\\p{L}\\p{N}])`, 'iu'),
   words: [...g.terms, ...(g.also ?? [])],
 }));
 

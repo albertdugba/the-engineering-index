@@ -17,38 +17,44 @@ const LINK = 'inline-flex h-9 min-w-9 items-center justify-center rounded-lg bor
 const IDLE = 'border-line bg-surface text-muted hover:border-ink/40 hover:text-ink';
 ---
 
-{
-  total > 1 && (
-    <nav aria-label="Pages" class="mt-10 flex flex-wrap items-center justify-between gap-3">
-      <p class="font-mono text-xs text-muted">{range}</p>
-      <ul class="flex flex-wrap items-center gap-1">
-        {current > 1 && (
+{total > 1 && (
+  <nav aria-label="Pages" class="mt-10 flex flex-wrap items-center justify-between gap-3">
+    <p class="font-mono text-xs text-muted">{range}</p>
+    <ul class="flex flex-wrap items-center gap-1">
+      {current > 1 && (
+        <li>
+          <a href={href(current - 1)} rel="prev" aria-label="Previous page" class={`${LINK} ${IDLE}`}>
+            ←
+          </a>
+        </li>
+      )}
+      {list.map((p) =>
+        p === null ? (
           <li>
-            <a href={href(current - 1)} rel="prev" aria-label="Previous page" class={`${LINK} ${IDLE}`}>←</a>
+            <span class="px-1 text-muted" aria-hidden="true">
+              …
+            </span>
           </li>
-        )}
-        {list.map((p) =>
-          p === null ? (
-            <li><span class="px-1 text-muted" aria-hidden="true">…</span></li>
-          ) : (
-            <li>
-              <a
-                href={href(p)}
-                aria-label={`Page ${p}`}
-                aria-current={p === current ? 'page' : undefined}
-                class={`${LINK} ${p === current ? 'border-brand-strong bg-brand-strong text-on-brand' : IDLE}`}
-              >
-                {p}
-              </a>
-            </li>
-          ),
-        )}
-        {current < total && (
+        ) : (
           <li>
-            <a href={href(current + 1)} rel="next" aria-label="Next page" class={`${LINK} ${IDLE}`}>→</a>
+            <a
+              href={href(p)}
+              aria-label={`Page ${p}`}
+              aria-current={p === current ? 'page' : undefined}
+              class={`${LINK} ${p === current ? 'border-brand-strong bg-brand-strong text-on-brand' : IDLE}`}
+            >
+              {p}
+            </a>
           </li>
-        )}
-      </ul>
-    </nav>
-  )
-}
+        ),
+      )}
+      {current < total && (
+        <li>
+          <a href={href(current + 1)} rel="next" aria-label="Next page" class={`${LINK} ${IDLE}`}>
+            →
+          </a>
+        </li>
+      )}
+    </ul>
+  </nav>
+)}

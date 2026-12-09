@@ -7,7 +7,8 @@ import { SITE } from '../lib/site';
 export async function GET(context: APIContext) {
   const entries = (await getEntries()).sort(
     (a, b) =>
-      b.data.addedAt.valueOf() - a.data.addedAt.valueOf() || b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+      b.data.addedAt.valueOf() - a.data.addedAt.valueOf() ||
+      b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
   );
 
   return rss({
@@ -18,9 +19,7 @@ export async function GET(context: APIContext) {
       title: `${e.data.company}: ${e.data.title}`,
       link: `/entries/${e.id}/`,
       pubDate: e.data.addedAt,
-      description: e.data.incident
-        ? `${e.data.tldr} Root cause: ${e.data.incident.rootCause}`
-        : e.data.tldr,
+      description: e.data.incident ? `${e.data.tldr} Root cause: ${e.data.incident.rootCause}` : e.data.tldr,
       categories: [KINDS[e.data.kind].label, ...e.data.domains.map((d) => DOMAINS[d].label)],
     })),
     customData: '<language>en</language>',

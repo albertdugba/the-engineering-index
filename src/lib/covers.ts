@@ -5,7 +5,13 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/covers/*.{
 });
 
 const byId = new Map(
-  Object.entries(files).map(([path, mod]) => [path.split('/').pop()!.replace(/\.\w+$/, ''), mod.default]),
+  Object.entries(files).map(([path, mod]) => [
+    path
+      .split('/')
+      .pop()!
+      .replace(/\.\w+$/, ''),
+    mod.default,
+  ]),
 );
 
 export const coverFor = (entryId: string): ImageMetadata | undefined => byId.get(entryId);

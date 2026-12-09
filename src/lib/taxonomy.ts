@@ -1,7 +1,9 @@
-
 export const KINDS = {
   postmortem: { label: 'Postmortem', description: 'A write-up of what went wrong, why, and what changed afterwards.' },
-  incident: { label: 'Incident report', description: 'A shorter account of an outage or event, often written during or just after it.' },
+  incident: {
+    label: 'Incident report',
+    description: 'A shorter account of an outage or event, often written during or just after it.',
+  },
   practice: { label: 'Practice', description: 'How a team works: processes, culture, tooling and habits.' },
   architecture: { label: 'Architecture', description: 'How a system is designed and why.' },
   migration: { label: 'Migration', description: 'Moving from one system, database or platform to another.' },
@@ -11,15 +13,27 @@ export const DOMAINS = {
   ai: { label: 'AI', description: 'LLMs, AI products and the systems that serve them.' },
   ml: { label: 'ML', description: 'Machine learning platforms, training, features and models in production.' },
   fintech: { label: 'Fintech', description: 'Payments, banking, ledgers and money movement.' },
-  commerce: { label: 'Commerce', description: 'Marketplaces, online shops, delivery and the catalogues, search and checkout behind them.' },
+  commerce: {
+    label: 'Commerce',
+    description: 'Marketplaces, online shops, delivery and the catalogues, search and checkout behind them.',
+  },
   'ops-sre': { label: 'Ops & SRE', description: 'Reliability, on-call, incident response and operations.' },
   cloud: { label: 'Cloud', description: 'Cloud providers and the platforms built on them.' },
   data: { label: 'Data', description: 'Data pipelines, storage, warehouses, streaming and analytics.' },
-  databases: { label: 'Databases', description: 'Postgres, MySQL, key-value stores and the sharding, replication and queries behind them.' },
+  databases: {
+    label: 'Databases',
+    description: 'Postgres, MySQL, key-value stores and the sharding, replication and queries behind them.',
+  },
   security: { label: 'Security', description: 'Breaches, vulnerabilities and security engineering.' },
   networking: { label: 'Networking', description: 'DNS, BGP, CDNs, load balancing and the network.' },
-  performance: { label: 'Performance', description: 'Latency, throughput, memory and making systems faster and cheaper.' },
-  observability: { label: 'Observability', description: 'Metrics, logs, tracing, alerting and knowing what production is doing.' },
+  performance: {
+    label: 'Performance',
+    description: 'Latency, throughput, memory and making systems faster and cheaper.',
+  },
+  observability: {
+    label: 'Observability',
+    description: 'Metrics, logs, tracing, alerting and knowing what production is doing.',
+  },
   testing: { label: 'Testing', description: 'Tests, CI, flaky tests, code review and shipping with confidence.' },
   infra: { label: 'Infra', description: 'Compute, deploys, configuration and internal platforms.' },
   design: { label: 'Design', description: 'Design systems, UX, accessibility and how product design teams work.' },

@@ -35,7 +35,6 @@ function write(list: SavedItem[]) {
   document.dispatchEvent(new CustomEvent(EVENT));
 }
 
-
 export function toggleSaved(item: Omit<SavedItem, 'savedAt'>): boolean {
   const list = getSaved();
   const i = list.findIndex((s) => s.href === item.href);

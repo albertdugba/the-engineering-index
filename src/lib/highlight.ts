@@ -20,7 +20,7 @@ export function highlight(text: string, query: string): string {
   let out = '';
   let last = 0;
   for (const m of text.matchAll(re)) {
-    out += escapeHtml(text.slice(last, m.index)) + `<mark>${escapeHtml(m[0])}</mark>`;
+    out += `${escapeHtml(text.slice(last, m.index))}<mark>${escapeHtml(m[0])}</mark>`;
     last = m.index + m[0].length;
   }
   return out + escapeHtml(text.slice(last));

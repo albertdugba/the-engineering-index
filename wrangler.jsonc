@@ -6,9 +6,9 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
   },
   // Needed for Cloudflare's preview builds of pull request branches (`wrangler preview`).
   // Empty is fine: assets and compatibility settings above apply to previews too.
-  "previews": {}
+  "previews": {},
 }

@@ -19,12 +19,12 @@ import favicons from '../data/favicons.json';
     <div data-saved-empty hidden class="mt-10 rounded-3xl border border-dashed border-line px-6 py-12 text-center">
       <Icon name="bookmark" class="mx-auto size-6 text-muted" strokeWidth={1.4} />
       <p class="mt-3 font-medium">Nothing saved yet</p>
-      <p class="mt-1 text-sm text-muted">
-        Tap the bookmark on any write-up or blog post to keep it here for later.
-      </p>
+      <p class="mt-1 text-sm text-muted">Tap the bookmark on any write-up or blog post to keep it here for later.</p>
       <div class="mt-6 flex flex-wrap justify-center gap-2.5">
         <Button href="/library/">Browse the library</Button>
-        <Button href="/feed/" variant="secondary">Browse the feed</Button>
+        <Button href="/feed/" variant="secondary">
+          Browse the feed
+        </Button>
       </div>
     </div>
 
@@ -43,15 +43,32 @@ import favicons from '../data/favicons.json';
   const esc = (s: string) =>
     s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
   const slugify = (s: string) =>
-    s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    s
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
   const prettyDate = (iso: string) =>
-    new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
+    new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+      timeZone: 'UTC',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
 
   function logo(company: string) {
     const slug = slugify(company);
     if (favicons.has(slug))
       return `<span aria-hidden="true" class="inline-grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-white"><img src="/favicons/${slug}.png" alt="" width="28" height="28" /></span>`;
-    const initials = company.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+    const initials = company
+      .replace(/[^\p{L}\p{N} ]/gu, ' ')
+      .trim()
+      .split(/\s+/)
+      .map((w) => w[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase();
     return `<span aria-hidden="true" class="inline-grid size-10 shrink-0 place-items-center rounded-xl bg-line font-mono text-[11px] font-semibold text-muted">${esc(initials)}</span>`;
   }
 
