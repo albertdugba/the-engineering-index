@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
 import favicons from '../data/favicons.json';
 ---
@@ -22,18 +23,8 @@ import favicons from '../data/favicons.json';
         Tap the bookmark on any write-up or blog post to keep it here for later.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-2.5">
-        <a
-          href="/library/"
-          class="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-sm font-medium text-surface shadow-sm transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          Browse the library
-        </a>
-        <a
-          href="/feed/"
-          class="inline-flex h-10 items-center rounded-xl bg-accent-soft px-4 text-sm font-medium text-accent transition hover:bg-accent/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          Browse the feed
-        </a>
+        <Button href="/library/">Browse the library</Button>
+        <Button href="/feed/" variant="secondary">Browse the feed</Button>
       </div>
     </div>
 
