@@ -35,10 +35,28 @@ const views = [
     connectedCallback() {
       const target = document.getElementById(this.dataset.target!)!;
       const buttons = [...this.querySelectorAll<HTMLButtonElement>('button')];
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
       const set = (view: string, save: boolean) => {
+        if (target.dataset.view === view) return;
+
         target.dataset.view = view;
         for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.view === view));
-        if (save) localStorage.setItem('view', view);
+
+        if (!save) return;
+
+        localStorage.setItem('view', view);
+
+        // A short fade, so the switch reads as the same items changing shape rather than a jump.
+        if (!calm.matches) {
+          target.querySelector(':scope > ul')?.animate(
+            [
+              { opacity: 0.35, transform: 'translateY(4px)' },
+              { opacity: 1, transform: 'none' },
+            ],
+            { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+          );
+        }
       };
       set(localStorage.getItem('view') === 'list' ? 'list' : 'grid', false);
       for (const b of buttons) b.addEventListener('click', () => set(b.dataset.view!, true));

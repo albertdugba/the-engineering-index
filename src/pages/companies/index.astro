@@ -1,13 +1,16 @@
 ---
-import CompanyMark from '../../components/ui/CompanyMark.astro';
+import CompanyCard from '../../components/companies/CompanyCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Pager from '../../components/lists/Pager.astro';
+import ViewToggle from '../../components/lists/ViewToggle.astro';
 import Icon from '../../components/ui/Icon.astro';
-import { allCompanies } from '../../lib/companies';
+import { allCompanies, companyProfiles } from '../../lib/companies';
 import { getEntries } from '../../lib/entries';
 import { breadcrumbs, collection } from '../../lib/seo';
 
-const list = allCompanies(await getEntries());
+const entries = await getEntries();
+const list = allCompanies(entries);
+const profiles = companyProfiles(entries);
 const inLibrary = list.filter((c) => c.entries > 0).length;
 const top = [...list]
   .sort((a, b) => b.entries - a.entries)
@@ -23,7 +26,6 @@ const jsonLd = [
     items: list.map((c) => ({ name: c.name, path: `/companies/${c.slug}/` })),
   }),
 ];
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 ---
 
 <BaseLayout title="Companies" description={description} image="/og/pages/companies.png" jsonLd={jsonLd}>
@@ -44,42 +46,29 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
             In the library {inLibrary}
           </button>
         </div>
-        <label class="relative block sm:w-72">
-          <span class="sr-only">Search companies</span>
-          <Icon name="search" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
-          <input
-            type="search"
-            data-query
-            placeholder="Search companies"
-            autocomplete="off"
-            class="h-10 w-full rounded-full border border-line bg-surface pr-4 pl-9 text-sm placeholder:text-muted focus:border-ink/40 focus:outline-none"
-          />
-        </label>
+        <div class="flex items-center gap-2">
+          <label class="relative block flex-1 sm:w-72">
+            <span class="sr-only">Search companies</span>
+            <Icon
+              name="search"
+              class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
+            />
+            <input
+              type="search"
+              data-query
+              placeholder="Search companies"
+              autocomplete="off"
+              class="h-10 w-full rounded-full border border-line bg-surface pr-4 pl-9 text-sm placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/15 focus:outline-none"
+            />
+          </label>
+          <ViewToggle target="company-list" />
+        </div>
       </div>
 
-      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((c) => (
           <li data-library={c.entries > 0 ? '' : undefined} data-name={c.name.toLowerCase()}>
-            <a
-              data-entry
-              href={`/companies/${c.slug}/`}
-              class="flex h-full items-center justify-between gap-3 rounded-xl border border-line/70 bg-surface px-4 py-3 transition-colors hover:border-ink/40"
-            >
-              <span class="flex min-w-0 items-center gap-2.5">
-                <CompanyMark name={c.name} size="md" />
-                <span class="min-w-0">
-                  <span class="block truncate font-medium">{c.name}</span>
-                  <span class="block text-xs text-muted">
-                    {[
-                      c.entries && plural(c.entries, 'write-up', 'write-ups'),
-                      c.posts && plural(c.posts, 'blog post', 'blog posts'),
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </span>
-                </span>
-              </span>
-            </a>
+            <CompanyCard company={c} profile={profiles.get(c.slug)} />
           </li>
         ))}
       </ul>

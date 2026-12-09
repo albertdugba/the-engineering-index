@@ -4,7 +4,7 @@ import companiesRaw from '../data/companies.yaml?raw';
 import sourcesRaw from '../data/sources.yaml?raw';
 import { companySlug, type Entry } from './entries';
 import { feedItems, type FeedItem } from './feed';
-import { slugify } from './taxonomy';
+import { slugify, type Domain } from './taxonomy';
 
 export interface Company {
   name: string;
@@ -27,6 +27,42 @@ export function allCompanies(all: Entry[]): Company[] {
   for (const e of all) get(e.data.company).entries++;
   for (const i of feedItems) get(i.company).posts++;
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+}
+
+export interface CompanyProfile {
+  latest?: { title: string; date: Date };
+  topics: Domain[];
+}
+
+/** Each company's newest post or write-up and the topics it writes about most, keyed by slug. */
+export function companyProfiles(all: Entry[], topicLimit = 3): Map<string, CompanyProfile> {
+  const work = new Map<string, { latest?: CompanyProfile['latest']; counts: Map<Domain, number> }>();
+
+  const add = (company: string, title: string, date: Date, domains: readonly Domain[]) => {
+    const slug = companySlug(company);
+    const entry = work.get(slug) ?? { counts: new Map<Domain, number>() };
+
+    if (!entry.latest || date > entry.latest.date) entry.latest = { title, date };
+    for (const d of domains) entry.counts.set(d, (entry.counts.get(d) ?? 0) + 1);
+
+    work.set(slug, entry);
+  };
+
+  for (const e of all) add(e.data.company, e.data.title, e.data.publishedAt, e.data.domains);
+  for (const i of feedItems) add(i.company, i.title, new Date(i.publishedAt), i.domains);
+
+  const profiles = new Map<string, CompanyProfile>();
+
+  for (const [slug, { latest, counts }] of work) {
+    const topics = [...counts]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, topicLimit)
+      .map(([d]) => d);
+
+    profiles.set(slug, { latest, topics });
+  }
+
+  return profiles;
 }
 
 export const feedPostsFor = (slug: string): FeedItem[] => feedItems.filter((i) => companySlug(i.company) === slug);

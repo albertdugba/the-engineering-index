@@ -716,3 +716,68 @@ html {
     }
   }
 }
+
+/* List view for the cards (TileCard, CompanyCard), switched by lists/ViewToggle.astro. Not in a layer, so it
+   overrides the cards' Tailwind grid and padding classes. */
+[data-view='list'] > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+[data-view='list'] .tile-card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  transform: none;
+}
+/* A cropped cover reads as noise at this size: show the company logo on a quiet tile instead. */
+[data-view='list'] .tile-cover {
+  width: 3.5rem;
+  height: 3.5rem;
+  aspect-ratio: auto;
+  border-radius: 0.875rem;
+  background: color-mix(in oklab, var(--color-line) 45%, var(--color-surface)) !important;
+}
+[data-view='list'] .tile-cover > img,
+[data-view='list'] .tile-cover > picture,
+[data-view='list'] .tile-kind,
+[data-view='list'] .tile-domains {
+  display: none;
+}
+[data-view='list'] .tile-logo {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+[data-view='list'] .tile-body {
+  min-width: 0;
+  gap: 0.35rem;
+  padding: 0;
+}
+[data-view='list'] .tile-meta {
+  font-size: 0.8125rem;
+}
+[data-view='list'] .tile-title {
+  font-size: 0.975rem;
+}
+[data-view='list'] .tile-excerpt {
+  -webkit-line-clamp: 2;
+}
+@media (min-width: 40rem) {
+  [data-view='list'] .tile-card {
+    align-items: center;
+    gap: 1.25rem;
+  }
+  [data-view='list'] .tile-cover {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  [data-view='list'] .tile-excerpt {
+    -webkit-line-clamp: 1;
+  }
+}
