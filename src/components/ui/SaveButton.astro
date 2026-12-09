@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  external?: boolean;
+  title: string;
+  company: string;
+  date: Date;
+  kind: string;
+  excerpt?: string;
+  /** Show "Save" next to the icon, for a write-up page; cards show the icon alone. */
+  labelled?: boolean;
+  class?: string;
+}
+const { href, external = false, title, company, date, kind, excerpt, labelled = false, class: className } = Astro.props;
+const item = { href, external, title, company, date: date.toISOString().slice(0, 10), kind, ...(excerpt ? { excerpt } : {}) };
+---
+
+<button
+  type="button"
+  data-save={href}
+  data-save-item={JSON.stringify(item)}
+  aria-pressed="false"
+  aria-label={labelled ? undefined : `Save “${title}” for later`}
+  title="Save for later"
+  class:list={['save-btn', labelled && 'save-btn-labelled', className]}
+>
+  <Icon name="bookmark" class="size-4" strokeWidth={1.6} />
+  {labelled && <span data-save-label>Save</span>}
+</button>

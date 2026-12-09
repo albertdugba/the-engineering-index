@@ -6,7 +6,7 @@ company: Pinterest
 publishedAt: 2015-08-17
 addedAt: 2026-12-07
 kind: architecture
-domains: [data]
+domains: [databases]
 tags: [mysql, sharding, ids, zookeeper, scaling]
 difficulty: intermediate
 tldr: After newer databases kept failing under hypergrowth, Pinterest sharded plain MySQL, encoding each object's shard into its 64-bit ID so data never has to move.

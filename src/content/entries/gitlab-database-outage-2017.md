@@ -7,7 +7,7 @@ company: GitLab
 publishedAt: 2017-02-10
 addedAt: 2026-12-07
 kind: postmortem
-domains: [data, ops-sre]
+domains: [databases, ops-sre]
 tags: [postgresql, backups, replication, human-error, data-loss]
 difficulty: intermediate
 featured: true

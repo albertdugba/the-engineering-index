@@ -6,7 +6,7 @@ How real engineering teams build, ship, break and learn.
 
 - **Library**: hand-picked engineering write-ups (postmortems, architecture, migrations, practice), each with our own summary and key lessons.
 - **Postmortems**: an index of public incidents with root cause, impact, duration and severity.
-- **Feed**: new posts from 121 company engineering blogs, updated daily.
+- **Feed**: new posts from 190+ company engineering blogs, updated daily.
 - **Companies and topics**: everything by company, and by topic (AI, fintech, ops, cloud, data and more).
 
 We never republish articles. Every entry links to the original, plus an archived copy in case it disappears.

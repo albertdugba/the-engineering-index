@@ -6,7 +6,7 @@ company: Cloudflare
 publishedAt: 2025-11-18
 addedAt: 2026-12-07
 kind: postmortem
-domains: [networking, security, ops-sre]
+domains: [networking, security, ops-sre, databases]
 tags: [config-files, rust, panics, clickhouse, bot-management, kill-switches]
 difficulty: intermediate
 featured: true

@@ -6,7 +6,7 @@ company: Nubank
 publishedAt: 2026-07-01
 addedAt: 2026-12-07
 kind: practice
-domains: [fintech, data, infra]
+domains: [fintech, databases, infra]
 tags: [databases, ownership, platform-engineering, lifecycle, backups]
 difficulty: intro
 tldr: Five engineers run more than 21,000 production databases at Nubank by making every team own its databases and automating their whole life cycle, from creation to deletion.

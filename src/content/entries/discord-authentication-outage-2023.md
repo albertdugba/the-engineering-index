@@ -6,7 +6,7 @@ company: Discord
 publishedAt: 2023-11-15
 addedAt: 2026-12-08
 kind: postmortem
-domains: [data, infra, ops-sre]
+domains: [databases, infra, ops-sre]
 tags: [scylladb, os-upgrade, disk-degradation, retry-storm, capacity]
 difficulty: intermediate
 tldr: An OS upgrade drained one zone of Discord's small auth database while a node in another zone had a quietly failing disk, and logins collapsed for 50 minutes.

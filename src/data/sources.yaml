@@ -232,7 +232,7 @@
   company: PlanetScale
   blogUrl: https://planetscale.com/blog
   feedUrl: https://planetscale.com/blog/rss.xml
-  defaultDomains: [data]
+  defaultDomains: [databases]
 
 - id: paypal
   company: PayPal
@@ -342,7 +342,7 @@
   company: MongoDB
   blogUrl: https://www.mongodb.com/company/blog/engineering
   feedUrl: https://www.mongodb.com/blog/rss
-  defaultDomains: [data]
+  defaultDomains: [databases]
   requireMatch: true
 
 - id: confluent
@@ -590,7 +590,7 @@
   company: Neon
   blogUrl: https://neon.com/blog
   feedUrl: https://neon.com/blog/rss.xml
-  defaultDomains: [data]
+  defaultDomains: [databases]
   requireMatch: true
 
 - id: nvidia
@@ -727,7 +727,7 @@
   company: Supabase
   blogUrl: https://supabase.com/blog
   feedUrl: https://supabase.com/rss.xml
-  defaultDomains: [data]
+  defaultDomains: [databases]
   requireMatch: true
 
 - id: mercari
@@ -1119,7 +1119,7 @@
   company: Pinecone
   blogUrl: https://www.pinecone.io/blog/
   feedUrl: https://www.pinecone.io/blog/rss.xml
-  defaultDomains: [ai, data]
+  defaultDomains: [ai, databases]
   requireMatch: true
 
 - id: replicate
@@ -1159,7 +1159,7 @@
   company: Weaviate
   blogUrl: https://weaviate.io/blog
   feedUrl: https://weaviate.io/blog/rss.xml
-  defaultDomains: [ai, data]
+  defaultDomains: [ai, databases]
   requireMatch: true
 
 - id: zed
@@ -1167,3 +1167,80 @@
   blogUrl: https://zed.dev/blog
   feedUrl: https://zed.dev/blog.rss
   defaultDomains: []
+
+# Design teams. Most publish on Medium; some have gone quiet, but their posts stay in the feed.
+# No working feed (checked Dec 2026): Spotify Design's own site, Shopify UX, Google Design's own
+# site, Wise Design, Intercom, Booking.com, Pinterest. GitHub's design category feed returns its
+# whole blog. Netflix Design has only two posts, from 2016.
+
+- id: airbnb-design
+  company: Airbnb
+  blogUrl: https://medium.com/airbnb-design
+  feedUrl: https://medium.com/feed/airbnb-design
+  defaultDomains: [design]
+
+- id: atlassian-design
+  company: Atlassian
+  blogUrl: https://medium.com/designing-atlassian
+  feedUrl: https://medium.com/feed/designing-atlassian
+  defaultDomains: [design]
+
+- id: dropbox-design
+  company: Dropbox
+  blogUrl: https://medium.com/dropbox-design
+  feedUrl: https://medium.com/feed/dropbox-design
+  defaultDomains: [design]
+
+- id: google-design
+  company: Google
+  blogUrl: https://medium.com/google-design
+  feedUrl: https://medium.com/feed/google-design
+  defaultDomains: [design]
+
+- id: ibm-design
+  company: IBM
+  blogUrl: https://medium.com/design-ibm
+  feedUrl: https://medium.com/feed/design-ibm
+  defaultDomains: [design]
+
+- id: lyft-design
+  company: Lyft
+  blogUrl: https://design.lyft.com/
+  feedUrl: https://medium.com/feed/lyft-design
+  defaultDomains: [design]
+
+- id: meta-design
+  company: Meta
+  blogUrl: https://medium.com/facebook-design
+  feedUrl: https://medium.com/feed/facebook-design
+  defaultDomains: [design]
+
+- id: microsoft-design
+  company: Microsoft
+  blogUrl: https://medium.com/microsoft-design
+  feedUrl: https://medium.com/feed/microsoft-design
+  defaultDomains: [design]
+
+- id: salesforce-design
+  company: Salesforce
+  blogUrl: https://medium.com/salesforce-ux
+  feedUrl: https://medium.com/feed/salesforce-ux
+  defaultDomains: [design]
+
+- id: slack-design
+  company: Slack
+  blogUrl: https://slack.design/
+  feedUrl: https://slack.design/feed/
+  defaultDomains: [design]
+
+- id: spotify-design
+  company: Spotify
+  blogUrl: https://medium.com/spotify-design
+  feedUrl: https://medium.com/feed/spotify-design
+  defaultDomains: [design]
+
+- id: uber-design
+  company: Uber
+  blogUrl: https://medium.com/uber-design
+  feedUrl: https://medium.com/feed/uber-design
+  defaultDomains: [design]

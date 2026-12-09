@@ -4,6 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import KindBadge from '../../components/ui/KindBadge.astro';
 import DomainPills from '../../components/ui/DomainPills.astro';
 import ReadLinks from '../../components/entries/ReadLinks.astro';
+import SaveButton from '../../components/ui/SaveButton.astro';
+import { searchKeywords } from '../../lib/search-keywords';
 import EntryCard from '../../components/entries/EntryCard.astro';
 import FeedCard from '../../components/feed/FeedCard.astro';
 import { relatedFeedPosts } from '../../lib/feed';
@@ -38,6 +40,15 @@ const site = new URL(data.url).hostname.replace(/^www\./, '');
 const path = entryHref(entry);
 const ogImage = `/og/${entry.id}.png`;
 const kindLabel = KINDS[data.kind].label;
+// Tags, topics and other names for what the write-up covers, so search finds it by any of them.
+const keywords = [
+  ...new Set([
+    ...data.tags.map((t) => t.replace(/-/g, ' ')),
+    ...data.domains.map((d) => DOMAINS[d].label),
+    kindLabel,
+    ...searchKeywords([data.title, data.tldr, data.tags.join(' '), data.incident?.rootCause ?? '', entry.body ?? ''].join(' ')),
+  ]),
+];
 // Make it plain everywhere this page is shared that it's our summary of the company's own write-up.
 const description = `Summary of ${data.company}'s ${kindLabel.toLowerCase()}: ${data.tldr}`;
 const imageAlt = `Summary card for ${data.company}'s ${kindLabel.toLowerCase()} "${data.title}", on ${SITE.name}`;
@@ -76,6 +87,7 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
     <span hidden data-pagefind-ignore data-pagefind-sort="date">{data.publishedAt.toISOString().slice(0, 10)}</span>
     <span hidden data-pagefind-ignore data-pagefind-filter="type">Write-up</span>
     <span hidden data-pagefind-ignore data-pagefind-filter="company">{data.company}</span>
+    <span hidden data-pagefind-ignore data-pagefind-filter="kind">{KINDS[data.kind].label}</span>
     {data.domains.map((d) => <span hidden data-pagefind-ignore data-pagefind-filter="topic">{DOMAINS[d].label}</span>)}
     <nav aria-label="Breadcrumb" class="mb-8 text-sm text-muted" data-pagefind-ignore="all">
       <a href="/library" class="hover:text-ink">Library</a>
@@ -93,9 +105,19 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
               {' · '}<time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt, 'day')}</time>
               {' · '}{DIFFICULTIES[data.difficulty].label}
             </span>
+            <SaveButton
+              labelled
+              class="ml-auto"
+              href={entryHref(entry)}
+              title={data.title}
+              company={data.company}
+              date={data.publishedAt}
+              kind={KINDS[data.kind].label}
+              excerpt={data.tldr}
+            />
           </div>
           <h1 class="text-3xl leading-[1.1] font-semibold sm:text-[2.75rem]" data-pagefind-meta="title">{data.title}</h1>
-          <p class="mt-5 text-lg leading-relaxed text-muted">{data.tldr}</p>
+          <p class="mt-5 text-lg leading-relaxed text-muted" data-pagefind-meta="summary">{data.tldr}</p>
           <div class="mt-6 lg:hidden">
             <ReadLinks entry={entry} compact />
           </div>
@@ -112,6 +134,7 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
         <div class="prose mt-10 max-w-[68ch] border-t border-line pt-10 prose-headings:font-serif prose-headings:font-medium">
           <Content />
         </div>
+        <p hidden data-pagefind-weight="0.5">{keywords.join(', ')}</p>
 
         <div class="mt-10 lg:hidden" data-pagefind-ignore="all">
           <DomainPills domains={data.domains} linked />

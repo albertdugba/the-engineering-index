@@ -7,7 +7,7 @@ company: Cloudflare
 publishedAt: 2022-09-14
 addedAt: 2026-12-07
 kind: architecture
-domains: [networking, infra]
+domains: [networking, infra, performance]
 tags: [rust, nginx, proxy, connection-reuse, performance]
 difficulty: intermediate
 tldr: Cloudflare replaced NGINX with Pingora, an in-house Rust proxy serving over a trillion requests a day on a third of the CPU and memory.

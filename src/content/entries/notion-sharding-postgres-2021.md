@@ -6,7 +6,7 @@ company: Notion
 publishedAt: 2021-10-06
 addedAt: 2026-12-07
 kind: migration
-domains: [data]
+domains: [databases]
 tags: [postgres, sharding, migrations, dual-writes, dark-reads]
 difficulty: deep-dive
 tldr: How Notion split its single Postgres database into 480 shards by workspace, migrating with double writes, backfills and dark reads, and what it would do differently.

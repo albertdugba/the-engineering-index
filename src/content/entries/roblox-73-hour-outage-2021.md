@@ -7,7 +7,7 @@ company: Roblox
 publishedAt: 2022-01-20
 addedAt: 2026-12-07
 kind: postmortem
-domains: [infra, ops-sre, data]
+domains: [infra, ops-sre, data, observability]
 tags: [consul, boltdb, service-discovery, shared-infrastructure, observability]
 difficulty: deep-dive
 featured: true

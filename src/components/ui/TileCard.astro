@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import CompanyMark from './CompanyMark.astro';
 import DomainPills from './DomainPills.astro';
+import SaveButton from './SaveButton.astro';
 import { companyColor } from '../../lib/companies';
 import { INCIDENT_KINDS, KINDS, type Domain, type Kind } from '../../lib/taxonomy';
 
@@ -44,6 +45,7 @@ const incident = kind ? INCIDENT_KINDS.includes(kind) : false;
           class="absolute inset-0 size-full object-cover"
           loading={priority ? 'eager' : 'lazy'}
           fetchpriority={priority ? 'high' : 'auto'}
+          onerror="this.remove()"
         />
       )
     }
@@ -84,6 +86,16 @@ const incident = kind ? INCIDENT_KINDS.includes(kind) : false;
       <span class="truncate font-medium text-ink">{company}</span>
       <span aria-hidden="true">·</span>
       <time datetime={date.toISOString()} class="shrink-0">{dateLabel}</time>
+      <SaveButton
+        class="ml-auto"
+        href={href}
+        external={external}
+        title={title}
+        company={company}
+        date={date}
+        kind={kind ? KINDS[kind].label : 'Blog post'}
+        excerpt={excerpt}
+      />
     </p>
     <Heading class="tile-title font-sans text-base leading-snug font-semibold tracking-normal sm:text-[1.05rem]">
       <a

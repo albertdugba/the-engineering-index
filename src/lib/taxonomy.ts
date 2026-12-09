@@ -14,13 +14,31 @@ export const DOMAINS = {
   commerce: { label: 'Commerce', description: 'Marketplaces, online shops, delivery and the catalogues, search and checkout behind them.' },
   'ops-sre': { label: 'Ops & SRE', description: 'Reliability, on-call, incident response and operations.' },
   cloud: { label: 'Cloud', description: 'Cloud providers and the platforms built on them.' },
-  data: { label: 'Data', description: 'Databases, storage, streaming and data pipelines.' },
+  data: { label: 'Data', description: 'Data pipelines, storage, warehouses, streaming and analytics.' },
+  databases: { label: 'Databases', description: 'Postgres, MySQL, key-value stores and the sharding, replication and queries behind them.' },
   security: { label: 'Security', description: 'Breaches, vulnerabilities and security engineering.' },
   networking: { label: 'Networking', description: 'DNS, BGP, CDNs, load balancing and the network.' },
+  performance: { label: 'Performance', description: 'Latency, throughput, memory and making systems faster and cheaper.' },
+  observability: { label: 'Observability', description: 'Metrics, logs, tracing, alerting and knowing what production is doing.' },
+  testing: { label: 'Testing', description: 'Tests, CI, flaky tests, code review and shipping with confidence.' },
   infra: { label: 'Infra', description: 'Compute, deploys, configuration and internal platforms.' },
+  design: { label: 'Design', description: 'Design systems, UX, accessibility and how product design teams work.' },
   frontend: { label: 'Frontend', description: 'Web clients, performance and UI engineering.' },
   mobile: { label: 'Mobile', description: 'iOS, Android and mobile infrastructure.' },
 } as const;
+
+/** How the header's Topics menu groups topics: three columns, each with one or two headings. */
+export const DOMAIN_GROUPS: { title: string; domains: Domain[] }[][] = [
+  [
+    { title: 'AI & data', domains: ['ai', 'ml', 'data', 'databases'] },
+    { title: 'Industries', domains: ['fintech', 'commerce'] },
+  ],
+  [{ title: 'Infrastructure', domains: ['infra', 'cloud', 'networking', 'performance', 'observability'] }],
+  [
+    { title: 'Reliability', domains: ['ops-sre', 'security', 'testing'] },
+    { title: 'Product', domains: ['frontend', 'mobile', 'design'] },
+  ],
+];
 
 export const DIFFICULTIES = {
   intro: { label: 'Intro', description: 'Readable without much background.' },

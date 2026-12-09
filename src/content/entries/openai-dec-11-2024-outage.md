@@ -7,7 +7,7 @@ company: OpenAI
 publishedAt: 2024-12-12
 addedAt: 2026-12-07
 kind: postmortem
-domains: [ai, infra, ops-sre]
+domains: [ai, infra, ops-sre, observability]
 tags: [kubernetes, control-plane, dns, telemetry, rollout]
 difficulty: intermediate
 featured: true

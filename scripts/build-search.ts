@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import * as pagefind from 'pagefind';
 import { DOMAINS, KINDS } from '../src/lib/taxonomy.ts';
 import type { FeedFile } from '../src/lib/feed-schema.ts';
+import { searchKeywords } from '../src/lib/search-keywords.ts';
 
 const outputPath = process.argv[2] ?? 'dist/pagefind';
 
@@ -21,7 +22,18 @@ for (const item of feed.items) {
   const kind = item.kind ? KINDS[item.kind].label : 'Article';
   const res = await index.addCustomRecord({
     url: item.url,
-    content: [item.title, item.company, item.excerpt].filter(Boolean).join('. '),
+    // Topic and type names, plus other names for what the post mentions (k8s → Kubernetes...),
+    // so it turns up for more searches. Results show the summary, never this text.
+    content: [
+      item.title,
+      item.company,
+      item.excerpt,
+      item.domains.map((d) => DOMAINS[d].label).join(', '),
+      item.kind ? kind : '',
+      searchKeywords(`${item.title} ${item.excerpt ?? ''}`).join(', '),
+    ]
+      .filter(Boolean)
+      .join('. '),
     language: 'en',
     meta: {
       title: item.title,
@@ -29,9 +41,15 @@ for (const item of feed.items) {
       kind,
       date: item.publishedAt.slice(0, 10),
       external: 'true',
+      ...(item.excerpt ? { summary: item.excerpt } : {}),
       ...(item.image ? { image: item.image } : {}),
     },
-    filters: { type: ['Blog post'], company: [item.company], topic: item.domains.map((d) => DOMAINS[d].label) },
+    filters: {
+      type: ['Blog post'],
+      company: [item.company],
+      topic: item.domains.map((d) => DOMAINS[d].label),
+      ...(item.kind ? { kind: [kind] } : {}),
+    },
     sort: { date: item.publishedAt },
   });
   if (res.errors.length) fail(`adding ${item.url}`, res.errors);

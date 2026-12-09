@@ -5,7 +5,7 @@ company: DoorDash
 publishedAt: 2026-10-20
 addedAt: 2026-12-08
 kind: architecture
-domains: [commerce, infra, ml]
+domains: [commerce, infra, ml, performance]
 tags: [dispatch, distributed-systems, optimisation, shadow-testing, reinforcement-learning, grpc]
 difficulty: intermediate
 tldr: DoorDash split its monolithic dispatch engine into a stateful coordinator and stateless compute workers, cutting peak runs from minutes to under 20 seconds and lifting throughput tenfold.

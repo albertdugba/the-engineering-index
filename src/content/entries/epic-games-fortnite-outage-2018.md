@@ -6,7 +6,7 @@ company: Epic Games
 publishedAt: 2018-02-08
 addedAt: 2026-12-07
 kind: postmortem
-domains: [infra, data, ops-sre]
+domains: [infra, databases, ops-sre]
 tags: [gaming, scaling, mongodb, nginx, memcached, xmpp]
 difficulty: intermediate
 tldr: Fortnite's sudden growth to 3.4 million concurrent players caused six incidents in one weekend; Epic explains each one, from database write queues to a saturated proxy.

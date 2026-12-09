@@ -4,33 +4,49 @@ import Icon from '../ui/Icon.astro';
 import favicons from '../../data/favicons.json';
 import { entryHref, getEntries } from '../../lib/entries';
 import { feedItems } from '../../lib/feed';
-import { DOMAINS } from '../../lib/taxonomy';
+import { DOMAINS, KINDS } from '../../lib/taxonomy';
+import { allCompanies } from '../../lib/companies';
+import FilterSelect from '../react/FilterSelect';
 
 const entries = await getEntries();
 const picks = entries.filter((e) => e.data.featured).slice(0, 4);
 const fresh = feedItems.slice(0, 4);
-const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Incident', 'Migration', 'Rust'];
+const companyOptions = allCompanies(entries).map((c) => ({ value: c.name, label: c.name }));
+const kindOptions = Object.values(KINDS).map((k) => ({ value: k.label, label: k.label }));
+const SUGGESTIONS = [
+  'AI agents',
+  'LLM',
+  'RAG',
+  'Postgres',
+  'Sharding',
+  'Kafka',
+  'Kubernetes',
+  'Caching',
+  'Latency',
+  'DNS',
+  'Outage',
+  'Postmortem',
+  'Migration',
+  'Monorepo',
+  'Flaky tests',
+  'Observability',
+  'Payments',
+  'Fraud',
+  'Design systems',
+  'Accessibility',
+  'Rust',
+];
 ---
 
-<button
-  type="button"
-  data-search-open
-  class="inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-2 rounded-md border border-line bg-surface px-2 text-sm lg:px-2.5 text-muted transition-colors hover:border-ink/40 hover:text-ink"
-  aria-haspopup="dialog"
->
-  <Icon name="search" class="size-4" strokeWidth={1.6} />
-  <span class="sr-only lg:not-sr-only">Search</span>
-  <kbd class="hidden rounded border border-line px-1.5 font-mono text-[10px] lg:inline" data-search-shortcut>⌘K</kbd>
+<button type="button" data-search-open class="search-trigger" aria-haspopup="dialog" aria-label="Search">
+  <Icon name="search" class="size-4" strokeWidth={1.7} />
+  <span class="search-trigger-label">Search…</span>
+  <kbd class="search-key search-trigger-key" data-search-shortcut>⌘K</kbd>
 </button>
 
-<dialog
-  data-search-dialog
-  data-favicons={JSON.stringify(favicons)}
-  aria-label="Search"
-  class="m-auto mt-[10vh] w-[min(640px,calc(100vw-2rem))] max-w-none rounded-2xl border border-line/70 bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-sm"
->
-  <div class="flex items-center gap-3 border-b border-line px-4">
-    <Icon name="search" class="size-5 text-muted" strokeWidth={1.6} />
+<dialog data-search-dialog data-favicons={JSON.stringify(favicons)} aria-label="Search" class="search-dialog">
+  <div class="flex items-center gap-3 px-5">
+    <Icon name="search" class="size-[18px] text-muted" strokeWidth={1.7} />
     <input
       type="search"
       data-search-input
@@ -39,49 +55,60 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
       aria-controls="search-results"
       autocomplete="off"
       spellcheck="false"
-      class="h-14 w-full bg-transparent text-base outline-none placeholder:text-muted"
+      class="search-input h-16 w-full bg-transparent text-[17px] outline-none placeholder:text-muted"
     />
-    <button type="button" data-search-close class="rounded px-2 py-1 font-mono text-xs text-muted hover:text-ink">Esc</button>
+    <button type="button" data-search-close class="search-key search-close" aria-label="Close search">Esc</button>
   </div>
-  <div class="topic-row flex gap-1.5 overflow-x-auto border-b border-line px-4 py-2.5" role="group" aria-label="Filter by topic" data-search-topics>
-    <button type="button" data-topic="" aria-pressed="true" class="topic-chip">All topics</button>
-    {
-      Object.values(DOMAINS).map((d) => (
-        <button type="button" data-topic={d.label} aria-pressed="false" class="topic-chip">
-          {d.label} <span data-count />
-        </button>
-      ))
-    }
-  </div>
-  <div role="tablist" aria-label="Result type" class="flex gap-1 border-b border-line px-3 pt-1" data-search-tabs hidden>
-    <button type="button" role="tab" data-type="" aria-selected="true" class="search-tab">All <span data-count></span></button>
-    <button type="button" role="tab" data-type="Write-up" aria-selected="false" class="search-tab">Write-ups <span data-count></span></button>
-    <button type="button" role="tab" data-type="Blog post" aria-selected="false" class="search-tab">Blog posts <span data-count></span></button>
-  </div>
-  <p data-search-status class="px-5 py-4 text-sm text-muted" aria-live="polite" hidden></p>
 
-  <div data-search-empty class="max-h-[60vh] overflow-y-auto px-2 pt-4 pb-3">
-    <p class="px-3 text-xs font-medium text-muted">Try searching for</p>
-    <div class="mt-2 flex flex-wrap gap-1.5 px-3">
+  <search-filters class="search-filters" data-search-topics>
+    <FilterSelect client:idle name="company" label="Company" options={companyOptions} />
+    <FilterSelect client:idle name="kind" label="Type" options={kindOptions} />
+    <span aria-hidden="true" class="mx-0.5 h-4 w-px shrink-0 bg-line"></span>
+    <span class="contents" role="group" aria-label="Filter by topic">
+      <button type="button" data-topic="" aria-pressed="true" class="topic-chip">All topics</button>
+      {
+        Object.values(DOMAINS).map((d) => (
+          <button type="button" data-topic={d.label} aria-pressed="false" class="topic-chip">
+            {d.label} <span data-count />
+          </button>
+        ))
+      }
+    </span>
+  </search-filters>
+
+  <div class="search-tabs-row" data-search-tabs hidden>
+    <div role="tablist" aria-label="Result type" class="search-tabs">
+      <button type="button" role="tab" data-type="" aria-selected="true" class="search-tab">All <span data-count></span></button>
+      <button type="button" role="tab" data-type="Write-up" aria-selected="false" class="search-tab">Write-ups <span data-count></span></button>
+      <button type="button" role="tab" data-type="Blog post" aria-selected="false" class="search-tab">Blog posts <span data-count></span></button>
+    </div>
+  </div>
+  <p data-search-status class="px-6 py-10 text-center text-sm text-muted" aria-live="polite" hidden></p>
+
+  <div data-search-empty class="search-body px-3 pt-4 pb-3">
+    <p class="search-heading">Try searching for</p>
+    <div class="mt-2.5 flex flex-wrap gap-1.5 px-2">
       {
         SUGGESTIONS.map((q) => (
-          <button type="button" data-suggest={q} class="chip">
+          <button type="button" data-suggest={q} class="suggest-chip">
             {q}
           </button>
         ))
       }
     </div>
 
-    <p class="mt-5 px-3 text-xs font-medium text-muted">Featured write-ups</p>
-    <ul class="mt-1">
+    <p class="search-heading mt-6">Featured write-ups</p>
+    <ul class="mt-1.5">
       {
         picks.map((e) => (
           <li>
-            <a href={entryHref(e)} class="flex items-center gap-3 rounded-xl px-3 py-2 outline-none hover:bg-bg focus-visible:bg-accent-soft">
-              <CompanyMark name={e.data.company} size="md" />
+            <a href={entryHref(e)} class="search-row items-center">
+              <span class="search-logo">
+                <CompanyMark name={e.data.company} size="md" />
+              </span>
               <span class="min-w-0 flex-1">
-                <span class="block truncate text-sm font-semibold">{e.data.title}</span>
-                <span class="block text-xs text-muted">{e.data.company}</span>
+                <span class="block truncate text-[15px] font-medium">{e.data.title}</span>
+                <span class="mt-0.5 block text-[13px] text-muted">{e.data.company}</span>
               </span>
             </a>
           </li>
@@ -89,18 +116,20 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
       }
     </ul>
 
-    <p class="mt-4 px-3 text-xs font-medium text-muted">New on engineering blogs</p>
-    <ul class="mt-1">
+    <p class="search-heading mt-5">New on engineering blogs</p>
+    <ul class="mt-1.5">
       {
         fresh.map((item) => (
           <li>
-            <a href={item.url} target="_blank" rel="noopener" class="flex items-center gap-3 rounded-xl px-3 py-2 outline-none hover:bg-bg focus-visible:bg-accent-soft">
-              <CompanyMark name={item.company} size="md" />
+            <a href={item.url} target="_blank" rel="noopener" class="search-row items-center">
+              <span class="search-logo">
+                <CompanyMark name={item.company} size="md" />
+              </span>
               <span class="min-w-0 flex-1">
-                <span class="block truncate text-sm font-semibold">
+                <span class="block truncate text-[15px] font-medium">
                   {item.title} <span aria-hidden="true" class="font-normal text-muted">↗</span>
                 </span>
-                <span class="block text-xs text-muted">{item.company}</span>
+                <span class="mt-0.5 block text-[13px] text-muted">{item.company}</span>
               </span>
             </a>
           </li>
@@ -108,81 +137,380 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
       }
     </ul>
   </div>
-  <div class="max-h-[60vh] overflow-y-auto px-2 pb-2" data-search-scroll hidden>
+
+  <div class="search-body px-3 pt-1 pb-3" data-search-scroll hidden>
     <ul id="search-results" data-search-results></ul>
-    <button type="button" data-search-more hidden class="mx-auto my-2 block rounded-lg border border-line px-4 py-2 text-sm text-muted hover:border-ink/30 hover:text-ink">
-      Show more results
-    </button>
+    <button type="button" data-search-more hidden class="suggest-chip mx-auto my-3 flex">Show more results</button>
   </div>
+
+  <footer class="search-footer" aria-hidden="true">
+    <span><kbd class="search-key">↑</kbd><kbd class="search-key">↓</kbd> to move</span>
+    <span><kbd class="search-key">↵</kbd> to open</span>
+    <span><kbd class="search-key">Esc</kbd> to close</span>
+  </footer>
 </dialog>
 
-<style>
-  .search-tab {
-    position: relative;
-    white-space: nowrap;
+<style is:global>
+  /* The header button: a quiet search field on wide screens, an icon on phones. */
+  .search-trigger {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.6rem 0.65rem;
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-  .search-tab:hover,
-  .search-tab[aria-selected='true'] {
-    color: var(--ink);
-  }
-  .search-tab[aria-selected='true']::after {
-    content: '';
-    position: absolute;
-    inset: auto 0.65rem -1px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--ink);
-  }
-  .search-tab [data-count]:not(:empty) {
+    justify-content: center;
+    gap: 0.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
     border-radius: 9999px;
-    background: color-mix(in oklab, var(--line) 70%, transparent);
-    padding: 0 0.4rem;
-    font-size: 0.7rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
+    border: 1px solid transparent;
+    color: var(--color-muted);
+    transition: background-color 150ms, border-color 150ms, color 150ms;
   }
-  .topic-row {
+  .search-trigger:hover {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+  .search-trigger .search-trigger-label,
+  .search-trigger .search-trigger-key {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .search-trigger {
+      justify-content: flex-start;
+      width: 13.5rem;
+      padding: 0 0.4rem 0 0.85rem;
+      border-color: var(--color-line);
+      background: color-mix(in oklab, var(--color-line) 28%, var(--color-surface));
+      font-size: 0.875rem;
+    }
+    .search-trigger:hover {
+      border-color: color-mix(in oklab, var(--color-ink) 22%, transparent);
+      background: var(--color-surface);
+    }
+    .search-trigger .search-trigger-label {
+      display: block;
+      flex: 1;
+      text-align: left;
+    }
+    .search-trigger .search-trigger-key {
+      display: inline-flex;
+    }
+  }
+
+  /* A key cap, for ⌘K, Esc and the footer hints. */
+  .search-key {
+    display: inline-flex;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-line);
+    border-bottom-width: 2px;
+    background: var(--color-surface);
+    padding: 0 0.3rem;
+    font-family: inherit;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-muted);
+  }
+  .search-close {
+    height: 1.6rem;
+    padding: 0 0.45rem;
+    cursor: pointer;
+  }
+  .search-close:hover {
+    color: var(--color-ink);
+  }
+
+  .search-dialog {
+    margin: 9vh auto auto;
+    width: min(680px, calc(100vw - 1.5rem));
+    max-width: none;
+    max-height: 82vh;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 1px solid color-mix(in oklab, var(--color-line) 80%, transparent);
+    background: var(--color-surface);
+    padding: 0;
+    color: var(--color-ink);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 30px 70px -20px rgb(0 0 0 / 0.35);
+  }
+  .search-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .search-dialog::backdrop {
+    background: rgb(15 15 14 / 0.35);
+    backdrop-filter: blur(3px);
+  }
+
+  /* Open: fades in and settles down from slightly above, slightly smaller. Close: a quicker fade
+     back up. `display` and `overlay` transition too, so the closing frames still render. */
+  .search-dialog {
+    transform-origin: 50% 0;
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.97;
+    transition:
+      opacity 120ms ease-in,
+      translate 120ms ease-in,
+      scale 120ms ease-in,
+      overlay 120ms allow-discrete,
+      display 120ms allow-discrete;
+  }
+  .search-dialog[open] {
+    opacity: 1;
+    /* none, not 0/1: any transform would trap the fixed-position filter menus inside the dialog. */
+    translate: none;
+    scale: none;
+    transition:
+      opacity 180ms ease-out,
+      translate 240ms cubic-bezier(0.23, 1, 0.32, 1),
+      scale 240ms cubic-bezier(0.23, 1, 0.32, 1),
+      overlay 240ms allow-discrete,
+      display 240ms allow-discrete;
+  }
+  @starting-style {
+    .search-dialog[open] {
+      opacity: 0;
+      translate: 0 -6px;
+      scale: 0.97;
+    }
+  }
+  .search-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 120ms ease-in,
+      overlay 120ms allow-discrete,
+      display 120ms allow-discrete;
+  }
+  .search-dialog[open]::backdrop {
+    opacity: 1;
+    transition:
+      opacity 200ms ease-out,
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  @starting-style {
+    .search-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .search-dialog,
+    .search-dialog[open] {
+      translate: none;
+      scale: none;
+    }
+  }
+  [data-theme='dark'] .search-dialog {
+    background: #18181b;
+    box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.75);
+  }
+  .search-input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  /* Company, Type and topics: one row of equal-height pills that scrolls sideways. */
+  .search-filters {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.375rem;
+    overflow-x: auto;
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.6rem 1.25rem;
     scrollbar-width: none;
   }
-  .topic-row::-webkit-scrollbar {
+  .search-filters[data-more] {
+    mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+  }
+  .search-filters::-webkit-scrollbar {
     display: none;
+  }
+  .search-filters .fb-trigger {
+    flex-shrink: 0;
+    height: 1.875rem;
+    gap: 0.3rem;
+    padding: 0 0.55rem 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+  .search-filters .fb-trigger svg {
+    width: 0.8rem;
+    height: 0.8rem;
   }
   .topic-chip {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
     gap: 0.3rem;
-    border: 1px solid var(--line);
+    height: 1.875rem;
     border-radius: 9999px;
-    padding: 0.2rem 0.65rem;
-    font-size: 0.75rem;
+    border: 1px solid var(--color-line);
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
     white-space: nowrap;
-    color: var(--muted);
+    color: var(--color-muted);
+    transition: border-color 150ms, background-color 150ms, color 150ms;
   }
   .topic-chip:hover {
-    border-color: color-mix(in oklab, var(--ink) 35%, transparent);
-    color: var(--ink);
+    border-color: color-mix(in oklab, var(--color-ink) 30%, transparent);
+    color: var(--color-ink);
   }
   .topic-chip[aria-pressed='true'] {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--surface);
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-surface);
   }
   .topic-chip [data-count] {
+    font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
-    opacity: 0.7;
+    opacity: 0.65;
   }
-  [data-search-results] :global(mark) {
-    background: var(--incident-soft);
-    color: var(--ink);
-    border-radius: 2px;
+
+  /* All / Write-ups / Blog posts: a segmented control. */
+  .search-tabs-row {
+    flex-shrink: 0;
+    padding: 0.75rem 1.25rem 0.25rem;
+  }
+  .search-tabs {
+    display: inline-flex;
+    gap: 0.125rem;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--color-line) 55%, transparent);
+    padding: 0.1875rem;
+  }
+  .search-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    color: var(--color-muted);
+    transition: background-color 150ms, color 150ms;
+  }
+  .search-tab:hover {
+    color: var(--color-ink);
+  }
+  .search-tab[aria-selected='true'] {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+  [data-theme='dark'] .search-tab[aria-selected='true'] {
+    background: #2a2a2e;
+  }
+  .search-tab [data-count] {
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+
+  .search-body {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .search-heading {
+    padding: 0 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .suggest-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 1.875rem;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--color-line) 45%, transparent);
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink);
+    transition: background-color 150ms;
+  }
+  .suggest-chip:hover {
+    background: color-mix(in oklab, var(--color-line) 85%, transparent);
+  }
+
+  /* One result: logo, then meta, title and summary. Hover and keyboard focus look the same. */
+  .search-row {
+    display: flex;
+    gap: 0.875rem;
+    border-radius: 1rem;
+    padding: 0.7rem 0.75rem;
+    outline: none;
+    transition: background-color 120ms;
+  }
+  .search-row:hover,
+  .search-row:focus-visible {
+    background: color-mix(in oklab, var(--color-line) 40%, transparent);
+  }
+  .search-row:focus-visible {
+    box-shadow: inset 0 0 0 1.5px var(--color-accent);
+  }
+  .search-logo {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.375rem;
+    height: 2.375rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+  }
+  .search-logo.is-monogram {
+    background: var(--color-line);
+  }
+  .search-type {
+    border-radius: 9999px;
+    padding: 0.05rem 0.45rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    background: color-mix(in oklab, var(--color-line) 70%, transparent);
+    color: var(--color-muted);
+  }
+  .search-type.is-writeup {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+  [data-search-results] mark {
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--color-brand) 16%, transparent);
     padding: 0 1px;
+    color: var(--color-ink);
+  }
+
+  .search-footer {
+    display: flex;
+    flex-shrink: 0;
+    gap: 1.25rem;
+    border-top: 1px solid var(--color-line);
+    padding: 0.65rem 1.25rem;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+  .search-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  @media (hover: none) {
+    .search-footer {
+      display: none;
+    }
   }
 </style>
 
@@ -212,9 +540,13 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
   const tabs = [...dialog.querySelectorAll<HTMLButtonElement>('[data-search-tabs] [role="tab"]')];
   const PAGE = 10;
   const topicChips = [...dialog.querySelectorAll<HTMLButtonElement>('[data-search-topics] [data-topic]')];
-  let type = '';
-  let topic = '';
-  let current: { q: string; results: Search['results']; shown: number } | null = null;
+  const host = dialog.querySelector<HTMLElement & { snapshot?: unknown }>('search-filters')!;
+  // Every filter at once: the tabs set type, the chips topic, the two menus company and kind.
+  const FACETS = ['type', 'topic', 'company', 'kind'] as const;
+  type Facet = (typeof FACETS)[number];
+  const filters: Record<Facet, string> = { type: '', topic: '', company: '', kind: '' };
+  let seq = 0;
+  let current: { seq: number; results: Search['results']; shown: number } | null = null;
   const empty = dialog.querySelector<HTMLElement>('[data-search-empty]')!;
   const scroller = dialog.querySelector<HTMLElement>('[data-search-scroll]')!;
   const tablist = dialog.querySelector<HTMLElement>('[data-search-tabs]')!;
@@ -225,9 +557,9 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
   function mark(company: string) {
     const slug = slugify(company);
     if (favicons.has(slug))
-      return `<span aria-hidden="true" class="mt-0.5 inline-grid size-7 shrink-0 place-items-center overflow-hidden rounded-md bg-white"><img src="/favicons/${slug}.png" alt="" width="22" height="22" /></span>`;
+      return `<span aria-hidden="true" class="search-logo"><img src="/favicons/${slug}.png" alt="" width="24" height="24" /></span>`;
     const initials = company.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-    return `<span aria-hidden="true" class="mt-0.5 inline-grid size-7 shrink-0 place-items-center rounded-md bg-line font-mono text-[9px] font-semibold text-muted">${escapeText(initials)}</span>`;
+    return `<span aria-hidden="true" class="search-logo is-monogram font-mono text-[10px] font-semibold text-muted">${escapeText(initials)}</span>`;
   }
   const escapeText = (s: string) =>
     s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -249,10 +581,16 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
     return pagefind;
   }
 
+  // Fade the filter row's right edge only while there is more to scroll to.
+  const updateFade = () => host.toggleAttribute('data-more', host.scrollLeft + host.clientWidth < host.scrollWidth - 2);
+  host.addEventListener('scroll', updateFade, { passive: true });
+  new ResizeObserver(updateFade).observe(host);
+
   function open() {
     if (dialog.open) return;
     dialog.showModal();
     input.select();
+    updateFade();
     void loadPagefind();
   }
 
@@ -263,20 +601,43 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
     new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
   const typeLabel = (r: PagefindResult) => (r.meta.external ? 'Blog post' : r.meta.kind ?? '');
 
+  // Results show the post's own summary with the searched words marked. Pagefind's excerpt could
+  // instead show the hidden keyword list a post was matched on.
+  function preview(r: PagefindResult) {
+    // A blog post with no summary has only its title and keywords indexed: show no preview.
+    if (!r.meta.summary) return r.meta.external ? '' : r.excerpt;
+    const words = input.value
+      .trim()
+      .split(/\s+/)
+      .filter((w) => w.length > 1)
+      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const text = r.meta.summary;
+    if (!words.length) return escape(text);
+    // Match on the raw text and escape each piece, so a word like "amp" never lands inside "&amp;".
+    const re = new RegExp(`\\b(${words.join('|')})[\\p{L}\\p{N}]*`, 'giu');
+    let out = '';
+    let last = 0;
+    for (const m of text.matchAll(re)) {
+      out += escape(text.slice(last, m.index)) + `<mark>${escape(m[0])}</mark>`;
+      last = m.index + m[0].length;
+    }
+    return out + escape(text.slice(last));
+  }
+
   function render(r: PagefindResult) {
     const external = !!r.meta.external;
+    const text = preview(r);
     return `<li>
-      <a href="${escape(r.url)}"${external ? ' target="_blank" rel="noopener"' : ''} class="flex gap-3 rounded-xl px-3 py-3 outline-none hover:bg-bg focus-visible:bg-accent-soft">
+      <a href="${escape(r.url)}"${external ? ' target="_blank" rel="noopener"' : ''} class="search-row">
         ${mark(r.meta.company ?? '')}
         <span class="min-w-0 flex-1">
-          <span class="flex items-center gap-1.5 text-xs text-muted">
+          <span class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[13px] text-muted">
             <span class="font-medium text-ink">${escape(r.meta.company ?? '')}</span>
-            <span aria-hidden="true">·</span>
-            <span class="rounded-full px-1.5 ${external ? 'bg-line/70' : 'bg-accent-soft text-accent'}">${escape(typeLabel(r))}</span>
-            ${r.meta.date ? `<span aria-hidden="true">·</span><span>${escape(prettyDate(r.meta.date))}</span>` : ''}
+            <span class="search-type${external ? '' : ' is-writeup'}">${escape(typeLabel(r))}</span>
+            ${r.meta.date ? `<span>${escape(prettyDate(r.meta.date))}</span>` : ''}
           </span>
-          <span class="mt-1 block text-[15px] font-semibold leading-snug">${escape(r.meta.title ?? r.url)}${external ? ' <span aria-hidden="true" class="text-sm font-normal text-muted">↗</span>' : ''}</span>
-          <span class="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted">${r.excerpt}</span>
+          <span class="mt-1 block text-[15px] leading-snug font-semibold">${escape(r.meta.title ?? r.url)}${external ? ' <span aria-hidden="true" class="text-sm font-normal text-muted">↗</span>' : ''}</span>
+          ${text ? `<span class="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted">${text}</span>` : ''}
         </span>
       </a>
     </li>`;
@@ -284,46 +645,52 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
 
   async function showMore() {
     if (!current) return;
-    const { q, results } = current;
-    const next = await Promise.all(results.slice(current.shown, current.shown + PAGE).map((r) => r.data()));
-    if (current?.q !== q || input.value.trim() !== q) return;
+    const page = current;
+    const next = await Promise.all(page.results.slice(page.shown, page.shown + PAGE).map((r) => r.data()));
+    if (current !== page) return;
     list.insertAdjacentHTML('beforeend', next.map(render).join(''));
-    current.shown += next.length;
-    more.hidden = current.shown >= results.length;
+    page.shown += next.length;
+    more.hidden = page.shown >= page.results.length;
   }
 
-  const filtersFor = (withType: boolean, withTopic: boolean) => {
-    const f: Record<string, string> = {};
-    if (withType && type) f.type = type;
-    if (withTopic && topic) f.topic = topic;
-    return Object.keys(f).length ? { filters: f } : {};
-  };
+  const active = (except?: Facet) =>
+    Object.fromEntries(FACETS.filter((k) => k !== except && filters[k]).map((k) => [k, filters[k]]));
 
-  function setCounts(els: HTMLElement[], key: 'type' | 'topic', totals: Record<string, number>, hideEmpty: boolean) {
-    const all = Object.values(key === 'type' ? totals : {}).reduce((a, b) => a + b, 0);
+  function setCounts(els: HTMLElement[], key: 'type' | 'topic', totals: Record<string, number> | null) {
+    const all = Object.values(totals ?? {}).reduce((a, b) => a + b, 0);
     for (const el of els) {
       const value = el.dataset[key] ?? '';
-      const n = value ? (totals[value] ?? 0) : all;
+      const n = value ? (totals?.[value] ?? 0) : key === 'type' ? all : 0;
       const count = el.querySelector('[data-count]');
       if (count) count.textContent = n ? String(n) : '';
-      if (key === 'topic' && value) el.hidden = hideEmpty && n === 0 && value !== topic;
+      if (key === 'topic' && value) el.hidden = totals !== null && n === 0 && value !== filters.topic;
     }
+  }
+
+  // Tell the Company and Post type menus what is picked and how many results each choice gives.
+  function publish(facets: Record<string, Record<string, number>>) {
+    host.snapshot = { state: { company: filters.company, kind: filters.kind }, facets };
+    host.dispatchEvent(new CustomEvent('filter:state', { detail: host.snapshot }));
+  }
+
+  function reset() {
+    list.replaceChildren();
+    more.hidden = true;
+    current = null;
+    setCounts(tabs, 'type', null);
+    setCounts(topicChips, 'topic', null);
+    publish({});
+    status.hidden = true;
+    empty.hidden = false;
+    scroller.hidden = true;
+    tablist.hidden = true;
   }
 
   async function run(immediate = false) {
     const q = input.value.trim();
-    if (!q && !topic) {
-      list.replaceChildren();
-      more.hidden = true;
-      current = null;
-      setCounts(tabs, 'type', {}, false);
-      setCounts(topicChips, 'topic', {}, false);
-      status.hidden = true;
-      empty.hidden = false;
-      scroller.hidden = true;
-      tablist.hidden = true;
-      return;
-    }
+    const filtered = Object.keys(active()).length > 0;
+    const mine = ++seq;
+    if (!q && !filtered) return reset();
     empty.hidden = true;
     scroller.hidden = false;
     tablist.hidden = false;
@@ -334,27 +701,30 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
         'Search isn’t available here yet: its index is generated when the site is built (npm run build, or npm run search:dev locally).';
       return;
     }
-    // With no words but a topic picked, list that topic newest first.
-    const term = q || null;
-    const sort = q ? {} : { sort: { date: 'desc' } };
-    const opts = { ...filtersFor(true, true), ...sort };
-    const search = immediate || !q ? await pf.search(term as string, opts) : await pf.debouncedSearch(q, opts, 150);
-    if (search === null || input.value.trim() !== q) return;
+    // With no words but a filter picked, list everything that matches, newest first.
+    const term = (q || null) as string;
+    const opts = { filters: active(), ...(q ? {} : { sort: { date: 'desc' } }) };
+    const search = immediate || !q ? await pf.search(term, opts) : await pf.debouncedSearch(q, opts, 150);
+    if (search === null || mine !== seq) return;
 
-    // Tab counts ignore the type filter; topic counts ignore the topic filter.
-    const [byType, byTopic] = await Promise.all([
-      pf.search(term as string, filtersFor(false, true)),
-      pf.search(term as string, filtersFor(true, false)),
-    ]);
-    if (input.value.trim() !== q) return;
-    setCounts(tabs, 'type', byType.filters?.type ?? {}, false);
-    setCounts(topicChips, 'topic', q ? (byTopic.filters?.topic ?? {}) : {}, !!q);
+    // Each filter's counts ignore its own choice, so they say what picking another value would give.
+    const counts = await Promise.all(
+      FACETS.map(async (k) => {
+        const others = active(k);
+        if (!q && !Object.keys(others).length) return null;
+        return (await pf.search(term, { filters: others })).filters?.[k] ?? {};
+      }),
+    );
+    if (mine !== seq) return;
+    const [byType, byTopic, byCompany, byKind] = counts;
+    setCounts(tabs, 'type', byType);
+    setCounts(topicChips, 'topic', byTopic);
+    publish({ ...(byCompany ? { company: byCompany } : {}), ...(byKind ? { kind: byKind } : {}) });
 
     list.replaceChildren();
-    current = { q, results: search.results, shown: 0 };
+    current = { seq: mine, results: search.results, shown: 0 };
     status.hidden = search.results.length > 0;
-    const where = [topic, type && `${type.toLowerCase()}s`].filter(Boolean).join(' ');
-    status.textContent = search.results.length ? '' : `Nothing matches “${q}”${where ? ` in ${where}` : ''}.`;
+    status.textContent = search.results.length ? '' : q ? `Nothing matches “${q}” with these filters.` : 'Nothing matches these filters.';
     await showMore();
     scroller.scrollTop = 0;
   }
@@ -369,7 +739,7 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
   }
   for (const t of tabs) {
     t.addEventListener('click', () => {
-      type = t.dataset.type ?? '';
+      filters.type = t.dataset.type ?? '';
       for (const o of tabs) o.setAttribute('aria-selected', String(o === t));
       void run(true);
       input.focus();
@@ -378,16 +748,37 @@ const SUGGESTIONS = ['AI agents', 'LLM', 'Postgres', 'Kubernetes', 'Kafka', 'Inc
 
   for (const c of topicChips) {
     c.addEventListener('click', () => {
-      topic = topic === c.dataset.topic ? '' : (c.dataset.topic ?? '');
-      for (const o of topicChips) o.setAttribute('aria-pressed', String((o.dataset.topic ?? '') === topic));
+      filters.topic = filters.topic === c.dataset.topic ? '' : (c.dataset.topic ?? '');
+      for (const o of topicChips) o.setAttribute('aria-pressed', String((o.dataset.topic ?? '') === filters.topic));
       c.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       void run(true);
     });
   }
 
-  input.addEventListener('input', () => void run());
+  host.addEventListener('filter:set', (e) => {
+    const { key, value } = (e as CustomEvent<{ key: Facet; value: string }>).detail;
+    filters[key] = value;
+    void run(true);
+  });
+
+  input.addEventListener('input', () => {
+    if (dialog.open) void run();
+  });
+  // Esc in a search field clears it first, which would swap the results for the long empty state
+  // while the dialog fades out. Close straight away instead, leaving the results as they were.
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.isComposing) return;
+    e.preventDefault();
+    dialog.close();
+  });
+
+  // Esc closes an open menu first, not the whole dialog.
+  dialog.addEventListener('cancel', (e) => {
+    if (dialog.querySelector('.menu[data-open]')) e.preventDefault();
+  });
 
   dialog.addEventListener('keydown', (e) => {
+    if ((e.target as HTMLElement).closest('.menu')) return;
     const links = [...list.querySelectorAll<HTMLAnchorElement>('a')];
     const i = links.indexOf(document.activeElement as HTMLAnchorElement);
     if (e.key === 'ArrowDown') {

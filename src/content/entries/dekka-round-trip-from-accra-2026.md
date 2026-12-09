@@ -6,7 +6,7 @@ company: Dekka
 publishedAt: 2026-11-25
 addedAt: 2026-12-08
 kind: architecture
-domains: [networking, cloud, frontend]
+domains: [networking, cloud, frontend, performance]
 tags: [latency, west-africa, ghana, submarine-cables, hosting, benchmarks]
 difficulty: intermediate
 featured: true

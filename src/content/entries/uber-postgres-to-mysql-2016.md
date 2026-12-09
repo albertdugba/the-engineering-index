@@ -7,7 +7,7 @@ company: Uber
 publishedAt: 2016-07-26
 addedAt: 2026-12-07
 kind: migration
-domains: [data, infra]
+domains: [databases, infra]
 tags: [postgresql, mysql, write-amplification, replication, schemaless]
 difficulty: deep-dive
 tldr: A detailed look at Postgres internals, and why write amplification, physical replication and painful upgrades pushed Uber to MySQL.
