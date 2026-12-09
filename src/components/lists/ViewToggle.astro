@@ -1,8 +1,10 @@
 ---
 interface Props {
   target: string;
+  /** md matches the filter chips (34px); lg matches a 40px search box. */
+  size?: 'md' | 'lg';
 }
-const { target } = Astro.props;
+const { target, size = 'md' } = Astro.props;
 const views = [
   { value: 'grid', label: 'Grid', icon: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
   { value: 'list', label: 'List', icon: 'M3 5h18M3 12h18M3 19h18' },
@@ -11,7 +13,10 @@ const views = [
 
 <view-toggle
   data-target={target}
-  class="inline-flex h-[2.125rem] shrink-0 items-center rounded-full border-(length:--control-border) border-line bg-surface p-[2px]"
+  class:list={[
+    'inline-flex shrink-0 items-center rounded-full border-(length:--control-border) border-line bg-surface p-[2px]',
+    size === 'lg' ? 'h-10' : 'h-[2.125rem]',
+  ]}
   role="group"
   aria-label="Layout"
 >

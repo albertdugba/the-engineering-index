@@ -40,27 +40,30 @@ const jsonLd = [
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div class="flex flex-1 items-center gap-2">
           <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Show companies">
-            <button type="button" data-show="all" aria-pressed="true" class="chip">
+            <button type="button" data-show="all" aria-pressed="true" class="chip h-10 px-4 text-sm">
               All {list.length}
             </button>
-            <button type="button" data-show="library" aria-pressed="false" class="chip">
+            <button type="button" data-show="library" aria-pressed="false" class="chip h-10 px-4 text-sm">
               In the library {inLibrary}
             </button>
           </div>
           <div class="ml-auto">
-            <ViewToggle target="company-list" />
+            <ViewToggle target="company-list" size="lg" />
           </div>
         </div>
 
-        <label class="relative block sm:w-72">
+        <label class="relative block sm:w-80">
           <span class="sr-only">Search companies</span>
-          <Icon name="search" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+          <Icon
+            name="search"
+            class="pointer-events-none absolute top-1/2 left-3.5 size-[1.125rem] -translate-y-1/2 text-muted"
+          />
           <input
             type="search"
             data-query
             placeholder="Search companies"
             autocomplete="off"
-            class="h-[2.125rem] w-full rounded-xl border-(length:--control-border) border-line bg-surface pr-4 pl-9 text-sm placeholder:text-muted focus:border-brand focus:outline-none"
+            class="h-10 w-full rounded-xl border-(length:--control-border) border-line bg-surface pr-4 pl-10 text-[0.9375rem] placeholder:text-muted focus:border-brand focus:outline-none"
           />
         </label>
       </div>
