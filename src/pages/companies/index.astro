@@ -37,32 +37,32 @@ const jsonLd = [
     </p>
 
     <company-list id="company-list" class="mt-8 block">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Show companies">
-          <button type="button" data-show="all" aria-pressed="true" class="chip">
-            All {list.length}
-          </button>
-          <button type="button" data-show="library" aria-pressed="false" class="chip">
-            In the library {inLibrary}
-          </button>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="flex flex-1 items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Show companies">
+            <button type="button" data-show="all" aria-pressed="true" class="chip">
+              All {list.length}
+            </button>
+            <button type="button" data-show="library" aria-pressed="false" class="chip">
+              In the library {inLibrary}
+            </button>
+          </div>
+          <div class="ml-auto">
+            <ViewToggle target="company-list" />
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <label class="relative block flex-1 sm:w-72">
-            <span class="sr-only">Search companies</span>
-            <Icon
-              name="search"
-              class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
-            />
-            <input
-              type="search"
-              data-query
-              placeholder="Search companies"
-              autocomplete="off"
-              class="h-10 w-full rounded-full border border-line bg-surface pr-4 pl-9 text-sm placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/15 focus:outline-none"
-            />
-          </label>
-          <ViewToggle target="company-list" />
-        </div>
+
+        <label class="relative block sm:w-72">
+          <span class="sr-only">Search companies</span>
+          <Icon name="search" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+          <input
+            type="search"
+            data-query
+            placeholder="Search companies"
+            autocomplete="off"
+            class="h-10 w-full rounded-xl border-[1.8px] border-line bg-surface pr-4 pl-9 text-sm placeholder:text-muted focus:border-brand focus:outline-none"
+          />
+        </label>
       </div>
 
       <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

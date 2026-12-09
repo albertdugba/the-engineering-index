@@ -11,7 +11,7 @@ const views = [
 
 <view-toggle
   data-target={target}
-  class="inline-flex rounded-lg border border-line bg-surface p-0.5"
+  class="inline-flex h-[2.125rem] shrink-0 items-center rounded-full border border-line bg-surface p-[3px]"
   role="group"
   aria-label="Layout"
 >
@@ -20,12 +20,15 @@ const views = [
       type="button"
       data-view={v.value}
       aria-pressed={v.value === 'grid' ? 'true' : 'false'}
-      class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs text-muted transition-colors hover:text-ink aria-pressed:bg-line/70 aria-pressed:text-ink"
+      aria-label={v.label}
+      class="inline-flex h-full items-center gap-1.5 rounded-full px-2.5 text-[0.8125rem] text-muted transition-colors hover:text-ink aria-pressed:bg-brand aria-pressed:text-on-brand aria-pressed:hover:text-on-brand sm:px-3"
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2">
         <path d={v.icon} />
       </svg>
-      {v.label}
+      <span aria-hidden="true" class="hidden sm:inline">
+        {v.label}
+      </span>
     </button>
   ))}
 </view-toggle>
