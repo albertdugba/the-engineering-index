@@ -21,9 +21,19 @@ import favicons from '../data/favicons.json';
       <p class="mt-1 text-sm text-muted">
         Tap the bookmark on any write-up or blog post to keep it here for later.
       </p>
-      <div class="mt-5 flex justify-center gap-2 text-sm">
-        <a href="/library/" class="chip">Browse the library</a>
-        <a href="/feed/" class="chip">Browse the feed</a>
+      <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+        <a
+          href="/library/"
+          class="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-sm font-medium text-white shadow-sm transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          Browse the library
+        </a>
+        <a
+          href="/feed/"
+          class="inline-flex h-10 items-center rounded-xl bg-accent-soft px-4 text-sm font-medium text-accent transition hover:bg-accent/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          Browse the feed
+        </a>
       </div>
     </div>
 
