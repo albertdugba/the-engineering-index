@@ -1,6 +1,7 @@
 ---
 title: How DoorDash Reduced LLM Search Costs by 98% Without Losing Accuracy
 url: https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/
+archiveUrl: https://web.archive.org/web/20261206074354/https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/
 company: DoorDash
 publishedAt: 2026-10-29
 addedAt: 2026-12-08
