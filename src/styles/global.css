@@ -38,6 +38,8 @@
   --incident-soft: #fdeee4;
   /* The blue from the logo (#0052ff). White text on it is 5.75:1, so it works for fills too. */
   --brand: #0000c8;
+  /* Border width for pills, menu triggers and search fields. */
+  --control-border: 1.8px;
   --brand-strong: #0000c8;
   --on-brand: #ffffff;
   color-scheme: light;
@@ -206,6 +208,15 @@ html {
   :is(.domain-tag, .topic-dot)[data-domain='mobile'] {
     --tag: var(--color-lime-600);
   }
+  :is(.domain-tag, .topic-dot)[data-domain='search'] {
+    --tag: var(--color-purple-600);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='developer-experience'] {
+    --tag: var(--color-sky-800);
+  }
+  :is(.domain-tag, .topic-dot)[data-domain='languages'] {
+    --tag: var(--color-stone-600);
+  }
 
   .chip {
     display: inline-flex;
@@ -214,7 +225,7 @@ html {
     gap: 0.35rem;
     height: 2.125rem;
     border-radius: 9999px;
-    border: 1px solid var(--color-line);
+    border: var(--control-border) solid var(--color-line);
     background: var(--color-surface);
     padding: 0 0.7rem;
     font-size: 0.8125rem;
@@ -451,7 +462,7 @@ html {
     gap: 0.4rem;
     height: 2.5rem;
     border-radius: 9999px;
-    border: 1px solid var(--color-line);
+    border: var(--control-border) solid var(--color-line);
     background: var(--color-surface);
     padding: 0 0.85rem 0 1rem;
     font-size: 0.875rem;
@@ -470,8 +481,6 @@ html {
   }
   .fb-trigger[data-active] {
     border-color: var(--color-brand);
-    /* 1px border + 0.8px inset ring = a 1.8px outline, without shifting the pill's size. */
-    box-shadow: inset 0 0 0 0.8px var(--color-brand);
   }
 
   .fade-x {
@@ -529,7 +538,7 @@ html {
 /* The header's Topics menu: grouped columns, a colour dot per topic, no scrolling on desktop. */
 @layer components {
   .topics-menu {
-    width: min(40rem, calc(100vw - 1rem));
+    width: min(48rem, calc(100vw - 1rem));
     padding: 0.4rem;
   }
   .topics-head {
@@ -540,7 +549,8 @@ html {
   }
   .topics-cols {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Uneven: the first column has the longest names, the last the shortest. */
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.85fr);
     gap: 0 0.25rem;
     border-top: 1px solid var(--color-line);
     padding-top: 0.35rem;
@@ -704,5 +714,70 @@ html {
     .saved-count.is-bump {
       animation: none;
     }
+  }
+}
+
+/* List view for the cards (TileCard, CompanyCard), switched by lists/ViewToggle.astro. Not in a layer, so it
+   overrides the cards' Tailwind grid and padding classes. */
+[data-view='list'] > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+[data-view='list'] .tile-card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  transform: none;
+}
+/* A cropped cover reads as noise at this size: show the company logo on a quiet tile instead. */
+[data-view='list'] .tile-cover {
+  width: 3.5rem;
+  height: 3.5rem;
+  aspect-ratio: auto;
+  border-radius: 0.875rem;
+  background: color-mix(in oklab, var(--color-line) 45%, var(--color-surface)) !important;
+}
+[data-view='list'] .tile-cover > img,
+[data-view='list'] .tile-cover > picture,
+[data-view='list'] .tile-kind,
+[data-view='list'] .tile-domains {
+  display: none;
+}
+[data-view='list'] .tile-logo {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+[data-view='list'] .tile-body {
+  min-width: 0;
+  gap: 0.35rem;
+  padding: 0;
+}
+[data-view='list'] .tile-meta {
+  font-size: 0.8125rem;
+}
+[data-view='list'] .tile-title {
+  font-size: 0.975rem;
+}
+[data-view='list'] .tile-excerpt {
+  -webkit-line-clamp: 2;
+}
+@media (min-width: 40rem) {
+  [data-view='list'] .tile-card {
+    align-items: center;
+    gap: 1.25rem;
+  }
+  [data-view='list'] .tile-cover {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  [data-view='list'] .tile-excerpt {
+    -webkit-line-clamp: 1;
   }
 }

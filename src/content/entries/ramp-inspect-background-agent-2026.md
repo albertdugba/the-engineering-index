@@ -6,7 +6,7 @@ company: Ramp
 publishedAt: 2026-01-12
 addedAt: 2026-12-07
 kind: architecture
-domains: [ai, infra, fintech]
+domains: [ai, infra, fintech, developer-experience]
 tags: [ai-agents, coding-agents, sandboxes, developer-productivity]
 difficulty: deep-dive
 tldr: Ramp's Inspect runs a coding agent inside a full, pre-warmed copy of its dev environment, so the agent can prove its change works, and writes about 30% of merged PRs.

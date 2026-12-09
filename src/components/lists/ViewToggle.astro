@@ -1,8 +1,10 @@
 ---
 interface Props {
   target: string;
+  /** md matches the filter chips (34px); lg matches a 40px search box. */
+  size?: 'md' | 'lg';
 }
-const { target } = Astro.props;
+const { target, size = 'md' } = Astro.props;
 const views = [
   { value: 'grid', label: 'Grid', icon: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
   { value: 'list', label: 'List', icon: 'M3 5h18M3 12h18M3 19h18' },
@@ -11,7 +13,10 @@ const views = [
 
 <view-toggle
   data-target={target}
-  class="inline-flex rounded-lg border border-line bg-surface p-0.5"
+  class:list={[
+    'inline-flex shrink-0 items-center rounded-full border-(length:--control-border) border-line bg-surface p-[2px]',
+    size === 'lg' ? 'h-10' : 'h-[2.125rem]',
+  ]}
   role="group"
   aria-label="Layout"
 >
@@ -20,12 +25,15 @@ const views = [
       type="button"
       data-view={v.value}
       aria-pressed={v.value === 'grid' ? 'true' : 'false'}
-      class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs text-muted transition-colors hover:text-ink aria-pressed:bg-line/70 aria-pressed:text-ink"
+      aria-label={v.label}
+      class="inline-flex h-full items-center gap-1.5 rounded-full px-2.5 text-[0.8125rem] text-muted transition-colors hover:text-ink aria-pressed:bg-brand aria-pressed:text-on-brand aria-pressed:hover:text-on-brand sm:px-3"
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2">
         <path d={v.icon} />
       </svg>
-      {v.label}
+      <span aria-hidden="true" class="hidden sm:inline">
+        {v.label}
+      </span>
     </button>
   ))}
 </view-toggle>
@@ -35,10 +43,28 @@ const views = [
     connectedCallback() {
       const target = document.getElementById(this.dataset.target!)!;
       const buttons = [...this.querySelectorAll<HTMLButtonElement>('button')];
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
       const set = (view: string, save: boolean) => {
+        if (target.dataset.view === view) return;
+
         target.dataset.view = view;
         for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.view === view));
-        if (save) localStorage.setItem('view', view);
+
+        if (!save) return;
+
+        localStorage.setItem('view', view);
+
+        // A short fade, so the switch reads as the same items changing shape rather than a jump.
+        if (!calm.matches) {
+          target.querySelector(':scope > ul')?.animate(
+            [
+              { opacity: 0.35, transform: 'translateY(4px)' },
+              { opacity: 1, transform: 'none' },
+            ],
+            { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+          );
+        }
       };
       set(localStorage.getItem('view') === 'list' ? 'list' : 'grid', false);
       for (const b of buttons) b.addEventListener('click', () => set(b.dataset.view!, true));

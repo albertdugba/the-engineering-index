@@ -1,0 +1,78 @@
+---
+import CompanyMark from '../ui/CompanyMark.astro';
+import DomainPills from '../ui/DomainPills.astro';
+import { companyColor, companyLinks, type Company, type CompanyProfile } from '../../lib/companies';
+import { formatDate } from '../../lib/entries';
+
+interface Props {
+  company: Company;
+  profile?: CompanyProfile;
+}
+
+const { company, profile } = Astro.props;
+
+const website = companyLinks(company.name).website;
+const host = website ? new URL(website).host.replace(/^www\./, '') : undefined;
+
+const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en-GB')} ${n === 1 ? one : many}`;
+const counts = [
+  company.entries > 0 && plural(company.entries, 'write-up', 'write-ups'),
+  company.posts > 0 && plural(company.posts, 'post', 'posts'),
+]
+  .filter(Boolean)
+  .join(' · ');
+---
+
+<!-- The same card as a blog post's (ui/TileCard.astro), with the same tile-* classes, so the list view in
+     global.css works for both. -->
+<article class="tile-card relative flex h-full flex-col rounded-3xl border border-line/70 bg-surface p-2.5">
+  <div
+    class="tile-cover relative aspect-[2.6/1] shrink-0 overflow-hidden rounded-2xl"
+    style={`background-color:${companyColor(company.name)}`}
+  >
+    <span class="tile-logo absolute bottom-3 left-3 rounded-lg bg-white p-1 shadow-sm">
+      <CompanyMark name={company.name} size="md" />
+    </span>
+    {company.entries > 0 && (
+      <span class="tile-kind absolute top-3 right-3 rounded-full bg-black/45 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm">
+        In the library
+      </span>
+    )}
+  </div>
+
+  <div class="tile-body flex flex-1 flex-col gap-2 px-2.5 pt-4 pb-2.5">
+    <p class="tile-meta flex items-center gap-1.5 text-sm text-muted">
+      {host && <span class="truncate">{host}</span>}
+      <span class="ml-auto shrink-0 tabular-nums">{counts}</span>
+    </p>
+
+    <h2 class="tile-title font-sans text-base leading-snug font-semibold tracking-normal sm:text-[1.05rem]">
+      <a
+        href={`/companies/${company.slug}/`}
+        data-entry
+        class="after:absolute after:inset-0 focus-visible:outline-none"
+      >
+        {company.name}
+      </a>
+    </h2>
+
+    {profile?.latest && (
+      <p class="tile-excerpt line-clamp-2 text-sm leading-relaxed text-muted">
+        <span class="font-medium text-ink/80">Latest, {formatDate(profile.latest.date)}:</span> {profile.latest.title}
+      </p>
+    )}
+
+    {profile && profile.topics.length > 0 && (
+      <div class="tile-domains mt-auto pt-2">
+        <DomainPills domains={profile.topics} />
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  article:has(a:focus-visible) {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+</style>

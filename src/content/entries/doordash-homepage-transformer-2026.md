@@ -5,7 +5,7 @@ company: DoorDash
 publishedAt: 2026-11-11
 addedAt: 2026-12-08
 kind: architecture
-domains: [commerce, ml, ai]
+domains: [commerce, ml, ai, search]
 tags: [recommendations, ranking, transformers, personalisation, feature-engineering]
 difficulty: deep-dive
 tldr: DoorDash added a transformer over each customer's ordered click and order history to its homepage store ranker, shrinking the model 94% to fit existing serving and lifting orders most among infrequent customers.

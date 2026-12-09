@@ -9,7 +9,7 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 9999px;
-  border: 1px solid transparent;
+  border: var(--control-border) solid transparent;
   color: var(--color-muted);
   transition:
     background-color 150ms,

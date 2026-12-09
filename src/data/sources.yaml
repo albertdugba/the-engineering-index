@@ -12,7 +12,7 @@
 # Blogs without a working public feed (checked Dec 2026): Uber, LinkedIn, DoorDash, Monzo (only
 # two posts, from 2019), X/Twitter, Anthropic, incident.io, Fastly, Algolia, Asana, CockroachDB,
 # Gusto, Riot Games, Wolt, Babbel, Delivery Hero, Ocado, Auto Trader, The Guardian, Goldman Sachs,
-# JPMorgan, Robinhood, Starling, GoCardless, Paystack, Moniepoint, Kuda, Yoco, Chipper Cash,
+# Robinhood, Starling, GoCardless, Paystack, Moniepoint, Kuda, Yoco, Chipper Cash,
 # M-KOPA, Wave, Andela, Interswitch, Cowrywise. Their notable posts go in the library instead.
 # Old posts are fine: the feed keeps everything it has collected, with no age limit.
 
@@ -1169,7 +1169,7 @@
   defaultDomains: []
 
 # Added Dec 2026: more US companies. Checked without a usable feed: Chipper Cash, UPS, FedEx,
-# Gopuff, Flexport, Shipt, Venmo (last post 2015), LinkedIn, Reddit, Target, Asana, Marqeta, SoFi,
+# Gopuff, Flexport, Shipt, Venmo (last post 2015), LinkedIn, Reddit, Asana, Marqeta, SoFi,
 # Home Depot. Paystack, DoorDash, Gusto and Zillow serve bot checks to feed readers. Onfleet's blog
 # is delivery marketing, not engineering.
 
@@ -1292,3 +1292,39 @@
   blogUrl: https://medium.com/uber-design
   feedUrl: https://medium.com/feed/uber-design
   defaultDomains: [design]
+
+# Added Dec 2026: UK retail, banks and brokers. Checked without a usable feed: Trading 212 (no blog; its
+# site blocks feed readers), Perk (formerly TravelPerk), Tesco, Lloyds, HSBC, Barclays, Marks & Spencer
+# (its engineering site doesn't respond), Wayfair and Trainline. Nationwide's last post was in 2022.
+
+- id: target
+  company: Target
+  blogUrl: https://tech.target.com/blog
+  feedUrl: https://tech.target.com/rss/feed.xml
+  defaultDomains: [commerce]
+  requireMatch: true
+
+- id: sainsburys
+  company: Sainsbury's
+  blogUrl: https://medium.com/sainsburys-engineering
+  feedUrl: https://medium.com/feed/sainsburys-engineering
+  defaultDomains: [commerce]
+
+- id: john-lewis
+  company: John Lewis
+  blogUrl: https://medium.com/john-lewis-software-engineering
+  feedUrl: https://medium.com/feed/john-lewis-software-engineering
+  defaultDomains: [commerce]
+
+- id: jpmorgan-chase
+  company: JPMorgan Chase
+  blogUrl: https://medium.com/next-at-chase
+  feedUrl: https://medium.com/feed/next-at-chase
+  defaultDomains: [fintech]
+  requireMatch: true
+
+- id: kraken
+  company: Kraken
+  blogUrl: https://blog.kraken.com/category/product/engineering
+  feedUrl: https://blog.kraken.com/category/product/engineering/feed
+  defaultDomains: [fintech]

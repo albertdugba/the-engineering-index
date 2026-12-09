@@ -77,8 +77,8 @@ GitLab: gitlab.com
 Glovo: glovoapp.com
 GoCardless: gocardless.com
 Gojek: gojek.com
-Google: google.com
 Google DeepMind: deepmind.google
+Google: google.com
 GOV.UK: gov.uk
 Grab: grab.com
 Grafana Labs: grafana.com
@@ -101,11 +101,14 @@ Intuit: intuit.com
 Jane Street: janestreet.com
 JetBrains: jetbrains.com
 JioHotstar: hotstar.com
+John Lewis: johnlewis.com
+JPMorgan Chase: jpmorganchase.com
 Jumia: jumia.com
 Just Eat Takeaway: justeattakeaway.com
 Khan Academy: khanacademy.org
 Klarna: klarna.com
 Klaviyo: klaviyo.com
+Kraken: kraken.com
 LangChain: langchain.com
 Linear: linear.app
 Lovable: lovable.dev
@@ -151,6 +154,7 @@ Revolut: revolut.com
 Riskified: riskified.com
 Robinhood: robinhood.com
 Roblox: roblox.com
+"Sainsbury's": sainsburys.co.uk
 Salesforce: salesforce.com
 Scribd: scribd.com
 Segment: segment.com
@@ -174,6 +178,7 @@ Supabase: supabase.com
 Swiggy: swiggy.com
 Tailscale: tailscale.com
 Takealot: takealot.com
+Target: target.com
 Temporal: temporal.io
 The New York Times: nytimes.com
 Thumbtack: thumbtack.com
