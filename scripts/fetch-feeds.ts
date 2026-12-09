@@ -170,8 +170,19 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const hostQueues = new Map<string, Promise<unknown>>();
 const HOST_GAP_MS = 1500;
 
+// About 70 blogs live on medium.com, which rate-limits hard (especially from GitHub's runners).
+// They get their own one-at-a-time lane with a longer gap and longer back-off, and a time budget:
+// whatever is left when it runs out keeps its earlier posts and goes first next time.
+const MEDIUM_HOST = 'medium.com';
+const MEDIUM_GAP_MS = 4000;
+const MEDIUM_BUDGET_MS = 15 * 60_000;
+const startedAt = Date.now();
+const isMedium = (url: string) => new URL(url).host === MEDIUM_HOST;
+
 function politeFetch(url: string): Promise<Response> {
   const host = new URL(url).host;
+  const medium = host === MEDIUM_HOST;
+  const gap = medium ? MEDIUM_GAP_MS : HOST_GAP_MS;
   const run = async () => {
     for (let attempt = 0; ; attempt++) {
       const res = await fetch(url, {
@@ -181,17 +192,22 @@ function politeFetch(url: string): Promise<Response> {
       });
       if (res.status !== 429 || attempt >= 2) return res;
       await res.body?.cancel();
-      const wait = Number(res.headers.get('retry-after')) * 1000 || 5000 * 2 ** attempt;
-      await sleep(Math.min(wait, 30_000));
+      // Medium: 20s, then 40s. Everyone else: 5s, then 10s. Retry-After wins when it's sent.
+      const base = medium ? 20_000 : 5000;
+      const wait = Number(res.headers.get('retry-after')) * 1000 || base * 2 ** attempt;
+      await sleep(Math.min(wait, medium ? 60_000 : 30_000));
     }
   };
   const previous = hostQueues.get(host) ?? Promise.resolve();
   const result = previous.then(run, run);
-  hostQueues.set(host, result.then(() => sleep(HOST_GAP_MS), () => sleep(HOST_GAP_MS)));
+  hostQueues.set(host, result.then(() => sleep(gap), () => sleep(gap)));
   return result;
 }
 
 async function fetchSource(source: Source): Promise<SourceResult> {
+  if (isMedium(source.feedUrl) && Date.now() - startedAt > MEDIUM_BUDGET_MS) {
+    return { source, error: 'not fetched: Medium time budget used up' };
+  }
   try {
     const res = await politeFetch(source.feedUrl);
     if (!res.ok) return { source, error: `HTTP ${res.status}` };
@@ -301,7 +317,16 @@ async function main() {
 
   const unknown = ONLY?.filter((id) => !sources.some((s) => s.id === id)) ?? [];
   if (unknown.length) throw new Error(`--only: no source with id ${unknown.join(', ')}`);
-  const fetched = await pool(ONLY ? sources.filter((s) => ONLY.includes(s.id)) : sources, CONCURRENCY, fetchSource);
+  const wanted = ONLY ? sources.filter((s) => ONLY.includes(s.id)) : sources;
+  // Medium blogs that failed last time (or never loaded) go first, so the same ones don't miss out every day.
+  const lastOk = (s: Source) => previous?.sources.find((h) => h.id === s.id)?.lastSuccess ?? '';
+  const mediumSources = wanted.filter((s) => isMedium(s.feedUrl)).sort((a, b) => lastOk(a).localeCompare(lastOk(b)));
+  const otherSources = wanted.filter((s) => !isMedium(s.feedUrl));
+  const [mediumResults, otherResults] = await Promise.all([
+    pool(mediumSources, 1, fetchSource),
+    pool(otherSources, CONCURRENCY, fetchSource),
+  ]);
+  const fetched = [...mediumResults, ...otherResults];
   const byId = new Map(fetched.map((r) => [r.source.id, r]));
   const results: SourceResult[] = sources.map((source) => byId.get(source.id) ?? { source, skipped: true });
 

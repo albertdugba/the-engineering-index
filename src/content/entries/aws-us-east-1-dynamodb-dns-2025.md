@@ -6,7 +6,7 @@ company: AWS
 publishedAt: 2025-10-23
 addedAt: 2026-12-07
 kind: postmortem
-domains: [cloud, ops-sre, networking]
+domains: [cloud, ops-sre, networking, databases]
 tags: [dns, race-condition, dynamodb, ec2, automation, cascading-failure]
 difficulty: deep-dive
 featured: true

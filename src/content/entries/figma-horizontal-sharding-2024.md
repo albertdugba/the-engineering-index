@@ -7,7 +7,7 @@ company: Figma
 publishedAt: 2024-03-14
 addedAt: 2026-12-07
 kind: migration
-domains: [data, infra]
+domains: [databases, infra]
 tags: [postgresql, sharding, rds, query-proxy, scaling]
 difficulty: deep-dive
 tldr: Figma's nine-month journey to horizontally shard its Postgres stack, with a query-routing proxy and a split between logical and physical shards.

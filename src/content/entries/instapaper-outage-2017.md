@@ -6,7 +6,7 @@ company: Instapaper
 publishedAt: 2017-02-14
 addedAt: 2026-12-07
 kind: postmortem
-domains: [data, cloud]
+domains: [databases, cloud]
 tags: [mysql, aws-rds, file-size-limits, backups, disaster-recovery]
 difficulty: intro
 tldr: Instapaper's main database table hit a hidden 2 TB file limit on AWS RDS, and because the backups shared the limit, the service was down for over a day.

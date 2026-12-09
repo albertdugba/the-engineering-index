@@ -6,7 +6,7 @@ company: Sentry
 publishedAt: 2015-07-23
 addedAt: 2026-12-07
 kind: incident
-domains: [data, ops-sre]
+domains: [databases, ops-sre]
 tags: [postgres, vacuum, transaction-ids, databases]
 difficulty: intermediate
 tldr: Sentry's Postgres database stopped accepting writes for most of a working day when it ran out of transaction IDs, a classic trap for busy Postgres databases.

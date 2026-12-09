@@ -6,7 +6,7 @@ company: GoCardless
 publishedAt: 2017-12-06
 addedAt: 2026-12-08
 kind: postmortem
-domains: [fintech, data, ops-sre]
+domains: [fintech, databases, ops-sre]
 tags: [postgres, pacemaker, failover, high-availability, game-days]
 difficulty: deep-dive
 tldr: A disk failure should have caused a one-minute Postgres failover, but the cluster manager refused to promote the replica and GoCardless was down for nearly two hours.

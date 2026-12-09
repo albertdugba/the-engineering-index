@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import favicons from '../data/favicons.json';
+---
+
+<BaseLayout
+  title="Saved posts"
+  description="Write-ups and blog posts you saved to read later. They're kept in this browser only."
+  noindex
+>
+  <section class="mx-auto max-w-3xl px-5 pt-12 pb-24 sm:pt-16" data-saved-page data-favicons={JSON.stringify(favicons)}>
+    <h1 class="text-4xl font-semibold sm:text-5xl">Saved</h1>
+    <p class="mt-3 text-muted">
+      Posts you save are kept in this browser only. Nothing to sign up for, and nothing leaves your device.
+    </p>
+
+    <div data-saved-empty hidden class="mt-10 rounded-3xl border border-dashed border-line px-6 py-12 text-center">
+      <Icon name="bookmark" class="mx-auto size-6 text-muted" strokeWidth={1.4} />
+      <p class="mt-3 font-medium">Nothing saved yet</p>
+      <p class="mt-1 text-sm text-muted">
+        Tap the bookmark on any write-up or blog post to keep it here for later.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+        <Button href="/library/">Browse the library</Button>
+        <Button href="/feed/" variant="secondary">Browse the feed</Button>
+      </div>
+    </div>
+
+    <ul data-saved-list class="mt-10 flex flex-col gap-3"></ul>
+  </section>
+</BaseLayout>
+
+<script>
+  import { getSaved, onSavedChange, removeSaved, type SavedItem } from '../scripts/saved';
+
+  const root = document.querySelector<HTMLElement>('[data-saved-page]')!;
+  const list = root.querySelector<HTMLUListElement>('[data-saved-list]')!;
+  const empty = root.querySelector<HTMLElement>('[data-saved-empty]')!;
+  const favicons = new Set<string>(JSON.parse(root.dataset.favicons ?? '[]'));
+
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const slugify = (s: string) =>
+    s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const prettyDate = (iso: string) =>
+    new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
+
+  function logo(company: string) {
+    const slug = slugify(company);
+    if (favicons.has(slug))
+      return `<span aria-hidden="true" class="inline-grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-white"><img src="/favicons/${slug}.png" alt="" width="28" height="28" /></span>`;
+    const initials = company.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+    return `<span aria-hidden="true" class="inline-grid size-10 shrink-0 place-items-center rounded-xl bg-line font-mono text-[11px] font-semibold text-muted">${esc(initials)}</span>`;
+  }
+
+  function row(i: SavedItem) {
+    const ext = i.external ? ' target="_blank" rel="noopener"' : '';
+    return `<li class="relative flex items-start gap-4 rounded-2xl border border-line/70 bg-surface p-4">
+      ${logo(i.company)}
+      <div class="min-w-0 flex-1">
+        <p class="flex flex-wrap items-center gap-1.5 text-[13px] text-muted">
+          <span class="font-medium text-ink">${esc(i.company)}</span><span aria-hidden="true">·</span>
+          <span>${esc(i.kind)}</span><span aria-hidden="true">·</span>
+          <time datetime="${esc(i.date)}">${esc(prettyDate(i.date))}</time>
+        </p>
+        <h2 class="mt-1 font-sans text-base leading-snug font-semibold tracking-normal">
+          <a href="${esc(i.href)}"${ext} class="after:absolute after:inset-0 hover:underline">${esc(i.title)}${i.external ? ' <span aria-hidden="true" class="text-sm font-normal text-muted">↗</span>' : ''}</a>
+        </h2>
+        ${i.excerpt ? `<p class="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">${esc(i.excerpt)}</p>` : ''}
+      </div>
+      <button type="button" data-remove="${esc(i.href)}" class="relative z-10 -my-1 shrink-0 rounded-full px-2.5 py-1 text-xs text-muted hover:bg-accent-soft hover:text-ink">Remove</button>
+    </li>`;
+  }
+
+  function render() {
+    const items = getSaved();
+    list.innerHTML = items.map(row).join('');
+    empty.hidden = items.length > 0;
+  }
+
+  list.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-remove]');
+    if (b) removeSaved(b.dataset.remove!);
+  });
+  onSavedChange(render);
+  render();
+</script>

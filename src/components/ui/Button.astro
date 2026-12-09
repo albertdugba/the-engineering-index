@@ -15,9 +15,9 @@ const { href, variant = 'primary', size = 'md', external = false, class: classNa
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener' : undefined}
   class:list={[
-    'inline-flex items-center justify-center gap-2 rounded-xl text-sm font-medium transition',
+    'inline-flex items-center justify-center gap-2 rounded-xl text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
     size === 'lg' ? 'h-11 px-5' : 'h-10 px-4',
-    variant === 'primary' ? 'bg-ink text-bg hover:opacity-85' : 'border border-line bg-surface hover:border-ink/30',
+    variant === 'primary' ? 'bg-accent text-surface shadow-sm hover:brightness-110' : 'bg-accent-soft text-accent hover:bg-accent/15',
     className,
   ]}
   {...rest}

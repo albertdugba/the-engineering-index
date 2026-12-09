@@ -5,7 +5,7 @@ company: Adyen
 publishedAt: 2018-03-14
 addedAt: 2026-12-07
 kind: migration
-domains: [fintech, data]
+domains: [fintech, databases]
 tags: [postgres, upgrades, storage-snapshots, payments, maintenance]
 difficulty: intermediate
 tldr: How payments company Adyen upgrades a 50 TB Postgres cluster in minutes of downtime, using pg_upgrade and storage snapshots instead of days of replication.

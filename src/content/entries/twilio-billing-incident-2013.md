@@ -6,7 +6,7 @@ company: Twilio
 publishedAt: 2013-07-23
 addedAt: 2026-12-08
 kind: postmortem
-domains: [fintech, data]
+domains: [fintech, databases]
 tags: [redis, replication, billing, configuration, fail-safe]
 difficulty: intermediate
 tldr: A Redis restart with the wrong config wiped Twilio's in-memory account balances, so auto-recharge charged customers' cards again and again without crediting them.

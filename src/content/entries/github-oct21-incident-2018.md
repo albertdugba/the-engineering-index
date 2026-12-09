@@ -7,7 +7,7 @@ company: GitHub
 publishedAt: 2018-10-30
 addedAt: 2026-12-07
 kind: postmortem
-domains: [data, networking, ops-sre]
+domains: [databases, networking, ops-sre]
 tags: [mysql, failover, network-partition, orchestrator, consistency]
 difficulty: deep-dive
 featured: true

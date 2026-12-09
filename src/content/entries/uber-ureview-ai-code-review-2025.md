@@ -6,7 +6,7 @@ company: Uber
 publishedAt: 2025-08-12
 addedAt: 2026-12-07
 kind: architecture
-domains: [ai, infra]
+domains: [ai, infra, testing]
 tags: [llm, code-review, prompt-chaining, evaluation, developer-productivity]
 difficulty: intermediate
 tldr: Uber's AI reviewer comments on over 90% of about 65,000 weekly code changes, and filters its own output hard so engineers find most comments worth acting on.

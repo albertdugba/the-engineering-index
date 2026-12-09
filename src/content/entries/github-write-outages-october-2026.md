@@ -6,7 +6,7 @@ company: GitHub
 publishedAt: 2026-11-12
 addedAt: 2026-12-07
 kind: incident
-domains: [ops-sre, data, infra]
+domains: [ops-sre, databases, infra]
 tags: [databases, leader-election, maintenance, routing, stale-state]
 difficulty: intermediate
 tldr: A replacement machine with outdated records became leader of GitHub's database write routing and sent writes to retired servers, twice in one day, because an automated task ignored a pause.

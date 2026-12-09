@@ -14,12 +14,21 @@ const DOMAIN_RULES: [Domain, RegExp][] = [
   ['fintech', /\b(payments?|ledgers?|banking|banks?|fraud|money movement|checkout|billing|trading|financial|fintech|card (payments|issuing|networks?))\b/i],
   // Strong signals only: "marketplace", "retail" and "checkout" alone also mean app stores, retail banking and Checkout.com.
   ['commerce', /\b(e-?commerce|(agentic|social|quick|online) commerce|online (shops?|stores?|retail)|shopping|shoppers?|shopping carts?|retailers?|grocer(y|ies)|food delivery|delivery apps?|last[- ]mile|couriers?|dashers?|restaurants?|storefronts?|merchants?|sellers? (tools|platform|experience)|product (search|listings?|pages?|catalogu?es?|recommendations?)|(online|two-sided) marketplaces?|black friday|cyber monday)\b/i],
-  ['ops-sre', /\b(incidents?|outages?|on-?call|sre|reliability|observability|monitoring|alerting|post-?mortems?|slos?|resilien(ce|t)|chaos)\b/i],
+  ['ops-sre', /\b(incidents?|outages?|on-?call|sre|reliability|post-?mortems?|slos?|resilien(ce|t)|chaos)\b/i],
   ['cloud', /\b(aws|gcp|azure|cloud|kubernetes|k8s|serverless|lambda|ec2|s3)\b/i],
-  ['data', /\b(database|postgres(ql)?|mysql|kafka|data (pipeline|platform|warehouse|lake)|spark|cassandra|redis|storage|sql|sharding|replication|indexes?|queries)\b/i],
+  ['data', /\b(kafka|data (pipelines?|platforms?|warehouses?|lakes?|lakehouses?|engineering|quality|contracts?)|spark|flink|airflow|dbt|etl|streaming data|stream processing|analytics|bigquery|snowflake|iceberg)\b/i],
+  ['databases', /\b(databases?|postgres(ql)?|mysql|sqlite|dynamodb|cassandra|scylla(db)?|redis|valkey|mongodb|cockroachdb|vitess|tidb|spanner|clickhouse|sql|sharding|shards?|(database|data) replication|indexes|query planner|key-value stores?)\b/i],
+  // "Faster" and "optimise" alone are too loose: everything ships faster.
+  ['performance', /\b(performance|latency|p9[59]|throughput|memory (usage|leaks?|footprint)|cpu (usage|time)|(cpu|memory|continuous|performance) profiling|profilers?|benchmark(s|ing)?|cold starts?|\d+(\.\d+)?(x|%) faster)\b/i],
+  ['observability', /\b(observability|monitoring|distributed tracing|tracing|opentelemetry|otel|alerting|telemetry|prometheus|grafana|logging|log (search|storage|pipelines?)|metrics (pipelines?|platforms?|storage|layer))\b/i],
+  // Plain "testing" also means pen testing and A/B testing.
+  ['testing', /\b((unit|integration|end-to-end|e2e|load|snapshot|regression|mutation|automated|ui|contract|visual|browser|flaky) (tests?|testing)|test(-driven development| suites?| coverage| automation| infrastructure| flakiness)|tdd|flaky|flakiness|code reviews?|continuous integration|qa|quality engineer(s|ing)?|fuzz(ing)?|property-based|playwright|cypress|selenium)\b/i],
   ['security', /\b(security|vulnerabilit(y|ies)|cve|authentication|authorization|encryption|zero trust|attacks?|ddos|phishing|malware|exploit|secrets?)\b/i],
-  ['networking', /\b(network(ing)?|dns|bgp|cdn|tcp|udp|quic|http\/?[23]|latency|load balanc(er|ing)|routing|ipv6|tls)\b/i],
-  ['infra', /\b(infrastructure|deploy(s|ment|ments)?|ci\/cd|continuous (integration|delivery)|build (system|times?)|compute|containers?|platform engineering|monorepo|microservices?)\b/i],
+  ['networking', /\b(network(ing)?|dns|bgp|cdn|tcp|udp|quic|http\/?[23]|load balanc(er|ing)|routing|ipv6|tls)\b/i],
+  ['infra', /\b(infrastructure|deploy(s|ment|ments)?|ci\/cd|continuous delivery|build (system|times?)|compute|containers?|platform engineering|monorepo|microservices?)\b/i],
+  // "Design" alone also means system design, so it needs a design-team word next to it. "Figma" and
+  // "prototype" are left out: Figma's own engineering posts and AI "prototype to production" aren't design.
+  ['design', /\b(design systems?|designers?|ux|user experience|ui design|product design|interaction design|visual design|motion design|design tokens|typography|accessibility|a11y|usability|user research|wireframes?|iconography)\b/i],
   ['frontend', /\b(frontend|front-end|react|css|javascript|typescript|browsers?|web performance|webassembly|wasm)\b/i],
   ['mobile', /\b(ios|android|mobile|swift(ui)?|kotlin|react native)\b/i],
 ];
@@ -39,7 +48,12 @@ export interface Classification {
 export function classify(title: string, summary: string, defaultDomains: Domain[] = []): Classification {
   const text = `${title}\n${summary}`;
   const kind = KIND_RULES.find(([, re]) => re.test(title))?.[0] ?? null;
-  const keywordDomains = DOMAIN_RULES.filter(([, re]) => re.test(text)).map(([d]) => d);
+  // Title matches rank first, so the cap of 4 keeps what a post is mainly about rather than
+  // whichever rules come earliest in DOMAIN_RULES.
+  const keywordDomains = [
+    ...DOMAIN_RULES.filter(([, re]) => re.test(title)),
+    ...DOMAIN_RULES.filter(([, re]) => re.test(text)),
+  ].map(([d]) => d);
   const domains = [...new Set([...defaultDomains, ...keywordDomains])].slice(0, 4);
   const engineering = (kind !== null || ENGINEERING.test(text)) && !NOT_ENGINEERING.test(title);
   return { kind, domains, engineering };

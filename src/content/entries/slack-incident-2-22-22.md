@@ -6,7 +6,7 @@ company: Slack
 publishedAt: 2022-04-26
 addedAt: 2026-12-08
 kind: postmortem
-domains: [data, ops-sre, infra]
+domains: [databases, ops-sre, infra]
 tags: [caching, memcached, consul, cascading-failure, vitess, scatter-query]
 difficulty: deep-dive
 tldr: A routine Consul upgrade emptied part of Slack's cache at peak time, and an expensive query that hit every database shard turned the misses into a cascading failure.

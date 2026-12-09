@@ -6,6 +6,7 @@ import { Check, ChevronDown } from './icons';
 // One filter on a list page (Type, Domain, Company...), built on Base UI. The <filter-bar> element
 // still owns the state and does the filtering: this island tells it when the user picks a value
 // (`filter:set`) and redraws when it reports the new state and counts (`filter:state`).
+// The search dialog's <search-filters> element speaks the same two events.
 
 export interface FilterSnapshot {
   state: Record<string, string>;
@@ -25,12 +26,17 @@ interface Props {
 
 type FilterBarElement = HTMLElement & { snapshot?: FilterSnapshot };
 
+const HOST = 'filter-bar, search-filters';
+
 function useFilterBar(name: string) {
   const ref = useRef<HTMLButtonElement>(null);
   const [snapshot, setSnapshot] = useState<FilterSnapshot | undefined>();
+  // Inside a modal <dialog> the rest of the page is inert, so menus must open inside it.
+  const [container, setContainer] = useState<HTMLElement | undefined>();
 
   useEffect(() => {
-    const bar = ref.current?.closest<FilterBarElement>('filter-bar');
+    setContainer(ref.current?.closest('dialog') ?? undefined);
+    const bar = ref.current?.closest<FilterBarElement>(HOST);
     if (!bar) return;
     if (bar.snapshot) setSnapshot(bar.snapshot);
     const onState = (e: Event) => setSnapshot((e as CustomEvent<FilterSnapshot>).detail);
@@ -40,7 +46,7 @@ function useFilterBar(name: string) {
 
   const set = (value: string) =>
     ref.current
-      ?.closest('filter-bar')
+      ?.closest(HOST)
       ?.dispatchEvent(new CustomEvent('filter:set', { detail: { key: name, value } }));
 
   const counts = snapshot?.facets[name];
@@ -50,6 +56,7 @@ function useFilterBar(name: string) {
     /** How many results a value would give, or undefined before the first count. */
     count: (value: string) => (counts ? (counts[value] ?? 0) : undefined),
     set,
+    container,
   };
 }
 
@@ -92,8 +99,8 @@ export default function FilterSelect({ name, label, options }: Props) {
         <Combobox.Trigger ref={filter.ref} className="fb-trigger" data-active={current ? '' : undefined}>
           {trigger}
         </Combobox.Trigger>
-        <Combobox.Portal>
-          <Combobox.Positioner className="menu-positioner" align="start" sideOffset={6}>
+        <Combobox.Portal container={filter.container}>
+          <Combobox.Positioner className="menu-positioner" align="start" sideOffset={6} positionMethod={filter.container ? 'fixed' : 'absolute'}>
             <Combobox.Popup className="menu" aria-label={`Filter by ${label.toLowerCase()}`}>
               <p className="menu-title">{label}</p>
               <Combobox.Input className="menu-search" placeholder={`Search ${label.toLowerCase()}`} />
@@ -122,8 +129,8 @@ export default function FilterSelect({ name, label, options }: Props) {
       <Select.Trigger ref={filter.ref} className="fb-trigger" data-active={current ? '' : undefined}>
         {trigger}
       </Select.Trigger>
-      <Select.Portal>
-        <Select.Positioner className="menu-positioner" align="start" sideOffset={6} alignItemWithTrigger={false}>
+      <Select.Portal container={filter.container}>
+        <Select.Positioner className="menu-positioner" align="start" sideOffset={6} positionMethod={filter.container ? 'fixed' : 'absolute'} alignItemWithTrigger={false}>
           <Select.Popup className="menu" aria-label={`Filter by ${label.toLowerCase()}`}>
             <p className="menu-title">{label}</p>
             <Select.List className="menu-options">

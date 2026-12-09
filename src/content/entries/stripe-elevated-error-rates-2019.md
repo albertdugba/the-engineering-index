@@ -6,7 +6,7 @@ company: Stripe
 publishedAt: 2019-07-12
 addedAt: 2026-12-08
 kind: postmortem
-domains: [fintech, data, ops-sre]
+domains: [fintech, databases, ops-sre]
 tags: [database, failover, leader-election, rollback, incident-response]
 difficulty: intermediate
 tldr: A latent bug in a database's leader election left a shard unable to accept writes, and the rollback meant to prevent a repeat caused a second, longer outage.

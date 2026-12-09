@@ -7,7 +7,7 @@ company: Discord
 publishedAt: 2023-03-06
 addedAt: 2026-12-07
 kind: migration
-domains: [data, infra]
+domains: [databases, infra]
 tags: [cassandra, scylladb, rust, hot-partitions, request-coalescing]
 difficulty: intermediate
 featured: true

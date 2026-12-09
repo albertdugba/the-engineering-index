@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../lib/site';
+import { SITE, GITHUB_PATH } from '../lib/site';
 import EntryCard from '../components/entries/EntryCard.astro';
 import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
@@ -50,6 +50,17 @@ const KIND_ICONS: Record<Kind, string> = {
 <BaseLayout>
   <section class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 pt-12 pb-14 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
     <div>
+      <a href={SITE.repo} target="_blank" rel="noopener" class="star-pill mb-6">
+        <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={GITHUB_PATH} /></svg>
+        <span class="text-muted">Open source</span>
+        <span aria-hidden="true" class="h-3.5 w-px bg-line"></span>
+        <svg class="star-icon size-3.5" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m8 1.6 1.98 4.02 4.43.64-3.2 3.12.75 4.41L8 11.71l-3.96 2.08.75-4.41-3.2-3.12 4.43-.64z" />
+        </svg>
+        <span class="font-medium">Star on GitHub</span>
+        <span aria-hidden="true" class="star-arrow text-muted">→</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
       <h1 class="max-w-3xl text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[3.6rem]">
         How real engineering teams build, ship, <span class="text-brand">break</span> and learn.
       </h1>
