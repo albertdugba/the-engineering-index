@@ -5,7 +5,7 @@ company: DoorDash
 publishedAt: 2026-10-29
 addedAt: 2026-12-08
 kind: architecture
-domains: [commerce, ai, infra]
+domains: [commerce, ai, infra, search]
 tags: [llm, grounding, web-search, mcp, caching, evals, cost]
 difficulty: intermediate
 tldr: DoorDash moved web search out of the model provider's API into its own shared gateway with pluggable providers and caching, matching native accuracy on search-intent queries at over 98% lower search cost.

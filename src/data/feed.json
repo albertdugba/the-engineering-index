@@ -1641,7 +1641,8 @@
       "excerpt": "Your pull request asks reviewers to do more than read a diff. They need to understand the problem, judge the approach, and decide whether the change will work in the project. AI can help produce code, but you still need to make the…",
       "kind": null,
       "domains": [
-        "ai"
+        "ai",
+        "languages"
       ],
       "image": "https://blog.jetbrains.com/wp-content/uploads/2026/12/image-29.png"
     },
@@ -1953,7 +1954,8 @@
       "kind": null,
       "domains": [
         "ai",
-        "databases"
+        "databases",
+        "developer-experience"
       ],
       "image": "https://blog.jetbrains.com/wp-content/uploads/2026/12/Manage-connections-from-chat-1.png"
     },
@@ -2041,7 +2043,8 @@
       "kind": "migration",
       "domains": [
         "commerce",
-        "ai"
+        "ai",
+        "languages"
       ],
       "image": "https://cdn.shopify.com/b/shopify-brochure2-assets/b3158a69087da4de38c02b5a4d026ada.jpg"
     },
@@ -2452,7 +2455,8 @@
       "domains": [
         "cloud",
         "observability",
-        "databases"
+        "databases",
+        "search"
       ],
       "image": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/08/21/ARCHBLOG-1585-1.jpeg"
     },
@@ -2467,7 +2471,8 @@
       "kind": null,
       "domains": [
         "cloud",
-        "performance"
+        "performance",
+        "search"
       ],
       "image": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/12/01/ARCHBLOG-1752-1.png"
     },
@@ -3650,7 +3655,8 @@
       "kind": null,
       "domains": [
         "fintech",
-        "ai"
+        "ai",
+        "developer-experience"
       ],
       "image": "https://i0.wp.com/building.nu.com/wp-content/uploads/2026/12/image-8.png?resize=1024%2C613&ssl=1"
     },
@@ -4971,7 +4977,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "databases"
+        "databases",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*OrMMppm3cFzsMXElEiwvug.jpeg"
     },
@@ -5192,7 +5199,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "infra"
+        "infra",
+        "developer-experience"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*a4z55AlB785hQALjol_RqA.jpeg"
     },
@@ -5454,7 +5462,8 @@
       "excerpt": "Co-authored with: Mert Bahardoğan & Melek Şimal Çökmez Introduction Stored _source hit ~20 GB on a 128 GB page-cache index. Slimming it at mapping time—not with query filters—cut provisioning ~50% (mostly memory / page cache and node…",
       "kind": null,
       "domains": [
-        "commerce"
+        "commerce",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*mo1rhKHP57gZ8ZTpRQyIvw.png"
     },
@@ -5525,7 +5534,8 @@
       "excerpt": "",
       "kind": null,
       "domains": [
-        "ml"
+        "ml",
+        "search"
       ],
       "image": null
     },
@@ -5719,7 +5729,9 @@
       "publishedAt": "2026-11-21T16:51:29.000Z",
       "excerpt": "Serving personalised offers at scale Ever wondered what happens when you hit search on Booking.com? Among millions of properties and trillions of room/date combinations available, how does it surface the most relevant one for you? Here’s…",
       "kind": "architecture",
-      "domains": [],
+      "domains": [
+        "search"
+      ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*Nt7_eBkIfL5d7HcQNADGCg.png"
     },
     {
@@ -5867,7 +5879,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "ml"
+        "ml",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/409/1*MCczaL5IFeR27dDgS8usSA.png"
     },
@@ -6194,7 +6207,8 @@
       "kind": null,
       "domains": [
         "ai",
-        "frontend"
+        "frontend",
+        "languages"
       ],
       "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/agentic-ai-rl-gym-1024x576-1-768x432.png"
     },
@@ -6600,7 +6614,8 @@
       "kind": null,
       "domains": [
         "ai",
-        "databases"
+        "databases",
+        "developer-experience"
       ],
       "image": "https://weaviate.io/assets/images/hero-d4d36d5c807ac4da463121d5573727f8.png"
     },
@@ -6785,7 +6800,8 @@
       "kind": null,
       "domains": [
         "ai",
-        "ml"
+        "ml",
+        "search"
       ],
       "image": "https://engineering.fb.com/wp-content/uploads/2026/11/Meta-Scaling-Techniques-image-2-3.png"
     },
@@ -7235,7 +7251,8 @@
       "kind": null,
       "domains": [
         "security",
-        "infra"
+        "infra",
+        "languages"
       ],
       "image": "https://sourcegraph.com/_docssvc-assets/blog/20261118_java4shell-cve-2026-114938_og.png"
     },
@@ -7504,7 +7521,8 @@
       "domains": [
         "cloud",
         "observability",
-        "fintech"
+        "fintech",
+        "search"
       ],
       "image": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/11/11/ARCHBLOG-1730-1.jpg"
     },
@@ -7703,7 +7721,9 @@
       "excerpt": "Monorepos put all your code in one place, but local tools, sparse checkouts, and AI coding agents only see a slice of it. Here is why large monorepos need code search and precise navigation.",
       "kind": null,
       "domains": [
-        "ai"
+        "ai",
+        "search",
+        "developer-experience"
       ],
       "image": "https://storage.googleapis.com/blog-static-assets-prod/20261117_monorepo-code-search-ai-coding-agents_preview.png"
     },
@@ -7866,7 +7886,8 @@
       "domains": [
         "commerce",
         "ai",
-        "ml"
+        "ml",
+        "search"
       ],
       "image": "https://engineering.mercari.com/_static/prd-engineering-asset/2026/11/8232ab71-gemini_generated_image_s6r50ts6r50ts6r5-scaled.jpeg"
     },
@@ -8117,7 +8138,8 @@
       "excerpt": "Together Compiler uses AI agents to rewrite and fuse the GPU kernels in a model’s forward pass. It beats hand-written megakernels by 28% on B200 (2,118 vs 1,649 tokens/s on Llama 3.2 1B). This is how we got from one to the other.",
       "kind": null,
       "domains": [
-        "ai"
+        "ai",
+        "languages"
       ],
       "image": "https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6afb86a12f0ac29245ecc6f1_00c%20%C2%B7%20OG%20image%20%C2%B7%20B200%20%C2%B7%201200x630.png"
     },
@@ -8458,7 +8480,8 @@
       "kind": null,
       "domains": [
         "databases",
-        "performance"
+        "performance",
+        "search"
       ],
       "image": "https://images.contentstack.io/v3/assets/blt7151619cb9560896/blt9d13e6a682921631/6af22134bb192b5cfd58d7b6/Blog_Meta_Image_Template_Brand_Refresh.png"
     },
@@ -10732,7 +10755,8 @@
       "domains": [
         "ai",
         "ml",
-        "performance"
+        "performance",
+        "languages"
       ],
       "image": "https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aead6f8d7e2304104f29687_TKCC_OG_1200x630-dark.jpg"
     },
@@ -10852,7 +10876,8 @@
       "excerpt": "Use Node.js? Want to learn MongoDB? This is the blog series for you! In this Quick Start series, I’ll walk you through the basics of how to get started using MongoDB with Node.js. In today’s post, we’ll work through connecting to a MongoDB…",
       "kind": null,
       "domains": [
-        "databases"
+        "databases",
+        "languages"
       ],
       "image": "https://webassets.mongodb.com/_com_assets/cms/QuickStart-Node.js(Blog)-min-6pjap3h00s.png"
     },
@@ -11235,7 +11260,9 @@
       "publishedAt": "2026-11-02T13:00:00.000Z",
       "excerpt": "There’s no silver bullet for moving fast, but there are best practices worth stealing!",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "developer-experience"
+      ],
       "image": "https://storage.ghost.io/c/7a/33/7a33d0f4-927d-4fe8-a6bf-96131b5e76d4/content/images/2026/10/cover_5-Ways-to-Improve-Engineering-Velocity.png"
     },
     {
@@ -11897,7 +11924,8 @@
       "excerpt": "JetBrains released a new version of DataGrip that includes support for MongoDB and ships with the MongoDB Shell out of the box. A few months ago, JetBrains released the first version of DataGrip that supports MongoDB. DataGrip is a…",
       "kind": null,
       "domains": [
-        "databases"
+        "databases",
+        "developer-experience"
       ],
       "image": "https://webassets.mongodb.com/_com_assets/cms/screenshot-1-2caivu3iew.png"
     },
@@ -12788,7 +12816,8 @@
       "domains": [
         "commerce",
         "ai",
-        "mobile"
+        "mobile",
+        "developer-experience"
       ],
       "image": "https://cdn.shopify.com/b/shopify-brochure2-assets/2da4b000319a7dd77e86bd9171793eea.jpg"
     },
@@ -13674,7 +13703,8 @@
       "kind": null,
       "domains": [
         "ai",
-        "databases"
+        "databases",
+        "languages"
       ],
       "image": "https://images.ctfassets.net/kftzwdyauwt9/1wQpFFie9sKfVWvApPYyn5/db28adb6a2dfdfdef39fb548fca8913d/low_resource_programming__SEO_Card__3_.png?w=1600&h=900&fit=fill"
     },
@@ -14109,7 +14139,8 @@
       "excerpt": "The Netflix homepage is powered by several specialized models and it requires significant time and resources to maintain and continue innovating on these individual models. Therefore, we decided to centralize member preference learning and…",
       "kind": null,
       "domains": [
-        "ai"
+        "ai",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/960/1*9xBaz1zkvALNwB3iT3xK8g.png"
     },
@@ -15168,7 +15199,8 @@
       "excerpt": "Introduction Existing systems estimate user price sensitivity primarily from spending behavior or demographic proxies. They do not systematically account for residential property values, which can indicate a user’s financial circumstances…",
       "kind": null,
       "domains": [
-        "fintech"
+        "fintech",
+        "search"
       ],
       "image": "https://engineering.grab.com/img/smart-personalization/banner-img.png"
     },
@@ -15378,7 +15410,8 @@
       "kind": null,
       "domains": [
         "infra",
-        "cloud"
+        "cloud",
+        "languages"
       ],
       "image": null
     },
@@ -15994,7 +16027,9 @@
       "publishedAt": "2026-09-29T17:01:01.000Z",
       "excerpt": "How Airbnb uses proximity signals to personalize without relying on individual user history.",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "search"
+      ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*dluIy8gak-FybuiuGcqXLw.png"
     },
     {
@@ -16039,7 +16074,8 @@
       "kind": "architecture",
       "domains": [
         "performance",
-        "infra"
+        "infra",
+        "languages"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/0*QB6D4e1uZe8W7tDq"
     },
@@ -16602,7 +16638,8 @@
       "kind": null,
       "domains": [
         "infra",
-        "cloud"
+        "cloud",
+        "languages"
       ],
       "image": null
     },
@@ -16663,7 +16700,8 @@
       "domains": [
         "fintech",
         "performance",
-        "ai"
+        "ai",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*A02gsqmO6c-zpZILEqxYsw.jpeg"
     },
@@ -16719,7 +16757,8 @@
       "excerpt": "How a full-text search engine works, and how it works in Postgres",
       "kind": null,
       "domains": [
-        "databases"
+        "databases",
+        "search"
       ],
       "image": "https://planetscale.com/assets/anatomy-of-a-postgres-search-engine-social-CHwvn6kz.png"
     },
@@ -16794,7 +16833,8 @@
       "domains": [
         "commerce",
         "ai",
-        "mobile"
+        "mobile",
+        "developer-experience"
       ],
       "image": "https://cdn.shopify.com/b/shopify-brochure2-assets/8d51dd5b884a5ac54ad4dab79b182332.jpg"
     },
@@ -17039,7 +17079,8 @@
       "excerpt": "How two new Chronon capabilities, Push Mode and NRT Model Transform, allows us to provide more relevant search results instantly as a guest explores, rather than waiting for the next batch run.",
       "kind": null,
       "domains": [
-        "ml"
+        "ml",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*PB9ohGH_82OBz6yYLkqPWQ.jpeg"
     },
@@ -17408,7 +17449,8 @@
       "excerpt": "Learn how BonoboMock, a new open source library, solves one of C++'s longest-standing pain points by making nearly any function mockable without touching the underlying code.",
       "kind": null,
       "domains": [
-        "fintech"
+        "fintech",
+        "languages"
       ],
       "image": "https://assets.bbhub.io/company/sites/51/2026/09/bonobomock_mascot_transparent.png"
     },
@@ -18299,7 +18341,8 @@
       "kind": "architecture",
       "domains": [
         "ops-sre",
-        "observability"
+        "observability",
+        "languages"
       ],
       "image": "https://web-assets.dd-static.net/42588/1787326729-rust-tracing-opentelemetry-hero.png"
     },
@@ -18978,7 +19021,8 @@
       "kind": null,
       "domains": [
         "ai",
-        "databases"
+        "databases",
+        "search"
       ],
       "image": "https://www.pinecone.io/api/og/?title=Self-Hosted%20Vector%20Search%3A%20What%20You%20Run%20Before%20You%20Ship"
     },
@@ -19567,7 +19611,8 @@
       "kind": null,
       "domains": [
         "ops-sre",
-        "performance"
+        "performance",
+        "languages"
       ],
       "image": "https://web-assets.dd-static.net/42588/1785784077-improved-apm-java-startup-hero.jpg"
     },
@@ -19839,7 +19884,8 @@
       "domains": [
         "databases",
         "ml",
-        "ai"
+        "ai",
+        "search"
       ],
       "image": null
     },
@@ -19929,7 +19975,8 @@
       "domains": [
         "infra",
         "frontend",
-        "performance"
+        "performance",
+        "developer-experience"
       ],
       "image": "https://engineeringblog.yelp.com/images/previews/flow-typescript-interop-diagram.png"
     },
@@ -20193,7 +20240,8 @@
       "kind": null,
       "domains": [
         "databases",
-        "performance"
+        "performance",
+        "search"
       ],
       "image": null
     },
@@ -20628,7 +20676,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "ml"
+        "ml",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*NTAdAoF4D7Hk7LyJH6pO4w.png"
     },
@@ -20658,7 +20707,8 @@
       "excerpt": "Code Finder runs its own search loop and hands your coding agent the exact files and line ranges, faster and cheaper than the agent searching on its own.",
       "kind": null,
       "domains": [
-        "ai"
+        "ai",
+        "search"
       ],
       "image": "https://sourcegraph.com/_docssvc-assets/blog/20260723_code-finder-fast-code-search-for-agents_preview.png"
     },
@@ -20852,7 +20902,8 @@
       "kind": null,
       "domains": [
         "ops-sre",
-        "performance"
+        "performance",
+        "languages"
       ],
       "image": "https://web-assets.dd-static.net/42588/1783700864-java-cpu-profilers-hero_resized.jpg"
     },
@@ -20943,7 +20994,8 @@
       "kind": null,
       "domains": [
         "ai",
-        "ml"
+        "ml",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*7DckASZ_GjMHj3PJAKvQ-Q.png"
     },
@@ -21707,7 +21759,8 @@
       "domains": [
         "commerce",
         "infra",
-        "mobile"
+        "mobile",
+        "developer-experience"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*_nqahu2HQn3iwfPFiimGLQ.png"
     },
@@ -21930,7 +21983,8 @@
       "domains": [
         "commerce",
         "infra",
-        "frontend"
+        "frontend",
+        "developer-experience"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/0*NhLgssc-Pv6nI-jd.png"
     },
@@ -21944,7 +21998,8 @@
       "excerpt": "Monorepos keep shared code in sync but make every bad PR everyone's problem. Here's when to commit to one, when polyrepo wins, and how to review at scale.",
       "kind": null,
       "domains": [
-        "ai"
+        "ai",
+        "developer-experience"
       ],
       "image": "https://coderabbit.ai/content/assets/how-ai-code-generation-makes-monorepos-your-competitive-advantage.png"
     },
@@ -22091,7 +22146,8 @@
       "excerpt": "Today we're shipping the beta of Lakebase Search on Neon: hybrid vector + full-text retrieval via two Postgres extensions, lakebase_vector and lakebase_text. This post is the story of why and how we built it: IVF + RaBitQ instead of HNSW…",
       "kind": null,
       "domains": [
-        "databases"
+        "databases",
+        "search"
       ],
       "image": null
     },
@@ -22195,7 +22251,8 @@
       "excerpt": "",
       "kind": null,
       "domains": [
-        "ai"
+        "ai",
+        "search"
       ],
       "image": null
     },
@@ -22595,7 +22652,8 @@
       "domains": [
         "ai",
         "ml",
-        "performance"
+        "performance",
+        "search"
       ],
       "image": "https://techblog.lycorp.co.jp/static/e9817473d34e93426c7a13ad031e54f4/7d66e/5892c8b1c98f448fba03dfd0ed76edef.png"
     },
@@ -23495,7 +23553,8 @@
       "kind": null,
       "domains": [
         "fintech",
-        "ml"
+        "ml",
+        "languages"
       ],
       "image": "https://blog.janestreet.com/oxcaml-typesafe-reference-counting-python/featimg.png"
     },
@@ -23976,7 +24035,8 @@
       "excerpt": "Introduction For the majority of Booking.com travelers, mobile is the primary channel for researching, planning, and booking trips. Recent data shows that over 80% of travelers rely on a mobile app during the research phase, with more than…",
       "kind": null,
       "domains": [
-        "mobile"
+        "mobile",
+        "languages"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*WuIiNaFuVDRlsR6CJ47daQ.png"
     },
@@ -24111,7 +24171,8 @@
       "kind": null,
       "domains": [
         "ai",
-        "performance"
+        "performance",
+        "search"
       ],
       "image": "https://d341ezm4iqaae0.cloudfront.net/engblogs/2026/06/02182137/image3.png"
     },
@@ -24845,7 +24906,8 @@
       "excerpt": "Over the years, Webpack has remained the bundler of choice for many JS projects, including here at Yelp. While it has served us well, its speed has increasingly become a bottleneck as our monorepo continues to grow. Fortunately, a bunch of…",
       "kind": "migration",
       "domains": [
-        "infra"
+        "infra",
+        "developer-experience"
       ],
       "image": "https://engineeringblog.yelp.com/images/previews/yelp-rspack.png"
     },
@@ -26634,7 +26696,8 @@
       "kind": null,
       "domains": [
         "ai",
-        "performance"
+        "performance",
+        "search"
       ],
       "image": "https://sierra.ai/-/cdn/image?src=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fca4jck6w%2Fproduction%2Fe770bd2f40082581d570d2a536e1a68c48d63149-2400x1260.png&width=1200&quality=75"
     },
@@ -27953,7 +28016,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "ai"
+        "ai",
+        "search"
       ],
       "image": "https://engineering.zalando.com/posts/2026/03/images/llm-judge-generator-flow.png"
     },
@@ -28662,7 +28726,8 @@
       "excerpt": "Join Senior Software Engineer Nick Krichevsky as he explains how Discord added distributed tracing to Elixir's message passing and optimized it to handle millions of concurrent users.",
       "kind": null,
       "domains": [
-        "observability"
+        "observability",
+        "languages"
       ],
       "image": "https://cdn.prod.website-files.com/5f9072399b2640f14d6a2bf4/69a86c2c6af0e7ddd8398c2f_2024_10_DiscordBlog_Safety-2.png"
     },
@@ -28946,7 +29011,8 @@
       "excerpt": "This post is an expanded version of a presentation I gave at the 2025 WebAssembly CG meeting in Munich. WebAssembly has come a long way since its first release in 2017. The first version of WebAssembly was already a great fit for low-level…",
       "kind": null,
       "domains": [
-        "frontend"
+        "frontend",
+        "languages"
       ],
       "image": "https://hacks.mozilla.org/wp-content/uploads/2026/02/WebPlatformLayering-250x266.jpg"
     },
@@ -28993,7 +29059,8 @@
       "domains": [
         "commerce",
         "ai",
-        "ml"
+        "ml",
+        "search"
       ],
       "image": "https://cdn.shopify.com/b/shopify-brochure2-assets/5187ead989e126b17ddd855e0a4888ff.png"
     },
@@ -29020,7 +29087,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "performance"
+        "performance",
+        "languages"
       ],
       "image": "https://cdn-images-1.medium.com/max/512/1*JijrnT6HocLY9279XWUyog.png"
     },
@@ -29307,7 +29375,8 @@
       "domains": [
         "databases",
         "ai",
-        "ml"
+        "ml",
+        "search"
       ],
       "image": "https://images.contentstack.io/v3/assets/blt7151619cb9560896/blt00e82602458acde0/6994a1cc1eaffc0008e45016/Building_a_Movie_Recommendation_Engine_with_Hugging_Face_and_Voyage_AI_blog_meta_image.png"
     },
@@ -30281,7 +30350,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "ai"
+        "ai",
+        "search"
       ],
       "image": "https://i.etsystatic.com/inv/469ec5/7606034144/inv_fullxfull.7606034144_n8s6uql6.jpg?version=0"
     },
@@ -30475,7 +30545,8 @@
       "domains": [
         "fintech",
         "commerce",
-        "cloud"
+        "cloud",
+        "languages"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*zewi246FT0QyiGTLfMTh5Q@2x.png"
     },
@@ -30953,7 +31024,8 @@
       "excerpt": "Introduction This post is for Day 21 of the Merpay & Mercoin Advent Calendar 2025\\. Hi, I'm ntk1000, an Engineering Manager for the KYC and Partner Platform teams at Merpay. Six months ago, we introduced our company-wide initiative to…",
       "kind": null,
       "domains": [
-        "commerce"
+        "commerce",
+        "developer-experience"
       ],
       "image": "https://engineering.mercari.com/_static/prd-engineering-asset/2025/12/33c2407e-adventcalendar2025_merpaymercoin.png"
     },
@@ -31411,7 +31483,8 @@
       "domains": [
         "commerce",
         "ai",
-        "observability"
+        "observability",
+        "search"
       ],
       "image": null
     },
@@ -31572,7 +31645,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "infra"
+        "infra",
+        "developer-experience"
       ],
       "image": "https://engineering.mercari.com/_static/prd-engineering-asset/2025/12/968e3141-sfd_sys_diagram_uncompressed.jpg"
     },
@@ -31643,7 +31717,8 @@
       "domains": [
         "commerce",
         "infra",
-        "observability"
+        "observability",
+        "developer-experience"
       ],
       "image": null
     },
@@ -32272,7 +32347,9 @@
       "kind": null,
       "domains": [
         "commerce",
-        "ml"
+        "ml",
+        "search",
+        "languages"
       ],
       "image": "https://cdn.shopify.com/s/files/1/0779/4361/articles/shopp-e-x7521gkau83z8blfi1j05115-rocket-launch-with-data-and-shopping-icons-in-space_1_db659b5a-9545-427d-9947-5db979e27b67.jpg?v=1762964722"
     },
@@ -32679,7 +32756,8 @@
       "domains": [
         "commerce",
         "ai",
-        "infra"
+        "infra",
+        "developer-experience"
       ],
       "image": null
     },
@@ -32826,7 +32904,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "infra"
+        "infra",
+        "developer-experience"
       ],
       "image": null
     },
@@ -32842,7 +32921,8 @@
       "domains": [
         "commerce",
         "infra",
-        "mobile"
+        "mobile",
+        "developer-experience"
       ],
       "image": null
     },
@@ -33977,7 +34057,9 @@
       "publishedAt": "2025-09-10T00:00:00.000Z",
       "excerpt": "",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "search"
+      ],
       "image": null
     },
     {
@@ -33990,7 +34072,8 @@
       "excerpt": "In the midst of a fast-paced technological revolution, where user expectations grow increasingly sophisticated, the quality of search in the classifieds space has never been more critical. In fact, users expect the search box to understand…",
       "kind": null,
       "domains": [
-        "commerce"
+        "commerce",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*Rw6cGyT6zDtEvLcjD01q5g.png"
     },
@@ -34107,7 +34190,8 @@
       "kind": null,
       "domains": [
         "fintech",
-        "mobile"
+        "mobile",
+        "languages"
       ],
       "image": null
     },
@@ -34862,7 +34946,8 @@
       "kind": null,
       "domains": [
         "cloud",
-        "ai"
+        "ai",
+        "languages"
       ],
       "image": "https://www.heroku.com/wp-content/uploads/2025/07/AppLink-salesforce-tools.png"
     },
@@ -34893,7 +34978,8 @@
       "kind": null,
       "domains": [
         "ops-sre",
-        "performance"
+        "performance",
+        "languages"
       ],
       "image": "https://web-assets.dd-static.net/42588/1776351438-go-swiss-tables-go-memory-regression-hero-v2.png"
     },
@@ -34907,7 +34993,8 @@
       "excerpt": "We rolled out Go 1.24 and saw a memory regression. Here’s how we dug into system metrics, uncovered a bug in the runtime allocator, and worked with the Go team to help fix it.",
       "kind": null,
       "domains": [
-        "ops-sre"
+        "ops-sre",
+        "languages"
       ],
       "image": "https://web-assets.dd-static.net/42588/1776359695-go-memory-regression-go-memory-regression-hero.png"
     },
@@ -35430,7 +35517,8 @@
       "excerpt": "Memory efficiency is essential for a great user experience. To keep files fast and performant, the Figma team is always hunting for optimizations—here are a few.",
       "kind": null,
       "domains": [
-        "design"
+        "design",
+        "languages"
       ],
       "image": "https://cdn.sanity.io/images/599r6htc/regionalized/420ccbbff985939dabd692e031c0a51049f97862-3264x1836.png?w=1200&q=70&fit=max&auto=format"
     },
@@ -35808,7 +35896,9 @@
       "publishedAt": "2025-06-03T00:00:00.000Z",
       "excerpt": "",
       "kind": "architecture",
-      "domains": [],
+      "domains": [
+        "developer-experience"
+      ],
       "image": null
     },
     {
@@ -36027,7 +36117,8 @@
       "excerpt": "",
       "kind": null,
       "domains": [
-        "infra"
+        "infra",
+        "developer-experience"
       ],
       "image": null
     },
@@ -36142,7 +36233,8 @@
       "kind": null,
       "domains": [
         "ai",
-        "frontend"
+        "frontend",
+        "developer-experience"
       ],
       "image": null
     },
@@ -36332,7 +36424,8 @@
       "kind": "architecture",
       "domains": [
         "ai",
-        "testing"
+        "testing",
+        "developer-experience"
       ],
       "image": "https://coderabbit.ai/content/assets/how-we-built-ai-code.png"
     },
@@ -36838,7 +36931,8 @@
       "excerpt": "Authored by: Igor Sokolov, Jessica Hickey, and Rongxin Du Elasticsearch is a distributed, free and open search and analytics engine for all types of data, including textual, numerical, geospatial, structured, and unstructured…",
       "kind": "migration",
       "domains": [
-        "data"
+        "data",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/0*R4jsgoShsmFJg07A"
     },
@@ -36853,7 +36947,8 @@
       "kind": null,
       "domains": [
         "databases",
-        "infra"
+        "infra",
+        "languages"
       ],
       "image": "https://supabase.com/images/blog/launch-week-14/day-2-edge-functions-dashboard/og.png"
     },
@@ -36881,7 +36976,8 @@
       "excerpt": "Language Server Protocol and collection of language tools for Postgres",
       "kind": null,
       "domains": [
-        "databases"
+        "databases",
+        "developer-experience"
       ],
       "image": "https://supabase.com/images/blog/lw14-postgres-language-server/postgres-language-server-og.png"
     },
@@ -36955,7 +37051,8 @@
       "excerpt": "Heroku’s commitment to developer productivity shines through in its powerful buildpack system. They handle the heavy lifting of building your app, letting you focus on what matters most: writing code. A prime example is the Heroku Java…",
       "kind": null,
       "domains": [
-        "cloud"
+        "cloud",
+        "languages"
       ],
       "image": "https://www.heroku.com/wp-content/uploads/2025/04/1742417427-java-buildpack.png"
     },
@@ -37528,7 +37625,8 @@
       "domains": [
         "commerce",
         "ai",
-        "ml"
+        "ml",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/0*BOmHRLXy7qIeW2hy"
     },
@@ -38010,7 +38108,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "ml"
+        "ml",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/279/0*yPmLpFKB-y3b3AEA"
     },
@@ -38169,7 +38268,8 @@
       "excerpt": "Qualitative comparison of image embedding models to power a scalable similar-image replacement system for Canva designs.",
       "kind": null,
       "domains": [
-        "ai"
+        "ai",
+        "search"
       ],
       "image": "https://www.canva.dev/_next/static/media/thumbnail.c0340f98.png"
     },
@@ -38227,7 +38327,9 @@
       "kind": null,
       "domains": [
         "fintech",
-        "infra"
+        "infra",
+        "developer-experience",
+        "languages"
       ],
       "image": "https://blog.janestreet.com/how-we-accidentally-built-a-better-build-system-for-ocaml-index/dune-jenga.png"
     },
@@ -38416,7 +38518,8 @@
       "kind": null,
       "domains": [
         "ops-sre",
-        "databases"
+        "databases",
+        "languages"
       ],
       "image": "https://web-assets.dd-static.net/42588/1776351813-unraveling-a-postgres-segfault-postgres-hero.jpg"
     },
@@ -38849,7 +38952,8 @@
       "domains": [
         "frontend",
         "mobile",
-        "performance"
+        "performance",
+        "languages"
       ],
       "image": "https://hacks.mozilla.org/wp-content/uploads/2024/12/Screenshot-2024-12-04-at-19.23.36.png"
     },
@@ -39108,7 +39212,8 @@
       "excerpt": "In June 2024 Takealot launched hybrid search to customers by adding a semantic retrieval component to the existing lexical search engine. This marks a paradigm shift in how search is done at Takealot. For example, consider the query…",
       "kind": null,
       "domains": [
-        "commerce"
+        "commerce",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*rRJTIM6zyI8BNzTkwDfk4Q.png"
     },
@@ -40230,7 +40335,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "ops-sre"
+        "ops-sre",
+        "languages"
       ],
       "image": "https://engineering.zalando.com/posts/2024/07/images/translation-service-latencies.png"
     },
@@ -40616,7 +40722,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "cloud"
+        "cloud",
+        "search"
       ],
       "image": "https://engineering.zalando.com/posts/2024/06/images/k8s-fire-es.png"
     },
@@ -40882,7 +40989,8 @@
       "kind": "migration",
       "domains": [
         "ops-sre",
-        "performance"
+        "performance",
+        "languages"
       ],
       "image": "https://web-assets.dd-static.net/42588/1776351536-how-we-migrated-our-static-analyzer-from-java-to-rust-java-to-rust.png"
     },
@@ -41166,7 +41274,8 @@
       "excerpt": "If you’re an API developer working with Node.js, then you’re probably familiar with Express. But have you tried out the Fastify framework to build with power, speed, and convenience? In this walkthrough, we build a full-featured…",
       "kind": null,
       "domains": [
-        "cloud"
+        "cloud",
+        "languages"
       ],
       "image": "https://www.heroku.com/wp-content/uploads/2025/03/1714413105-architecture.png"
     },
@@ -41558,7 +41667,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "ai"
+        "ai",
+        "developer-experience"
       ],
       "image": "https://static.ebayinc.com/api/assets/Uploads/Blog/Posts/_resampled/FitWzkwMCw1MDZd/Illo-2-Dev-Productivity.jpg?fs=e25dd5d0ded6347c"
     },
@@ -41600,7 +41710,8 @@
       "kind": null,
       "domains": [
         "fintech",
-        "ml"
+        "ml",
+        "languages"
       ],
       "image": null
     },
@@ -41629,7 +41740,8 @@
       "kind": null,
       "domains": [
         "fintech",
-        "ops-sre"
+        "ops-sre",
+        "developer-experience"
       ],
       "image": "https://images.ctfassets.net/1wryd5vd9xez/7w8KUyRjMGL7vpJDDZUZQV/539a53bff42b83595f6e7a391712b281/Engineering_1_-_Evergreen_Blog_Header_Image__2916_x_800__Aqua.png?w=2917&h=800&q=100&fm=png"
     },
@@ -42139,7 +42251,9 @@
       "publishedAt": "2024-01-04T22:26:01.000Z",
       "excerpt": "By Matthew Curtis, Senior Software Engineer Background Hey 👋 I’m Matthew and I work on a project called ... Read more",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "developer-experience"
+      ],
       "image": null
     },
     {
@@ -42261,7 +42375,8 @@
       "excerpt": "In this post, we explain how to use modules for Testcontainers with Golang and how to fix common issues.",
       "kind": null,
       "domains": [
-        "commerce"
+        "commerce",
+        "languages"
       ],
       "image": "https://engineering.zalando.com/posts/2023/12/images/go-test-containers.jpg"
     },
@@ -42276,7 +42391,8 @@
       "kind": null,
       "domains": [
         "commerce",
-        "infra"
+        "infra",
+        "languages"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/0*trAnVsrLSxlgaiuN"
     },
@@ -42412,7 +42528,8 @@
       "excerpt": "In the ever-evolving landscape of software development, productivity and efficiency have become paramount to success. Developers are constantly juggling multiple tasks, from navigating complex codebases to integrating third-party services…",
       "kind": null,
       "domains": [
-        "fintech"
+        "fintech",
+        "developer-experience"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*47e5ihAu6WMf30UK9h7h0g.png"
     },
@@ -42778,7 +42895,8 @@
       "domains": [
         "commerce",
         "infra",
-        "mobile"
+        "mobile",
+        "developer-experience"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/0*5sxKeJAFQ4ugQo8j"
     },
@@ -42971,7 +43089,8 @@
       "domains": [
         "commerce",
         "infra",
-        "mobile"
+        "mobile",
+        "developer-experience"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/0*UDmTD5X42PWU_IaU"
     },
@@ -43157,7 +43276,8 @@
       "kind": null,
       "domains": [
         "ml",
-        "databases"
+        "databases",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*KVlepexPBPXqUbNg0rKlMA.png"
     },
@@ -43378,7 +43498,8 @@
       "excerpt": "OCaml with Jane Street extensions is available from our public opam repo . Only a slice of the features described in this series are currently implemented.",
       "kind": null,
       "domains": [
-        "fintech"
+        "fintech",
+        "languages"
       ],
       "image": "https://blog.janestreet.com/oxidizing-ocaml-parallelism/oxidizing-ocaml-parallelism.jpg"
     },
@@ -43762,7 +43883,8 @@
       "excerpt": "OCaml with Jane Street extensions is available from our public opam repo . Only a slice of the features described in this series are currently implemented.",
       "kind": null,
       "domains": [
-        "fintech"
+        "fintech",
+        "languages"
       ],
       "image": "https://blog.janestreet.com/oxidizing-ocaml-ownership/oxidizing-ocaml-ownership.png"
     },
@@ -43915,7 +44037,8 @@
       "excerpt": "OCaml with Jane Street extensions is available from our public opam repo . Only a slice of the features described in this series are currently implemented.",
       "kind": null,
       "domains": [
-        "fintech"
+        "fintech",
+        "languages"
       ],
       "image": "https://blog.janestreet.com/oxidizing-ocaml-locality/oxidizing-ocaml-locality.png"
     },
@@ -44104,7 +44227,8 @@
       "domains": [
         "ai",
         "frontend",
-        "performance"
+        "performance",
+        "languages"
       ],
       "image": "https://blog.stackblitz.com/posts/the-atomic-waltz/social.png"
     },
@@ -45094,7 +45218,8 @@
       "kind": null,
       "domains": [
         "fintech",
-        "security"
+        "security",
+        "developer-experience"
       ],
       "image": "https://cdn-images-1.medium.com/max/1000/0*pvmxpKeWgInCyjgD"
     },
@@ -45389,7 +45514,9 @@
       "publishedAt": "2022-12-04T22:21:08.000Z",
       "excerpt": "Welcome to the new edition of #ThisWeekInScala!",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "languages"
+      ],
       "image": null
     },
     {
@@ -45459,7 +45586,9 @@
       "publishedAt": "2022-11-27T17:42:57.000Z",
       "excerpt": "Welcome to the new edition of #ThisWeekInScala!",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "languages"
+      ],
       "image": null
     },
     {
@@ -45531,7 +45660,9 @@
       "publishedAt": "2022-11-20T21:01:49.000Z",
       "excerpt": "Welcome to the new edition of #ThisWeekInScala!",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "languages"
+      ],
       "image": null
     },
     {
@@ -45597,7 +45728,9 @@
       "publishedAt": "2022-11-14T01:51:26.000Z",
       "excerpt": "Welcome to the new edition of #ThisWeekInScala!",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "languages"
+      ],
       "image": null
     },
     {
@@ -45668,7 +45801,8 @@
       "excerpt": "First and foremost, thanks for visiting my little slice of the internet! I hope the following is both insightful and comedic as I plan to @inject well constructed jokes throughout this post. Introduction Hello! My name is Aleksei and at…",
       "kind": null,
       "domains": [
-        "mobile"
+        "mobile",
+        "developer-experience"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*kZCsRcaFCatDP65M38uRTg.png"
     },
@@ -45693,7 +45827,9 @@
       "publishedAt": "2022-11-06T17:54:39.000Z",
       "excerpt": "Welcome to the new edition of #ThisWeekInScala!",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "languages"
+      ],
       "image": null
     },
     {
@@ -45707,7 +45843,8 @@
       "kind": null,
       "domains": [
         "ml",
-        "security"
+        "security",
+        "search"
       ],
       "image": null
     },
@@ -45749,7 +45886,9 @@
       "publishedAt": "2022-10-30T22:18:08.000Z",
       "excerpt": "Welcome to the new edition of #ThisWeekInScala!",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "languages"
+      ],
       "image": null
     },
     {
@@ -45788,7 +45927,9 @@
       "publishedAt": "2022-10-23T20:39:49.000Z",
       "excerpt": "Welcome to the new edition of #ThisWeekInScala!",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "languages"
+      ],
       "image": null
     },
     {
@@ -45890,7 +46031,9 @@
       "publishedAt": "2022-10-16T22:32:36.000Z",
       "excerpt": "Welcome to the new edition of #ThisWeekInScala!",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "languages"
+      ],
       "image": null
     },
     {
@@ -45972,7 +46115,9 @@
       "publishedAt": "2022-10-09T20:57:16.000Z",
       "excerpt": "Welcome to the new edition of #ThisWeekInScala!",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "languages"
+      ],
       "image": null
     },
     {
@@ -46170,7 +46315,9 @@
       "publishedAt": "2022-09-19T00:00:00.000Z",
       "excerpt": "We’ve seen considerable adoption of our internal humane registry, Services Directory, since we sanitized ownership definition and introduced…",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "developer-experience"
+      ],
       "image": "https://developers.soundcloud.com/static/9d4acf0fb6371670e9a76109a8cadfd4/791a3/SC-BS.png"
     },
     {
@@ -46227,7 +46374,9 @@
       "publishedAt": "2022-09-15T00:00:00.000Z",
       "excerpt": "",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "languages"
+      ],
       "image": null
     },
     {
@@ -46257,7 +46406,8 @@
       "kind": null,
       "domains": [
         "performance",
-        "mobile"
+        "mobile",
+        "developer-experience"
       ],
       "image": "https://cdn-images-1.medium.com/max/800/1*yFKTQ6kfLTZWPwvX5re6yA.jpeg"
     },
@@ -46835,7 +46985,9 @@
       "publishedAt": "2022-04-19T00:00:00.000Z",
       "excerpt": "I’m a backend developer who worked extensively writing code in Golang before joining SoundCloud. SoundCloud mostly uses Scala for its…",
       "kind": null,
-      "domains": [],
+      "domains": [
+        "languages"
+      ],
       "image": null
     },
     {
@@ -46943,7 +47095,8 @@
       "excerpt": "For the past few months, we have been building a Replit-native search engine. It is remarkably powerful, and we are really excited for you all to try it out. We believe that you should be able to find anything on Replit in less than 30…",
       "kind": null,
       "domains": [
-        "ai"
+        "ai",
+        "search"
       ],
       "image": "https://cdn.sanity.io/images/bj34pdbp/migration/39faf0d6bc583d95641bc19e945624ebae64fab1-1483x978.png"
     },
@@ -46985,7 +47138,8 @@
       "excerpt": "This post describes how we leveraged Google’s Tensor Processing Units (TPU) for fast and efficient training.",
       "kind": null,
       "domains": [
-        "ml"
+        "ml",
+        "search"
       ],
       "image": "https://images.ctfassets.net/7w2tf600vbko/6YqLu2v7Yofu86DnUu87JE/2714416961b3173aad150eeeef03e222/thought-catalog-xVRdDDe6M1A-unsplash__1_.jpg?q=40&h=512"
     },
@@ -47127,7 +47281,8 @@
       "excerpt": "We are excited to announce research internships in our Tools and Compilers group.",
       "kind": null,
       "domains": [
-        "fintech"
+        "fintech",
+        "languages"
       ],
       "image": "https://blog.janestreet.com/research-internships-tnc/ResearchInternshipsTnC.png"
     },
@@ -47278,7 +47433,8 @@
       "excerpt": "If you’ve been debating which new programming language to learn, Rust is a strong option. According to a recent Stack Overflow developer survey, Rust is: The most loved programming language, according to almost eighty-seven percent of…",
       "kind": null,
       "domains": [
-        "ai"
+        "ai",
+        "languages"
       ],
       "image": "https://cdn.sanity.io/images/bj34pdbp/migration/1f68c1e2b40b688218d3d2c4b7d143c08be24e8c-700x700.png"
     },
@@ -47413,7 +47569,8 @@
       "kind": null,
       "domains": [
         "cloud",
-        "infra"
+        "infra",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*gmaRA-RMlrhn6H5uat1sUQ.png"
     },
@@ -48267,7 +48424,8 @@
       "excerpt": "Have you ever tried looking for an item online but couldn’t figure out how to describe it? The Shopee app’s Search Function receives millions of queries a day from users trying to look for specific items based on a visual description. As a…",
       "kind": null,
       "domains": [
-        "commerce"
+        "commerce",
+        "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*y8spr6Vx6RtKcvW8EPRJDQ.png"
     },
@@ -49511,7 +49669,8 @@
       "kind": null,
       "domains": [
         "fintech",
-        "performance"
+        "performance",
+        "languages"
       ],
       "image": "https://images.ctfassets.net/1wryd5vd9xez/6XFyRkaLp9MBtvCRX5zlN2/5b474d9eaa675e867b7f406eb3092030/thecorner_heroimage_ruby3_v2_20190430.jpg?w=2916&h=800&fl=progressive&q=100&fm=jpg"
     },

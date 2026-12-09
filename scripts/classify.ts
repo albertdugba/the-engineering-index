@@ -81,6 +81,25 @@ const DOMAIN_RULES: [Domain, RegExp][] = [
   ['mobile', /\b(ios|android|mobile|swift(ui)?|kotlin|react native)\b/i],
 ];
 
+// Matched against the title only: in excerpts these words are often an aside ("built in Rust", "works in your
+// IDE"). They come last so that, past the cap of 4, a post keeps its older topics. Bare "search" and
+// "recommendations" are left out ("searching for", "our recommendations"), RAG stays AI, AI coding agents stay
+// AI, and Rust before "shop" is the game.
+const TITLE_DOMAIN_RULES: [Domain, RegExp][] = [
+  [
+    'search',
+    /\b(search (engines?|ranking|relevance|quality|infrastructure|index(es|ing)?|results|platform|backend|systems?|experience)|(semantic|vector|hybrid|full-text|keyword|product|site|enterprise|code|job|people|image|visual|conversational) search|(our|new|better|faster|improv(ed|ing)|rebuil(t|ding)|scaling) search\b|elasticsearch|opensearch|solr|lucene|vespa|information retrieval|retrieval (systems?|quality|models?)|re-?rank(ing|ers?)?|ranking (models?|systems?|signals?)|learning to rank|recommend(ation|er) (systems?|engines?|models?|algorithms?)|recommender|personali[sz](ation|ed (feeds?|recommendations|ranking))|candidate (generation|retrieval)|feed ranking|query understanding|autocomplete|typeahead|bm25|nearest neighbou?r)\b/i,
+  ],
+  [
+    'developer-experience',
+    /\b(developer (experience|productivity|tools?|tooling|portals?|velocity|workflows?|environments?|happiness|efficiency)|devex|devx|engineering (productivity|efficiency|velocity)|internal (tools?|tooling|developer platforms?)|build (systems?|tools?(?!-)|times?|caching|speed|performance)|bazel|buck2|gradle|monorepos?|codemods?|linters?|linting|ides?|vs ?code|intellij|language servers?|local development|dev(elopment)? environments?|remote development|codespaces|devcontainers?|merge queues?|ci (speed|times?)|backstage|golden paths?|inner ?loop)\b/i,
+  ],
+  [
+    'languages',
+    /\b(programming languages?|rust(?! shop)|golang|go (1\.\d+|generics|modules|runtime|services?|code(base)?)|(written|rewr(ote|itten|iting)) in (go|rust|c\+\+|java|kotlin|python|typescript|zig)|cpython|pypy|python (3\.\d+|performance|packaging|typing|codebase|monolith|services?)|java (\d+|virtual threads|services?|codebase)|jvm|jdk|graalvm|kotlin (multiplatform|compiler|coroutines)|swift (concurrency|compiler|6|language)|scala|clojure|elixir|erlang|haskell|ocaml|ruby (on rails|performance|\d)|yjit|zig|node\.?js|deno|webassembly|wasm|compil(er|ers|ation|ing)|interpreters?|garbage collect(ion|ors?)|gc pauses?|jit|type (systems?|checkers?|checking|inference)|static typing|mypy|pyright|memory safety|(language|java|python|node|wasm) runtimes?)\b|(^|[^\w])c\+\+/i,
+  ],
+];
+
 const ENGINEERING =
   /\b(engineer(ing|s)?|how we|we built|we rebuilt|under the hood|architecture|infrastructure|at scale|scal(ed|ing)|latency|throughput|database|migrat(e|ed|ing|ion)|outage|incident|reliab(le|ility)|open[- ]sourc(e|ed|ing)|compiler|performance|kubernetes|distributed|testing|deploy(s|ed|ing|ment)?|observability|post-?mortem|rust|golang|python|typescript|benchmark|profiling|kernel|ebpf|protocol|cryptograph(y|ic)|algorithm|evals?|inference|training)\b/i;
 
@@ -101,6 +120,7 @@ export function classify(title: string, summary: string, defaultDomains: Domain[
   const keywordDomains = [
     ...DOMAIN_RULES.filter(([, re]) => re.test(title)),
     ...DOMAIN_RULES.filter(([, re]) => re.test(text)),
+    ...TITLE_DOMAIN_RULES.filter(([, re]) => re.test(title)),
   ].map(([d]) => d);
   const domains = [...new Set([...defaultDomains, ...keywordDomains])].slice(0, 4);
   const engineering = (kind !== null || ENGINEERING.test(text)) && !NOT_ENGINEERING.test(title);

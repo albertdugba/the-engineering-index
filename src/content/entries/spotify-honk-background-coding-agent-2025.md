@@ -6,7 +6,7 @@ company: Spotify
 publishedAt: 2025-11-06
 addedAt: 2026-12-07
 kind: migration
-domains: [ai, infra]
+domains: [ai, infra, developer-experience]
 tags: [ai-agents, coding-agents, code-migrations, fleet-management, llm-as-judge]
 difficulty: intermediate
 tldr: Spotify swapped hand-written migration scripts for a coding agent driven by a prompt, kept its fleet tooling around it, and merged more than 1,500 AI-written PRs.

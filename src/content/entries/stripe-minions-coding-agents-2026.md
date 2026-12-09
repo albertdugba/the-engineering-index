@@ -6,7 +6,7 @@ company: Stripe
 publishedAt: 2026-02-09
 addedAt: 2026-12-07
 kind: architecture
-domains: [ai, infra]
+domains: [ai, infra, developer-experience]
 tags: [ai-agents, coding-agents, developer-productivity, ci, mcp]
 difficulty: intermediate
 featured: true

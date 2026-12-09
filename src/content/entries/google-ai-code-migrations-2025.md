@@ -6,7 +6,7 @@ company: Google
 publishedAt: 2025-01-12
 addedAt: 2026-12-07
 kind: migration
-domains: [ai, infra]
+domains: [ai, infra, developer-experience]
 tags: [llm, code-migrations, monorepo, gemini, code-review]
 difficulty: deep-dive
 tldr: Google's experience report on combining LLM edits with traditional code tooling for large migrations, where about 80% of the landed code in one migration was written by AI.

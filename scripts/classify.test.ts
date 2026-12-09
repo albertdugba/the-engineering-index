@@ -57,6 +57,34 @@ describe('classify: topics', () => {
     expect(c('Our design system tokens').domains).toContain('design');
   });
 
+  it('tags search, developer experience and languages from the title only', () => {
+    expect(c('Under the hood of our search engine').domains).toContain('search');
+    expect(c('Building a transformer-based recommender').domains).toContain('search');
+    expect(c('Nine months of DevEx improvement').domains).toContain('developer-experience');
+    expect(c('Shops monorepo five years later: a tale of Bazel').domains).toContain('developer-experience');
+    expect(c('How Go 1.24 swiss tables saved us memory').domains).toContain('languages');
+    expect(c('How we migrated our static analyzer from Java to Rust').domains).toContain('languages');
+    expect(c('Our C++ mocking library').domains).toContain('languages');
+
+    expect(c('Faster previews', 'The new engine is written in Rust and works in your IDE.').domains).toEqual([]);
+  });
+
+  it('keeps the new topics from misreading common phrases', () => {
+    expect(c('Searching for our next CTO').domains).not.toContain('search');
+    expect(c('Our recommendations for on-call').domains).not.toContain('search');
+    expect(c('RAG for support answers').domains).not.toContain('search');
+    expect(c('Copilot is #1 among coding agents').domains).not.toContain('developer-experience');
+    expect(c('Build tool-calling parsers with agents').domains).not.toContain('developer-experience');
+    expect(c('Stock up in the new Rust shop').domains).not.toContain('languages');
+    expect(c('Ready to go: our launch').domains).not.toContain('languages');
+  });
+
+  it('adds the new topics after the older ones, so the cap of 4 keeps those', () => {
+    const { domains } = c('Rewriting our Kafka, Postgres and Kubernetes services in Rust', '', ['fintech']);
+
+    expect(domains).toEqual(['fintech', 'cloud', 'data', 'databases']);
+  });
+
   it('matches whole words, case-insensitively', () => {
     expect(c('Moving to AWS').domains).toContain('cloud');
     expect(c('Our new drawstring bags').domains).not.toContain('cloud');

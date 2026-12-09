@@ -23,6 +23,7 @@
     "prepare": "husky",
     "archive": "node scripts/archive-links.ts",
     "feeds": "node scripts/fetch-feeds.ts",
+    "retag": "node scripts/retag-feed.ts",
     "favicons": "node scripts/fetch-favicons.ts",
     "colors": "node scripts/company-colors.ts",
     "covers": "node scripts/fetch-covers.ts",

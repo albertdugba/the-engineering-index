@@ -39,15 +39,30 @@ export const DOMAINS = {
   design: { label: 'Design', description: 'Design systems, UX, accessibility and how product design teams work.' },
   frontend: { label: 'Frontend', description: 'Web clients, performance and UI engineering.' },
   mobile: { label: 'Mobile', description: 'iOS, Android and mobile infrastructure.' },
+  search: {
+    label: 'Search & recommendations',
+    description: 'Search engines, ranking, retrieval, recommendations and personalisation.',
+  },
+  'developer-experience': {
+    label: 'Developer experience',
+    description: 'Developer productivity, internal tools, build systems, monorepos and IDEs.',
+  },
+  languages: {
+    label: 'Languages & runtimes',
+    description: 'Rust, Go, the JVM, Python, compilers, type systems and garbage collection.',
+  },
 } as const;
 
 /** How the header's Topics menu groups topics: three columns, each with one or two headings. */
 export const DOMAIN_GROUPS: { title: string; domains: Domain[] }[][] = [
   [
-    { title: 'AI & data', domains: ['ai', 'ml', 'data', 'databases'] },
+    { title: 'AI & data', domains: ['ai', 'ml', 'search', 'data', 'databases'] },
     { title: 'Industries', domains: ['fintech', 'commerce'] },
   ],
-  [{ title: 'Infrastructure', domains: ['infra', 'cloud', 'networking', 'performance', 'observability'] }],
+  [
+    { title: 'Infrastructure', domains: ['infra', 'cloud', 'networking', 'performance', 'observability'] },
+    { title: 'Building software', domains: ['developer-experience', 'languages'] },
+  ],
   [
     { title: 'Reliability', domains: ['ops-sre', 'security', 'testing'] },
     { title: 'Product', domains: ['frontend', 'mobile', 'design'] },
