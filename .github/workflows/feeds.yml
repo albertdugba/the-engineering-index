@@ -1,11 +1,16 @@
-# Refreshes src/data/feed.json from the blogs in src/data/sources.yaml every day.
+# Refreshes src/data/feed.json from the blogs in src/data/sources.yaml twice a day.
 # If anything changed it commits straight to main, which triggers a redeploy on Cloudflare.
 # The site is built before committing, so a bad feed never gets pushed.
+#
+# GitHub can delay or skip a scheduled run when it's busy (the first one, on 9 Dec 2026, never ran),
+# so there are two runs a day at off-peak minutes: if one is skipped, the next catches up.
+# A run with nothing new commits nothing, so the extra run is harmless.
 name: Refresh feed
 
 on:
   schedule:
-    - cron: '17 6 * * *' # daily, 06:17 UTC
+    - cron: '17 6 * * *' # 06:17 UTC
+    - cron: '47 17 * * *' # 17:47 UTC
   workflow_dispatch:
 
 permissions:
@@ -50,4 +55,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/feed.json src/data/favicons.json public/favicons
           git commit -m "chore(feed): refresh $(date -u +%Y-%m-%d)"
-          git push
+          # Someone may have merged to main while the feed was fetching: put this commit on top and retry.
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin main
+          done
+          exit 1
