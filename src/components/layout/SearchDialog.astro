@@ -343,28 +343,35 @@ const SUGGESTIONS = [
     width: 0.8rem;
     height: 0.8rem;
   }
+  /* Same look as the site's buttons: soft blue, and solid blue when selected. */
   .topic-chip {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
     gap: 0.3rem;
     height: 1.875rem;
-    border-radius: 9999px;
-    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-accent-soft);
     padding: 0 0.75rem;
     font-size: 0.8125rem;
+    font-weight: 500;
     white-space: nowrap;
-    color: var(--color-muted);
-    transition: border-color 150ms, background-color 150ms, color 150ms;
+    color: var(--color-accent);
+    transition: background-color 150ms, color 150ms, filter 150ms;
   }
   .topic-chip:hover {
-    border-color: color-mix(in oklab, var(--color-ink) 30%, transparent);
-    color: var(--color-ink);
+    background: color-mix(in oklab, var(--color-accent) 15%, var(--color-accent-soft));
+  }
+  .topic-chip:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
   .topic-chip[aria-pressed='true'] {
-    border-color: var(--color-ink);
-    background: var(--color-ink);
+    background: var(--color-accent);
     color: var(--color-surface);
+  }
+  .topic-chip[aria-pressed='true']:hover {
+    filter: brightness(1.1);
   }
   .topic-chip [data-count] {
     font-size: 0.75rem;
