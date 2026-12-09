@@ -1,19 +1,16 @@
 ---
 import favicons from '../../data/favicons.json';
-import { slugify } from '../../lib/taxonomy';
+import { faviconPath, initials as initialsOf } from '../../lib/company-mark';
 
 interface Props {
   name: string;
   size?: 'sm' | 'md' | 'xl';
 }
 const { name, size = 'sm' } = Astro.props;
-const slug = slugify(name);
-const icon = (favicons as string[]).includes(slug) ? `/favicons/${slug}.png` : undefined;
+const icon = faviconPath(name, favicons as string[]);
 const px = { sm: 20, md: 28, xl: 88 }[size];
 const inset = size === 'xl' ? 24 : 6;
-
-const words = name.replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean);
-const initials = (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
+const initials = initialsOf(name);
 ---
 
 {
