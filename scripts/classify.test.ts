@@ -72,5 +72,6 @@ describe('classify: engineering filter', () => {
     expect(c('Acme named a leader in the Gartner Magic Quadrant for infrastructure').engineering).toBe(false);
     expect(c('Join our webinar on Kubernetes performance').engineering).toBe(false);
     expect(c('Acme announces new pricing').engineering).toBe(false);
+    expect(c("eBay Honored at Fast Company's Innovation by Design Awards").engineering).toBe(false);
   });
 });

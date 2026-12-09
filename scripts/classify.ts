@@ -37,7 +37,7 @@ const ENGINEERING =
   /\b(engineer(ing|s)?|how we|we built|we rebuilt|under the hood|architecture|infrastructure|at scale|scal(ed|ing)|latency|throughput|database|migrat(e|ed|ing|ion)|outage|incident|reliab(le|ility)|open[- ]sourc(e|ed|ing)|compiler|performance|kubernetes|distributed|testing|deploy(s|ed|ing|ment)?|observability|post-?mortem|rust|golang|python|typescript|benchmark|profiling|kernel|ebpf|protocol|cryptograph(y|ic)|algorithm|evals?|inference|training)\b/i;
 
 const NOT_ENGINEERING =
-  /\b(named a leader|gartner|forrester|magic quadrant|partner(s|ship)? with|webinar|customer stor(y|ies)|case study|survey|trends (from|in|reshaping)|letter to|joint statement|funding|acquir(es|ed|ing)|acquisition|now available|generally available|pricing|event recap|conference|summit|award|announc(e|es|ing)|introduc(es|ing)|what'?s new|now supports|adds|expand(s|ing) (its|our)|footprint|guide to|partner growth|q[1-4]'?\d{2}|hackathons?)\b/i;
+  /\b(named a leader|gartner|forrester|magic quadrant|partner(s|ship)? with|webinar|customer stor(y|ies)|case study|survey|trends (from|in|reshaping)|letter to|joint statement|funding|acquir(es|ed|ing)|acquisition|now available|generally available|pricing|event recap|conference|summit|awards?|honou?red|announc(e|es|ing)|introduc(es|ing)|what'?s new|now supports|adds|expand(s|ing) (its|our)|footprint|guide to|partner growth|q[1-4]'?\d{2}|hackathons?)\b/i;
 
 export interface Classification {
   kind: Kind | null;

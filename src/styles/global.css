@@ -32,13 +32,13 @@
   --ink: #1a1a17;
   --muted: #6b6a63;
   --line: #e6e3db;
-  --accent: #2f5bd3;
-  --accent-soft: #e8eefc;
+  --accent: #0000c8;
+  --accent-soft: #e8e8fa;
   --incident: #c2410c;
   --incident-soft: #fdeee4;
   /* The blue from the logo (#0052ff). White text on it is 5.75:1, so it works for fills too. */
-  --brand: #0052ff;
-  --brand-strong: #0052ff;
+  --brand: #0000c8;
+  --brand-strong: #0000c8;
   --on-brand: #ffffff;
   color-scheme: light;
 }
@@ -49,12 +49,12 @@
   --ink: #ecebe6;
   --muted: #9b9a92;
   --line: #2a2a27;
-  --accent: #7ea2ff;
-  --accent-soft: #1b2440;
+  --accent: #8a8aff;
+  --accent-soft: #17173f;
   --incident: #fb923c;
   --incident-soft: #3a1f10;
-  --brand: #5b8cff;
-  --brand-strong: #5b8cff;
+  --brand: #7a7aff;
+  --brand-strong: #7a7aff;
   --on-brand: #0f0f0e;
   color-scheme: dark;
 }
@@ -66,12 +66,12 @@
     --ink: #ecebe6;
     --muted: #9b9a92;
     --line: #2a2a27;
-    --accent: #7ea2ff;
-    --accent-soft: #1b2440;
+    --accent: #8a8aff;
+    --accent-soft: #17173f;
     --incident: #fb923c;
     --incident-soft: #3a1f10;
-  --brand: #5b8cff;
-  --brand-strong: #5b8cff;
+  --brand: #7a7aff;
+  --brand-strong: #7a7aff;
   --on-brand: #0f0f0e;
     color-scheme: dark;
   }

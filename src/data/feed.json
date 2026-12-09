@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T10:13:10.562Z",
+  "generatedAt": "2026-12-09T10:44:48.416Z",
   "sources": [
     {
       "id": "cloudflare",
@@ -1476,6 +1476,62 @@
       "ok": true,
       "itemCount": 50,
       "lastSuccess": "2026-12-09T09:56:36.767Z"
+    },
+    {
+      "id": "snap",
+      "company": "Snap",
+      "blogUrl": "https://eng.snap.com",
+      "ok": true,
+      "itemCount": 50,
+      "lastSuccess": "2026-12-09T10:44:48.416Z"
+    },
+    {
+      "id": "affirm",
+      "company": "Affirm",
+      "blogUrl": "https://tech.affirm.com",
+      "ok": true,
+      "itemCount": 10,
+      "lastSuccess": "2026-12-09T10:44:48.416Z"
+    },
+    {
+      "id": "cash-app",
+      "company": "Cash App",
+      "blogUrl": "https://code.cash.app",
+      "ok": true,
+      "itemCount": 10,
+      "lastSuccess": "2026-12-09T10:44:48.416Z"
+    },
+    {
+      "id": "robinhood",
+      "company": "Robinhood",
+      "blogUrl": "https://medium.com/robinhood-engineering",
+      "ok": true,
+      "itemCount": 10,
+      "lastSuccess": "2026-12-09T10:44:48.416Z"
+    },
+    {
+      "id": "carta",
+      "company": "Carta",
+      "blogUrl": "https://medium.com/building-carta",
+      "ok": true,
+      "itemCount": 10,
+      "lastSuccess": "2026-12-09T10:44:48.416Z"
+    },
+    {
+      "id": "thumbtack",
+      "company": "Thumbtack",
+      "blogUrl": "https://medium.com/thumbtack-engineering",
+      "ok": true,
+      "itemCount": 10,
+      "lastSuccess": "2026-12-09T10:44:48.416Z"
+    },
+    {
+      "id": "ebay",
+      "company": "eBay",
+      "blogUrl": "https://innovation.ebayinc.com/stories/",
+      "ok": true,
+      "itemCount": 3,
+      "lastSuccess": "2026-12-09T10:44:48.416Z"
     },
     {
       "id": "airbnb-design",
@@ -3960,6 +4016,21 @@
       "image": "https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/OFJ9xeeZWJLjyj_G7Gh2e.png"
     },
     {
+      "id": "54ac23af2ec7",
+      "sourceId": "affirm",
+      "company": "Affirm",
+      "title": "From Customer Conversations to Merchant Risk Signals",
+      "url": "https://tech.affirm.com/from-customer-conversations-to-merchant-risk-signals-1fd161cbb991",
+      "publishedAt": "2026-12-01T15:17:42.000Z",
+      "excerpt": "For a financing provider like Affirm, that conversation can be an early warning. The business selling the product may be struggling to deliver, and repeated delivery failures is an indication of high risk business, which can harm…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "commerce"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*NY3rkm7NV3hOx0wOTrqXiA.png"
+    },
+    {
       "id": "eafeadbeb060",
       "sourceId": "mistral",
       "company": "Mistral AI",
@@ -4001,6 +4072,18 @@
         "ai"
       ],
       "image": null
+    },
+    {
+      "id": "52b764ec1b8f",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Valdi 1.0 : Nine Years of Native UI at Snap Scale",
+      "url": "https://eng.snap.com/valdi",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "excerpt": "Valdi 1.0 is here: Snap's cross-platform UI framework, nearly nine years in the making, now with stable APIs, robust developer tools and a streamlined contribution process.",
+      "kind": null,
+      "domains": [],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/IdlWz7VKOUWrDMT6mXbJM/248a1fb6b6e6c9fa9d9453793f00198a/Valdi_img_3.png?q=40&h=512"
     },
     {
       "id": "843f40d26b0b",
@@ -5085,6 +5168,20 @@
       "image": "https://coderabbit.ai/content/assets/security-harness/cover.png"
     },
     {
+      "id": "9ea985b19170",
+      "sourceId": "affirm",
+      "company": "Affirm",
+      "title": "Pump the Brakes: Automating Rollouts and Knowing When to Stop",
+      "url": "https://tech.affirm.com/pump-the-brakes-automating-rollouts-and-knowing-when-to-stop-6e339ad2db7a",
+      "publishedAt": "2026-11-24T11:45:23.000Z",
+      "excerpt": "On average this takes around 30 individual manual changes to the flag, each one reviewed and approved by someone else. The changes themselves are easy, the judgement that happens between each change is the hard part. Both the person…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*poo2kYGGfk3h5yaA-AJTuw.png"
+    },
+    {
       "id": "40c1dd2bc3a3",
       "sourceId": "trendyol",
       "company": "Trendyol",
@@ -5417,6 +5514,34 @@
         "ai"
       ],
       "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af52a0047907d0f9587a24f_Social%20Announcement.png"
+    },
+    {
+      "id": "da702528cd2e",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Trillion Parameter Scale Recommendation Models on PyTorch",
+      "url": "https://eng.snap.com/pytorch",
+      "publishedAt": "2026-11-23T08:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "ml"
+      ],
+      "image": null
+    },
+    {
+      "id": "fc204bc669f2",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "MCP Gateway: How Snap Checks Both the Person and the Agent",
+      "url": "https://eng.snap.com/mcp-gateway",
+      "publishedAt": "2026-11-23T08:00:00.000Z",
+      "excerpt": "How Snap's MCP Gateway makes every call from an AI agent pass as both the person and the agent: agent identities, attestation tokens, reviewed per-tool grants and central audit.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": null
     },
     {
       "id": "2954b5c8c904",
@@ -6835,6 +6960,18 @@
       "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M7QEX0WPTPFDDEE77HAVYYGB.01M7QEX1A784VKSE3C9SPC0P30.png"
     },
     {
+      "id": "95138510b585",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Bringing Real People into Your World: Animated Gaussian Splatting on Specs AR Glasses",
+      "url": "https://eng.snap.com/gaussian_splatting",
+      "publishedAt": "2026-11-18T14:26:21.886Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
+    },
+    {
       "id": "62e894a99da0",
       "sourceId": "elevenlabs",
       "company": "ElevenLabs",
@@ -7370,6 +7507,21 @@
         "fintech"
       ],
       "image": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/11/11/ARCHBLOG-1730-1.jpg"
+    },
+    {
+      "id": "067e86670775",
+      "sourceId": "affirm",
+      "company": "Affirm",
+      "title": "How Do We Know an AI Model Is Safe for Us? We Built a Pressure Cooker",
+      "url": "https://tech.affirm.com/how-do-we-know-an-ai-model-is-safe-for-us-we-built-a-pressure-cooker-f441f9b7259f",
+      "publishedAt": "2026-11-17T15:57:40.000Z",
+      "excerpt": "Open-weight models have closed most of the gap with frontier models, at a fraction of the cost (more agents!), and engineers wanted them in the tools they already live in: coding harnesses that read a repo, run shell commands, and edit…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "ai"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*DtCdHsaMMRDeAnsqBgjPjw.png"
     },
     {
       "id": "f8ac224bde79",
@@ -9005,6 +9157,22 @@
       "image": null
     },
     {
+      "id": "7a44a3b138df",
+      "sourceId": "affirm",
+      "company": "Affirm",
+      "title": "Push Button Releases: Rewriting Model Serving From the Runtime Up",
+      "url": "https://tech.affirm.com/push-button-releases-rewriting-model-serving-from-the-runtime-up-9557519641e1",
+      "publishedAt": "2026-11-10T15:26:21.000Z",
+      "excerpt": "Each has to make the journey from a trained artifact to a service that applications can use. Our goal is to make deploying and updating these models routine, even when they need different software or compute resources. Why model releases…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "ml",
+        "infra"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*d2a6OWiCNhh3uG7bcW-jKQ.png"
+    },
+    {
       "id": "863e60369b68",
       "sourceId": "nvidia",
       "company": "NVIDIA",
@@ -9199,6 +9367,21 @@
         "performance"
       ],
       "image": null
+    },
+    {
+      "id": "8534c0b8eaa5",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "SEMA: Letting an Agent Run the Slow Ends of the Model-Improvement Loop",
+      "url": "https://eng.snap.com/sema",
+      "publishedAt": "2026-11-10T08:00:00.000Z",
+      "excerpt": "SEMA, a self-evolving multi-agent system, decides which ideas Snap’s ads-ranking models should try next and proves them in live experiments, cutting active engineer time per model iteration by 21×.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "ml"
+      ],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/GX3dLNmxQ7fTWZL1pQ6JT/449d686793eb5837431b8d19b228716d/sema-figure-2-agent-interaction-map.png?q=40&h=512"
     },
     {
       "id": "8f81b7fb28e5",
@@ -10689,6 +10872,22 @@
       "image": "https://cdn-uploads.huggingface.co/production/uploads/63890e3843d8b0797a0ad606/5pHD09UHuAK-6OyKGKimD.png"
     },
     {
+      "id": "2302237eaf51",
+      "sourceId": "affirm",
+      "company": "Affirm",
+      "title": "Composing Fraud Rules at the Speed of the Attack",
+      "url": "https://tech.affirm.com/composing-fraud-rules-at-the-speed-of-the-attack-7f6e05edc2a5",
+      "publishedAt": "2026-11-03T15:17:25.000Z",
+      "excerpt": "A machine learning model trained on last month’s patterns won’t necessarily generalize to a genuinely new one. When that gap shows up, a heuristic rule — explicit, human-legible if-this-then-deny logic aimed squarely at the new pattern —…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "security",
+        "ml"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*x6Se18ePT4htYmxZH_d5VQ.png"
+    },
+    {
       "id": "26c6032e1d26",
       "sourceId": "openai",
       "company": "OpenAI",
@@ -11244,6 +11443,21 @@
       "image": "https://supabase.com/images/blog/2026-10-30-explorer-and-notebooks-investigations-your-team-can-rerun/og.png"
     },
     {
+      "id": "50c2a1b20476",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Alchemist: Agentic ML Experimentation",
+      "url": "https://eng.snap.com/alchemist",
+      "publishedAt": "2026-10-30T07:00:00.000Z",
+      "excerpt": "Alchemist brings human-in-the-loop agents and a deterministic harness to ML experimentation at Snapchat, reducing feature-selection cycles from four weeks to two.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "ml"
+      ],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/alchemist-figure-2/0af22d492975d366cddd0b2c97c56ab3/alchemist-figure-2.png?q=40&h=512"
+    },
+    {
       "id": "d2282bcce162",
       "sourceId": "openai",
       "company": "OpenAI",
@@ -11764,6 +11978,22 @@
         "ml"
       ],
       "image": "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/wEKXxH6qGa7vmHjn5KA-W.png"
+    },
+    {
+      "id": "5a09a2e93a7c",
+      "sourceId": "affirm",
+      "company": "Affirm",
+      "title": "Rebuilding Affirm’s ProxySQL Fleet",
+      "url": "https://tech.affirm.com/rebuilding-affirms-proxysql-fleet-f835f3c0ce1a",
+      "publishedAt": "2026-10-27T16:38:10.000Z",
+      "excerpt": "By Rishit Jain and Ram Charan Bhamidipati · Online Storage, Affirm How the Online Storage team replaced Salt with Ansible and built a more reviewable, reversible way to configure, deploy, and operate ProxySQL across multiple AWS regions…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "cloud",
+        "infra"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*6-cfIAoLAHFXU-OB-t3aAg.png"
     },
     {
       "id": "d42fb1eb3362",
@@ -13064,6 +13294,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*ScbZRH1fx7fb0vXySfsyhg.jpeg"
     },
     {
+      "id": "1a64514a5f5b",
+      "sourceId": "affirm",
+      "company": "Affirm",
+      "title": "PredictPay: From Hackathon Idea to Smarter Payments at Scale",
+      "url": "https://tech.affirm.com/predictpay-from-hackathon-idea-to-smarter-payments-at-scale-a8dc7c3837db",
+      "publishedAt": "2026-10-20T14:51:24.000Z",
+      "excerpt": "Even a small step in checkout can offer an opportunity to do more for the person using it. One such opportunity was AutoPay selection. When customers set up AutoPay at checkout, they may have several saved payment methods to choose from…",
+      "kind": "architecture",
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*cvIFZgk31NqRmNyEHqQgEA.png"
+    },
+    {
       "id": "2a8881dbb81f",
       "sourceId": "shopify",
       "company": "Shopify",
@@ -13973,6 +14217,23 @@
       "image": "https://supabase.com/images/blog/how-we-made-the-supabase-select-2026-badge/og.png"
     },
     {
+      "id": "206f75183f27",
+      "sourceId": "ebay",
+      "company": "eBay",
+      "title": "Inside Minerva: building scalable observability for eBay’s monetization platform",
+      "url": "https://innovation.ebayinc.com/stories/inside-minerva-building-scalable-observability-for-ebays-monetization-platform/",
+      "publishedAt": "2026-10-14T07:00:00.000Z",
+      "excerpt": "How eBay built a scalable observability platform that combines asynchronous data processing, ClickHouse analytics, and configurable monitoring to detect and investigate monetization anomalies without compromising real-time fee processing.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "observability",
+        "data",
+        "databases"
+      ],
+      "image": "https://static.ebayinc.com/api/assets/Uploads/Blog/Posts/_resampled/FitWzkwMCw1MDZd/Fig-2.jpeg?fs=8dbc6a11db5653d5"
+    },
+    {
       "id": "766514fef67e",
       "sourceId": "planetscale",
       "company": "PlanetScale",
@@ -14057,6 +14318,21 @@
         "ml"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*EsZaupfNPaIk04Xh5whb5A.jpeg"
+    },
+    {
+      "id": "97fd3babe289",
+      "sourceId": "affirm",
+      "company": "Affirm",
+      "title": "Precompute First",
+      "url": "https://tech.affirm.com/precompute-first-ed181a37fe78",
+      "publishedAt": "2026-10-13T14:53:11.000Z",
+      "excerpt": "A shopper waiting on an approval does not care which internal service was slow. They care that the page is still spinning. Most of what those decisions need is not expensive to use . It is expensive to derive . A few of the signals our…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "commerce"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*g6wvwe9PmmHHM3CWl6EsSw.png"
     },
     {
       "id": "24af6a511c5e",
@@ -14556,6 +14832,21 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*71dAXpzcok0UEhq2m_yAAg.png"
     },
     {
+      "id": "dd512670f1b9",
+      "sourceId": "affirm",
+      "company": "Affirm",
+      "title": "AI Reflections of a New Grad Engineer",
+      "url": "https://tech.affirm.com/ai-reflections-of-a-new-grad-engineer-3020093196fe",
+      "publishedAt": "2026-10-08T11:09:00.000Z",
+      "excerpt": "That same month, Affirm adopted Cursor, and since then much has changed from trying Cursor for the first time, to onboarding onto Claude in February, to now having AI integrated into almost every part of my workflow. As I’ve talked to more…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "ai"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*V8YJk1tpTJVVIKzbglS_PA.png"
+    },
+    {
       "id": "8d8ca3100b94",
       "sourceId": "groww",
       "company": "Groww",
@@ -14631,6 +14922,20 @@
         "ai"
       ],
       "image": "https://images.ctfassets.net/0uuz8ydxyd9p/7lHSmHffCW77nmZsRCA8lP/e0b57971117ce8e1a3526f6960c04045/the-immortal-life-of-pi-hero-v5.png?w=1200&h=630&fit=fill&q=80"
+    },
+    {
+      "id": "4f6bed161388",
+      "sourceId": "thumbtack",
+      "company": "Thumbtack",
+      "title": "Workbench: Building an AI Content Generation and Quality Assurance System at Scale",
+      "url": "https://medium.com/thumbtack-engineering/workbench-building-an-ai-content-generation-and-quality-assurance-system-at-scale-7a381b47c640",
+      "publishedAt": "2026-10-07T22:51:23.000Z",
+      "excerpt": "How Thumbtack built an AI pipeline that generates, evaluates, and refines marketing content at scale, maintaining human-level quality programmatically. The Challenge Thumbtack connects customers with local service professionals across a…",
+      "kind": "architecture",
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*swKKBOgoOPregr9tUuhzzg.png"
     },
     {
       "id": "dd8a5c97a1e6",
@@ -14823,6 +15128,20 @@
         "security"
       ],
       "image": "https://coderabbit.ai/content/assets/security-benchmarks/benchmarks-meta.png"
+    },
+    {
+      "id": "845300b7e5aa",
+      "sourceId": "affirm",
+      "company": "Affirm",
+      "title": "Building Affirm’s Intelligence Layer",
+      "url": "https://tech.affirm.com/building-affirms-intelligence-layer-67139cbe44ed",
+      "publishedAt": "2026-10-06T11:09:14.000Z",
+      "excerpt": "As a loan progresses, its repayment history adds information that later decisions can use. Making that experience useful to successive models requires a consistent way to describe it across the systems that record it. We are building the…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*jhC25abdf9b7faazvDl17w.png"
     },
     {
       "id": "9964af802e9c",
@@ -17326,6 +17645,23 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*f5bDERtosR0e_DlgBWek-Q.jpeg"
     },
     {
+      "id": "d6ea873c5d58",
+      "sourceId": "thumbtack",
+      "company": "Thumbtack",
+      "title": "Three principles for building a vector platform at Thumbtack",
+      "url": "https://medium.com/thumbtack-engineering/three-principles-for-building-a-vector-platform-at-thumbtack-bca5a33dca16",
+      "publishedAt": "2026-09-10T15:45:00.000Z",
+      "excerpt": "Reusing what we already had, treating embeddings as data, and lowering the next team’s cost Today, an ML engineer at Thumbtack can stand up production vector search without negotiating database access, building a custom ETL, or writing a…",
+      "kind": null,
+      "domains": [
+        "ai",
+        "ml",
+        "data",
+        "databases"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*JXa5WO-zA4oDtUQZGag28Q.png"
+    },
+    {
       "id": "4249d780148e",
       "sourceId": "shopify",
       "company": "Shopify",
@@ -17373,6 +17709,18 @@
         "ai",
         "fintech"
       ],
+      "image": null
+    },
+    {
+      "id": "544d566e99b0",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Page",
+      "url": "https://eng.snap.com/ds_agent",
+      "publishedAt": "2026-09-10T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
       "image": null
     },
     {
@@ -18635,6 +18983,18 @@
       "image": "https://www.pinecone.io/api/og/?title=Self-Hosted%20Vector%20Search%3A%20What%20You%20Run%20Before%20You%20Ship"
     },
     {
+      "id": "1426ffec280a",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Building SPECS Experiences Faster",
+      "url": "https://eng.snap.com/specs_experiences",
+      "publishedAt": "2026-08-20T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
+    },
+    {
       "id": "47b5653f0d3c",
       "sourceId": "yelp",
       "company": "Yelp",
@@ -19314,6 +19674,21 @@
         "fintech"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*SSaXmEXPAA98jvk5Lss6YQ.png"
+    },
+    {
+      "id": "87d674e4a588",
+      "sourceId": "thumbtack",
+      "company": "Thumbtack",
+      "title": "How We Moved 1,500 Android Screenshot Tests to Roborazzi",
+      "url": "https://medium.com/thumbtack-engineering/how-we-moved-1-500-android-screenshot-tests-to-roborazzi-9a5247d61340",
+      "publishedAt": "2026-08-08T05:03:41.000Z",
+      "excerpt": ". Introduction If you’re a mobile developer you’re probably no stranger to screenshot tests. Making sure that layouts remain consistent as time goes on and code changes is important for ensuring functionality and accessibility. Since…",
+      "kind": null,
+      "domains": [
+        "mobile",
+        "design"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*-zfLrfeYU5MwoGbsCGZ0Jw.png"
     },
     {
       "id": "44589bba08c6",
@@ -20036,6 +20411,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*Ond6k3iop1h_ilr2mP5AmQ.jpeg"
     },
     {
+      "id": "35521e387156",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Casper: Snap’s fleet of friendly AI teammates",
+      "url": "https://eng.snap.com/casper",
+      "publishedAt": "2026-07-28T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": null
+    },
+    {
       "id": "3516060c724a",
       "sourceId": "openrouter",
       "company": "OpenRouter",
@@ -20320,6 +20709,20 @@
       "image": "https://storage.googleapis.com/gweb-research2023-media/original_images/RL_for__QEC-2.png"
     },
     {
+      "id": "e6a4571a399e",
+      "sourceId": "thumbtack",
+      "company": "Thumbtack",
+      "title": "Treating Pricing Changes Like Code Deploys",
+      "url": "https://medium.com/thumbtack-engineering/treating-pricing-changes-like-code-deploys-dc8c26ab6c5d",
+      "publishedAt": "2026-07-22T18:09:48.000Z",
+      "excerpt": "Making large pricing changes safe to run, safe to resume, and safe to undo. Most days, shipping code to production at Thumbtack is a non-event. You merge your change, a deployment pipeline takes it from there and it rolls out while you…",
+      "kind": null,
+      "domains": [
+        "infra"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*Zz7d0eVX0wAqwJ7xynsMoQ.png"
+    },
+    {
       "id": "934103962c59",
       "sourceId": "augment-code",
       "company": "Augment Code",
@@ -20528,6 +20931,21 @@
         "performance"
       ],
       "image": "https://weaviate.io/assets/images/hero-d6ff5108f8f80410c4281a8d2c334533.png"
+    },
+    {
+      "id": "9722129464e1",
+      "sourceId": "thumbtack",
+      "company": "Thumbtack",
+      "title": "Building a Transformer-Based Category Recommender at Thumbtack",
+      "url": "https://medium.com/thumbtack-engineering/building-a-transformer-based-category-recommender-at-thumbtack-83636da91317",
+      "publishedAt": "2026-07-20T20:23:27.000Z",
+      "excerpt": "Recommenders set your YouTube playlist, determine what items Amazon suggests for you, push you songs on Spotify and customize your Steam store. If you’re a homeowner, Thumbtack’s recommender systems can suggest home projects for you such…",
+      "kind": null,
+      "domains": [
+        "ai",
+        "ml"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*7DckASZ_GjMHj3PJAKvQ-Q.png"
     },
     {
       "id": "7331b0cafb38",
@@ -21236,6 +21654,18 @@
       "image": "https://cdn.sanity.io/images/927dxq0h/production/e6120ee397e382c9c9f53e28d72395cf919c0bb8-3840x2160.png?rect=0,77,3840,2006&w=1200&h=627&fit=crop"
     },
     {
+      "id": "4bd00b1d57ad",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "GNSS Tracking for Specs",
+      "url": "https://eng.snap.com/specs_gnss",
+      "publishedAt": "2026-07-10T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
+    },
+    {
       "id": "602c13494ef0",
       "sourceId": "swiggy",
       "company": "Swiggy",
@@ -21754,6 +22184,20 @@
         "security"
       ],
       "image": "https://devin.ai/images/blog/security-swarm-eval/security-blog-illustration.jpg"
+    },
+    {
+      "id": "269d6ba0a86d",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Code Search: How Agents search across Snap’s codebase",
+      "url": "https://eng.snap.com/code_search",
+      "publishedAt": "2026-07-01T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": null
     },
     {
       "id": "a849fb2caa22",
@@ -22885,6 +23329,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*3Y5QxLEb6LE8k1Fq6IjnoA.jpeg"
     },
     {
+      "id": "ff05be4caf5b",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Measuring Spatial Intelligence in LLMs",
+      "url": "https://eng.snap.com/spatial_intelligence",
+      "publishedAt": "2026-06-16T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": null
+    },
+    {
       "id": "742192141ea7",
       "sourceId": "soundcloud",
       "company": "SoundCloud",
@@ -23521,6 +23979,20 @@
         "mobile"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*WuIiNaFuVDRlsR6CJ47daQ.png"
+    },
+    {
+      "id": "1342e7814283",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "CodePal: How Snap Built an AI Code Reviewer for the Age of AI-Written Code",
+      "url": "https://eng.snap.com/codepal",
+      "publishedAt": "2026-06-05T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": null
     },
     {
       "id": "6abffa022332",
@@ -24206,6 +24678,20 @@
         "design"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*33BjKdQvcU0yuI1cYtoykg.png"
+    },
+    {
+      "id": "a2c168b5dcd0",
+      "sourceId": "thumbtack",
+      "company": "Thumbtack",
+      "title": "AI as the Next Abstraction Layer: How I see engineering evolving at Thumbtack",
+      "url": "https://medium.com/thumbtack-engineering/ai-as-the-next-abstraction-layer-how-i-see-engineering-evolving-at-thumbtack-59e8b1f40686",
+      "publishedAt": "2026-05-22T23:53:03.000Z",
+      "excerpt": "Over the past year, the way we use AI at Thumbtack has gone through a few phases. Early on it was mostly curiosity, people experimenting with ChatGPT and Copilot on side projects, sharing tips in Slack. Then the models got noticeably…",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*4BcrDijiNXhNWyihaR37AQ.png"
     },
     {
       "id": "e427eed113f0",
@@ -25384,6 +25870,21 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*RMBibLUE8G8HaCJvDzcDNQ@2x.png"
     },
     {
+      "id": "817d8d710dcd",
+      "sourceId": "thumbtack",
+      "company": "Thumbtack",
+      "title": "Evaluating AI at Scale: How Thumbtack Approaches Reliability, Safety, and Quality in GenAI",
+      "url": "https://medium.com/thumbtack-engineering/evaluating-ai-at-scale-how-thumbtack-approaches-reliability-safety-and-quality-in-genai-f75d0211ac54",
+      "publishedAt": "2026-04-29T00:16:16.000Z",
+      "excerpt": "A practical look at how Thumbtack navigates evaluation for emerging AI experiences and what we’ve learned along the way.",
+      "kind": "architecture",
+      "domains": [
+        "ai",
+        "ops-sre"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*GTK_TxgomZwgCzXrOjWVcQ.png"
+    },
+    {
       "id": "cd2364db8d29",
       "sourceId": "discord",
       "company": "Discord",
@@ -25888,6 +26389,22 @@
       "image": "https://cdn.sanity.io/images/599r6htc/regionalized/95dd7c9dc6e0c59998a390fae24e64ea1cc0edab-3264x1836.jpg?w=1200&q=70&fit=max&auto=format"
     },
     {
+      "id": "852129ed2ddb",
+      "sourceId": "thumbtack",
+      "company": "Thumbtack",
+      "title": "Leveraging AI to build a faster iOS CI system",
+      "url": "https://medium.com/thumbtack-engineering/leveraging-ai-to-build-a-faster-ios-ci-system-75ec9ceee892",
+      "publishedAt": "2026-04-21T18:16:01.000Z",
+      "excerpt": "Every iOS pull request at Thumbtack used to wait 30 to 40 minutes for Continuous Integration (CI) — sometimes over an hour on Fridays. We built Smart Test Selection (STS) to cut that in half. Here’s how. I’m a Senior Software Engineer on…",
+      "kind": null,
+      "domains": [
+        "ai",
+        "mobile",
+        "testing"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*tjHI8slFv__A3Sojh_cFLA.png"
+    },
+    {
       "id": "8fe69ad83c10",
       "sourceId": "datadog",
       "company": "Datadog",
@@ -25959,6 +26476,20 @@
         "ai"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*al5PZ_lo3sEJLBlQAIi91Q.png"
+    },
+    {
+      "id": "c82d8eea1e99",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Snap Cloud: A Backend for Spectacles, Powered by Supabase",
+      "url": "https://eng.snap.com/spectacles_supabase",
+      "publishedAt": "2026-04-17T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "cloud"
+      ],
+      "image": null
     },
     {
       "id": "e579a5312436",
@@ -26746,6 +27277,20 @@
       "image": "https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69cc3eac11cbb96f8b10c816_20260331_Kernels_Lab_1200x630.jpg"
     },
     {
+      "id": "4702822151f0",
+      "sourceId": "thumbtack",
+      "company": "Thumbtack",
+      "title": "Headless Screenshot Testing in Thumbtack’s Android Apps",
+      "url": "https://medium.com/thumbtack-engineering/headless-screenshot-testing-in-thumbtacks-android-apps-c6254f229a97",
+      "publishedAt": "2026-03-31T22:47:00.000Z",
+      "excerpt": "How we chose Roborazzi for fast, easy, and high-fidelity screenshot tests of our Android apps, without needing to run them on an emulator. As mentioned in our earlier blog post , screenshot tests are a fundamental part of our testing…",
+      "kind": null,
+      "domains": [
+        "mobile"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*ovqRB3VNNLnp6-ynlQ53vA.png"
+    },
+    {
       "id": "2315ec4bdad8",
       "sourceId": "walmart",
       "company": "Walmart",
@@ -27254,6 +27799,20 @@
       "image": "https://assets.lovable.dev/content/news/covers/Marketing%20Design%20Property%204.png"
     },
     {
+      "id": "2fc9ce759279",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Performance as a Core Product Feature",
+      "url": "https://eng.snap.com/performance_as_a_feature",
+      "publishedAt": "2026-03-19T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "performance"
+      ],
+      "image": null
+    },
+    {
       "id": "511439046ae5",
       "sourceId": "olx",
       "company": "OLX",
@@ -27357,6 +27916,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*n5sxsldnVThq58wvtSSInA.png"
     },
     {
+      "id": "ad97fdb7912c",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "From Monolith to Multi-Cluster",
+      "url": "https://eng.snap.com/flowrida",
+      "publishedAt": "2026-03-17T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
+    },
+    {
       "id": "a79b5485f54e",
       "sourceId": "together-ai",
       "company": "Together AI",
@@ -27413,6 +27984,18 @@
         "ai"
       ],
       "image": "https://mistral.ai/cms-media/api/media/file/Thumbnail-Model-Leanstral.jpg"
+    },
+    {
+      "id": "05c6bb919df2",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Inside Snap's Experimentation Platform: Leveraging NVIDIA GPUs for Accelerated Data Processing",
+      "url": "https://eng.snap.com/snap-nvidia-gcp",
+      "publishedAt": "2026-03-16T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
     },
     {
       "id": "a1fae4dd9b13",
@@ -27525,6 +28108,18 @@
         "fintech"
       ],
       "image": "https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fm105mpn9wwsjjs57avqc.PNG"
+    },
+    {
+      "id": "558d38336d55",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Building the Spatial Interaction and Interface Frameworks for Specs",
+      "url": "https://eng.snap.com/spatial_interaction",
+      "publishedAt": "2026-03-13T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
     },
     {
       "id": "84bbb91fe5da",
@@ -27657,6 +28252,20 @@
         "ai"
       ],
       "image": "https://mistral.ai/cms-media/api/media/file/thumbnail-08.jpg"
+    },
+    {
+      "id": "3a04f76489d7",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "A Declarative Standard for AI Agents",
+      "url": "https://eng.snap.com/agent-format",
+      "publishedAt": "2026-03-11T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": null
     },
     {
       "id": "f0331448e91a",
@@ -27905,6 +28514,21 @@
         "mobile"
       ],
       "image": "https://techblog.lycorp.co.jp/static/50352ade40f44ca37739fd5ccfa530f4/7d66e/7b78bd85f4064873b16806b1924812bf.png"
+    },
+    {
+      "id": "65d20161127d",
+      "sourceId": "thumbtack",
+      "company": "Thumbtack",
+      "title": "Working at the intersection of data and AI with Kenza Boulisfane",
+      "url": "https://medium.com/thumbtack-engineering/kenza-boulisfane-software-engineer-at-thumbtack-works-at-the-intersection-of-data-ai-and-real-698baf02bba8",
+      "publishedAt": "2026-03-05T19:31:06.000Z",
+      "excerpt": "Kenza Boulisfane, Software Engineer at Thumbtack, works at the intersection of data, AI, and real business impact. In this Q&A, she shares how she’s building an AI-powered Marketing Analytics Agent designed to make complex marketing data…",
+      "kind": null,
+      "domains": [
+        "ai",
+        "data"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*J4RruTg_wuSJXNsGMDLCuw.png"
     },
     {
       "id": "7c906115d4ca",
@@ -29466,6 +30090,18 @@
       "image": "https://images.zed.dev/blog/acp-registry/thumbnail.webp"
     },
     {
+      "id": "7c49e17bfc10",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Spectacles - EyeConnect",
+      "url": "https://eng.snap.com/eyeconnect",
+      "publishedAt": "2026-01-27T08:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
+    },
+    {
       "id": "aa2f83dba8e6",
       "sourceId": "fly",
       "company": "Fly.io",
@@ -30666,6 +31302,22 @@
       "image": null
     },
     {
+      "id": "7f8bb8fe0ddd",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Universal User Modeling (UUM): A Foundation Model for User Understanding at Snapchat",
+      "url": "https://eng.snap.com/universal_user_modeling",
+      "publishedAt": "2025-12-12T07:00:00.000Z",
+      "excerpt": "Prism is a Spark-powered platform at Snap that simplifies ML data processing, enhancing speed & consistency.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "ml",
+        "data"
+      ],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/3h287Ozq4tRLP94RgfUEW4/1a3b576b2da0612d566a48d71d0616a6/Snap_Santa_Monica_20221103_062.jpg?q=40&h=512"
+    },
+    {
       "id": "6e2969bf41d6",
       "sourceId": "ly-corporation",
       "company": "LY Corporation",
@@ -31523,6 +32175,21 @@
         "security"
       ],
       "image": "https://factory.com/static/cover-140072.png"
+    },
+    {
+      "id": "2c7e32bc635d",
+      "sourceId": "cash-app",
+      "company": "Cash App",
+      "title": "Cash Android Moves to Metro",
+      "url": "https://code.cash.app/cash-android-moves-to-metro",
+      "publishedAt": "2025-11-18T00:00:00.000Z",
+      "excerpt": "The Cash Android team have completed the migration to Metro.",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "mobile"
+      ],
+      "image": null
     },
     {
       "id": "dbc7084e34ce",
@@ -33415,6 +34082,36 @@
       "image": "https://slack.design/wp-content/uploads/sites/8/2025/09/1-canvas-2.png?w=1024"
     },
     {
+      "id": "6bde65ac0782",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Building a Spark-Powered Platform for ML Data Needs at Snap",
+      "url": "https://eng.snap.com/prism",
+      "publishedAt": "2025-09-05T07:00:00.000Z",
+      "excerpt": "Prism is a Spark-powered platform at Snap that simplifies ML data processing, enhancing speed & consistency.",
+      "kind": null,
+      "domains": [
+        "ml",
+        "data"
+      ],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/3h287Ozq4tRLP94RgfUEW4/1a3b576b2da0612d566a48d71d0616a6/Snap_Santa_Monica_20221103_062.jpg?q=40&h=512"
+    },
+    {
+      "id": "5ecd5f59b997",
+      "sourceId": "cash-app",
+      "company": "Cash App",
+      "title": "Kotlin Multiplatform test interceptors with Burst",
+      "url": "https://code.cash.app/burst-test-interceptors",
+      "publishedAt": "2025-09-04T00:00:00.000Z",
+      "excerpt": "Interceptors are like JUnit rules, but for every Kotlin platform",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "mobile"
+      ],
+      "image": null
+    },
+    {
       "id": "5cb7b216fbaa",
       "sourceId": "etsy",
       "company": "Etsy",
@@ -34319,6 +35016,21 @@
       "image": "https://devblogs.microsoft.com/engineering-at-microsoft/wp-content/uploads/sites/72/2025/07/word-image-1134-1.png"
     },
     {
+      "id": "20525c0d8464",
+      "sourceId": "cash-app",
+      "company": "Cash App",
+      "title": "Re-introducing Paparazzi’s Accessibility Snapshots",
+      "url": "https://code.cash.app/paparazzi-accessibility-snapshots",
+      "publishedAt": "2025-07-14T00:00:00.000Z",
+      "excerpt": "Overview",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "design"
+      ],
+      "image": null
+    },
+    {
       "id": "eaa64361538e",
       "sourceId": "ramp",
       "company": "Ramp",
@@ -34839,6 +35551,20 @@
         "ai"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/0*yhlKgannFj7D7SQu"
+    },
+    {
+      "id": "8b4b215ba2cb",
+      "sourceId": "cash-app",
+      "company": "Cash App",
+      "title": "New Maven Central signing key and snapshot location",
+      "url": "https://code.cash.app/new-maven-central-signing-key-and-snapshot-location",
+      "publishedAt": "2025-06-13T00:00:00.000Z",
+      "excerpt": "In response to Sonatype announcing the end-of-life for OSSRH, we have migrated to their new publishing platform for our open source artifacts. This is otherwise a transparent change for those who consume these artifacts from Maven Central…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": null
     },
     {
       "id": "829f4ec5ae8f",
@@ -35832,6 +36558,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*yoW-xpWgfSsu5cVG_hvRnA.png"
     },
     {
+      "id": "b2b0978c48f1",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Snap Ads Understanding: From Pixels to Words",
+      "url": "https://eng.snap.com/snap-ads-understanding",
+      "publishedAt": "2025-04-23T20:00:00.000Z",
+      "excerpt": "Our advertising platform at Snap receives a large volume of new ads every day. To maintain a high-quality and relevant ad ecosystem, we need to review these creatives at scale, to ensure they align with our policies, are safe for our…",
+      "kind": null,
+      "domains": [],
+      "image": null
+    },
+    {
       "id": "237439b402dd",
       "sourceId": "trivago",
       "company": "trivago",
@@ -36293,6 +37031,22 @@
       "image": "https://supabase.com/images/blog/mongodb-data-api/mongodb-data-api.png"
     },
     {
+      "id": "dd245ee8bdeb",
+      "sourceId": "cash-app",
+      "company": "Cash App",
+      "title": "Project Teleport: Cost-Effective and Scalable Kafka Data Processing at Block",
+      "url": "https://code.cash.app/project-teleport",
+      "publishedAt": "2025-03-20T00:00:00.000Z",
+      "excerpt": "Teleport achieves efficient and reliable cross-region Kafka data processing at scale. Using this approach, Afterpay data team reduced cloud egress costs by USD 540,000 per year.",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "data",
+        "cloud"
+      ],
+      "image": null
+    },
+    {
       "id": "fa2887964438",
       "sourceId": "nextdoor",
       "company": "Nextdoor",
@@ -36555,6 +37309,20 @@
         "testing"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*nwW7Uhqa3hDq9TlUbPCjnA.jpeg"
+    },
+    {
+      "id": "720aba917740",
+      "sourceId": "cash-app",
+      "company": "Cash App",
+      "title": "Cash App on PlanetScale Metal",
+      "url": "https://code.cash.app/planetscale-metal",
+      "publishedAt": "2025-03-11T00:00:00.000Z",
+      "excerpt": "Cash App moves to PlanetScale to drive efficiencies",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": null
     },
     {
       "id": "29b06f6691f9",
@@ -37304,6 +38072,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*RbhiWNYXHy6c4afhVDaYOg.jpeg"
     },
     {
+      "id": "719546c27c89",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Introducing Bento, Snap's ML Platform",
+      "url": "https://eng.snap.com/introducing-bento",
+      "publishedAt": "2025-01-28T20:00:00.000Z",
+      "excerpt": "Building ML at scale: Discover how Snap's Bento ML Platform powers personalized user experiences through cutting-edge ML Ops",
+      "kind": null,
+      "domains": [
+        "ml"
+      ],
+      "image": null
+    },
+    {
       "id": "dc2030ff6167",
       "sourceId": "intuit",
       "company": "Intuit",
@@ -37550,6 +38332,21 @@
       "image": "https://engineering.zalando.com/posts/2025/01/images/pipeline.png"
     },
     {
+      "id": "8b608fabdcfb",
+      "sourceId": "ebay",
+      "company": "eBay",
+      "title": "Scaling Large Language Models for e-Commerce: The Development of a Llama-Based Customized LLM",
+      "url": "https://innovation.ebayinc.com/stories/scaling-large-language-models-for-e-commerce-the-development-of-a-llama-based-customized-llm-for-e-commerce/",
+      "publishedAt": "2025-01-17T08:00:00.000Z",
+      "excerpt": "Third-party LLMs like Llama 3.1 allow us to adapt powerful tools for the e-commerce domain with a mix of eBay and general data to enable our magical AI experiences.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "ai"
+      ],
+      "image": "https://static.ebayinc.com/api/assets/Uploads/Blog/Posts/_resampled/FitWzkwMCw1MjFd/Llama-Graphic.jpg?fs=6db46c15ce494202"
+    },
+    {
       "id": "41d298f074a5",
       "sourceId": "replit",
       "company": "Replit",
@@ -37562,6 +38359,20 @@
         "ai"
       ],
       "image": "https://cdn.sanity.io/images/bj34pdbp/migration/f66a9453552440fdbf3121ce677cbf2bd8749a11-1920x1080.jpg"
+    },
+    {
+      "id": "2e5505a8a615",
+      "sourceId": "cash-app",
+      "company": "Cash App",
+      "title": "Data Safety Levels Framework: The foundation of how we look at data in Block",
+      "url": "https://code.cash.app/dsl-framework",
+      "publishedAt": "2025-01-16T00:00:00.000Z",
+      "excerpt": "Block uses the Data Safety Levels (DSL) Framework to evaluate data sensitivity.",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": null
     },
     {
       "id": "4291aa618cf2",
@@ -37608,6 +38419,20 @@
         "databases"
       ],
       "image": "https://web-assets.dd-static.net/42588/1776351813-unraveling-a-postgres-segfault-postgres-hero.jpg"
+    },
+    {
+      "id": "8610bf29cf02",
+      "sourceId": "cash-app",
+      "company": "Cash App",
+      "title": "Dispatchers.Unconfined and why you actually want EmptyCoroutineContext",
+      "url": "https://code.cash.app/dispatchers-unconfined",
+      "publishedAt": "2025-01-15T00:00:00.000Z",
+      "excerpt": "Use EmptyCoroutineContext instead of Dispatchers.Unconfined.",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": null
     },
     {
       "id": "cf8096623240",
@@ -37873,6 +38698,21 @@
         "infra"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*7TCJVjsRjyXdRExO5g1yKw.png"
+    },
+    {
+      "id": "76297159fc55",
+      "sourceId": "cash-app",
+      "company": "Cash App",
+      "title": "Encryption using data-specific keys",
+      "url": "https://code.cash.app/encryption-using-data-keys",
+      "publishedAt": "2024-12-12T00:00:00.000Z",
+      "excerpt": "Associating encryption keys with the data they protect",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "security"
+      ],
+      "image": null
     },
     {
       "id": "4488708231ef",
@@ -38458,6 +39298,20 @@
         "ai"
       ],
       "image": "https://cdn.sanity.io/images/bj34pdbp/migration/2bccc30001adcad7062b39f82289315c42503b4c-1906x1076.png"
+    },
+    {
+      "id": "964b0d0a1bcc",
+      "sourceId": "cash-app",
+      "company": "Cash App",
+      "title": "KotlinPoet 2.0 is here!",
+      "url": "https://code.cash.app/kotlinpoet-2-is-here",
+      "publishedAt": "2024-11-05T00:00:00.000Z",
+      "excerpt": "KotlinPoet 2.0 is the next, source- and binary-compatible major release of the library, that has important behavior changes.",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": null
     },
     {
       "id": "c77e9dd5566f",
@@ -40694,6 +41548,21 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*xpDm6nPYCFXzuHnuq0uNHQ.jpeg"
     },
     {
+      "id": "450e6fbc8454",
+      "sourceId": "ebay",
+      "company": "eBay",
+      "title": "Cutting Through the Noise: Three Things We've Learned About Generative AI and Developer Productivity",
+      "url": "https://innovation.ebayinc.com/stories/cutting-through-the-noise-three-things-weve-learned-about-generative-ai-and-developer-productivity/",
+      "publishedAt": "2024-02-29T08:00:00.000Z",
+      "excerpt": "Learn how eBay is deploying AI at scale to unlock employee productivity.",
+      "kind": null,
+      "domains": [
+        "commerce",
+        "ai"
+      ],
+      "image": "https://static.ebayinc.com/api/assets/Uploads/Blog/Posts/_resampled/FitWzkwMCw1MDZd/Illo-2-Dev-Productivity.jpg?fs=e25dd5d0ded6347c"
+    },
+    {
       "id": "f3b72ffbbb65",
       "sourceId": "outbrain",
       "company": "Outbrain",
@@ -41422,6 +42291,21 @@
       "kind": null,
       "domains": [],
       "image": "https://cdn-images-1.medium.com/max/1024/1*C-_4QbiA2EPWM6i3RjZwVA.png"
+    },
+    {
+      "id": "6357e47857d9",
+      "sourceId": "carta",
+      "company": "Carta",
+      "title": "Fast and Fortified: How to Build for Security and Speed",
+      "url": "https://medium.com/building-carta/fast-and-fortified-how-to-build-for-security-and-speed-5ffad964f28a",
+      "publishedAt": "2023-12-15T19:40:50.000Z",
+      "excerpt": "Is it within reach to bolster security while increasing developer productivity? Carta’s product security team believes the answer is “yes”. Today we’ll share our thoughts on the relationship between security and developers, what we’re…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "security"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*yud1hQDcwPo_-Dxy"
     },
     {
       "id": "970e6664fdcd",
@@ -42938,6 +43822,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*ThzU2nLvoAHfPwLqlddwhQ.png"
     },
     {
+      "id": "fcead96ae5a8",
+      "sourceId": "robinhood",
+      "company": "Robinhood",
+      "title": "Robinhood Retirement through the eyes of Research, Creative and Design",
+      "url": "https://medium.com/robinhood-engineering/robinhood-retirement-through-the-eyes-of-research-creative-and-design-d964542916d9",
+      "publishedAt": "2023-06-07T15:52:49.000Z",
+      "excerpt": "Robinhood was founded on a simple idea: that our financial markets should be accessible to all. With customers at the heart of our decisions, Robinhood is lowering barriers and providing greater access to financial information and…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*N5Sfk311ixlRT6Wx42Sfpg.png"
+    },
+    {
       "id": "05a01677626a",
       "sourceId": "replit",
       "company": "Replit",
@@ -42951,6 +43849,20 @@
         "infra"
       ],
       "image": "https://cdn.sanity.io/images/bj34pdbp/migration/451f2a27a38c63d27ab97d4d1e497102d7f6d113-1295x729.png"
+    },
+    {
+      "id": "5e36ddc1d5d0",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Embedding-based Retrieval with Two-Tower Models in Spotlight",
+      "url": "https://eng.snap.com/embedding-based-retrieval",
+      "publishedAt": "2023-06-06T07:00:00.000Z",
+      "excerpt": "At Snap, we want to empower you to learn about the world and have fun with other Snapchatters. On Spotlight, Snap’s short-video platform, we personalize what you see based on your interests and previous watch history. This blog discusses…",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": null
     },
     {
       "id": "4e7cc02e35cb",
@@ -43021,6 +43933,35 @@
         "ml"
       ],
       "image": "https://replicate.com/_content/assets/poet.B4heODgI.jpg"
+    },
+    {
+      "id": "cf9792609780",
+      "sourceId": "robinhood",
+      "company": "Robinhood",
+      "title": "How Server Driven UI is Helping Frontend Engineers Scale Impact",
+      "url": "https://medium.com/robinhood-engineering/how-server-driven-ui-is-helping-frontend-engineers-scale-impact-c7dce0c20064",
+      "publishedAt": "2023-05-25T20:57:47.000Z",
+      "excerpt": "Robinhood was founded on a simple idea: that our financial markets should be accessible to all. With customers at the heart of our decisions, Robinhood is lowering barriers and providing greater access to financial information and…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "frontend"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*w6sSSNoVEjI8IzDlLKopmQ.png"
+    },
+    {
+      "id": "a3b3b91ad307",
+      "sourceId": "robinhood",
+      "company": "Robinhood",
+      "title": "Neurodivergent: Awareness Goes Mainstream",
+      "url": "https://medium.com/robinhood-engineering/neurodivergent-awareness-goes-mainstream-9e6ce34e836b",
+      "publishedAt": "2023-05-25T20:55:47.000Z",
+      "excerpt": "Robinhood was founded on a simple idea: that our financial markets should be accessible to all. With customers at the heart of our decisions, Robinhood is lowering barriers and providing greater access to financial information and…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*f0dlS_wwawNLmgMg"
     },
     {
       "id": "58a5be74d0cb",
@@ -43508,6 +44449,35 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*O2aiPxw2Bmf75o3sgHoryA.jpeg"
     },
     {
+      "id": "772aab000895",
+      "sourceId": "carta",
+      "company": "Carta",
+      "title": "Building Better Detection Systems: Introducing KRANG at Carta",
+      "url": "https://medium.com/building-carta/building-better-detection-systems-introducing-krang-at-carta-55b08af5763e",
+      "publishedAt": "2023-03-28T16:29:07.000Z",
+      "excerpt": "Detection engineering is a major function of a modern security operations team, and is roughly a method of threat detection that goes beyond simply writing detection rules; it involves applying a systematic engineering approach to improve…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "security"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*j1WzULU4MZel_ydUm9Xf4w.png"
+    },
+    {
+      "id": "552be056e1f9",
+      "sourceId": "robinhood",
+      "company": "Robinhood",
+      "title": "Building the Modern Day IRA Metropolis",
+      "url": "https://medium.com/robinhood-engineering/building-the-modern-day-ira-metropolis-f17141bdfdf4",
+      "publishedAt": "2023-03-28T15:52:55.000Z",
+      "excerpt": "Robinhood was founded on a simple idea: that our financial markets should be accessible to all. With customers at the heart of our decisions, Robinhood is lowering barriers and providing greater access to financial information and…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*4ZfD7dbpLHqBapWL"
+    },
+    {
       "id": "1ff66ddf0012",
       "sourceId": "salesforce-design",
       "company": "Salesforce",
@@ -43631,6 +44601,20 @@
         "databases"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*V5jIIMbkBZtKUDdI_URQwg.png"
+    },
+    {
+      "id": "bf42fb27ee56",
+      "sourceId": "robinhood",
+      "company": "Robinhood",
+      "title": "Celebrating Women’s History Month",
+      "url": "https://medium.com/robinhood-engineering/celebrating-womens-history-month-5478b2fe62bd",
+      "publishedAt": "2023-03-17T16:07:22.000Z",
+      "excerpt": "Robinhood was founded on a simple idea: that our financial markets should be accessible to all. With customers at the heart of our decisions, Robinhood is lowering barriers and providing greater access to financial information and…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*qWrT3fLGzZDgtl93"
     },
     {
       "id": "b55aba1ea4ba",
@@ -43829,6 +44813,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*uVmtooZRfP5NHTHm9QTmFg.png"
     },
     {
+      "id": "68c8ba16ff2b",
+      "sourceId": "robinhood",
+      "company": "Robinhood",
+      "title": "Black History is Now",
+      "url": "https://medium.com/robinhood-engineering/black-history-is-now-53d6eee56cd1",
+      "publishedAt": "2023-02-16T20:41:27.000Z",
+      "excerpt": "Robinhood was founded on a simple idea: that our financial markets should be accessible to all. With customers at the heart of our decisions, Robinhood is lowering barriers and providing greater access to financial information and…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*mt_v5ahQYU26vVut"
+    },
+    {
       "id": "d856f99eca13",
       "sourceId": "salesforce-design",
       "company": "Salesforce",
@@ -44013,6 +45011,21 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*AoxPZLZQUcYpbOaGDYaIKg.png"
     },
     {
+      "id": "02fc49ede281",
+      "sourceId": "carta",
+      "company": "Carta",
+      "title": "Carta Spotlight: Data Engineering",
+      "url": "https://medium.com/building-carta/carta-spotlight-data-engineering-c92c3dafabc",
+      "publishedAt": "2023-01-25T19:55:37.000Z",
+      "excerpt": "It’s 2018. My fourth day at Carta. I’m sitting in the CEO’s office in SF alone with the departing Data Science Lead. We’re doing a typical handoff. When we get to the topic of version control, my soon-to-be-ex-colleague opens Google Drive…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "data"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*nMcrrK0tc_ARgTYs"
+    },
+    {
       "id": "481b2adf5cda",
       "sourceId": "atlassian-design",
       "company": "Atlassian",
@@ -44084,6 +45097,20 @@
         "security"
       ],
       "image": "https://cdn-images-1.medium.com/max/1000/0*pvmxpKeWgInCyjgD"
+    },
+    {
+      "id": "bbd6a09ee456",
+      "sourceId": "robinhood",
+      "company": "Robinhood",
+      "title": "Seeing Beneath our Differences and Honoring the Fundamental Human Dignity Inside Every Individual",
+      "url": "https://medium.com/robinhood-engineering/seeing-beneath-our-differences-and-honoring-the-fundamental-human-dignity-inside-every-individual-407f3dc2da0c",
+      "publishedAt": "2023-01-13T17:07:40.000Z",
+      "excerpt": "Robinhood was founded on a simple idea: that our financial markets should be accessible to all. With customers at the heart of our decisions, Robinhood is lowering barriers and providing greater access to financial information and…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*J6bjsf3orjB4nPsM"
     },
     {
       "id": "fed01a1440b3",
@@ -44256,6 +45283,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*JCOrGEWPIxWtiflHM02Bvg.jpeg"
     },
     {
+      "id": "25674f03a762",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Differential Privacy at Snapchat",
+      "url": "https://eng.snap.com/differential-privacy-at-snap",
+      "publishedAt": "2022-12-15T07:00:00.000Z",
+      "excerpt": "At Snap, privacy is a central part of our product philosophy. We want Snapchatters to feel safe and secure interacting with their friends and exploring the world around them without worrying about the privacy of their data. To achieve this…",
+      "kind": null,
+      "domains": [],
+      "image": null
+    },
+    {
       "id": "300106528b98",
       "sourceId": "chime",
       "company": "Chime",
@@ -44383,6 +45422,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*8MHNuCtHcxKCV_uHeqP8cQ.png"
     },
     {
+      "id": "297c50202caf",
+      "sourceId": "carta",
+      "company": "Carta",
+      "title": "From College to Carta’s Access Control",
+      "url": "https://medium.com/building-carta/from-college-to-cartas-access-control-792528bfde0c",
+      "publishedAt": "2022-11-28T19:18:20.000Z",
+      "excerpt": "Carta’s transition from product to platform brings new requirements for how our customers interact with us. It also brought me, just a year out of college, an opportunity to implement a key part of those requirements. Customers need…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/308/0*fbggXKpNt_ovfg6p"
+    },
+    {
       "id": "ccd1ce4fef8a",
       "sourceId": "ramp",
       "company": "Ramp",
@@ -44438,6 +45491,20 @@
         "commerce"
       ],
       "image": "https://blog.janestreet.com/visualizing-information-propagation-in-markets-index/featured.png"
+    },
+    {
+      "id": "73d559d4a89c",
+      "sourceId": "robinhood",
+      "company": "Robinhood",
+      "title": "Robinhood’s Hackathon for Social Good",
+      "url": "https://medium.com/robinhood-engineering/robinhoods-hackathon-for-social-good-92c91a5726c3",
+      "publishedAt": "2022-11-21T18:50:50.000Z",
+      "excerpt": "Robinhood was founded on a simple idea: that our financial markets should be accessible to all. With customers at the heart of our decisions, Robinhood is lowering barriers and providing greater access to financial information and…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*iICVfuJY3qmkSXwe"
     },
     {
       "id": "f5e0b6623327",
@@ -44508,6 +45575,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*Np_T-JQZydJba0vDsPNoQQ.jpeg"
     },
     {
+      "id": "1c9b3351a7fd",
+      "sourceId": "robinhood",
+      "company": "Robinhood",
+      "title": "Hoodhacks VI: A Robinhood Hackathon",
+      "url": "https://medium.com/robinhood-engineering/hoodhacks-vi-a-robinhood-hackathon-d1e0db9dbd58",
+      "publishedAt": "2022-11-14T19:04:40.000Z",
+      "excerpt": "Robinhood was founded on a simple idea: that our financial markets should be accessible to all. With customers at the heart of our decisions, Robinhood is lowering barriers and providing greater access to financial information and…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*X7DbguAayueYmM45"
+    },
+    {
       "id": "88b7d3bcaaa9",
       "sourceId": "disney-streaming",
       "company": "Disney Streaming",
@@ -44535,6 +45616,32 @@
         "security"
       ],
       "image": "https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/bltc014067d29f53663/6372a9345bd399105c6f758b/aws-social-media-banner-1200x628.png"
+    },
+    {
+      "id": "b24f59c02fc3",
+      "sourceId": "robinhood",
+      "company": "Robinhood",
+      "title": "Honoring Veterans Day 2022",
+      "url": "https://medium.com/robinhood-engineering/honoring-veterans-day-2022-9dcd28c627c",
+      "publishedAt": "2022-11-11T18:32:11.000Z",
+      "excerpt": "Robinhood was founded on a simple idea: that our financial markets should be accessible to all. With customers at the heart of our decisions, Robinhood is lowering barriers and providing greater access to financial information and…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*k1hCC3wML292CUPy"
+    },
+    {
+      "id": "4afce38d4bf0",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "AR-Enabled Catalog",
+      "url": "https://eng.snap.com/ar-enabled-catalogs",
+      "publishedAt": "2022-11-11T07:00:00.000Z",
+      "excerpt": "Behind the lens: How supplemental feeds help advertisers bring the AR experience to Snap ads and reach millions of Snapchatters.",
+      "kind": null,
+      "domains": [],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/7DZuDf7X8DJCABVMyubWhK/4a624271c777641b9d1fd323a00d372d/Snap_Santa_Monica_20221103_019.jpg?q=40&h=512"
     },
     {
       "id": "11fca7714a76",
@@ -44829,6 +45936,20 @@
       "image": "https://images.ctfassets.net/1wryd5vd9xez/C9x3FA22xdFnJzkamVnBT/702d97eede84a42a6f3af772cc3b191e/20220906_thecorner_heroimage_Square-Payroll-Migration.png?w=2916&h=800&q=100&fm=png"
     },
     {
+      "id": "4876cc139619",
+      "sourceId": "carta",
+      "company": "Carta",
+      "title": "Type annotation via automated refactoring",
+      "url": "https://medium.com/building-carta/type-annotation-via-automated-refactoring-fd8edfe123d4",
+      "publishedAt": "2022-10-11T20:11:20.000Z",
+      "excerpt": "Python is a powerful language. It is easy to code and has broad community support, so many companies, large and small, use it extensively. But as a dynamically typed language, Python code can suffer from type errors when an operation fails…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*e9RZAPhUinZojipS"
+    },
+    {
       "id": "5afd00303004",
       "sourceId": "traveloka",
       "company": "Traveloka",
@@ -44952,6 +46073,21 @@
         "design"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*7gqJW7Qd1hk_MMLXBLAASg.png"
+    },
+    {
+      "id": "cf963bdde49d",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Speed Up Feature Engineering for Recommendations",
+      "url": "https://eng.snap.com/speed-up-feature-engineering",
+      "publishedAt": "2022-09-29T19:00:00.000Z",
+      "excerpt": "At Snap, we have a strong focus on user experience and have built many ML applications to surface the right content to our users. We present Robusta: our in-house feature platform, built to streamline and accelerate ML iteration.",
+      "kind": null,
+      "domains": [
+        "ml",
+        "design"
+      ],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/3p6iF6OaesfSGHebCS4umM/d852cf369821af1fc0865cda0bb1990d/010440C5-96D5-43D2-BB6A-1B6E9B594B4B_1_201_a.jpeg?q=40&h=512"
     },
     {
       "id": "5fca6b4a21dd",
@@ -45153,6 +46289,20 @@
         "design"
       ],
       "image": "https://slack.design/wp-content/uploads/sites/8/2022/09/Use-Cases.png?w=300"
+    },
+    {
+      "id": "f7d7df641f7b",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Synthetic Data for Machine Learning",
+      "url": "https://eng.snap.com/synthetic-data-for-machine-learning",
+      "publishedAt": "2022-09-01T08:00:00.000Z",
+      "excerpt": "At Snap we develop a large number of products and solutions powered by ML. Modern ML models require tons of high-quality data to be collected, labeled and processed. All these processes may frequently take a long time and lots of…",
+      "kind": null,
+      "domains": [
+        "ml"
+      ],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/3XRZC3rnfsoJvzQjovrYr4/92b13a1aac893b89ce9be1e1bd3a0fb9/Synthetic_Data_Snap_Square.png?q=40&h=512"
     },
     {
       "id": "f140e2ef11ca",
@@ -45406,6 +46556,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*bncPJKVJ4YtdruEeWD7Ctw.jpeg"
     },
     {
+      "id": "93cdb1652837",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Snap Video Compression",
+      "url": "https://eng.snap.com/snap-video-compression",
+      "publishedAt": "2022-06-30T19:00:00.000Z",
+      "excerpt": "Compression is broadly used across web and mobile applications, and Snap is no exception. Video compression is one of the core technical considerations at Snap. It enables our users to share and enjoy the moments in daily lives. In this…",
+      "kind": null,
+      "domains": [
+        "mobile"
+      ],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/4HX5PEogm7cTkvXB2M1hUW/c646412db2edf54c9707a5df366471a0/Copy_of_3SNAPCHAT-217.jpg?q=40&h=512"
+    },
+    {
       "id": "3563f48cdfb5",
       "sourceId": "jumia",
       "company": "Jumia",
@@ -45590,6 +46754,33 @@
       "image": "https://replicate.com/blog/hello-world.png"
     },
     {
+      "id": "f76653c888a8",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "STOMP Out Bad Metrics",
+      "url": "https://eng.snap.com/stomp-out-bad-metrics",
+      "publishedAt": "2022-05-12T19:00:00.000Z",
+      "excerpt": "How do we ensure consistency, accuracy, and relevancy? And more importantly, how do we ensure operating measures - metrics - already in use are trustworthy and measuring as intended? Social Technology Operating Measures Principles - or…",
+      "kind": null,
+      "domains": [],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/3p6iF6OaesfSGHebCS4umM/d852cf369821af1fc0865cda0bb1990d/010440C5-96D5-43D2-BB6A-1B6E9B594B4B_1_201_a.jpeg?q=40&h=512"
+    },
+    {
+      "id": "a7d6cc1be796",
+      "sourceId": "carta",
+      "company": "Carta",
+      "title": "The case for headless APIs in design systems",
+      "url": "https://medium.com/building-carta/the-case-for-headless-apis-in-design-systems-31c3fd295717",
+      "publishedAt": "2022-05-06T19:40:23.000Z",
+      "excerpt": "Carta’s UI design system, ink , gives our designers and engineers the building blocks they need to make complex information easy to digest. When a product team requests visual changes to a component to support a new user interface pattern…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "design"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*xV898zLXOuKtWLSTop2_vQ.png"
+    },
+    {
       "id": "340436829160",
       "sourceId": "zerodha",
       "company": "Zerodha",
@@ -45603,6 +46794,22 @@
         "design"
       ],
       "image": "https://zerodha.tech/static/images/user-disengagement.png"
+    },
+    {
+      "id": "17ef9c8c4bdd",
+      "sourceId": "carta",
+      "company": "Carta",
+      "title": "Frontend Domain Decomposition at Carta",
+      "url": "https://medium.com/building-carta/frontend-domain-decomposition-at-carta-cdc361bb4008",
+      "publishedAt": "2022-04-27T16:21:56.000Z",
+      "excerpt": "Co-authored with Elena Schneider and Manjeet Kaur A single code repository gives you great value when you’re moving fast. Every line can call every other line, you can deploy frontend and backend changes in sync, and administration is…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "frontend",
+        "infra"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*OhczZoMNzo2Ml-MD"
     },
     {
       "id": "66fa68eba6fb",
@@ -45630,6 +46837,34 @@
       "kind": null,
       "domains": [],
       "image": null
+    },
+    {
+      "id": "c9fc25b7ade2",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Modernizing the PlayCanvas Backend Infrastructure",
+      "url": "https://eng.snap.com/playcanvas-backend-infrastructure",
+      "publishedAt": "2022-04-14T20:00:00.000Z",
+      "excerpt": "PlayCanvas is the leading HTML5 game engine powering 3D experiences and games on many of the world’s most popular websites. PlayCanvas joined Snap in 2017 to help build Snap Games, Snapchat’s multiplayer gaming platform.",
+      "kind": null,
+      "domains": [
+        "infra"
+      ],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/2chtJYqmCWmt7CrjhGz2R1/534302f025ec63236a0b1b58c3a8244a/Screen_Shot_2022-03-29_at_10.45.25_AM.png?q=40&h=512"
+    },
+    {
+      "id": "25fa8c9a5c0f",
+      "sourceId": "carta",
+      "company": "Carta",
+      "title": "Using data science to explore gender and race gaps in equity compensation",
+      "url": "https://medium.com/building-carta/using-data-science-to-explore-gender-and-race-gaps-in-equity-compensation-f065ad30bbe3",
+      "publishedAt": "2022-04-14T15:32:22.000Z",
+      "excerpt": "I sat in the audience with a cup of coffee in hand and several freshly printed resumes in my bag, waiting for the next conference speaker to take the stage. It was 2018, and I was looking for a new opportunity — something that offered…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/0*Jmerb--A4l1CRJnB"
     },
     {
       "id": "0922b2f1058a",
@@ -45685,6 +46920,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*GkFRwme3csPh-8qgPmnuEQ.jpeg"
     },
     {
+      "id": "59702752c3e7",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Bringing Locations to Life with AR",
+      "url": "https://eng.snap.com/life-with-ar-landmarkers",
+      "publishedAt": "2022-03-31T02:00:00.000Z",
+      "excerpt": "Earlier this month, we launched a new feature called Custom Landmarkers in Lens Studio, which lets AR creators and developers anchor Lenses to local places they care about – from statues to storefronts – to tell richer stories about their…",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/3MvjYpRE5kJf03JEAy6Mve/120b26d08d409bc21fe77c74d219f1df/Screen_Shot_2022-03-24_at_1.51.03_PM.png?q=40&h=512"
+    },
+    {
       "id": "d18eb12c9b40",
       "sourceId": "replit",
       "company": "Replit",
@@ -45711,6 +46960,34 @@
         "cloud"
       ],
       "image": "https://cdn-images-1.medium.com/max/800/1*L10vOpsp18h4-0AL0Ig8jw.png"
+    },
+    {
+      "id": "c50b2a9c1d97",
+      "sourceId": "carta",
+      "company": "Carta",
+      "title": "Bringing structure to the engineering interview",
+      "url": "https://medium.com/building-carta/bringing-structure-to-the-engineering-interview-e0b005293a4b",
+      "publishedAt": "2022-03-29T23:14:45.000Z",
+      "excerpt": "Co-authored with Dan Fike Interviewing engineers is hard. After only a couple of hours with a candidate, you are expected to confidently reach a conclusion about whether to hire them and how to level them. It’s impossible to get this right…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*8z2cY7erq0YTtJgjI0POJg.png"
+    },
+    {
+      "id": "3a554a13a29b",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Training Large-Scale Recommendation Models with TPUs",
+      "url": "https://eng.snap.com/training-models-with-tpus",
+      "publishedAt": "2022-03-28T02:00:00.000Z",
+      "excerpt": "This post describes how we leveraged Google’s Tensor Processing Units (TPU) for fast and efficient training.",
+      "kind": null,
+      "domains": [
+        "ml"
+      ],
+      "image": "https://images.ctfassets.net/7w2tf600vbko/6YqLu2v7Yofu86DnUu87JE/2714416961b3173aad150eeeef03e222/thought-catalog-xVRdDDe6M1A-unsplash__1_.jpg?q=40&h=512"
     },
     {
       "id": "c1b75222a5a4",
@@ -45799,6 +47076,20 @@
         "design"
       ],
       "image": "https://cdn-images-1.medium.com/max/720/1*LE6DabrJ0lLaH9_isEj-ZQ@2x.jpeg"
+    },
+    {
+      "id": "d877527a545b",
+      "sourceId": "carta",
+      "company": "Carta",
+      "title": "Staff Engineering at Carta",
+      "url": "https://medium.com/building-carta/staff-engineering-at-carta-526b154fd317",
+      "publishedAt": "2022-03-14T19:23:33.000Z",
+      "excerpt": "Co-authored with Dan Fike Carta provides two career paths for engineers: management and technical leadership for individual contributors. If you’ve read Engineering levels at Carta , you know our senior software engineer II level (an…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*PJAVMPDAdksn9A92Unk9nQ.png"
     },
     {
       "id": "3ef2256ee34e",
@@ -45908,6 +47199,20 @@
         "ml"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*aOn0pF-7t-KUg9k_MKE9Sw.jpeg"
+    },
+    {
+      "id": "0f9bfb84b259",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Machine Learning for Snapchat Ad Ranking",
+      "url": "https://eng.snap.com/machine-learning-snap-ad-ranking",
+      "publishedAt": "2022-02-11T08:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "ml"
+      ],
+      "image": null
     },
     {
       "id": "aae8b0fae30d",
@@ -46048,6 +47353,20 @@
       "image": "https://developers.soundcloud.com/static/51e0fc700e6ab0fd2406bd6ccd16a4c2/791a3/early-days-services-directory.png"
     },
     {
+      "id": "7c33ad630ff8",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Building a Cross-Platform Mobile Messaging Experience",
+      "url": "https://eng.snap.com/cross_platform_messaging_experience",
+      "publishedAt": "2021-12-17T08:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "mobile"
+      ],
+      "image": null
+    },
+    {
       "id": "431f24d01615",
       "sourceId": "squarespace",
       "company": "Squarespace",
@@ -46152,6 +47471,18 @@
       "domains": [
         "fintech"
       ],
+      "image": null
+    },
+    {
+      "id": "595ff48e0e16",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Values - Snap Engineering",
+      "url": "https://eng.snap.com/values",
+      "publishedAt": "2021-11-28T01:22:18.943Z",
+      "excerpt": "Our Snap Engineering Values are a reflection of what we believe in and how we work to achieve that, and we reward people who reflect our values.",
+      "kind": null,
+      "domains": [],
       "image": null
     },
     {
@@ -46352,6 +47683,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/0*C5Nd_-h7f2qu74qe"
     },
     {
+      "id": "7bc111d5149e",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Improving Djinni - Snap Engineering",
+      "url": "https://eng.snap.com/improving_djinni",
+      "publishedAt": "2021-09-30T17:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
+    },
+    {
       "id": "2b923c813656",
       "sourceId": "slack-design",
       "company": "Slack",
@@ -46544,6 +47887,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*p5qp3CbPDpg52rifz8Y9NA.jpeg"
     },
     {
+      "id": "2d1df1c13db0",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Applying GPU to Snap - Snap Engineering",
+      "url": "https://eng.snap.com/applying_gpu_to_snap",
+      "publishedAt": "2021-08-12T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
+    },
+    {
       "id": "3abe9c9b728d",
       "sourceId": "square",
       "company": "Square",
@@ -46645,6 +48000,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*nQZz_Z9X-hFS3tPk64AGBg.jpeg"
     },
     {
+      "id": "7eeb1aa3b733",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Build a Reliable System in a Microservices World at Snap - Snap Engineering",
+      "url": "https://eng.snap.com/build_a_reliable_system_in_a_microservices_world_at_snap",
+      "publishedAt": "2021-07-16T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "infra"
+      ],
+      "image": null
+    },
+    {
       "id": "9d64b40eef6c",
       "sourceId": "square",
       "company": "Square",
@@ -46697,6 +48066,20 @@
       "kind": null,
       "domains": [
         "security"
+      ],
+      "image": null
+    },
+    {
+      "id": "6606587d7340",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "QUIC at Snapchat - Snap Engineering",
+      "url": "https://eng.snap.com/quic-at-snap",
+      "publishedAt": "2021-06-24T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "networking"
       ],
       "image": null
     },
@@ -46764,6 +48147,18 @@
       "url": "https://developers.soundcloud.com/blog//high-tier-content-in-the-soundcloud-api",
       "publishedAt": "2021-05-06T00:00:00.000Z",
       "excerpt": "You can now retrieve metadata for our full SoundCloud catalog through our API by providing the new filter in your request. Until recently…",
+      "kind": null,
+      "domains": [],
+      "image": null
+    },
+    {
+      "id": "058017b4f1a9",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Inclusive Engineering At Snap - Snap Engineering",
+      "url": "https://eng.snap.com/inclusive_engineering_at_snap",
+      "publishedAt": "2021-05-03T07:00:00.000Z",
+      "excerpt": "",
       "kind": null,
       "domains": [],
       "image": null
@@ -46877,6 +48272,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*y8spr6Vx6RtKcvW8EPRJDQ.png"
     },
     {
+      "id": "892453991bc2",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "GPU Transcoding at Scale - Snap Engineering",
+      "url": "https://eng.snap.com/gpu_transcoding_at_scale",
+      "publishedAt": "2021-03-23T07:00:00.000Z",
+      "excerpt": "",
+      "kind": "architecture",
+      "domains": [],
+      "image": null
+    },
+    {
       "id": "92934d581759",
       "sourceId": "shopee",
       "company": "Shopee",
@@ -46986,6 +48393,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*8HavflRL_Pf1fbKAYB8sBg.png"
     },
     {
+      "id": "7a0a28d4148b",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "A Developer Ecosystem for Snapchat - Snap Engineering",
+      "url": "https://eng.snap.com/snap_tool_kit",
+      "publishedAt": "2021-02-03T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
+    },
+    {
       "id": "489ed49790a6",
       "sourceId": "soundcloud",
       "company": "SoundCloud",
@@ -47037,6 +48456,18 @@
       "kind": null,
       "domains": [],
       "image": "https://cdn-images-1.medium.com/max/592/1*Fgdi_CkCVWnfZGeGFkLUnQ.png"
+    },
+    {
+      "id": "129f56814239",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Measuring ‘Time to Camera ready’ - Snap Engineering",
+      "url": "https://eng.snap.com/time_to_camera_ready",
+      "publishedAt": "2021-01-06T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
     },
     {
       "id": "1611fd340866",
@@ -47093,6 +48524,18 @@
         "design"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*mwPNWFgk-yDTPGXUKiJ6qg.jpeg"
+    },
+    {
+      "id": "c071bbde24e3",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Privacy at Snap - Snap Engineering",
+      "url": "https://eng.snap.com/privacy_at_snap",
+      "publishedAt": "2020-12-02T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
     },
     {
       "id": "85fb4b71a436",
@@ -47457,6 +48900,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*4PGWHRLg6yPM6lvdVYBz9Q.png"
     },
     {
+      "id": "2ce6a9cdc209",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Shipping Two Apps in One on Android - Snap Engineering",
+      "url": "https://eng.snap.com/shipping_two_apps_in_one_android",
+      "publishedAt": "2020-07-27T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "mobile"
+      ],
+      "image": null
+    },
+    {
       "id": "e345ef6a2c41",
       "sourceId": "soundcloud",
       "company": "SoundCloud",
@@ -47484,6 +48941,20 @@
         "mobile"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/0*CJao2EzHhwX1NCjb"
+    },
+    {
+      "id": "3b6cf658b90c",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Device-Distributed Machine Learning - Snap Engineering",
+      "url": "https://eng.snap.com/device-distributed-machine-learning",
+      "publishedAt": "2020-07-08T08:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "ml"
+      ],
+      "image": null
     },
     {
       "id": "c3be4dd16bb4",
@@ -47544,6 +49015,18 @@
       "kind": null,
       "domains": [],
       "image": "https://cdn-images-1.medium.com/max/1024/1*e1mJAmowWBDJuxx6Bq_84w.png"
+    },
+    {
+      "id": "c8164b198c96",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Making The Most of a Rewrite - Snap Engineering",
+      "url": "https://eng.snap.com/making-the-most-of-a-rewrite",
+      "publishedAt": "2020-06-24T08:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
     },
     {
       "id": "07485927ce7e",
@@ -47626,6 +49109,18 @@
         "design"
       ],
       "image": "https://cdn-images-1.medium.com/max/2600/1*XMCdNy281XuRcivsbc16NQ.jpeg"
+    },
+    {
+      "id": "34ae62eaaa8e",
+      "sourceId": "snap",
+      "company": "Snap",
+      "title": "Kindness in engineering - Snap Engineering",
+      "url": "https://eng.snap.com/kindness-in-engineering",
+      "publishedAt": "2020-05-20T07:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [],
+      "image": null
     },
     {
       "id": "23cfc8f71921",

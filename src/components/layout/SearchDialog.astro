@@ -83,7 +83,19 @@ const SUGGESTIONS = [
       <button type="button" role="tab" data-type="Blog post" aria-selected="false" class="search-tab">Blog posts <span data-count></span></button>
     </div>
   </div>
-  <p data-search-status class="px-6 py-10 text-center text-sm text-muted" aria-live="polite" hidden></p>
+  <div data-search-status class="search-state" aria-live="polite" hidden>
+    <span class="search-state-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2M8.5 11h5" />
+      </svg>
+    </span>
+    <p class="search-state-title" data-state-title></p>
+    <p class="search-state-text" data-state-text></p>
+    <div class="search-state-actions">
+      <button type="button" class="search-state-btn is-primary" data-state-clear hidden>Clear filters</button>
+      <button type="button" class="search-state-btn is-primary" data-state-reload hidden>Reload page</button>
+    </div>
+  </div>
 
   <div data-search-empty class="search-body px-3 pt-4 pb-3">
     <p class="search-heading">Try searching for</p>
@@ -373,6 +385,62 @@ const SUGGESTIONS = [
   .topic-chip[aria-pressed='true']:hover {
     filter: brightness(1.1);
   }
+  /* Empty and error states inside the results area. */
+  .search-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.75rem 1.5rem 3rem;
+    text-align: center;
+  }
+  .search-state-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 0.9rem;
+    border-radius: 0.875rem;
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+  .search-state-icon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .search-state-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .search-state-text {
+    max-width: 22rem;
+    margin-top: 0.3rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+  .search-state-actions:has(button:not([hidden])) {
+    margin-top: 1.1rem;
+  }
+  .search-state-btn {
+    display: inline-flex;
+    align-items: center;
+    height: 2.25rem;
+    border-radius: 0.75rem;
+    padding: 0 0.95rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    background: var(--color-accent);
+    color: var(--color-surface);
+    transition: filter 150ms;
+  }
+  .search-state-btn:hover {
+    filter: brightness(1.15);
+  }
+  .search-state-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
   .topic-chip [data-count] {
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
@@ -545,6 +613,20 @@ const SUGGESTIONS = [
   const input = dialog.querySelector<HTMLInputElement>('[data-search-input]')!;
   const list = dialog.querySelector<HTMLUListElement>('[data-search-results]')!;
   const status = dialog.querySelector<HTMLElement>('[data-search-status]')!;
+  const stateTitle = status.querySelector<HTMLElement>('[data-state-title]')!;
+  const stateText = status.querySelector<HTMLElement>('[data-state-text]')!;
+  const clearBtn = status.querySelector<HTMLButtonElement>('[data-state-clear]')!;
+  const reloadBtn = status.querySelector<HTMLButtonElement>('[data-state-reload]')!;
+
+  // The panel shown instead of results: nothing found, search unavailable, or an out-of-date index.
+  function showState(title: string, text: string, action?: 'clear' | 'reload') {
+    stateTitle.textContent = title;
+    stateText.textContent = text;
+    clearBtn.hidden = action !== 'clear';
+    reloadBtn.hidden = action !== 'reload';
+    status.hidden = false;
+    more.hidden = true;
+  }
   const more = dialog.querySelector<HTMLButtonElement>('[data-search-more]')!;
   const tabs = [...dialog.querySelectorAll<HTMLButtonElement>('[data-search-tabs] [role="tab"]')];
   const PAGE = 10;
@@ -637,10 +719,16 @@ const SUGGESTIONS = [
   async function showMore() {
     if (!current) return;
     const page = current;
-    const next = await Promise.all(page.results.slice(page.shown, page.shown + PAGE).map((r) => r.data()));
+    const settled = await Promise.allSettled(page.results.slice(page.shown, page.shown + PAGE).map((r) => r.data()));
     if (current !== page) return;
+    const next = settled.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
+    // Results that fail to load mean the site was redeployed under an open page: its index is stale.
+    if (settled.length && !next.length) {
+      showState('Search was just updated', 'Reload the page to search the latest posts.', 'reload');
+      return;
+    }
     list.insertAdjacentHTML('beforeend', next.map(render).join(''));
-    page.shown += next.length;
+    page.shown += settled.length;
     more.hidden = page.shown >= page.results.length;
   }
 
@@ -687,9 +775,10 @@ const SUGGESTIONS = [
     tablist.hidden = false;
     const pf = await loadPagefind();
     if (!pf) {
-      status.hidden = false;
-      status.textContent =
-        'Search isn’t available here yet: its index is generated when the site is built (npm run build, or npm run search:dev locally).';
+      showState(
+        'Search isn’t available here yet',
+        'Its index is generated when the site is built (npm run build, or npm run search:dev locally).',
+      );
       return;
     }
     // With no words but a filter picked, list everything that matches, newest first.
@@ -714,13 +803,30 @@ const SUGGESTIONS = [
 
     list.replaceChildren();
     current = { seq: mine, results: search.results, shown: 0 };
-    status.hidden = search.results.length > 0;
-    status.textContent = search.results.length ? '' : q ? `Nothing matches “${q}” with these filters.` : 'Nothing matches these filters.';
+    status.hidden = true;
+    if (!search.results.length) {
+      const filtered = Object.keys(active()).length > 0;
+      showState(
+        q ? `No results for “${q}”` : 'Nothing matches these filters',
+        filtered
+          ? 'Try fewer filters, or another topic or company.'
+          : 'Check the spelling, or try a broader word like “outage”, “Postgres” or “AI”.',
+        filtered ? 'clear' : undefined,
+      );
+    }
     await showMore();
     scroller.scrollTop = 0;
   }
 
   more.addEventListener('click', () => void showMore());
+  reloadBtn.addEventListener('click', () => location.reload());
+  clearBtn.addEventListener('click', () => {
+    for (const k of FACETS) filters[k] = '';
+    for (const o of tabs) o.setAttribute('aria-selected', String(!o.dataset.type));
+    for (const o of topicChips) o.setAttribute('aria-pressed', String(!o.dataset.topic));
+    input.focus();
+    void run(true);
+  });
   for (const b of dialog.querySelectorAll<HTMLButtonElement>('[data-suggest]')) {
     b.addEventListener('click', () => {
       input.value = b.dataset.suggest!;

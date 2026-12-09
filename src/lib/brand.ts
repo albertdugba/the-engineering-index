@@ -1,5 +1,5 @@
 
-export const BRAND = { tile: '#1a1a17', line: '#f5f1e8', accent: '#0052ff' } as const;
+export const BRAND = { tile: '#1a1a17', line: '#f5f1e8', accent: '#0000c8' } as const;
 
 // The mark: a hex nut (engineering hardware) around a live blue node (software).
 export function markShapes(line: string, accent: string) {

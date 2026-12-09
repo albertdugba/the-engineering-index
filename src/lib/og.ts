@@ -13,7 +13,7 @@ const COLORS = {
   line: '#e6e3db',
   incident: '#c2410c',
   incidentSoft: '#fdeee4',
-  brand: '#0052ff',
+  brand: '#0000c8',
   brandSoft: '#e6eeff',
 };
 
