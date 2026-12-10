@@ -25,7 +25,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # Always start from the latest main: a re-run would otherwise reuse the commit the run first started on,
+      # and its feed would then conflict with anything pushed since.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -55,9 +59,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/feed.json src/data/favicons.json public/favicons
           git commit -m "chore(feed): refresh $(date -u +%Y-%m-%d)"
-          # Someone may have merged to main while the feed was fetching: put this commit on top and retry.
+          # Someone may have pushed to main while the feed was fetching: put this commit on top and retry.
+          # If another feed refresh landed meanwhile, the two feed files conflict; this run's copy was
+          # fetched just now, so it wins (-X theirs keeps the commit being replayed).
           for attempt in 1 2 3; do
             git push && exit 0
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
           done
           exit 1
