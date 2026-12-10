@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T20:54:04.447Z",
+  "generatedAt": "2026-12-10T07:08:11.083Z",
   "sources": [
     {
       "id": "cloudflare",
@@ -7,15 +7,15 @@
       "blogUrl": "https://blog.cloudflare.com/",
       "ok": true,
       "itemCount": 24,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "github",
       "company": "GitHub",
       "blogUrl": "https://github.blog/engineering/",
       "ok": true,
-      "itemCount": 13,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "itemCount": 14,
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "netflix",
@@ -23,7 +23,7 @@
       "blogUrl": "https://netflixtechblog.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "stripe",
@@ -31,7 +31,7 @@
       "blogUrl": "https://stripe.com/blog/engineering",
       "ok": true,
       "itemCount": 1,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "slack",
@@ -39,7 +39,7 @@
       "blogUrl": "https://slack.engineering/",
       "ok": true,
       "itemCount": 9,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "meta",
@@ -47,7 +47,7 @@
       "blogUrl": "https://engineering.fb.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "aws-architecture",
@@ -55,7 +55,7 @@
       "blogUrl": "https://aws.amazon.com/blogs/architecture/",
       "ok": true,
       "itemCount": 21,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "discord",
@@ -63,15 +63,15 @@
       "blogUrl": "https://discord.com/category/engineering",
       "ok": true,
       "itemCount": 15,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "dropbox",
       "company": "Dropbox",
       "blogUrl": "https://dropbox.tech/",
       "ok": true,
-      "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "itemCount": 11,
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "airbnb",
@@ -79,7 +79,7 @@
       "blogUrl": "https://medium.com/airbnb-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "spotify",
@@ -87,7 +87,7 @@
       "blogUrl": "https://engineering.atspotify.com/",
       "ok": true,
       "itemCount": 5,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "shopify",
@@ -95,7 +95,7 @@
       "blogUrl": "https://shopify.engineering/",
       "ok": true,
       "itemCount": 51,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "pinterest",
@@ -103,7 +103,7 @@
       "blogUrl": "https://medium.com/pinterest-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "grab",
@@ -111,7 +111,7 @@
       "blogUrl": "https://engineering.grab.com/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "lyft",
@@ -119,7 +119,7 @@
       "blogUrl": "https://eng.lyft.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "openai",
@@ -127,7 +127,7 @@
       "blogUrl": "https://openai.com/news/",
       "ok": true,
       "itemCount": 54,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "datadog",
@@ -135,7 +135,7 @@
       "blogUrl": "https://www.datadoghq.com/blog/engineering/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "fly",
@@ -143,7 +143,7 @@
       "blogUrl": "https://fly.io/blog/",
       "ok": true,
       "itemCount": 40,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "stackoverflow",
@@ -151,7 +151,7 @@
       "blogUrl": "https://stackoverflow.blog/engineering/",
       "ok": true,
       "itemCount": 41,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "wise",
@@ -159,7 +159,7 @@
       "blogUrl": "https://medium.com/wise-engineering",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "nubank",
@@ -167,7 +167,7 @@
       "blogUrl": "https://building.nubank.com/",
       "ok": true,
       "itemCount": 12,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "huggingface",
@@ -175,7 +175,7 @@
       "blogUrl": "https://huggingface.co/blog",
       "ok": true,
       "itemCount": 55,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "google-research",
@@ -183,7 +183,7 @@
       "blogUrl": "https://research.google/blog/",
       "ok": true,
       "itemCount": 51,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "instacart",
@@ -191,7 +191,7 @@
       "blogUrl": "https://tech.instacart.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "zalando",
@@ -199,7 +199,7 @@
       "blogUrl": "https://engineering.zalando.com/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "gitlab",
@@ -207,7 +207,7 @@
       "blogUrl": "https://about.gitlab.com/blog/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "etsy",
@@ -215,7 +215,7 @@
       "blogUrl": "https://www.etsy.com/codeascraft",
       "ok": true,
       "itemCount": 20,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "sentry",
@@ -223,7 +223,7 @@
       "blogUrl": "https://blog.sentry.io/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "figma",
@@ -231,7 +231,7 @@
       "blogUrl": "https://www.figma.com/blog/engineering/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "databricks",
@@ -239,7 +239,7 @@
       "blogUrl": "https://www.databricks.com/blog/category/engineering",
       "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "block",
@@ -247,7 +247,7 @@
       "blogUrl": "https://engineering.block.xyz/",
       "ok": true,
       "itemCount": 20,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "canva",
@@ -255,7 +255,7 @@
       "blogUrl": "https://www.canva.dev/blog/engineering/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "salesforce",
@@ -263,7 +263,7 @@
       "blogUrl": "https://engineering.salesforce.com/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "tailscale",
@@ -271,7 +271,7 @@
       "blogUrl": "https://tailscale.com/blog",
       "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "planetscale",
@@ -279,7 +279,7 @@
       "blogUrl": "https://planetscale.com/blog",
       "ok": true,
       "itemCount": 26,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "paypal",
@@ -287,15 +287,15 @@
       "blogUrl": "https://medium.com/paypal-tech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "janestreet",
       "company": "Jane Street",
       "blogUrl": "https://blog.janestreet.com/",
       "ok": true,
-      "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "itemCount": 51,
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "bloomberg",
@@ -303,7 +303,7 @@
       "blogUrl": "https://www.bloomberg.com/company/stories/category/technology/",
       "ok": true,
       "itemCount": 8,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "capital-one",
@@ -311,7 +311,7 @@
       "blogUrl": "https://medium.com/capital-one-tech",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "american-express",
@@ -319,7 +319,7 @@
       "blogUrl": "https://www.americanexpress.io/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "plaid",
@@ -327,7 +327,7 @@
       "blogUrl": "https://plaid.com/blog/",
       "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "ramp",
@@ -335,7 +335,7 @@
       "blogUrl": "https://engineering.ramp.com/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "walmart",
@@ -343,7 +343,7 @@
       "blogUrl": "https://medium.com/walmartglobaltech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "expedia",
@@ -351,7 +351,7 @@
       "blogUrl": "https://medium.com/expedia-group-tech",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "yelp",
@@ -359,7 +359,7 @@
       "blogUrl": "https://engineeringblog.yelp.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "duolingo",
@@ -367,7 +367,7 @@
       "blogUrl": "https://blog.duolingo.com/hub/engineering/",
       "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "microsoft",
@@ -375,7 +375,7 @@
       "blogUrl": "https://devblogs.microsoft.com/engineering-at-microsoft/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "twilio",
@@ -383,7 +383,7 @@
       "blogUrl": "https://www.twilio.com/en-us/blog",
       "ok": true,
       "itemCount": 8,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "zendesk",
@@ -391,7 +391,7 @@
       "blogUrl": "https://zendesk.engineering/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "intercom",
@@ -399,7 +399,7 @@
       "blogUrl": "https://www.intercom.com/blog/engineering/",
       "ok": true,
       "itemCount": 6,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "elastic",
@@ -407,7 +407,7 @@
       "blogUrl": "https://www.elastic.co/blog/category/engineering",
       "ok": true,
       "itemCount": 12,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "mongodb",
@@ -415,7 +415,7 @@
       "blogUrl": "https://www.mongodb.com/company/blog/engineering",
       "ok": true,
       "itemCount": 46,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "confluent",
@@ -423,7 +423,7 @@
       "blogUrl": "https://www.confluent.io/blog/",
       "ok": true,
       "itemCount": 5,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "hashicorp",
@@ -431,15 +431,15 @@
       "blogUrl": "https://www.hashicorp.com/blog",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "vercel",
       "company": "Vercel",
       "blogUrl": "https://vercel.com/blog",
       "ok": true,
-      "itemCount": 3,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "itemCount": 4,
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "adyen",
@@ -447,7 +447,7 @@
       "blogUrl": "https://medium.com/adyen",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "ing",
@@ -455,7 +455,7 @@
       "blogUrl": "https://medium.com/ing-blog",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "klarna",
@@ -463,7 +463,7 @@
       "blogUrl": "https://engineering.klarna.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "booking",
@@ -471,7 +471,7 @@
       "blogUrl": "https://medium.com/booking-com-development",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "skyscanner",
@@ -479,7 +479,7 @@
       "blogUrl": "https://medium.com/@SkyscannerEng",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "bolt",
@@ -487,7 +487,7 @@
       "blogUrl": "https://medium.com/bolt-labs",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "blablacar",
@@ -495,7 +495,7 @@
       "blogUrl": "https://medium.com/blablacar",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "doctolib",
@@ -503,7 +503,7 @@
       "blogUrl": "https://medium.com/doctolib",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "criteo",
@@ -511,7 +511,7 @@
       "blogUrl": "https://medium.com/criteo-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "deliveroo",
@@ -519,7 +519,7 @@
       "blogUrl": "https://deliveroo.engineering/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "back-market",
@@ -527,7 +527,7 @@
       "blogUrl": "https://engineering.backmarket.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "trivago",
@@ -535,7 +535,7 @@
       "blogUrl": "https://tech.trivago.com/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "soundcloud",
@@ -543,7 +543,7 @@
       "blogUrl": "https://developers.soundcloud.com/blog/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "gov-uk",
@@ -551,7 +551,7 @@
       "blogUrl": "https://technology.blog.gov.uk/",
       "ok": true,
       "itemCount": 4,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "jetbrains",
@@ -559,7 +559,7 @@
       "blogUrl": "https://blog.jetbrains.com/",
       "ok": true,
       "itemCount": 7,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "ably",
@@ -567,7 +567,7 @@
       "blogUrl": "https://ably.com/blog",
       "ok": true,
       "itemCount": 6,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "takealot",
@@ -575,7 +575,7 @@
       "blogUrl": "https://medium.com/takealot-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "africas-talking",
@@ -583,7 +583,7 @@
       "blogUrl": "https://blog.africastalking.com/",
       "ok": true,
       "itemCount": 3,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "flutterwave",
@@ -591,7 +591,7 @@
       "blogUrl": "https://dev.to/flutterwaveeng",
       "ok": true,
       "itemCount": 12,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "github-availability",
@@ -599,7 +599,7 @@
       "blogUrl": "https://github.blog/tag/github-availability-report/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "microsoft-azure",
@@ -607,7 +607,7 @@
       "blogUrl": "https://azure.microsoft.com/en-us/blog/",
       "ok": true,
       "itemCount": 3,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "google-cloud",
@@ -615,7 +615,7 @@
       "blogUrl": "https://cloud.google.com/blog",
       "ok": true,
       "itemCount": 14,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "mozilla",
@@ -623,7 +623,7 @@
       "blogUrl": "https://hacks.mozilla.org/",
       "ok": true,
       "itemCount": 20,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "heroku",
@@ -631,7 +631,7 @@
       "blogUrl": "https://www.heroku.com/blog/category/engineering/",
       "ok": true,
       "itemCount": 51,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "honeycomb",
@@ -639,7 +639,7 @@
       "blogUrl": "https://www.honeycomb.io/blog",
       "ok": true,
       "itemCount": 30,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "indeed",
@@ -647,7 +647,7 @@
       "blogUrl": "https://engineering.indeedblog.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "klaviyo",
@@ -655,7 +655,7 @@
       "blogUrl": "https://klaviyo.tech/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "squarespace",
@@ -663,7 +663,7 @@
       "blogUrl": "https://engineering.squarespace.com/",
       "ok": true,
       "itemCount": 20,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "nytimes",
@@ -671,7 +671,7 @@
       "blogUrl": "https://open.nytimes.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "box",
@@ -679,7 +679,7 @@
       "blogUrl": "https://medium.com/box-tech-blog",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "brex",
@@ -687,7 +687,7 @@
       "blogUrl": "https://medium.com/brexeng",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "chime",
@@ -695,7 +695,7 @@
       "blogUrl": "https://medium.com/life-at-chime",
       "ok": true,
       "itemCount": 3,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "coinbase",
@@ -703,7 +703,7 @@
       "blogUrl": "https://medium.com/the-coinbase-blog",
       "ok": true,
       "itemCount": 3,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "replit",
@@ -711,7 +711,7 @@
       "blogUrl": "https://blog.replit.com/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "neon",
@@ -719,7 +719,7 @@
       "blogUrl": "https://neon.com/blog",
       "ok": true,
       "itemCount": 52,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "nvidia",
@@ -727,23 +727,23 @@
       "blogUrl": "https://developer.nvidia.com/blog/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "apple-ml",
       "company": "Apple",
       "blogUrl": "https://machinelearning.apple.com/",
       "ok": true,
-      "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "itemCount": 11,
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "atlassian",
       "company": "Atlassian",
       "blogUrl": "https://www.atlassian.com/engineering",
       "ok": true,
-      "itemCount": 9,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "itemCount": 11,
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "deepmind",
@@ -751,7 +751,7 @@
       "blogUrl": "https://deepmind.google/blog/",
       "ok": true,
       "itemCount": 7,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "revolut",
@@ -759,7 +759,7 @@
       "blogUrl": "https://medium.com/revolut",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "n26",
@@ -767,7 +767,7 @@
       "blogUrl": "https://medium.com/insiden26",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "checkout-com",
@@ -775,7 +775,7 @@
       "blogUrl": "https://medium.com/checkout-com-techblog",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "qonto",
@@ -783,7 +783,7 @@
       "blogUrl": "https://medium.com/qonto-way",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "alan",
@@ -791,34 +791,31 @@
       "blogUrl": "https://medium.com/alan",
       "ok": true,
       "itemCount": 6,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "financial-times",
       "company": "Financial Times",
       "blogUrl": "https://medium.com/ft-product-technology",
-      "ok": false,
+      "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-08T17:37:34.043Z",
-      "error": "HTTP 429"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "bbc",
       "company": "BBC",
       "blogUrl": "https://medium.com/bbc-product-technology",
-      "ok": false,
+      "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-08T17:37:34.043Z",
-      "error": "HTTP 429"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "asos",
       "company": "ASOS",
       "blogUrl": "https://medium.com/asos-techblog",
-      "ok": false,
+      "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-08T17:37:34.043Z",
-      "error": "HTTP 429"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "canonical",
@@ -826,7 +823,7 @@
       "blogUrl": "https://ubuntu.com/blog",
       "ok": true,
       "itemCount": 5,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "ovhcloud",
@@ -834,7 +831,7 @@
       "blogUrl": "https://blog.ovhcloud.com/",
       "ok": true,
       "itemCount": 9,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "grafana",
@@ -842,7 +839,7 @@
       "blogUrl": "https://grafana.com/blog/",
       "ok": true,
       "itemCount": 5,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "hellofresh",
@@ -850,16 +847,15 @@
       "blogUrl": "https://engineering.hellofresh.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "just-eat-takeaway",
       "company": "Just Eat Takeaway",
       "blogUrl": "https://medium.com/justeattakeaway-tech",
-      "ok": false,
+      "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-08T17:37:34.043Z",
-      "error": "HTTP 429"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "olx",
@@ -867,7 +863,7 @@
       "blogUrl": "https://tech.olx.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "adevinta",
@@ -893,7 +889,7 @@
       "blogUrl": "https://supabase.com/blog",
       "ok": true,
       "itemCount": 51,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "mercari",
@@ -901,7 +897,7 @@
       "blogUrl": "https://engineering.mercari.com/en/blog/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "ly-corporation",
@@ -909,7 +905,7 @@
       "blogUrl": "https://techblog.lycorp.co.jp/en",
       "ok": true,
       "itemCount": 51,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "gojek",
@@ -944,7 +940,7 @@
       "blogUrl": "https://blog.flipkart.tech/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "razorpay",
@@ -952,7 +948,7 @@
       "blogUrl": "https://engineering.razorpay.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "zerodha",
@@ -960,7 +956,7 @@
       "blogUrl": "https://zerodha.tech/blog/",
       "ok": true,
       "itemCount": 13,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "jumia",
@@ -968,7 +964,7 @@
       "blogUrl": "https://medium.com/jumia-tech",
       "ok": true,
       "itemCount": 8,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "twiga",
@@ -976,7 +972,7 @@
       "blogUrl": "https://medium.com/twigatech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "adobe",
@@ -984,7 +980,7 @@
       "blogUrl": "https://medium.com/adobetech",
       "ok": true,
       "itemCount": 8,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "bukalapak",
@@ -992,7 +988,7 @@
       "blogUrl": "https://medium.com/bukalapak-data",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "bumble",
@@ -1000,7 +996,7 @@
       "blogUrl": "https://medium.com/bumble-tech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "coursera",
@@ -1008,7 +1004,7 @@
       "blogUrl": "https://medium.com/coursera-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "cred",
@@ -1016,7 +1012,7 @@
       "blogUrl": "https://engineering.cred.club/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "dailymotion",
@@ -1024,7 +1020,7 @@
       "blogUrl": "https://medium.com/dailymotion",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "disney-streaming",
@@ -1032,7 +1028,7 @@
       "blogUrl": "https://medium.com/disney-streaming",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "dream11",
@@ -1040,7 +1036,7 @@
       "blogUrl": "https://blog.dream11engineering.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "faire",
@@ -1048,7 +1044,7 @@
       "blogUrl": "https://craft.faire.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "getir",
@@ -1056,7 +1052,7 @@
       "blogUrl": "https://medium.com/getir",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "glovo",
@@ -1064,7 +1060,7 @@
       "blogUrl": "https://medium.com/glovo-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "groww",
@@ -1072,7 +1068,7 @@
       "blogUrl": "https://medium.com/groww-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "hepsiburada",
@@ -1080,7 +1076,7 @@
       "blogUrl": "https://medium.com/hepsiburadatech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "ifood",
@@ -1088,7 +1084,7 @@
       "blogUrl": "https://medium.com/ifood-tech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "intuit",
@@ -1096,7 +1092,7 @@
       "blogUrl": "https://medium.com/intuit-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "jiohotstar",
@@ -1104,7 +1100,7 @@
       "blogUrl": "https://blog.hotstar.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "khan-academy",
@@ -1112,7 +1108,7 @@
       "blogUrl": "https://blog.khanacademy.org/engineering/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "medium",
@@ -1120,7 +1116,7 @@
       "blogUrl": "https://medium.engineering/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "meesho",
@@ -1128,7 +1124,7 @@
       "blogUrl": "https://medium.com/meesho-tech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "mercado-libre",
@@ -1136,7 +1132,7 @@
       "blogUrl": "https://medium.com/mercadolibre-tech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "miro",
@@ -1144,7 +1140,7 @@
       "blogUrl": "https://medium.com/miro-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "myntra",
@@ -1152,7 +1148,7 @@
       "blogUrl": "https://medium.com/myntra-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "nextdoor",
@@ -1160,7 +1156,7 @@
       "blogUrl": "https://engblog.nextdoor.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "outbrain",
@@ -1168,7 +1164,7 @@
       "blogUrl": "https://medium.com/outbrain-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "riskified",
@@ -1176,7 +1172,7 @@
       "blogUrl": "https://medium.com/riskified-technology",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "scribd",
@@ -1184,7 +1180,7 @@
       "blogUrl": "https://tech.scribd.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "shopee",
@@ -1192,7 +1188,7 @@
       "blogUrl": "https://medium.com/shopee",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "square",
@@ -1200,7 +1196,7 @@
       "blogUrl": "https://developer.squareup.com/blog/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "strava",
@@ -1208,7 +1204,7 @@
       "blogUrl": "https://medium.com/strava-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "tinder",
@@ -1216,7 +1212,7 @@
       "blogUrl": "https://medium.com/tinder",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "tokopedia",
@@ -1224,7 +1220,7 @@
       "blogUrl": "https://medium.com/tokopedia-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "traveloka",
@@ -1232,7 +1228,7 @@
       "blogUrl": "https://medium.com/traveloka-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "trendyol",
@@ -1240,7 +1236,7 @@
       "blogUrl": "https://medium.com/trendyol-tech",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "udemy",
@@ -1248,7 +1244,7 @@
       "blogUrl": "https://medium.com/udemy-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "wix",
@@ -1256,7 +1252,7 @@
       "blogUrl": "https://medium.com/wix-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "zepto",
@@ -1264,7 +1260,7 @@
       "blogUrl": "https://blog.zeptonow.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "augment-code",
@@ -1272,7 +1268,7 @@
       "blogUrl": "https://www.augmentcode.com/blog",
       "ok": true,
       "itemCount": 17,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "stackblitz",
@@ -1280,7 +1276,7 @@
       "blogUrl": "https://blog.stackblitz.com/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "character-ai",
@@ -1288,7 +1284,7 @@
       "blogUrl": "https://blog.character.ai/",
       "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "coderabbit",
@@ -1296,7 +1292,7 @@
       "blogUrl": "https://www.coderabbit.ai/blog",
       "ok": true,
       "itemCount": 46,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "cognition",
@@ -1304,7 +1300,7 @@
       "blogUrl": "https://cognition.ai/blog",
       "ok": true,
       "itemCount": 24,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "elevenlabs",
@@ -1312,7 +1308,7 @@
       "blogUrl": "https://elevenlabs.io/blog",
       "ok": true,
       "itemCount": 6,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "factory",
@@ -1320,7 +1316,7 @@
       "blogUrl": "https://factory.ai/news",
       "ok": true,
       "itemCount": 25,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "graphite",
@@ -1328,7 +1324,7 @@
       "blogUrl": "https://graphite.dev/blog",
       "ok": true,
       "itemCount": 18,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "langchain",
@@ -1336,7 +1332,7 @@
       "blogUrl": "https://blog.langchain.com/",
       "ok": true,
       "itemCount": 52,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "linear",
@@ -1344,7 +1340,7 @@
       "blogUrl": "https://linear.app/now",
       "ok": true,
       "itemCount": 25,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "lovable",
@@ -1352,7 +1348,7 @@
       "blogUrl": "https://lovable.dev/blog",
       "ok": true,
       "itemCount": 32,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "mistral",
@@ -1360,7 +1356,7 @@
       "blogUrl": "https://mistral.ai/news",
       "ok": true,
       "itemCount": 7,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "modal",
@@ -1368,7 +1364,7 @@
       "blogUrl": "https://modal.com/blog",
       "ok": true,
       "itemCount": 51,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "openrouter",
@@ -1376,7 +1372,7 @@
       "blogUrl": "https://openrouter.ai/announcements",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "pinecone",
@@ -1384,7 +1380,7 @@
       "blogUrl": "https://www.pinecone.io/blog/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "replicate",
@@ -1392,7 +1388,7 @@
       "blogUrl": "https://replicate.com/blog",
       "ok": true,
       "itemCount": 29,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "sierra",
@@ -1400,7 +1396,7 @@
       "blogUrl": "https://sierra.ai/blog",
       "ok": true,
       "itemCount": 43,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "sourcegraph",
@@ -1408,7 +1404,7 @@
       "blogUrl": "https://sourcegraph.com/blog",
       "ok": true,
       "itemCount": 31,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "temporal",
@@ -1416,7 +1412,7 @@
       "blogUrl": "https://temporal.io/blog",
       "ok": true,
       "itemCount": 51,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "together-ai",
@@ -1424,7 +1420,7 @@
       "blogUrl": "https://www.together.ai/blog",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "weaviate",
@@ -1432,7 +1428,7 @@
       "blogUrl": "https://weaviate.io/blog",
       "ok": true,
       "itemCount": 8,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "zed",
@@ -1440,7 +1436,7 @@
       "blogUrl": "https://zed.dev/blog",
       "ok": true,
       "itemCount": 51,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "snap",
@@ -1448,15 +1444,15 @@
       "blogUrl": "https://eng.snap.com",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "affirm",
       "company": "Affirm",
       "blogUrl": "https://tech.affirm.com",
       "ok": true,
-      "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "itemCount": 11,
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "cash-app",
@@ -1464,7 +1460,7 @@
       "blogUrl": "https://code.cash.app",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "robinhood",
@@ -1473,7 +1469,7 @@
       "ok": false,
       "itemCount": 10,
       "lastSuccess": "2026-12-09T10:44:48.416Z",
-      "error": "not fetched: Medium time budget used up"
+      "error": "HTTP 429"
     },
     {
       "id": "carta",
@@ -1482,7 +1478,7 @@
       "ok": false,
       "itemCount": 10,
       "lastSuccess": "2026-12-09T10:44:48.416Z",
-      "error": "not fetched: Medium time budget used up"
+      "error": "HTTP 429"
     },
     {
       "id": "thumbtack",
@@ -1491,7 +1487,7 @@
       "ok": false,
       "itemCount": 10,
       "lastSuccess": "2026-12-09T10:44:48.416Z",
-      "error": "not fetched: Medium time budget used up"
+      "error": "HTTP 429"
     },
     {
       "id": "ebay",
@@ -1499,7 +1495,7 @@
       "blogUrl": "https://innovation.ebayinc.com/stories/",
       "ok": true,
       "itemCount": 3,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "airbnb-design",
@@ -1507,7 +1503,7 @@
       "blogUrl": "https://medium.com/airbnb-design",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "atlassian-design",
@@ -1515,7 +1511,7 @@
       "blogUrl": "https://medium.com/designing-atlassian",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "dropbox-design",
@@ -1523,7 +1519,7 @@
       "blogUrl": "https://medium.com/dropbox-design",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "google-design",
@@ -1531,7 +1527,7 @@
       "blogUrl": "https://medium.com/google-design",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "ibm-design",
@@ -1539,39 +1535,43 @@
       "blogUrl": "https://medium.com/design-ibm",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "lyft-design",
       "company": "Lyft",
       "blogUrl": "https://design.lyft.com/",
-      "ok": true,
+      "ok": false,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-09T20:54:04.447Z",
+      "error": "not fetched: Medium time budget used up"
     },
     {
       "id": "meta-design",
       "company": "Meta",
       "blogUrl": "https://medium.com/facebook-design",
-      "ok": true,
+      "ok": false,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-09T20:54:04.447Z",
+      "error": "not fetched: Medium time budget used up"
     },
     {
       "id": "microsoft-design",
       "company": "Microsoft",
       "blogUrl": "https://medium.com/microsoft-design",
-      "ok": true,
+      "ok": false,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-09T20:54:04.447Z",
+      "error": "not fetched: Medium time budget used up"
     },
     {
       "id": "salesforce-design",
       "company": "Salesforce",
       "blogUrl": "https://medium.com/salesforce-ux",
-      "ok": true,
+      "ok": false,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-09T20:54:04.447Z",
+      "error": "not fetched: Medium time budget used up"
     },
     {
       "id": "slack-design",
@@ -1579,23 +1579,25 @@
       "blogUrl": "https://slack.design/",
       "ok": true,
       "itemCount": 40,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "spotify-design",
       "company": "Spotify",
       "blogUrl": "https://medium.com/spotify-design",
-      "ok": true,
+      "ok": false,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-09T20:54:04.447Z",
+      "error": "not fetched: Medium time budget used up"
     },
     {
       "id": "uber-design",
       "company": "Uber",
       "blogUrl": "https://medium.com/uber-design",
-      "ok": true,
+      "ok": false,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-09T20:54:04.447Z",
+      "error": "not fetched: Medium time budget used up"
     },
     {
       "id": "target",
@@ -1603,7 +1605,7 @@
       "blogUrl": "https://tech.target.com/blog",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "sainsburys",
@@ -1612,25 +1614,23 @@
       "ok": false,
       "itemCount": 10,
       "lastSuccess": "2026-12-09T14:45:34.522Z",
-      "error": "not fetched: Medium time budget used up"
+      "error": "HTTP 429"
     },
     {
       "id": "john-lewis",
       "company": "John Lewis",
       "blogUrl": "https://medium.com/john-lewis-software-engineering",
-      "ok": false,
+      "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-09T14:45:34.522Z",
-      "error": "not fetched: Medium time budget used up"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "jpmorgan-chase",
       "company": "JPMorgan Chase",
       "blogUrl": "https://medium.com/next-at-chase",
-      "ok": false,
+      "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-09T14:45:34.522Z",
-      "error": "not fetched: Medium time budget used up"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     },
     {
       "id": "kraken",
@@ -1638,10 +1638,68 @@
       "blogUrl": "https://blog.kraken.com/category/product/engineering",
       "ok": true,
       "itemCount": 7,
-      "lastSuccess": "2026-12-09T20:54:04.447Z"
+      "lastSuccess": "2026-12-10T07:08:11.083Z"
     }
   ],
   "items": [
+    {
+      "id": "b25cf17518b7",
+      "sourceId": "github",
+      "company": "GitHub",
+      "title": "GitHub availability report: November 2026",
+      "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+      "publishedAt": "2026-12-10T01:36:41.000Z",
+      "excerpt": "In November, we experienced five incidents that resulted in degraded performance across GitHub services.",
+      "kind": null,
+      "domains": [
+        "infra",
+        "ops-sre",
+        "performance"
+      ],
+      "image": "https://blog.github.com/media/blog/github-availability-report-november-2026/0-nov9-actions-workflow-runs-failing.png"
+    },
+    {
+      "id": "9059329d41d4",
+      "sourceId": "atlassian",
+      "company": "Atlassian",
+      "title": "How Seven Media Group and Logicalis put AI to work in service delivery",
+      "url": "https://www.atlassian.com/blog/jira-service-management/ai-powered-service-delivery-customer-panel",
+      "publishedAt": "2026-12-09T23:03:16.000Z",
+      "excerpt": "Two service leaders shared how Jira Service Management and Rovo are changing everyday workflows – and their advice for others making the move.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://atlassianblog.wpengine.com/wp-content/uploads/2026/02/rovo-at-work-ai-agents-in-action-hero-1120x545@2x.png"
+    },
+    {
+      "id": "f45536476859",
+      "sourceId": "atlassian",
+      "company": "Atlassian",
+      "title": "Integrating AI Agents into Everyday Workflows with Forge Remote Agents",
+      "url": "https://www.atlassian.com/blog/development/integrating-ai-agents-into-everyday-workflows-with-forge-remote-agents",
+      "publishedAt": "2026-12-09T22:31:21.000Z",
+      "excerpt": "Your AI agent is built. Now bring it into Jira. Connect externally hosted AI agents to Jira with Forge Remote Agents. You’ve built an agent that can investigate bugs, generate tests, or handle specialized tasks. Now you need a way for…",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://atlassianblog.wpengine.com/wp-content/uploads/2026/12/remote_agents_1.png"
+    },
+    {
+      "id": "1064593756bd",
+      "sourceId": "affirm",
+      "company": "Affirm",
+      "title": "Personalizing Our Onboarding Experience",
+      "url": "https://tech.affirm.com/personalizing-our-onboarding-experience-9022fed77ed7",
+      "publishedAt": "2026-12-09T21:36:46.000Z",
+      "excerpt": "It shapes the user’s navigation through the application’s experiences. For a financial technology platform, it is imperative for users to gain a thorough understanding of the financial services available. At Affirm, we sought out to…",
+      "kind": null,
+      "domains": [
+        "fintech"
+      ],
+      "image": "https://cdn-images-1.medium.com/max/1024/1*1iePvYHJx_5cx6fowA_xrg.png"
+    },
     {
       "id": "771388c1de13",
       "sourceId": "cloudflare",
@@ -1656,6 +1714,37 @@
         "security"
       ],
       "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9E1GHQPFS2YHCMV16098QJY.png"
+    },
+    {
+      "id": "af14df99d117",
+      "sourceId": "dropbox",
+      "company": "Dropbox",
+      "title": "How Nova helps Dropbox connect AI token spend to measurable engineering ROI",
+      "url": "https://dropbox.tech/machine-learning/nova-helps-dropbox-connect-ai-token-spend-to-measurable-engineering-roi",
+      "publishedAt": "2026-12-09T20:00:00.000Z",
+      "excerpt": "Nova gives teams a standardized way to automate defined, repeatable software delivery tasks like testing, debugging, and code review inside our workflows.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "testing"
+      ],
+      "image": "https://dropbox.tech/cms/content/dam/dropbox/tech-blog/en-us/2026/december/nova/Machine%20Learning-How%20Nova%20turns%20unmanaged%20AI%20token%20spend%20into%20measurable%20engineering%20ROI-1440x305-light.png"
+    },
+    {
+      "id": "4d8420e87a33",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Build persistent agents with LangSmith Managed Agents",
+      "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+      "publishedAt": "2026-12-09T19:28:39.000Z",
+      "excerpt": "LangSmith Managed Agents gives teams a simple path to build, deploy and improve persistent agents on any model provider, in LangSmith Cloud, BYOC or self-hosted.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "cloud",
+        "infra"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18cf93671e5aee80c113db_6b18cf7a2a0d1649c4969353_introducing-langsmith-managed-agents-cover.png"
     },
     {
       "id": "4fd2cc89ad01",
@@ -1711,7 +1800,7 @@
       "title": "Battery Life Engineering for AI Glasses",
       "url": "https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/",
       "publishedAt": "2026-12-09T18:45:05.000Z",
-      "excerpt": "Our last episode delved into the hardware engineering that goes into the ultra-narrow batteries for Meta’s AI Glasses. On this episode of the Meta Tech Podcast, Pascal is joined by Rey and Dmitrii from Meta’s Wearables team to discuss the…",
+      "excerpt": "Our last episode delved into the hardware engineering that goes into the ultra-narrow batteries for Meta’s AI Glasses. On this episode of the Meta Tech Podcast, Pascal is joined by Rey and Dmitrii to discuss the software side of battery…",
       "kind": null,
       "domains": [
         "ai"
@@ -1745,22 +1834,6 @@
         "ai"
       ],
       "image": "https://slack.engineering/wp-content/uploads/sites/7/2026/12/Frame-2055252713.png?w=1020"
-    },
-    {
-      "id": "4d8420e87a33",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Build persistent agents with LangSmith Managed Agents",
-      "url": "https://www.langchain.com/blog/langsmith-managed-agents",
-      "publishedAt": "2026-12-09T18:13:27.000Z",
-      "excerpt": "LangSmith Managed Agents gives teams a simple path to build, deploy and improve persistent agents on any model provider, in LangSmith Cloud, BYOC or self-hosted.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "cloud",
-        "infra"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18cf93671e5aee80c113db_6b18cf7a2a0d1649c4969353_introducing-langsmith-managed-agents-cover.png"
     },
     {
       "id": "98eff0c5dc76",
@@ -2190,6 +2263,53 @@
         "databases"
       ],
       "image": "https://planetscale.com/assets/whats-the-rush-postgres-19-0-at-planetscale-social-q0fxAvo0.png"
+    },
+    {
+      "id": "e11183e026f1",
+      "sourceId": "janestreet",
+      "company": "Jane Street",
+      "title": "We're building a new ML compilers team at Jane Street, and we're hiring!",
+      "url": "https://blog.janestreet.com/ml-compilers-at-js/",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "excerpt": "Today, large neural net models running on our fleet of GPUs drive many of our trading strategies. These models span a wide range of architectures, from those that look similar to the LLMs the rest of the world is focused on to custom…",
+      "kind": null,
+      "domains": [
+        "fintech",
+        "ml",
+        "ai",
+        "languages"
+      ],
+      "image": "https://blog.janestreet.com/ml-compilers-at-js/featimg.png"
+    },
+    {
+      "id": "d2271637efcb",
+      "sourceId": "vercel",
+      "company": "Vercel",
+      "title": "Add Vercel CI as a Deployment Check",
+      "url": "https://vercel.com/changelog/add-vercel-ci-as-a-deployment-check",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "excerpt": "",
+      "kind": null,
+      "domains": [
+        "frontend",
+        "infra"
+      ],
+      "image": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/ceng-update-32a1af07936504729958f125c5012543-asset-0/bb14675fbf8f3c139111e64b2031a039/vercel-ci-deployment-checks-og.png"
+    },
+    {
+      "id": "9f79e153e139",
+      "sourceId": "apple-ml",
+      "company": "Apple",
+      "title": "AI Agents Need Persistent Awareness, Not Just External Memory",
+      "url": "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "excerpt": "Agentic AI systems are increasingly expected to operate over long horizons, yet current architectures lack a scalable mechanism for maintaining awareness of past interactions. We formalize awareness of the past as an agent’s ability to…",
+      "kind": null,
+      "domains": [
+        "ml",
+        "ai"
+      ],
+      "image": "https://mlr.cdn-apple.com/media/Home_1200x630_48225d82e9.png"
     },
     {
       "id": "db76a50e6301",
@@ -16734,6 +16854,21 @@
       "image": "https://engineeringblog.yelp.com/images/previews/2026-09-29-the-making-of-the-yelp-assistant-ui-preview.jpg"
     },
     {
+      "id": "cfe8e900401f",
+      "sourceId": "openai",
+      "company": "OpenAI",
+      "title": "How we will do better for Australia",
+      "url": "https://openai.com/index/how-we-will-do-better-for-australia",
+      "publishedAt": "2026-09-28T19:00:00.000Z",
+      "excerpt": "OpenAI apologises for incidents involving Australian government websites and outlines stronger safeguards and support to strengthen Australia’s cyber defences.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "ops-sre"
+      ],
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/27qbrKJfTn2i8yoYkoNM3M/976d3d86067d405f4b43d93cb6dc632e/how_we_will_do_better_for_australia.png?w=1600&h=900&fit=fill"
+    },
+    {
       "id": "cf468ec39dd6",
       "sourceId": "openai",
       "company": "OpenAI",
@@ -16748,21 +16883,6 @@
         "ops-sre"
       ],
       "image": "https://images.ctfassets.net/kftzwdyauwt9/7pgu4BdlPJCuac2hOkAnS9/2b074a0c7a643bbf330a5d93235655e4/towards-safety-cases-for-frontier-ai-training-seo.png?w=1600&h=900&fit=fill"
-    },
-    {
-      "id": "cfe8e900401f",
-      "sourceId": "openai",
-      "company": "OpenAI",
-      "title": "How we will do better for Australia",
-      "url": "https://openai.com/index/how-we-will-do-better-for-australia",
-      "publishedAt": "2026-09-28T19:00:00.000Z",
-      "excerpt": "OpenAI apologises for incidents involving Australian government websites and outlines stronger safeguards and support to strengthen Australia’s cyber defences.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "ops-sre"
-      ],
-      "image": "https://images.ctfassets.net/kftzwdyauwt9/27qbrKJfTn2i8yoYkoNM3M/976d3d86067d405f4b43d93cb6dc632e/how_we_will_do_better_for_australia.png?w=1600&h=900&fit=fill"
     },
     {
       "id": "a3ee2c2c4e87",
