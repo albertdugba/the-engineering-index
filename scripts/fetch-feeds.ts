@@ -82,7 +82,9 @@ function politeFetch(url: string): Promise<Response> {
 async function fetchPageSource(source: Source, known: Set<string>): Promise<SourceResult> {
   const res = await politeFetch(source.feedUrl);
   if (!res.ok) return { source, error: `HTTP ${res.status}` };
-  const links = pageLinks(await res.text(), res.url || source.feedUrl, source.linkPattern!, source.exclude);
+  // Links are resolved against the configured address, not where it redirected to, so a site that
+  // redirects to another host (github.blog to blog.github.com) keeps its usual post addresses.
+  const links = pageLinks(await res.text(), source.feedUrl, source.linkPattern!, source.exclude);
   if (links.length === 0) return { source, error: 'no post links found on the page' };
   // Posts already in the feed keep what was read before; only new ones are opened.
   const posts: RawPost[] = [];

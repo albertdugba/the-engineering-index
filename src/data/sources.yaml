@@ -308,9 +308,8 @@
 - id: duolingo
   company: Duolingo
   blogUrl: https://blog.duolingo.com/hub/engineering/
-  feedUrl: https://blog.duolingo.com/rss/
+  feedUrl: https://blog.duolingo.com/hub/engineering/rss/
   defaultDomains: []
-  requireMatch: true
 
 - id: microsoft
   company: Microsoft
@@ -458,7 +457,6 @@
   blogUrl: https://technology.blog.gov.uk/
   feedUrl: https://technology.blog.gov.uk/feed/
   defaultDomains: []
-  requireMatch: true
 
 - id: jetbrains
   company: JetBrains
@@ -497,10 +495,13 @@
 
 # --- US ---
 
+# The tag's own feed now redirects to the main GitHub blog feed, so its listing page is read instead.
 - id: github-availability
   company: GitHub
   blogUrl: https://github.blog/tag/github-availability-report/
-  feedUrl: https://github.blog/tag/github-availability-report/feed/
+  feedUrl: https://github.blog/tag/github-availability-report/
+  format: page
+  linkPattern: ^https://github\.blog/news-insights/company-news/github-availability-report-[a-z0-9-]+/$
   defaultDomains: [ops-sre]
 
 - id: microsoft-azure
@@ -605,7 +606,6 @@
   blogUrl: https://developer.nvidia.com/blog/
   feedUrl: https://developer.nvidia.com/blog/feed/
   defaultDomains: [ai]
-  requireMatch: true
 
 - id: apple-ml
   company: Apple
@@ -882,10 +882,15 @@
   feedUrl: https://medium.com/feed/hepsiburadatech
   defaultDomains: [commerce]
 
+# Moved off Medium in late 2025 to its own site, which has no feed (see format: page above).
+# Posts are /<category>/<slug>/; one-segment links are category pages.
 - id: ifood
   company: iFood
-  blogUrl: https://medium.com/ifood-tech
-  feedUrl: https://medium.com/feed/ifood-tech
+  blogUrl: https://tech.ifood.com.br/
+  feedUrl: https://tech.ifood.com.br/
+  format: page
+  linkPattern: ^https://tech\.ifood\.com\.br/[a-z-]+/[a-z0-9-]+/$
+  exclude: ^https://tech\.ifood\.com\.br/(assets|_next|en)/
   defaultDomains: [commerce]
 
 - id: intuit
@@ -971,7 +976,6 @@
   blogUrl: https://developer.squareup.com/blog/
   feedUrl: https://developer.squareup.com/blog/rss.xml
   defaultDomains: [fintech]
-  requireMatch: true
 
 - id: strava
   company: Strava
@@ -1328,7 +1332,6 @@
   blogUrl: https://tech.target.com/blog
   feedUrl: https://tech.target.com/rss/feed.xml
   defaultDomains: [commerce]
-  requireMatch: true
 
 - id: sainsburys
   company: Sainsbury's

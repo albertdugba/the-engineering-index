@@ -1,0 +1,47 @@
+# Weekly: reports followed blogs that keep failing or have gone quiet (see scripts/feed-health.ts).
+# The report goes into one open issue titled "Feed health", updated in place each week, so the
+# repository doesn't fill up with issues. When there's nothing to report, the issue is closed.
+name: Feed health
+
+on:
+  schedule:
+    - cron: '7 8 * * 1' # Mondays, 08:07 UTC (after the morning feed refresh)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Write the report
+        run: npm run --silent feed-health > report.md
+      - name: Post it to the "Feed health" issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --search 'in:title "Feed health"' --json number,title \
+            --jq '[.[] | select(.title == "Feed health")][0].number // empty')
+          if [ ! -s report.md ]; then
+            echo "Nothing to report."
+            if [ -n "$number" ]; then gh issue close "$number" --comment "All blogs are loading and posting again."; fi
+            exit 0
+          fi
+          { echo "Generated $(date -u +%Y-%m-%d) from the latest feed refresh. Updated weekly."; echo; cat report.md; } > body.md
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+          else
+            gh issue create --title "Feed health" --body-file body.md
+          fi
+          cat body.md >> "$GITHUB_STEP_SUMMARY"
