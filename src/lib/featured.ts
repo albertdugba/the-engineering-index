@@ -35,6 +35,8 @@ export const SLOTS: { name: string; count: number; match: (c: Candidate) => bool
 export const FEATURED_COUNT = SLOTS.reduce((n, s) => n + s.count, 0);
 /** Nothing published before this is featured (unless flagged `featured: true`): older write-ups stay in the library. */
 export const FEATURED_SINCE = new Date('2023-01-01T00:00:00Z');
+/** A post from a company not on the featured list (src/data/featured-companies.yaml) needs this many HN points. */
+export const MIN_HN_POINTS = 200;
 /** "Recent" for the AI and engineering slots. */
 export const FRESH_DAYS = 365;
 /**
@@ -89,9 +91,12 @@ export function pickFeatured<T extends Candidate>(
   hn: HnFile,
   now = Date.now(),
   day = Math.floor(now / 86_400_000),
+  /** Companies whose write-ups can be featured; others need MIN_HN_POINTS. Leave out to allow anyone. */
+  companies?: ReadonlySet<string>,
 ): T[] {
+  const goodEnough = (c: T) => !companies || companies.has(c.company) || (hn[c.id]?.points ?? 0) >= MIN_HN_POINTS;
   const eligible = candidates.filter(
-    (c) => c.featured === true || (c.featured !== false && c.publishedAt >= FEATURED_SINCE),
+    (c) => c.featured === true || (c.featured !== false && c.publishedAt >= FEATURED_SINCE && goodEnough(c)),
   );
   const byScore = [...eligible].sort((a, b) => score(b, hn, now) - score(a, hn, now) || a.id.localeCompare(b.id));
   const fresh = (c: T) => now - c.publishedAt.valueOf() < FRESH_DAYS * 86_400_000;
@@ -120,7 +125,8 @@ export function pickFeatured<T extends Candidate>(
       filled.set(slot, filled.get(slot)! + 1);
     }
   }
-  for (const c of byScore) {
+  // Places a slot couldn't fill go to the best of the rest, write-ups before more postmortems.
+  for (const c of [...byScore.filter((c) => !isIncident(c)), ...byScore.filter(isIncident)]) {
     if (picked.length >= FEATURED_COUNT) break;
     if (!taken(c)) picked.push(c);
   }

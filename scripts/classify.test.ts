@@ -106,4 +106,20 @@ describe('classify: engineering filter', () => {
     expect(c('Next at Chase Connect — December 2026').engineering).toBe(false);
     expect(c('"Friday Five" Featuring Kaylee Edwards, Senior Engineer').engineering).toBe(false);
   });
+
+  it('judges by the title, so a marketing summary full of engineering words is not enough', () => {
+    expect(c('Factory and Databricks', 'Deploy agents at scale with low-latency inference').engineering).toBe(false);
+    expect(
+      c('Our data plane doesn’t run on Postgres anymore', 'How we moved our data plane to object storage').engineering,
+    ).toBe(true);
+  });
+
+  it('rejects partnerships, launches, events and explainers', () => {
+    expect(c('Cognition and McKinsey form an alliance to help enterprises scale AI').engineering).toBe(false);
+    expect(c('pg_pinecone now deploys on Render in one click').engineering).toBe(false);
+    expect(c('The Radish AI team joins Lovable to scale agentic capabilities').engineering).toBe(false);
+    expect(c('How to choose the best speech to text API for your use case').engineering).toBe(false);
+    expect(c('Everything We Talked About at O11yDay London 2026: recap').engineering).toBe(false);
+    expect(c('Stock Up in the New Rust Shop! Enjoy a 20% Sale').engineering).toBe(false);
+  });
 });

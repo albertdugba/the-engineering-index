@@ -323,7 +323,12 @@ export function mergeFeed(
   const health: FeedFile['sources'] = [];
   for (const r of results) {
     const prevHealth = previous?.sources.find((s) => s.id === r.source.id);
-    const earlier = previous?.items.filter((i) => i.sourceId === r.source.id) ?? [];
+    // Earlier posts are kept, but re-checked against the engineering filter, so tightening it
+    // (or turning on requireMatch) also clears out posts that got in under the old rules.
+    const earlier =
+      previous?.items.filter(
+        (i) => i.sourceId === r.source.id && (!r.source.requireMatch || classify(i.title, i.excerpt).engineering),
+      ) ?? [];
     if (r.skipped) {
       items.push(...earlier);
       if (prevHealth) health.push(prevHealth);

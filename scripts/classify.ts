@@ -100,11 +100,18 @@ const TITLE_DOMAIN_RULES: [Domain, RegExp][] = [
   ],
 ];
 
+// The filter for general company blogs (requireMatch in sources.yaml): keep a post only if its title
+// reads as engineering, or its summary describes the team's own engineering work, and it isn't a
+// launch, partnership, event or explainer. Checked on the title rather than the summary, because
+// marketing summaries are full of words like "deploy", "inference" and "scaling".
 const ENGINEERING =
-  /\b(engineer(ing|s)?|how we|we built|we rebuilt|under the hood|architecture|infrastructure|at scale|scal(ed|ing)|latency|throughput|database|migrat(e|ed|ing|ion)|outage|incident|reliab(le|ility)|open[- ]sourc(e|ed|ing)|microservices?|resilien(ce|cy)|compiler|performance|kubernetes|distributed|testing|deploy(s|ed|ing|ment)?|observability|post-?mortem|rust|golang|python|typescript|benchmark|profiling|kernel|ebpf|protocol|cryptograph(y|ic)|algorithm|evals?|inference|training)\b/i;
+  /\b(engineer(ing|s)?|how we|we built|we rebuilt|why we|we moved|we made|we cut|we reduced|we scaled|we replaced|we migrated|lessons|under the hood|behind the scenes|inside|deep dive|internals|architecture|infrastructure|at scale|scal(ed|ing)|latency|throughput|database|migrat(e|ed|ing|ion)|outage|incident|reliab(le|ility)|open[- ]sourc(e|ed|ing)|microservices?|resilien(ce|cy)|compiler|performance|kubernetes|distributed|testing|observability|post-?mortem|rust(?! shop)|golang|benchmark|profiling|kernel|ebpf|protocol|cryptograph(y|ic)|algorithm|evals?|rebuil(t|ding)|rewr(ote|iting|ite)|optimi[sz](ed|ing|ation)|debugg(ed|ing)|sharding|caching|indexing|quantization)\b/i;
+
+const FIRST_HAND =
+  /\b(how we|we built|we rebuilt|we moved|we replaced|we migrated|we scaled|we cut|we reduced|our (engineering|engineers|infrastructure|systems?|platform team|backend|data plane|architecture))\b/i;
 
 const NOT_ENGINEERING =
-  /\b(named a leader|gartner|forrester|magic quadrant|partner(s|ship)? with|webinar|customer stor(y|ies)|case study|survey|trends (from|in|reshaping)|letter to|joint statement|funding|acquir(es|ed|ing)|acquisition|now available|generally available|pricing|event recap|conference|summit|awards?|honou?red|announc(e|es|ing)|introduc(es|ing)|what'?s new|now supports|adds|expand(s|ing) (its|our)|footprint|guide to|partner growth|q[1-4]'?\d{2}|hackathons?|newsletter|friday five|tech kids|next at chase connect)\b/i;
+  /\b(named a leader|gartner|forrester|magic quadrant|partner(s|ship|ing)?( with)?|alliance|collaborat(es|ion)|webinar|customer stor(y|ies)|case study|survey|trends (from|in|reshaping)|letter to|joint statement|funding|acquir(es|ed|ing)|acquisition|now available|generally available|is live|pricing|event recap|recap|conference|summit|awards?|honou?red|startup of the year|announc(e|es|ing)|introduc(es|ing)|launch(es|ed|ing)?|what'?s new|now supports|adds|expand(s|ing) (its|our)|footprint|guide to|beginner'?s guide|partner growth|q[1-4]'?\d{2}|hackathons?|newsletter|digest|round-?up|highlights|year in review|friday five|tech kids|next at chase connect|joins?|join us|hello from|new home|one click|deploys? on|what is an?|how to (choose|connect|use)|choosing an?|best practices for|small talk|interview with|how we hire|hiring|careers?|sale|merch)\b/i;
 
 export interface Classification {
   kind: Kind | null;
@@ -123,6 +130,7 @@ export function classify(title: string, summary: string, defaultDomains: Domain[
     ...TITLE_DOMAIN_RULES.filter(([, re]) => re.test(title)),
   ].map(([d]) => d);
   const domains = [...new Set([...defaultDomains, ...keywordDomains])].slice(0, 4);
-  const engineering = (kind !== null || ENGINEERING.test(text)) && !NOT_ENGINEERING.test(title);
+  const engineering =
+    (kind !== null || ENGINEERING.test(title) || FIRST_HAND.test(summary)) && !NOT_ENGINEERING.test(title);
   return { kind, domains, engineering };
 }

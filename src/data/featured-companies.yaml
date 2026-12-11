@@ -1,0 +1,63 @@
+# Companies whose engineering writing is good enough to feature on the home page ("Start here").
+# Their write-ups can be featured; anyone else's only if the post itself did well on Hacker News
+# (see MIN_HN_POINTS in src/lib/featured.ts) or the entry is flagged `featured: true`.
+# Everything stays in the library either way: this only decides what's featured.
+#
+# The bar: engineering teams known for detailed, first-hand write-ups about systems they run at scale.
+# Names must match the entries' `company` field exactly.
+
+# Infrastructure, cloud and developer platforms
+- Cloudflare
+- AWS
+- Google
+- Microsoft
+- GitHub
+- GitLab
+- Datadog
+- Fastly
+- Vercel
+- Tailscale
+- Fly.io
+- PlanetScale
+- Honeycomb
+- Databricks
+- Snowflake
+- Confluent
+
+# AI labs
+- Anthropic
+- OpenAI
+- Google DeepMind
+
+# Consumer and marketplace companies with long-running engineering blogs
+- Meta
+- Netflix
+- Uber
+- Lyft
+- Airbnb
+- DoorDash
+- Instacart
+- Spotify
+- Discord
+- Slack
+- Dropbox
+- Pinterest
+- LinkedIn
+- Shopify
+- Etsy
+- Booking.com
+- Grab
+- Roblox
+- Canva
+- Figma
+- Notion
+- Atlassian
+
+# Payments and finance
+- Stripe
+- Monzo
+- Square
+- Coinbase
+
+# Landmark incidents, written up by the company itself
+- CrowdStrike

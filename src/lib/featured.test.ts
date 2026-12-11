@@ -88,6 +88,13 @@ describe('pickFeatured', () => {
     expect(pickFeatured(flagged, hn, now, 0).map((c) => c.id)).toContain('pm-2019');
   });
 
+  it('only features listed companies, or posts that did well on Hacker News', () => {
+    const listed = new Set(['pm-new', 'ai-1', 'eng-1']);
+    const ids = pickFeatured(library, viral, now, 0, listed).map((c) => c.id);
+    // pm-old and eng-old aren't listed but have 2,000 HN points; the rest of the unlisted ones are out.
+    expect(ids.sort()).toEqual(['ai-1', 'eng-1', 'eng-old', 'pm-new', 'pm-old']);
+  });
+
   it('takes one entry per company', () => {
     const list = [
       ...library,

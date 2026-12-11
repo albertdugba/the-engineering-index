@@ -8,9 +8,15 @@
 #   linkPattern     page only: regex matching the full URL of the blog's posts
 #   exclude         page only: regex for links to skip that match linkPattern
 #   defaultDomains  domains every post from this blog gets (see src/lib/taxonomy.ts)
-#   requireMatch    true for general company blogs: keep only posts whose title or summary
-#                   reads as engineering writing (see ENGINEERING in scripts/classify.ts),
-#                   to skip product launches and business news
+#   requireMatch    true for general company blogs: keep only posts whose title reads as
+#                   engineering writing, or whose summary describes the team's own engineering
+#                   work (see scripts/classify.ts), to skip launches, partnerships, events,
+#                   tutorials and business news. Earlier posts are re-checked on every run.
+#
+# Removed Dec 2026 as mostly marketing, SEO tutorials or announcements rather than engineering
+# write-ups: OpenRouter, ElevenLabs, Sierra, Factory, Africa's Talking, OVHcloud, Twilio, Confluent,
+# JetBrains, Character.AI, Plaid, Canonical, Elastic, Shopee (design and brand posts), Robinhood
+# (culture posts) and Disney Streaming (only "This week in Scala" links, last posted 2022).
 #
 # Blogs without a working public feed (checked Dec 2026): LinkedIn, DoorDash, X/Twitter, Anthropic, incident.io, Fastly, Algolia, Asana, CockroachDB,
 # Gusto, Riot Games, Wolt, Babbel, Delivery Hero, Ocado, Auto Trader, The Guardian, Goldman Sachs,
@@ -274,13 +280,6 @@
   feedUrl: https://www.americanexpress.io/feed.xml
   defaultDomains: [fintech]
 
-- id: plaid
-  company: Plaid
-  blogUrl: https://plaid.com/blog/
-  feedUrl: https://plaid.com/blog/rss.xml
-  defaultDomains: [fintech]
-  requireMatch: true
-
 - id: ramp
   company: Ramp
   blogUrl: https://engineering.ramp.com/
@@ -317,13 +316,6 @@
   feedUrl: https://devblogs.microsoft.com/engineering-at-microsoft/feed/
   defaultDomains: []
 
-- id: twilio
-  company: Twilio
-  blogUrl: https://www.twilio.com/en-us/blog
-  feedUrl: https://www.twilio.com/en-us/blog/feed
-  defaultDomains: []
-  requireMatch: true
-
 - id: zendesk
   company: Zendesk
   blogUrl: https://zendesk.engineering/
@@ -337,25 +329,11 @@
   defaultDomains: []
   requireMatch: true
 
-- id: elastic
-  company: Elastic
-  blogUrl: https://www.elastic.co/blog/category/engineering
-  feedUrl: https://www.elastic.co/blog/feed
-  defaultDomains: [data]
-  requireMatch: true
-
 - id: mongodb
   company: MongoDB
   blogUrl: https://www.mongodb.com/company/blog/engineering
   feedUrl: https://www.mongodb.com/blog/rss
   defaultDomains: [databases]
-  requireMatch: true
-
-- id: confluent
-  company: Confluent
-  blogUrl: https://www.confluent.io/blog/
-  feedUrl: https://www.confluent.io/rss.xml
-  defaultDomains: [data]
   requireMatch: true
 
 - id: hashicorp
@@ -458,13 +436,6 @@
   feedUrl: https://technology.blog.gov.uk/feed/
   defaultDomains: []
 
-- id: jetbrains
-  company: JetBrains
-  blogUrl: https://blog.jetbrains.com/
-  feedUrl: https://blog.jetbrains.com/feed/
-  defaultDomains: []
-  requireMatch: true
-
 - id: ably
   company: Ably
   blogUrl: https://ably.com/blog
@@ -479,13 +450,6 @@
   blogUrl: https://medium.com/takealot-engineering
   feedUrl: https://medium.com/feed/takealot-engineering
   defaultDomains: [commerce]
-
-- id: africas-talking
-  company: "Africa's Talking"
-  blogUrl: https://blog.africastalking.com/
-  feedUrl: https://blog.africastalking.com/feed
-  defaultDomains: []
-  requireMatch: true
 
 - id: flutterwave
   company: Flutterwave
@@ -620,6 +584,7 @@
   blogUrl: https://www.atlassian.com/engineering
   feedUrl: https://www.atlassian.com/engineering/feed
   defaultDomains: []
+  requireMatch: true
 
 - id: deepmind
   company: Google DeepMind
@@ -639,6 +604,7 @@
   blogUrl: https://medium.com/insiden26
   feedUrl: https://medium.com/feed/insiden26
   defaultDomains: [fintech]
+  requireMatch: true
 
 - id: checkout-com
   company: Checkout.com
@@ -676,20 +642,6 @@
   blogUrl: https://medium.com/asos-techblog
   feedUrl: https://medium.com/feed/asos-techblog
   defaultDomains: [commerce]
-
-- id: canonical
-  company: Canonical
-  blogUrl: https://ubuntu.com/blog
-  feedUrl: https://ubuntu.com/blog/feed
-  defaultDomains: [infra]
-  requireMatch: true
-
-- id: ovhcloud
-  company: OVHcloud
-  blogUrl: https://blog.ovhcloud.com/
-  feedUrl: https://blog.ovhcloud.com/feed/
-  defaultDomains: [cloud]
-  requireMatch: true
 
 - id: grafana
   company: Grafana Labs
@@ -839,12 +791,6 @@
   feedUrl: https://medium.com/feed/dailymotion
   defaultDomains: []
 
-- id: disney-streaming
-  company: Disney Streaming
-  blogUrl: https://medium.com/disney-streaming
-  feedUrl: https://medium.com/feed/disney-streaming
-  defaultDomains: []
-
 - id: dream11
   company: Dream11
   blogUrl: https://blog.dream11engineering.com/
@@ -965,12 +911,6 @@
   feedUrl: https://tech.scribd.com/feed.xml
   defaultDomains: []
 
-- id: shopee
-  company: Shopee
-  blogUrl: https://medium.com/shopee
-  feedUrl: https://medium.com/feed/shopee
-  defaultDomains: [commerce]
-
 - id: square
   company: Square
   blogUrl: https://developer.squareup.com/blog/
@@ -1044,13 +984,6 @@
   defaultDomains: [ai, frontend]
   requireMatch: true
 
-- id: character-ai
-  company: Character.AI
-  blogUrl: https://blog.character.ai/
-  feedUrl: https://blog.character.ai/rss/
-  defaultDomains: [ai]
-  requireMatch: true
-
 - id: coderabbit
   company: CodeRabbit
   blogUrl: https://www.coderabbit.ai/blog
@@ -1062,20 +995,6 @@
   company: Cognition
   blogUrl: https://cognition.ai/blog
   feedUrl: https://devin.ai/rss.xml
-  defaultDomains: [ai]
-  requireMatch: true
-
-- id: elevenlabs
-  company: ElevenLabs
-  blogUrl: https://elevenlabs.io/blog
-  feedUrl: https://elevenlabs.io/blog/rss.xml
-  defaultDomains: [ai]
-  requireMatch: true
-
-- id: factory
-  company: Factory
-  blogUrl: https://factory.ai/news
-  feedUrl: https://factory.com/news/rss
   defaultDomains: [ai]
   requireMatch: true
 
@@ -1119,13 +1038,6 @@
   feedUrl: https://modal.com/blog/atom.xml
   defaultDomains: [ai, infra]
 
-- id: openrouter
-  company: OpenRouter
-  blogUrl: https://openrouter.ai/announcements
-  feedUrl: https://openrouter.ai/blog/feed.xml
-  defaultDomains: [ai]
-  requireMatch: true
-
 - id: pinecone
   company: Pinecone
   blogUrl: https://www.pinecone.io/blog/
@@ -1137,13 +1049,6 @@
   company: Replicate
   blogUrl: https://replicate.com/blog
   feedUrl: https://replicate.com/blog/rss
-  defaultDomains: [ai]
-  requireMatch: true
-
-- id: sierra
-  company: Sierra
-  blogUrl: https://sierra.ai/blog
-  feedUrl: https://sierra.ai/rss.xml
   defaultDomains: [ai]
   requireMatch: true
 
@@ -1200,12 +1105,6 @@
   company: Cash App
   blogUrl: https://code.cash.app
   feedUrl: https://code.cash.app/feed.xml
-  defaultDomains: [fintech]
-
-- id: robinhood
-  company: Robinhood
-  blogUrl: https://medium.com/robinhood-engineering
-  feedUrl: https://medium.com/feed/robinhood-engineering
   defaultDomains: [fintech]
 
 - id: carta
@@ -1338,6 +1237,7 @@
   blogUrl: https://medium.com/sainsburys-engineering
   feedUrl: https://medium.com/feed/sainsburys-engineering
   defaultDomains: [commerce]
+  requireMatch: true
 
 - id: john-lewis
   company: John Lewis
