@@ -25,6 +25,8 @@ const lead = entries.find((e) => e.data.pinned) ?? featuredAll[dayNumber % featu
 const featured = featuredAll.filter((e) => e !== lead).slice(0, 6);
 const newPosts = feedItems.slice(0, 5);
 const leadCover = coverFor(lead.id);
+// The longest word in the company name, for sizing it on the generated card.
+const leadWordLength = Math.max(6, ...lead.data.company.split(/\s+/).map((w) => w.length));
 const recentIncidents = entries
   .filter(isIncident)
   .sort((a, b) => b.data.incident!.date.valueOf() - a.data.incident!.date.valueOf())
@@ -138,9 +140,13 @@ const KIND_ICONS: Record<Kind, string> = {
               isIncident(lead) ? 'bg-incident-soft text-incident' : 'bg-accent-soft text-accent',
             ]}
           >
-            <div class="flex flex-col justify-between p-6 sm:p-9">
+            <div class="@container flex min-w-0 flex-col justify-between p-6 sm:p-9">
               <span class="font-mono text-xs tracking-widest uppercase">{KINDS[lead.data.kind].label}</span>
-              <span class="font-serif text-[clamp(2.75rem,13vw,6rem)] leading-[0.9] font-medium tracking-tight text-balance text-ink">
+              {/* Sized so the longest word fits the column instead of running under the bar beside it. */}
+              <span
+                class="font-serif leading-[0.9] font-medium tracking-tight text-balance text-ink"
+                style={`font-size: min(6rem, ${(150 / leadWordLength).toFixed(1)}cqi)`}
+              >
                 {lead.data.company}
               </span>
               <span class="font-mono text-xs tracking-wide">
