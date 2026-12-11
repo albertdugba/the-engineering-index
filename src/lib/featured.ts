@@ -33,6 +33,8 @@ export const SLOTS: { name: string; count: number; match: (c: Candidate) => bool
   { name: 'engineering', count: 3, match: (c) => !isIncident(c) && !isAi(c), freshFirst: true },
 ];
 export const FEATURED_COUNT = SLOTS.reduce((n, s) => n + s.count, 0);
+/** Nothing published before this is featured (unless flagged `featured: true`): older write-ups stay in the library. */
+export const FEATURED_SINCE = new Date('2023-01-01T00:00:00Z');
 /** "Recent" for the AI and engineering slots. */
 export const FRESH_DAYS = 365;
 /**
@@ -88,7 +90,9 @@ export function pickFeatured<T extends Candidate>(
   now = Date.now(),
   day = Math.floor(now / 86_400_000),
 ): T[] {
-  const eligible = candidates.filter((c) => c.featured !== false);
+  const eligible = candidates.filter(
+    (c) => c.featured === true || (c.featured !== false && c.publishedAt >= FEATURED_SINCE),
+  );
   const byScore = [...eligible].sort((a, b) => score(b, hn, now) - score(a, hn, now) || a.id.localeCompare(b.id));
   const fresh = (c: T) => now - c.publishedAt.valueOf() < FRESH_DAYS * 86_400_000;
 

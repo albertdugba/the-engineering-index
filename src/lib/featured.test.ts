@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { pickFeatured, sameUrl, score, type Candidate, type HnFile } from './featured';
 
 const now = Date.parse('2026-12-11T00:00:00Z');
-const old = new Date('2020-01-01');
+const old = new Date('2023-06-01');
 
 const entry = (id: string, over: Partial<Candidate> = {}): Candidate => ({
   id,
@@ -78,6 +78,14 @@ describe('pickFeatured', () => {
       expect(ids.filter((id) => id.startsWith('pm')).length).toBe(2);
       expect(ids.filter((id) => id.startsWith('ai')).length).toBe(2);
     }
+  });
+
+  it('leaves out anything published before 2023 unless it is flagged', () => {
+    const list = [...library, entry('pm-2019', { publishedAt: new Date('2019-07-02'), severity: 'critical' })];
+    const hn: HnFile = { ...viral, 'pm-2019': { points: 9000, comments: 0 } };
+    expect(pickFeatured(list, hn, now, 0).map((c) => c.id)).not.toContain('pm-2019');
+    const flagged = list.map((c) => (c.id === 'pm-2019' ? { ...c, featured: true } : c));
+    expect(pickFeatured(flagged, hn, now, 0).map((c) => c.id)).toContain('pm-2019');
   });
 
   it('takes one entry per company', () => {
