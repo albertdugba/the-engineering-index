@@ -9,7 +9,6 @@ kind: practice
 domains: [ai, security, fintech]
 tags: [ai-agents, offensive-security, agent-harness, guardrails, penetration-testing]
 difficulty: intermediate
-featured: true
 tldr: Monzo runs goal-driven AI agents that attack its own systems from fresh, throwaway hosts, with a separate safety system vetting every action before it runs.
 ---
 

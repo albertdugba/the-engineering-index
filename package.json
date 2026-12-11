@@ -25,6 +25,7 @@
     "feeds": "node scripts/fetch-feeds.ts",
     "retag": "node scripts/retag-feed.ts",
     "favicons": "node scripts/fetch-favicons.ts",
+    "hn": "node scripts/fetch-hn.ts",
     "colors": "node scripts/company-colors.ts",
     "covers": "node scripts/fetch-covers.ts",
     "icons": "node scripts/make-icons.ts",

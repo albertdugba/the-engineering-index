@@ -1,0 +1,350 @@
+{
+  "adyen-50tb-postgres-upgrade-2018": {
+    "points": 0,
+    "comments": 0
+  },
+  "airbnb-llm-test-migration-2025": {
+    "points": 1,
+    "comments": 0
+  },
+  "anthropic-three-quality-issues-2025": {
+    "points": 381,
+    "comments": 116
+  },
+  "atlassian-april-2022-outage": {
+    "points": 0,
+    "comments": 0
+  },
+  "aws-kinesis-us-east-1-2020": {
+    "points": 355,
+    "comments": 146
+  },
+  "aws-s3-us-east-1-2017": {
+    "points": 1246,
+    "comments": 515
+  },
+  "aws-us-east-1-dynamodb-dns-2025": {
+    "points": 551,
+    "comments": 174
+  },
+  "aws-us-east-1-network-event-2021": {
+    "points": 638,
+    "comments": 388
+  },
+  "azure-front-door-outage-2025": {
+    "points": 0,
+    "comments": 0
+  },
+  "azure-gateway-update-surge-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "azure-openai-retry-storm-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "azure-openai-sweden-central-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "azure-vm-extension-storage-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "azure-west-us-2-storm-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "azure-west-us-optical-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "canva-api-gateway-outage-2024": {
+    "points": 7,
+    "comments": 0
+  },
+  "circleci-security-incident-2023": {
+    "points": 94,
+    "comments": 16
+  },
+  "cloudflare-1111-cname-order-2026": {
+    "points": 466,
+    "comments": 162
+  },
+  "cloudflare-byoip-outage-2026": {
+    "points": 190,
+    "comments": 125
+  },
+  "cloudflare-cloudbleed-2017": {
+    "points": 115,
+    "comments": 11
+  },
+  "cloudflare-control-plane-outage-2023": {
+    "points": 486,
+    "comments": 231
+  },
+  "cloudflare-june-21-2022-outage": {
+    "points": 703,
+    "comments": 229
+  },
+  "cloudflare-november-2025-outage": {
+    "points": 1465,
+    "comments": 916
+  },
+  "cloudflare-pingora-2022": {
+    "points": 456,
+    "comments": 123
+  },
+  "cloudflare-regex-outage-2019": {
+    "points": 698,
+    "comments": 149
+  },
+  "cloudflare-route-leak-2026": {
+    "points": 165,
+    "comments": 62
+  },
+  "cloudflare-workers-kv-outage-2025": {
+    "points": 67,
+    "comments": 15
+  },
+  "crowdstrike-channel-file-291-2024": {
+    "points": 0,
+    "comments": 0
+  },
+  "datadog-march-2023-outage": {
+    "points": 8,
+    "comments": 0
+  },
+  "dekka-round-trip-from-accra-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "denic-dnssec-outage-2026": {
+    "points": 3,
+    "comments": 0
+  },
+  "discord-authentication-outage-2023": {
+    "points": 7,
+    "comments": 0
+  },
+  "discord-trillions-of-messages-2023": {
+    "points": 435,
+    "comments": 234
+  },
+  "discord-voice-outage-2026": {
+    "points": 1,
+    "comments": 0
+  },
+  "doordash-dispatch-platform-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "doordash-homepage-transformer-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "doordash-llm-search-grounding-2026": {
+    "points": 268,
+    "comments": 213
+  },
+  "doordash-squashfs-config-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "dropbox-magic-pocket-2016": {
+    "points": 1,
+    "comments": 0
+  },
+  "epic-games-fortnite-outage-2018": {
+    "points": 0,
+    "comments": 0
+  },
+  "facebook-outage-oct-2021": {
+    "points": 473,
+    "comments": 286
+  },
+  "fastly-june-8-outage-2021": {
+    "points": 148,
+    "comments": 106
+  },
+  "figma-horizontal-sharding-2024": {
+    "points": 568,
+    "comments": 223
+  },
+  "flutterwave-stablecoin-cross-border-payments-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "github-august-17-outage-2026": {
+    "points": 719,
+    "comments": 2
+  },
+  "github-ddos-2018": {
+    "points": 0,
+    "comments": 0
+  },
+  "github-oct21-incident-2018": {
+    "points": 0,
+    "comments": 0
+  },
+  "github-pr-search-index-2026": {
+    "points": 8,
+    "comments": 0
+  },
+  "github-write-outages-october-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "gitlab-database-outage-2017": {
+    "points": 1,
+    "comments": 1
+  },
+  "gocardless-postgres-outage-2017": {
+    "points": 322,
+    "comments": 117
+  },
+  "google-ai-code-migrations-2025": {
+    "points": 2,
+    "comments": 0
+  },
+  "google-cloud-europe-west2-power-2026": {
+    "points": 12,
+    "comments": 3
+  },
+  "google-cloud-europe-west4-cooling-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "google-cloud-june-2025-outage": {
+    "points": 209,
+    "comments": 218
+  },
+  "google-cloud-network-outage-2019": {
+    "points": 570,
+    "comments": 182
+  },
+  "google-cloud-storage-us-central1-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "google-sre-postmortem-culture": {
+    "points": 2,
+    "comments": 0
+  },
+  "google-user-id-service-outage-2020": {
+    "points": 729,
+    "comments": 198
+  },
+  "heroku-june-10-outage-2025": {
+    "points": 4,
+    "comments": 1
+  },
+  "instapaper-outage-2017": {
+    "points": 14,
+    "comments": 0
+  },
+  "microsoft-365-outlook-outage-2026": {
+    "points": 450,
+    "comments": 356
+  },
+  "monzo-ai-agents-security-testing-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "monzo-modern-bank-backend-2016": {
+    "points": 88,
+    "comments": 76
+  },
+  "netflix-simian-army-2011": {
+    "points": 21,
+    "comments": 27
+  },
+  "notion-sharding-postgres-2021": {
+    "points": 0,
+    "comments": 0
+  },
+  "nubank-21000-databases-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "openai-dec-11-2024-outage": {
+    "points": 80,
+    "comments": 30
+  },
+  "pinterest-sharding-mysql-2015": {
+    "points": 2,
+    "comments": 0
+  },
+  "ramp-inspect-background-agent-2026": {
+    "points": 122,
+    "comments": 27
+  },
+  "roblox-73-hour-outage-2021": {
+    "points": 0,
+    "comments": 0
+  },
+  "segment-goodbye-microservices-2018": {
+    "points": 281,
+    "comments": 252
+  },
+  "sentry-transaction-id-wraparound-2015": {
+    "points": 0,
+    "comments": 0
+  },
+  "shopify-deconstructing-the-monolith-2019": {
+    "points": 2,
+    "comments": 0
+  },
+  "slack-incident-2-22-22": {
+    "points": 297,
+    "comments": 171
+  },
+  "slack-outage-jan-4-2021": {
+    "points": 313,
+    "comments": 106
+  },
+  "spotify-honk-background-coding-agent-2025": {
+    "points": 3,
+    "comments": 0
+  },
+  "stack-overflow-regex-outage-2016": {
+    "points": 0,
+    "comments": 0
+  },
+  "stripe-elevated-error-rates-2019": {
+    "points": 203,
+    "comments": 108
+  },
+  "stripe-idempotency-2017": {
+    "points": 280,
+    "comments": 50
+  },
+  "stripe-minions-coding-agents-2026": {
+    "points": 93,
+    "comments": 81
+  },
+  "stripe-online-migrations-2017": {
+    "points": 268,
+    "comments": 56
+  },
+  "twilio-billing-incident-2013": {
+    "points": 0,
+    "comments": 0
+  },
+  "uber-michelangelo-2017": {
+    "points": 2,
+    "comments": 0
+  },
+  "uber-postgres-to-mysql-2016": {
+    "points": 0,
+    "comments": 0
+  },
+  "uber-ureview-ai-code-review-2025": {
+    "points": 0,
+    "comments": 0
+  },
+  "zalando-llm-ui-library-migration-2025": {
+    "points": 1,
+    "comments": 1
+  }
+}

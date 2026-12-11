@@ -1,6 +1,6 @@
 ---
 import CompanyMark from '../ui/CompanyMark.astro';
-import { entryHref, getEntries } from '../../lib/entries';
+import { entryHref, featuredEntries, getEntries } from '../../lib/entries';
 import { feedItems } from '../../lib/feed';
 
 const SUGGESTIONS = [
@@ -27,7 +27,7 @@ const SUGGESTIONS = [
   'Rust',
 ];
 
-const picks = (await getEntries()).filter((e) => e.data.featured).slice(0, 4);
+const picks = featuredEntries(await getEntries()).slice(0, 4);
 const fresh = feedItems.slice(0, 4);
 ---
 

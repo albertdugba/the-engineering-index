@@ -10,7 +10,6 @@ kind: postmortem
 domains: [ai, infra, ops-sre, observability]
 tags: [kubernetes, control-plane, dns, telemetry, rollout]
 difficulty: intermediate
-featured: true
 tldr: A new telemetry service overloaded the Kubernetes control plane in OpenAI's largest clusters, breaking DNS-based service discovery across every product.
 incident:
   date: 2024-12-11

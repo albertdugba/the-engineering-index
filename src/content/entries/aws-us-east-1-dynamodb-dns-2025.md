@@ -9,7 +9,6 @@ kind: postmortem
 domains: [cloud, ops-sre, networking, databases]
 tags: [dns, race-condition, dynamodb, ec2, automation, cascading-failure]
 difficulty: deep-dive
-featured: true
 tldr: A race between two copies of DynamoDB's DNS automation left its main endpoint with no IP addresses, and the knock-on effects kept parts of AWS's biggest region broken for 14 hours.
 incident:
   date: 2025-10-19

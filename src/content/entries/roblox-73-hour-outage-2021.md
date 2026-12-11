@@ -10,7 +10,6 @@ kind: postmortem
 domains: [infra, ops-sre, data, observability]
 tags: [consul, boltdb, service-discovery, shared-infrastructure, observability]
 difficulty: deep-dive
-featured: true
 tldr: Two unrelated problems deep inside Consul, the backbone of Roblox's infrastructure, took the platform down for 73 hours.
 incident:
   date: 2021-10-28

@@ -9,7 +9,6 @@ kind: postmortem
 domains: [security, infra]
 tags: [windows, kernel, config-deploys, validation, staged-rollout]
 difficulty: intermediate
-featured: true
 tldr: A routine content update to CrowdStrike's Windows sensor crashed millions of machines worldwide, because a config file had one more field than the code that read it.
 incident:
   date: 2024-07-19

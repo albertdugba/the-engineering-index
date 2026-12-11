@@ -9,7 +9,6 @@ kind: postmortem
 domains: [cloud, networking, ops-sre]
 tags: [cdn, config-deploys, latent-bug, rollback, azure]
 difficulty: intermediate
-featured: true
 tldr: A valid customer configuration change hit a dormant bug in Azure Front Door, crashed edge servers worldwide, and took down Microsoft 365, the Azure Portal and thousands of sites for over eight hours.
 incident:
   date: 2025-10-29

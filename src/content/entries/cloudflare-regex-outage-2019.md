@@ -10,7 +10,6 @@ kind: postmortem
 domains: [networking, security, infra]
 tags: [regex, waf, cpu-exhaustion, global-deploy, config-change]
 difficulty: deep-dive
-featured: true
 tldr: One WAF rule with a badly backtracking regular expression maxed out CPU on every Cloudflare server worldwide at once.
 incident:
   date: 2019-07-02

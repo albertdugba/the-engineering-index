@@ -10,7 +10,6 @@ kind: postmortem
 domains: [databases, ops-sre]
 tags: [postgresql, backups, replication, human-error, data-loss]
 difficulty: intermediate
-featured: true
 tldr: While fighting replication lag, an engineer wiped the primary database's data directory, and almost every backup method turned out not to work.
 incident:
   date: 2017-01-31

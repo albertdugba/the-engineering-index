@@ -1,11 +1,28 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { INCIDENT_KINDS, slugify, type Domain } from './taxonomy';
+import { pickFeatured, type HnFile } from './featured';
+import hnData from '../data/hn.json';
 
 export type Entry = CollectionEntry<'entries'>;
 
 export async function getEntries(): Promise<Entry[]> {
   const entries = await getCollection('entries');
   return entries.sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+}
+
+/** The featured entries, best first, picked from their scores and `featured` flags (see featured.ts). */
+export function featuredEntries(all: Entry[], now = Date.now()): Entry[] {
+  const byId = new Map(all.map((e) => [e.id, e]));
+  const candidates = all.map((e) => ({
+    id: e.id,
+    company: e.data.company,
+    kind: e.data.kind,
+    publishedAt: e.data.publishedAt,
+    difficulty: e.data.difficulty,
+    severity: e.data.incident?.severity,
+    featured: e.data.featured,
+  }));
+  return pickFeatured(candidates, hnData as HnFile, now).map((c) => byId.get(c.id)!);
 }
 
 export const isIncident = (e: Entry) => INCIDENT_KINDS.includes(e.data.kind);

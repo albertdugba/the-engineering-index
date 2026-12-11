@@ -9,7 +9,6 @@ kind: architecture
 domains: [ai, infra, developer-experience]
 tags: [ai-agents, coding-agents, developer-productivity, ci, mcp]
 difficulty: intermediate
-featured: true
 tldr: How Stripe's unattended coding agents get from a Slack message to a reviewed pull request, producing over a thousand merged PRs a week.
 ---
 

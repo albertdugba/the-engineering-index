@@ -8,7 +8,7 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import SeverityPill from '../components/ui/SeverityPill.astro';
 import StatGrid from '../components/ui/StatGrid.astro';
 import { DOMAINS, INCIDENT_KINDS, KINDS, KIND_KEYS, type Kind } from '../lib/taxonomy';
-import { companies, entryHref, formatDate, getEntries, isIncident } from '../lib/entries';
+import { companies, entryHref, featuredEntries, formatDate, getEntries, isIncident } from '../lib/entries';
 import { feedItems, feedSources } from '../lib/feed';
 import FeedItemRow from '../components/feed/FeedItemRow.astro';
 import CompanyMark from '../components/ui/CompanyMark.astro';
@@ -17,9 +17,10 @@ import { coverFor } from '../lib/covers';
 import { allCompanies } from '../lib/companies';
 
 const entries = await getEntries();
-const featuredAll = entries.filter((e) => e.data.featured);
+// Picked automatically from each entry's score (see src/lib/featured.ts). A pinned entry stays as the
+// lead; otherwise the lead rotates daily through the picks, and the rest fill the six cards below it.
+const featuredAll = featuredEntries(entries);
 const dayNumber = Math.floor(Date.now() / 86_400_000);
-// A pinned entry stays as the lead; otherwise the lead rotates daily through the featured ones.
 const lead = entries.find((e) => e.data.pinned) ?? featuredAll[dayNumber % featuredAll.length];
 const featured = featuredAll.filter((e) => e !== lead).slice(0, 6);
 const newPosts = feedItems.slice(0, 5);

@@ -19,7 +19,11 @@ const entries = defineCollection({
       difficulty: z.enum(DIFFICULTY_KEYS),
 
       tldr: z.string().min(20).max(240),
-      featured: z.boolean().default(false),
+      /**
+       * Leave out to let the home page decide from the entry's score (see src/lib/featured.ts):
+       * true always features the entry, false never does.
+       */
+      featured: z.boolean().optional(),
       /** Keep this entry as the home page's lead story instead of rotating daily. */
       pinned: z.boolean().default(false),
 

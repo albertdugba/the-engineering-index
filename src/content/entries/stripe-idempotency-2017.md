@@ -10,7 +10,6 @@ kind: practice
 domains: [fintech, infra]
 tags: [idempotency, api-design, retries, exponential-backoff, distributed-systems]
 difficulty: intro
-featured: true
 tldr: Why every payment API needs idempotency keys, and how retries with exponential backoff and jitter keep failures from snowballing.
 ---
 

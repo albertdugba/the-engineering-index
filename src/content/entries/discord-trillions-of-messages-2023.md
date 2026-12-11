@@ -10,7 +10,6 @@ kind: migration
 domains: [databases, infra, languages]
 tags: [cassandra, scylladb, rust, hot-partitions, request-coalescing]
 difficulty: intermediate
-featured: true
 tldr: Discord moved its message store from 177 Cassandra nodes to 72 ScyllaDB nodes, after adding a Rust data-services layer to tame hot partitions.
 ---
 

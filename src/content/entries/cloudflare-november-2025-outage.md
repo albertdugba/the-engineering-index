@@ -9,7 +9,6 @@ kind: postmortem
 domains: [networking, security, ops-sre, databases]
 tags: [config-files, rust, panics, clickhouse, bot-management, kill-switches]
 difficulty: intermediate
-featured: true
 tldr: A database permissions change doubled the size of a bot-detection config file, which crashed Cloudflare's proxy everywhere it loaded. It was the company's worst outage since 2019.
 incident:
   date: 2025-11-18

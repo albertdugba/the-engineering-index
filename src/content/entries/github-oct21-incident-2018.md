@@ -10,7 +10,6 @@ kind: postmortem
 domains: [databases, networking, ops-sre]
 tags: [mysql, failover, network-partition, orchestrator, consistency]
 difficulty: deep-dive
-featured: true
 tldr: A 43-second network blip caused an automated MySQL failover across the country, and untangling the split writes took 24 hours.
 incident:
   date: 2018-10-21

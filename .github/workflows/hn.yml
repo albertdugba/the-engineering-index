@@ -1,0 +1,47 @@
+# Weekly: refreshes each library entry's Hacker News points and comments (src/data/hn.json), which
+# decide the home page's featured entries (see src/lib/featured.ts). If the numbers changed it commits
+# straight to main, like the feed refresh, which redeploys the site with the new picks.
+name: Hacker News scores
+
+on:
+  schedule:
+    - cron: '23 5 * * 1' # Mondays, 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hn-scores
+  cancel-in-progress: false
+
+jobs:
+  scores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run hn
+      - name: Commit and push
+        run: |
+          if git diff --quiet -- src/data/hn.json; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/hn.json
+          git commit -m "chore(hn): refresh Hacker News scores $(date -u +%Y-%m-%d)"
+          # Someone may have pushed to main meanwhile: put this commit on top and retry.
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+          done
+          exit 1

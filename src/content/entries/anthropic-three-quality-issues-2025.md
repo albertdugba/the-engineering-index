@@ -9,7 +9,6 @@ kind: postmortem
 domains: [ai, infra]
 tags: [llm, model-serving, evals, tpu, compilers, load-balancing]
 difficulty: deep-dive
-featured: true
 tldr: Three unrelated infrastructure bugs (a routing error, a TPU misconfiguration and a compiler bug) quietly made Claude's answers worse for weeks, and the evals didn't catch them.
 incident:
   date: 2025-08-05
