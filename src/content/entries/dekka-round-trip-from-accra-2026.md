@@ -9,8 +9,7 @@ kind: architecture
 domains: [networking, cloud, frontend, performance]
 tags: [latency, west-africa, ghana, submarine-cables, hosting, benchmarks]
 difficulty: intermediate
-featured: true
-pinned: true
+featured: false
 tldr: Measured from Accra, a server in Frankfurt is 109 ms away and one in Johannesburg 169 ms, because traffic goes via London; 20 sequential calls take 39 ms locally and over 2 seconds abroad.
 ---
 
