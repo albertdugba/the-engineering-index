@@ -12,6 +12,11 @@ const SKIP = new Set([
   'instapaper-outage-2017',
   'github-write-outages-october-2026',
   'heroku-june-10-outage-2025',
+  // githubstatus.com only declares GitHub's 120px logo.
+  'github-august-17-outage-2026',
+  'github-pr-search-index-2026',
+  // The source is The Register's article, whose preview is a licensed stock photo, not Microsoft's.
+  'microsoft-365-outlook-outage-2026',
 ]);
 const EXT: Record<string, string> = {
   'image/png': 'png',
