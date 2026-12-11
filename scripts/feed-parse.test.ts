@@ -10,6 +10,9 @@ import {
   idFor,
   mergeFeed,
   metaImage,
+  pageDate,
+  pageLinks,
+  pagePost,
   parseFeed,
   plainText,
   toItems,
@@ -23,6 +26,7 @@ const source = (over: Partial<Source> = {}): Source => ({
   feedUrl: 'https://acme.dev/feed.xml',
   defaultDomains: [],
   requireMatch: false,
+  format: 'feed',
   ...over,
 });
 
@@ -132,6 +136,69 @@ describe('parseFeed: Atom and RSS 1.0', () => {
   it('returns no posts for something that is not a feed', () => {
     expect(parseFeed('<html><body>Not found</body></html>')).toEqual([]);
     expect(parseFeed('')).toEqual([]);
+  });
+});
+
+describe('pageLinks', () => {
+  const html = `
+    <a href="/blog">Blog</a>
+    <a class="card" href="/blog/building-agent-chip">Building Agent Chip</a>
+    <a href="/blog/topic/technology/page/2">2</a>
+    <a href="https://monzo.com/blog/building-agent-chip#top">again</a>
+    <a href="/blog/eat/">Eat</a>
+    <a href="/blog/fca-ai-live-testing-insights?utm_source=x">FCA</a>
+    <a href="https://example.com/blog/elsewhere">elsewhere</a>`;
+
+  it('keeps matching links once each, absolute and cleaned, in page order', () => {
+    expect(
+      pageLinks(html, 'https://monzo.com/blog/technology', '^https://monzo\\.com/blog/[a-z0-9-]+/?$', '/blog/eat/$'),
+    ).toEqual(['https://monzo.com/blog/building-agent-chip', 'https://monzo.com/blog/fca-ai-live-testing-insights']);
+  });
+
+  it('skips the listing page itself', () => {
+    expect(
+      pageLinks('<a href="/blog/technology">Tech</a>', 'https://monzo.com/blog/technology', '/blog/[a-z-]+$'),
+    ).toEqual([]);
+  });
+});
+
+describe('pageDate', () => {
+  it('prefers the meta tag, then structured data, then <time>, then a written date', () => {
+    expect(
+      pageDate('<meta property="article:published_time" content="2026-12-01T09:30:00Z"><time dateTime="2020-01-01">'),
+    ).toEqual(new Date('2026-12-01T09:30:00Z'));
+    expect(pageDate('<script>{"datePublished":"2026-11-02"}</script> June 3, 2020')).toEqual(new Date('2026-11-02'));
+    expect(pageDate('<time dateTime="13 August 2026" class="date">')).toEqual(new Date('2026-08-13T12:00:00Z'));
+    expect(pageDate('<div>December 10, 2026</div><div>December 3, 2026</div>')).toEqual(
+      new Date('2026-12-10T12:00:00Z'),
+    );
+  });
+
+  it('is null when the page has no date', () => {
+    expect(pageDate('<p>No dates here, just 2026.</p>')).toBeNull();
+  });
+});
+
+describe('pagePost', () => {
+  const url = 'https://www.uber.com/us/en/blog/ai-vibe-coding/';
+  it('reads title, summary, image and date from the page', () => {
+    const html = `<head><title>Ignored | Uber</title>
+      <meta data-rh="true" content="From Prompt to Solution &amp; More" property="og:title"/>
+      <meta content="Discover Vibe." property="og:description"/>
+      <meta content="https://tb-static.uber.com/prod/a.png" property="og:image"/></head>
+      <body><div>December 10, 2026</div></body>`;
+    expect(pagePost(html, url)).toEqual({
+      title: 'From Prompt to Solution & More',
+      url,
+      date: new Date('2026-12-10T12:00:00Z'),
+      summary: 'Discover Vibe.',
+      image: 'https://tb-static.uber.com/prod/a.png',
+    });
+  });
+
+  it('falls back to <title>, and leaves out a page with no date', () => {
+    expect(pagePost('<title>Hello world</title><time datetime="2026-01-02">', url)?.title).toBe('Hello world');
+    expect(pagePost('<title>Eat</title>', url)).toBeNull();
   });
 });
 

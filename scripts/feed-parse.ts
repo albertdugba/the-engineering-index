@@ -162,6 +162,79 @@ export function parseFeed(xml: string): RawPost[] {
   return posts;
 }
 
+// Blogs without a feed (format: page in sources.yaml) are read from their listing page instead:
+// pageLinks finds the posts on it, and pagePost reads each new post's own page.
+
+/** Post links on a blog's listing page: absolute, matching the source's linkPattern, in page order. */
+export function pageLinks(html: string, pageUrl: string, linkPattern: string, exclude?: string): string[] {
+  const match = new RegExp(linkPattern);
+  const skip = exclude ? new RegExp(exclude) : null;
+  const links: string[] = [];
+  for (const m of html.matchAll(/<a\b[^>]*?\shref=["']([^"'#]+)["']/gi)) {
+    let url: string | null;
+    try {
+      url = cleanUrl(new URL(decodeEntities(m[1]), pageUrl).toString());
+    } catch {
+      continue;
+    }
+    if (url && url !== cleanUrl(pageUrl) && match.test(url) && !skip?.test(url) && !links.includes(url))
+      links.push(url);
+  }
+  return links;
+}
+
+const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
+
+/**
+ * When a post was published, from its page: the standard meta tags or structured data first, then a
+ * <time> tag, then the first date written out on the page ("December 10, 2026" or "13 August 2026").
+ */
+export function pageDate(html: string): Date | null {
+  const candidates = [
+    html
+      .match(
+        /<meta[^>]+(?:property|name|itemprop)=["'](?:article:published_time|og:published_time|datePublished|date|pubdate)["'][^>]*>/i,
+      )?.[0]
+      .match(/content=["']([^"']+)["']/i)?.[1],
+    html.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1],
+    html.match(/<time[^>]*\sdate[tT]ime=["']([^"']+)["']/)?.[1],
+    html.match(new RegExp(`(?:${MONTHS}) \\d{1,2}, \\d{4}|\\d{1,2} (?:${MONTHS}) \\d{4}`))?.[0],
+  ];
+  for (const c of candidates) {
+    if (!c) continue;
+    // A bare day ("13 August 2026") is read as midday UTC, so no time zone moves it to another day.
+    const d = new Date(/^\d{4}-\d{2}-\d{2}T|^\d{4}-\d{2}-\d{2}$/.test(c) ? c : `${c} 12:00 UTC`);
+    if (!Number.isNaN(d.valueOf())) return d;
+  }
+  return null;
+}
+
+function metaContent(html: string, names: string[]): string {
+  for (const tag of html.match(/<meta[^>]+>/gi) ?? []) {
+    const name = tag.match(/(?:property|name)=["']([^"']+)["']/i)?.[1];
+    if (name && names.includes(name.toLowerCase())) {
+      const content = tag.match(/content=["']([^"']*)["']/i)?.[1];
+      if (content) return plainText(content);
+    }
+  }
+  return '';
+}
+
+/** A post read from its own page; null without a title or a date (better left out than misdated). */
+export function pagePost(html: string, url: string): RawPost | null {
+  const title =
+    metaContent(html, ['og:title', 'twitter:title']) || plainText(html.match(/<title[^>]*>([^<]*)</i)?.[1] ?? '');
+  const date = pageDate(html);
+  if (!title || !date) return null;
+  return {
+    title,
+    url,
+    date,
+    summary: metaContent(html, ['og:description', 'description', 'twitter:description']),
+    image: metaImage(html, url) ?? undefined,
+  };
+}
+
 export interface SourceResult {
   source: Source;
   items?: FeedItem[];

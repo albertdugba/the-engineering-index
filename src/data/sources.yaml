@@ -3,18 +3,25 @@
 #   id              short, unique, kebab-case
 #   company         display name (matches curated entries' `company` where both exist)
 #   blogUrl         the blog's home page
-#   feedUrl         RSS or Atom feed
+#   feedUrl         RSS or Atom feed (for format: page, the blog's listing page)
+#   format          feed (default) or page, for a blog without a feed (see below)
+#   linkPattern     page only: regex matching the full URL of the blog's posts
+#   exclude         page only: regex for links to skip that match linkPattern
 #   defaultDomains  domains every post from this blog gets (see src/lib/taxonomy.ts)
 #   requireMatch    true for general company blogs: keep only posts whose title or summary
 #                   reads as engineering writing (see ENGINEERING in scripts/classify.ts),
 #                   to skip product launches and business news
 #
-# Blogs without a working public feed (checked Dec 2026): Uber, LinkedIn, DoorDash, Monzo (only
-# two posts, from 2019), X/Twitter, Anthropic, incident.io, Fastly, Algolia, Asana, CockroachDB,
+# Blogs without a working public feed (checked Dec 2026): LinkedIn, DoorDash, X/Twitter, Anthropic, incident.io, Fastly, Algolia, Asana, CockroachDB,
 # Gusto, Riot Games, Wolt, Babbel, Delivery Hero, Ocado, Auto Trader, The Guardian, Goldman Sachs,
 # Robinhood, Starling, GoCardless, Paystack, Moniepoint, Kuda, Yoco, Chipper Cash,
 # M-KOPA, Wave, Andela, Interswitch, Cowrywise. Their notable posts go in the library instead.
 # Old posts are fine: the feed keeps everything it has collected, with no age limit.
+#
+# A blog without a feed can still be followed: give it format: page, its listing page as feedUrl, and a
+# linkPattern (a regex on each link's full URL) that matches its posts, plus exclude for links such as
+# category pages that look like posts. New posts are read from their own pages (title, summary, image
+# and date); one with no date that can be found is skipped. Only the listing's first page is read.
 
 - id: cloudflare
   company: Cloudflare
@@ -1286,6 +1293,25 @@
   blogUrl: https://medium.com/spotify-design
   feedUrl: https://medium.com/feed/spotify-design
   defaultDomains: [design]
+
+# No feed: read from the listing page (see format: page above). Uber's other blogs and its menu
+# link to category pages with the same shape as posts, hence the exclude.
+- id: uber-engineering
+  company: Uber
+  blogUrl: https://www.uber.com/us/en/blog/engineering/
+  feedUrl: https://www.uber.com/us/en/blog/engineering/
+  format: page
+  linkPattern: ^https://www\.uber\.com/us/en/blog/[a-z0-9-]+/$
+  exclude: /blog/(engineering|advertising|business|community-support|earn|eat|freight|health|higher-education|merchants|ride|transit)/$
+
+# No feed: read from the listing page of its Technology topic (see format: page above).
+- id: monzo
+  company: Monzo
+  blogUrl: https://monzo.com/blog/technology
+  feedUrl: https://monzo.com/blog/technology
+  format: page
+  linkPattern: ^https://monzo\.com/blog/[a-z0-9-]+$
+  defaultDomains: [fintech]
 
 - id: uber-design
   company: Uber

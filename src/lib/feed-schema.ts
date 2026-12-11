@@ -1,14 +1,23 @@
 import { z } from 'astro/zod';
 import { DOMAIN_KEYS, KIND_KEYS } from './taxonomy.ts';
 
-export const sourceSchema = z.object({
-  id: z.string().regex(/^[a-z0-9-]+$/),
-  company: z.string().min(1),
-  blogUrl: z.url(),
-  feedUrl: z.url(),
-  defaultDomains: z.array(z.enum(DOMAIN_KEYS)).default([]),
-  requireMatch: z.boolean().default(false),
-});
+export const sourceSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    company: z.string().min(1),
+    blogUrl: z.url(),
+    feedUrl: z.url(),
+    defaultDomains: z.array(z.enum(DOMAIN_KEYS)).default([]),
+    requireMatch: z.boolean().default(false),
+    /**
+     * feed: feedUrl is an RSS or Atom feed. page: the blog has no feed, so feedUrl is its listing page;
+     * links on it matching linkPattern (and not exclude) are posts, read from their own pages.
+     */
+    format: z.enum(['feed', 'page']).default('feed'),
+    linkPattern: z.string().optional(),
+    exclude: z.string().optional(),
+  })
+  .refine((s) => s.format !== 'page' || s.linkPattern, { message: 'a page source needs a linkPattern' });
 export const sourcesSchema = z.array(sourceSchema).refine((s) => new Set(s.map((x) => x.id)).size === s.length, {
   message: 'source ids must be unique',
 });

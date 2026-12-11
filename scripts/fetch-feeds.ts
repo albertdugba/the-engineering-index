@@ -5,8 +5,11 @@ import {
   failedFirst,
   mergeFeed,
   metaImage,
+  pageLinks,
+  pagePost,
   parseFeed,
   toItems,
+  type RawPost,
   type SourceResult,
 } from './feed-parse.ts';
 import { feedFileSchema, sourcesSchema, type FeedFile, type FeedItem, type Source } from '../src/lib/feed-schema.ts';
@@ -24,6 +27,9 @@ const ONLY = process.argv
   ?.slice('--only='.length)
   .split(',')
   .filter(Boolean);
+
+// A page source opens each new post's page; this caps how many per run (the rest come next run).
+const NEW_PAGE_POSTS = 15;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -73,11 +79,33 @@ function politeFetch(url: string): Promise<Response> {
   return result;
 }
 
-async function fetchSource(source: Source): Promise<SourceResult> {
+async function fetchPageSource(source: Source, known: Set<string>): Promise<SourceResult> {
+  const res = await politeFetch(source.feedUrl);
+  if (!res.ok) return { source, error: `HTTP ${res.status}` };
+  const links = pageLinks(await res.text(), res.url || source.feedUrl, source.linkPattern!, source.exclude);
+  if (links.length === 0) return { source, error: 'no post links found on the page' };
+  // Posts already in the feed keep what was read before; only new ones are opened.
+  const posts: RawPost[] = [];
+  for (const url of links.filter((u) => !known.has(u)).slice(0, NEW_PAGE_POSTS)) {
+    try {
+      const page = await politeFetch(url);
+      const post = page.ok ? pagePost(await page.text(), url) : null;
+      if (post) posts.push(post);
+      else
+        console.log(`  ${source.id}: skipped ${url} (${page.ok ? 'no title or date found' : `HTTP ${page.status}`})`);
+    } catch (err) {
+      console.log(`  ${source.id}: skipped ${url} (${(err as Error).message})`);
+    }
+  }
+  return { source, items: toItems(source, posts) };
+}
+
+async function fetchSource(source: Source, known: Set<string> = new Set()): Promise<SourceResult> {
   if (isMedium(source.feedUrl) && Date.now() - startedAt > MEDIUM_BUDGET_MS) {
     return { source, error: 'not fetched: Medium time budget used up' };
   }
   try {
+    if (source.format === 'page') return await fetchPageSource(source, known);
     const res = await politeFetch(source.feedUrl);
     if (!res.ok) return { source, error: `HTTP ${res.status}` };
     const posts = parseFeed(await res.text());
@@ -159,7 +187,9 @@ async function main() {
   const otherSources = wanted.filter((s) => !isMedium(s.feedUrl));
   const [mediumResults, otherResults] = await Promise.all([
     pool(mediumSources, 1, fetchSource),
-    pool(otherSources, CONCURRENCY, fetchSource),
+    pool(otherSources, CONCURRENCY, (s) =>
+      fetchSource(s, new Set(previous?.items.filter((i) => i.sourceId === s.id).map((i) => i.url))),
+    ),
   ]);
   const fetched = [...mediumResults, ...otherResults];
   const { items: finalItems, health } = mergeFeed(sources, fetched, previous, now);
