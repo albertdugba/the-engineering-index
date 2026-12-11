@@ -9,8 +9,12 @@ name: Refresh feed
 
 on:
   schedule:
-    - cron: '17 6 * * *' # 06:17 UTC
-    - cron: '47 17 * * *' # 17:47 UTC
+    # Weekdays only, timed for US working hours. Cron runs in UTC, so these move an hour with
+    # daylight saving: morning is 9:17 am New York (6:17 am San Francisco) in winter, 10:17 am in summer;
+    # afternoon is 4:47 pm New York (1:47 pm San Francisco) in winter, 5:47 pm in summer, late enough to
+    # catch posts published on a West Coast morning.
+    - cron: '17 14 * * 1-5' # 14:17 UTC, Mon–Fri
+    - cron: '47 21 * * 1-5' # 21:47 UTC, Mon–Fri
   workflow_dispatch:
 
 permissions:
