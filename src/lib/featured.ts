@@ -1,9 +1,10 @@
-// Picks the home page's featured entries automatically. Each library entry gets a score from how it
-// did on Hacker News (src/data/hn.json, refreshed weekly by scripts/fetch-hn.ts), how severe the
-// incident was, how in-depth it is and how recent it is; the best-scoring ones are featured, with at
-// most one per company and a mix of kinds. An entry's `featured` flag overrides the score:
-// true always features it, false never does.
-import type { Difficulty, Kind, Severity } from './taxonomy';
+// Picks the home page's featured entries ("Start here") automatically, as a mix: a couple of
+// postmortems, some AI work and other engineering write-ups, mostly recent ones. Within each slot,
+// entries are ranked by a score from how they did on Hacker News (src/data/hn.json, refreshed weekly
+// by scripts/fetch-hn.ts), how severe the incident was, how in-depth and how recent they are.
+// At most one per company. An entry's `featured` flag overrides all this: true always features it,
+// false never does.
+import type { Difficulty, Domain, Kind, Severity } from './taxonomy';
 
 export type HnFile = Record<string, { points: number; comments: number }>;
 
@@ -11,16 +12,34 @@ export interface Candidate {
   id: string;
   company: string;
   kind: Kind;
+  domains: readonly Domain[];
   publishedAt: Date;
   difficulty: Difficulty;
   severity?: Severity;
   featured?: boolean;
 }
 
-/** How many entries are featured: the lead story plus the six cards under it. */
-export const FEATURED_COUNT = 7;
-/** At most this many featured entries of one kind, so it isn't all outages. */
-export const MAX_PER_KIND = 3;
+const isIncident = (c: Candidate) => c.kind === 'postmortem' || c.kind === 'incident';
+const isAi = (c: Candidate) => !isIncident(c) && c.domains.some((d) => d === 'ai' || d === 'ml');
+
+/**
+ * The mix, in the order slots are filled: the lead story plus the six cards under it. Postmortems
+ * compete on score alone, so the classics still get in; the others prefer posts from the last
+ * FRESH_DAYS, so the page shows what teams are building now.
+ */
+export const SLOTS: { name: string; count: number; match: (c: Candidate) => boolean; freshFirst: boolean }[] = [
+  { name: 'postmortems', count: 2, match: isIncident, freshFirst: false },
+  { name: 'AI', count: 2, match: isAi, freshFirst: true },
+  { name: 'engineering', count: 3, match: (c) => !isIncident(c) && !isAi(c), freshFirst: true },
+];
+export const FEATURED_COUNT = SLOTS.reduce((n, s) => n + s.count, 0);
+/** "Recent" for the AI and engineering slots. */
+export const FRESH_DAYS = 365;
+/**
+ * Each slot rotates daily through its best (count × POOL_FACTOR) candidates, so the page changes
+ * from day to day without dropping below that standard. The site rebuilds at least twice a day.
+ */
+export const POOL_FACTOR = 2;
 /** A new entry gets a boost that fades to nothing over this many days. */
 const RECENT_DAYS = 180;
 
@@ -58,37 +77,48 @@ export function score(c: Candidate, hn: HnFile, now = Date.now()): number {
 }
 
 /**
- * The featured entries, best first: those flagged `featured: true`, then the highest scores, skipping
- * any flagged `featured: false`, a second entry from the same company, or a kind already used
- * MAX_PER_KIND times. If the rules leave too few, they're relaxed rather than featuring fewer.
+ * The featured entries, newest first. Entries flagged `featured: true` go in first (each taking a
+ * slot it fits); then each slot is filled from its pool of best matches, starting at a point that
+ * moves with `day`, one entry per company. If the library can't fill a slot, the remaining places
+ * go to the best-scoring entries left.
  */
 export function pickFeatured<T extends Candidate>(
   candidates: T[],
   hn: HnFile,
   now = Date.now(),
-  count = FEATURED_COUNT,
+  day = Math.floor(now / 86_400_000),
 ): T[] {
   const eligible = candidates.filter((c) => c.featured !== false);
-  const ranked = [...eligible].sort(
-    (a, b) =>
-      Number(b.featured === true) - Number(a.featured === true) ||
-      score(b, hn, now) - score(a, hn, now) ||
-      a.id.localeCompare(b.id),
-  );
+  const byScore = [...eligible].sort((a, b) => score(b, hn, now) - score(a, hn, now) || a.id.localeCompare(b.id));
+  const fresh = (c: T) => now - c.publishedAt.valueOf() < FRESH_DAYS * 86_400_000;
+
   const picked: T[] = [];
-  const add = (strict: boolean) => {
-    for (const c of ranked) {
-      if (picked.length >= count) return;
-      if (picked.includes(c)) continue;
-      const forced = c.featured === true;
-      if (strict && !forced) {
-        if (picked.some((p) => p.company === c.company)) continue;
-        if (picked.filter((p) => p.kind === c.kind).length >= MAX_PER_KIND) continue;
-      }
+  const filled = new Map(SLOTS.map((slot) => [slot, 0]));
+  const taken = (c: T) => picked.includes(c) || picked.some((p) => p.company === c.company);
+  // Flagged entries first, each counted against the first slot with room that it fits.
+  for (const c of eligible.filter((e) => e.featured === true)) {
+    if (picked.length >= FEATURED_COUNT) break;
+    picked.push(c);
+    const slot = SLOTS.find((s) => s.match(c) && filled.get(s)! < s.count);
+    if (slot) filled.set(slot, filled.get(slot)! + 1);
+  }
+  for (const slot of SLOTS) {
+    const ranked = (slot.freshFirst ? [...byScore.filter(fresh), ...byScore.filter((c) => !fresh(c))] : byScore).filter(
+      (c) => slot.match(c) && c.featured !== true,
+    );
+    const pool = ranked.slice(0, slot.count * POOL_FACTOR);
+    const start = pool.length ? day % pool.length : 0;
+    const order = [...pool.slice(start), ...pool.slice(0, start), ...ranked.slice(pool.length)];
+    for (const c of order) {
+      if (filled.get(slot)! >= slot.count || picked.length >= FEATURED_COUNT) break;
+      if (!slot.match(c) || taken(c)) continue;
       picked.push(c);
+      filled.set(slot, filled.get(slot)! + 1);
     }
-  };
-  add(true);
-  add(false);
-  return picked;
+  }
+  for (const c of byScore) {
+    if (picked.length >= FEATURED_COUNT) break;
+    if (!taken(c)) picked.push(c);
+  }
+  return picked.sort((a, b) => b.publishedAt.valueOf() - a.publishedAt.valueOf());
 }

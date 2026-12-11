@@ -17,6 +17,7 @@ export function featuredEntries(all: Entry[], now = Date.now()): Entry[] {
     id: e.id,
     company: e.data.company,
     kind: e.data.kind,
+    domains: e.data.domains,
     publishedAt: e.data.publishedAt,
     difficulty: e.data.difficulty,
     severity: e.data.incident?.severity,
