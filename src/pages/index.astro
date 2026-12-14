@@ -14,6 +14,7 @@ import FeedItemRow from '../components/feed/FeedItemRow.astro';
 import CompanyMark from '../components/ui/CompanyMark.astro';
 import { Image } from 'astro:assets';
 import { coverFor } from '../lib/covers';
+import { shortDuration } from '../lib/duration';
 import { allCompanies } from '../lib/companies';
 
 const entries = await getEntries();
@@ -25,6 +26,8 @@ const lead = entries.find((e) => e.data.pinned) ?? featuredAll[dayNumber % featu
 const featured = featuredAll.filter((e) => e !== lead).slice(0, 6);
 const newPosts = feedItems.slice(0, 5);
 const leadCover = coverFor(lead.id);
+// The headline figure of an incident's duration, short enough for the generated card.
+const leadDuration = shortDuration(lead.data.incident?.duration);
 // The longest word in the company name, for sizing it on the generated card.
 const leadWordLength = Math.max(6, ...lead.data.company.split(/\s+/).map((w) => w.length));
 const recentIncidents = entries
@@ -149,9 +152,10 @@ const KIND_ICONS: Record<Kind, string> = {
               >
                 {lead.data.company}
               </span>
-              <span class="font-mono text-xs tracking-wide">
-                {formatDate(lead.data.incident?.date ?? lead.data.publishedAt, 'day')}
-                {lead.data.incident?.duration && <> · {lead.data.incident.duration}</>}
+              {/* Date and duration on their own lines, so a long duration never wraps mid-phrase. */}
+              <span class="flex flex-col gap-1 font-mono text-xs tracking-wide">
+                <span>{formatDate(lead.data.incident?.date ?? lead.data.publishedAt, 'day')}</span>
+                {leadDuration && <span>{leadDuration}</span>}
               </span>
             </div>
             <ul class="hidden flex-col justify-end gap-1.5 border-l-[10px] sm:flex border-ink/85 p-5 font-mono text-[11px] tracking-wide uppercase sm:p-7">
