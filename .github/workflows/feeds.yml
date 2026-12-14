@@ -5,6 +5,9 @@
 # GitHub can delay or skip a scheduled run when it's busy (the first one, on 9 Dec 2026, never ran),
 # so there are two runs a day at off-peak minutes: if one is skipped, the next catches up.
 # A run with nothing new commits nothing, so the extra run is harmless.
+#
+# Because of those delays, a Cloudflare Worker (workers/feed-trigger) starts this workflow on the minute
+# through workflow_dispatch. The schedule below is the backup; keep the two sets of times the same.
 name: Refresh feed
 
 on:

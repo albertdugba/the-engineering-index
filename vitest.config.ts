@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 // keywords and highlighting. Kept separate from Astro's config so tests start in a blink.
 export default defineConfig({
   test: {
-    include: ['scripts/**/*.test.ts', 'src/**/*.test.ts'],
+    include: ['scripts/**/*.test.ts', 'src/**/*.test.ts', 'workers/**/*.test.ts'],
     environment: 'node',
   },
 });

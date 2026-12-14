@@ -1,0 +1,24 @@
+// A tiny Worker whose only job is to start the "Refresh feed" GitHub workflow on time.
+// GitHub's own schedule queues runs and often starts them hours late; Cloudflare cron triggers fire on the minute.
+// Deployed on its own, separate from the site: see README.md in this folder.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "engineering-index-feed-trigger",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // No public URL: the Worker only runs when its cron fires.
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": {
+    // Keep in step with the schedule in .github/workflows/feeds.yml (UTC, Mon–Fri).
+    "crons": ["17 14 * * 1-5", "47 21 * * 1-5"],
+  },
+  "vars": {
+    "GITHUB_REPO": "albertdugba/the-engineering-index",
+    "GITHUB_WORKFLOW": "feeds.yml",
+    "GITHUB_REF": "main",
+  },
+  // Shows the Worker's logs in the Cloudflare dashboard, so a failed trigger is easy to spot.
+  "observability": { "enabled": true },
+  // GITHUB_TOKEN is a secret, set with `npx wrangler secret put GITHUB_TOKEN`; it is never stored here.
+}
