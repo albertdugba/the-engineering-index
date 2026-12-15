@@ -1,6 +1,8 @@
 ---
 title: A postmortem of three recent issues
-url: https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues
+url: https://www.anthropic.com/research/a-postmortem-of-three-recent-issues
+linkStatus: ok
+lastChecked: 2026-12-15
 archiveUrl: https://web.archive.org/web/20261020141707/https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues
 company: Anthropic
 publishedAt: 2025-09-17

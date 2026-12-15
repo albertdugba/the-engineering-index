@@ -1,6 +1,7 @@
 ---
 title: Overhauling DoorDash's Runtime Configuration Value Distribution with SquashFS
 url: https://careersatdoordash.com/blog/overhauling-doordashs-runtime-configuration-value-distribution-with-squashfs/
+archiveUrl: https://web.archive.org/web/20261209164234/https://careersatdoordash.com/blog/overhauling-doordashs-runtime-configuration-value-distribution-with-squashfs/
 company: DoorDash
 publishedAt: 2026-10-30
 addedAt: 2026-12-08

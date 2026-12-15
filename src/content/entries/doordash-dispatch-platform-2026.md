@@ -1,6 +1,7 @@
 ---
 title: How DoorDash Built a Next-Generation Real-Time Dispatch Platform
 url: https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/
+archiveUrl: https://web.archive.org/web/20261209165150/https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/
 company: DoorDash
 publishedAt: 2026-10-20
 addedAt: 2026-12-08
