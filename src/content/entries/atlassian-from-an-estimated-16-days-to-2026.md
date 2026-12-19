@@ -1,5 +1,5 @@
 ---
-title: "From an estimated 16 days to under 2 hours: How Elements Connect made migrations smoother for its largest customers - Inside Atlassian"
+title: "From an estimated 16 days to under 2 hours: How Elements Connect made migrations smoother for its largest customers"
 url: https://www.atlassian.com/blog/development/elements-connect-app-smooth-enterprise-migrations
 company: Atlassian
 publishedAt: 2026-12-18
@@ -21,5 +21,5 @@ Moving field data into the host platform's migration flow removed the need for s
 
 - Public REST APIs designed for standard interactions rarely provide enough throughput for high-volume enterprise migrations.
 - Tying app data migration directly into the host platform's bulk transfer engine eliminates external network latency and rate-limiting bottlenecks.
-- Separating migration flows by data type lets teams optimize high-volume bottlenecks without having to rewrite an entire migration framework.
+- Separating migration flows by data type lets teams optimise high-volume bottlenecks without having to rewrite an entire migration framework.
 - Large-scale migration pathways must be benchmarked with production-grade data volumes well ahead of scheduled cutovers.
