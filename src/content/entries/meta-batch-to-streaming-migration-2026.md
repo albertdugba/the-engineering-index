@@ -1,6 +1,7 @@
 ---
 title: 'From Batch to Streaming: Reusing a Migration Methodology at Meta Scale'
 url: https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/
+archiveUrl: https://web.archive.org/web/20261216083104/https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/
 company: Meta
 publishedAt: 2026-12-14
 addedAt: 2026-12-17
