@@ -1,5 +1,6 @@
 ---
 title: Google Cloud Infrastructure Components Incident 20013
+seoTitle: Google login outage (User ID Service)
 url: https://status.cloud.google.com/incident/zall/20013
 archiveUrl: https://web.archive.org/web/20261129151023/https://status.cloud.google.com/incident/zall/20013
 company: Google

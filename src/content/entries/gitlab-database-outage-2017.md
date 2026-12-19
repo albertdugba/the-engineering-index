@@ -1,5 +1,6 @@
 ---
 title: Postmortem of database outage of January 31
+seoTitle: GitLab database deletion outage
 url: https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/
 archiveUrl: https://web.archive.org/web/20261202112917/https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/
 lastChecked: 2026-12-07

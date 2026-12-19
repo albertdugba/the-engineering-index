@@ -1,5 +1,6 @@
 ---
 title: Cloudflare outage on February 20, 2026
+seoTitle: Cloudflare BYOIP outage
 url: https://blog.cloudflare.com/cloudflare-outage-february-20-2026/
 archiveUrl: https://web.archive.org/web/20261201070607/https://blog.cloudflare.com/cloudflare-outage-february-20-2026/
 company: Cloudflare

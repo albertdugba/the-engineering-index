@@ -1,5 +1,6 @@
 ---
 title: More details about the October 4 outage
+seoTitle: Facebook, Instagram and WhatsApp outage
 url: https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
 archiveUrl: https://web.archive.org/web/20261201093107/https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
 lastChecked: 2026-12-07

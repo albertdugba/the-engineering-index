@@ -1,5 +1,6 @@
 ---
 title: Post-incident review on the Atlassian April 2022 outage
+seoTitle: "Atlassian outage that deleted 775 customers' sites"
 url: https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage
 archiveUrl: https://web.archive.org/web/20261201131204/https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage
 lastChecked: 2026-12-07

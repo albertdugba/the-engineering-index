@@ -1,5 +1,6 @@
 ---
 title: Cloudflare outage on November 18, 2025
+seoTitle: Cloudflare Bot Management outage
 url: https://blog.cloudflare.com/18-november-2025-outage/
 archiveUrl: https://web.archive.org/web/20261207184208/https://blog.cloudflare.com/18-november-2025-outage/
 company: Cloudflare

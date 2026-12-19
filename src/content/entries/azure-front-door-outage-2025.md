@@ -1,5 +1,6 @@
 ---
 title: "Post Incident Review: Azure Front Door connectivity issues across multiple regions"
+seoTitle: Azure Front Door outage
 url: https://azure.status.microsoft/en-us/status/history/?trackingId=YKYN-BWZ
 archiveUrl: https://web.archive.org/web/20261119024556/https://azure.status.microsoft/en-us/status/history/?trackingId=YKYN-BWZ
 company: Microsoft

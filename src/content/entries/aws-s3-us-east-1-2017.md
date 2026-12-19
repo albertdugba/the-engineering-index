@@ -1,5 +1,6 @@
 ---
 title: Summary of the Amazon S3 service disruption in the Northern Virginia (US-EAST-1) Region
+seoTitle: AWS S3 outage in us-east-1
 url: https://aws.amazon.com/message/41926/
 archiveUrl: https://web.archive.org/web/20261125090723/https://aws.amazon.com/message/41926/
 lastChecked: 2026-12-07

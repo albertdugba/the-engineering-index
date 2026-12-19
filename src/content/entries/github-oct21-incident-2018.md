@@ -1,5 +1,6 @@
 ---
 title: October 21 post-incident analysis
+seoTitle: "GitHub outage: MySQL failover split brain"
 url: https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/
 archiveUrl: https://web.archive.org/web/20261117003053/https://github.blog/news-insights/company-news/oct21-post-incident-analysis/
 lastChecked: 2026-12-07

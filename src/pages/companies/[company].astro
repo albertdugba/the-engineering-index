@@ -86,7 +86,9 @@ const jsonLd = [
 <EntryListPage
   title={name}
   metaTitle={
-    incidents ? `${name} postmortems and engineering write-ups` : `${name} engineering write-ups and blog posts`
+    incidents
+      ? `${name} outages, postmortems and engineering write-ups`
+      : `${name} engineering write-ups and blog posts`
   }
   eyebrow="Company"
   intro={intro}

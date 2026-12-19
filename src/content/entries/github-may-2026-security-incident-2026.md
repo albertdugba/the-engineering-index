@@ -1,5 +1,6 @@
 ---
 title: Update on the May 2026 GitHub security incident
+seoTitle: GitHub security breach via VS Code extension
 url: https://blog.github.com/security/update-on-the-may-2026-github-security-incident/
 archiveUrl: https://web.archive.org/web/20261218113917/https://blog.github.com/security/update-on-the-may-2026-github-security-incident/
 company: GitHub

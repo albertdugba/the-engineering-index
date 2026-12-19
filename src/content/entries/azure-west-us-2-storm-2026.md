@@ -1,5 +1,6 @@
 ---
 title: 'Post Incident Review: Multiple services, power and cooling issues in West US 2'
+seoTitle: Azure West US 2 power and cooling outage
 url: https://azure.status.microsoft/en-us/status/history/?trackingId=GHRP-84G
 archiveUrl: https://web.archive.org/web/20261121040705/https://azure.status.microsoft/en-us/status/history/?trackingid=GHRP-84G
 company: Microsoft

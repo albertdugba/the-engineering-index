@@ -1,5 +1,6 @@
 ---
 title: "Incident review: API and Dashboard outage on 10 October 2017"
+seoTitle: GoCardless Postgres failover outage
 url: https://gocardless.com/blog/incident-review-api-and-dashboard-outage-on-10th-october/
 archiveUrl: https://web.archive.org/web/20261130174851/https://gocardless.com/blog/incident-review-api-and-dashboard-outage-on-10th-october
 company: GoCardless

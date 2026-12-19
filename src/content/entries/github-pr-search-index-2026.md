@@ -1,5 +1,6 @@
 ---
 title: 'Incomplete pull request results in repositories'
+seoTitle: GitHub pull request search incident
 url: https://www.githubstatus.com/incidents/x69zbgdyfzg0
 archiveUrl: https://web.archive.org/web/20261121040701/https://www.githubstatus.com/incidents/x69zbgdyfzg0
 company: GitHub

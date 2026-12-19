@@ -1,5 +1,6 @@
 ---
 title: Summary of Heroku June 10 outage
+seoTitle: Heroku outage
 url: https://www.heroku.com/blog/summary-of-june-10-outage/
 archiveUrl: https://web.archive.org/web/20261102123403/https://www.heroku.com/blog/summary-of-june-10-outage/
 company: Heroku

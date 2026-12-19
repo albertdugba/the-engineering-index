@@ -1,5 +1,6 @@
 ---
 title: "2023-03-08 incident: infrastructure connectivity issue affecting multiple regions"
+seoTitle: Datadog multi-region outage
 url: https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/
 archiveUrl: https://web.archive.org/web/20261130174851/https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/
 company: Datadog

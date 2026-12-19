@@ -1,5 +1,6 @@
 ---
 title: CircleCI Jan 4, 2023 security incident report
+seoTitle: CircleCI security breach
 url: https://circleci.com/blog/jan-4-2023-incident-report/
 archiveUrl: https://web.archive.org/web/20261205142822/https://circleci.com/blog/jan-4-2023-incident-report/
 company: CircleCI

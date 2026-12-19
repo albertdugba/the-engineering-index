@@ -1,5 +1,6 @@
 ---
 title: "25% or 6 to 4: The 11/6/23 Authentication Outage"
+seoTitle: Discord login outage
 url: https://discord.com/blog/authentication-outage
 archiveUrl: https://web.archive.org/web/20260927221438/https://discord.com/blog/authentication-outage
 company: Discord

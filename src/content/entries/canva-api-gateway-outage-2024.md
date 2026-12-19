@@ -1,5 +1,6 @@
 ---
 title: "Canva incident report: API Gateway outage"
+seoTitle: Canva API Gateway outage
 url: https://www.canva.dev/blog/engineering/canva-incident-report-api-gateway-outage/
 archiveUrl: https://web.archive.org/web/20261119114527/https://www.canva.dev/blog/engineering/canva-incident-report-api-gateway-outage/
 company: Canva

@@ -1,5 +1,6 @@
 ---
 title: 'Multiple services were experiencing issues in the europe-west2 region'
+seoTitle: Google Cloud europe-west2 power outage
 url: https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj
 archiveUrl: https://web.archive.org/web/20261120150702/https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj
 company: Google

@@ -1,5 +1,6 @@
 ---
 title: Summary of the AWS service event in the Northern Virginia (US-EAST-1) Region
+seoTitle: AWS us-east-1 network outage
 url: https://aws.amazon.com/message/12721/
 archiveUrl: https://web.archive.org/web/20261119013819/https://aws.amazon.com/message/12721/
 lastChecked: 2026-12-07

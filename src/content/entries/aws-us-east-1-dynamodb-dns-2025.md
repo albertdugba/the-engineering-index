@@ -1,5 +1,6 @@
 ---
 title: Summary of the Amazon DynamoDB service disruption in the Northern Virginia (US-EAST-1) Region
+seoTitle: AWS DynamoDB DNS outage in us-east-1
 url: https://aws.amazon.com/message/101925/
 archiveUrl: https://web.archive.org/web/20261202163738/https://aws.amazon.com/message/101925/
 company: AWS

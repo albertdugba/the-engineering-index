@@ -1,5 +1,6 @@
 ---
 title: 'Final Report: DNS Outage of 5 May 2026'
+seoTitle: DENIC .de DNSSEC outage
 url: https://blog.denic.de/en/final-report-dns-outage-of-5-may-2026/
 archiveUrl: https://web.archive.org/web/20261121040702/https://blog.denic.de/en/final-report-dns-outage-of-5-may-2026/
 company: DENIC

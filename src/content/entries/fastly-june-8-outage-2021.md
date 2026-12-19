@@ -1,5 +1,6 @@
 ---
 title: Summary of June 8 outage
+seoTitle: Fastly global CDN outage
 url: https://www.fastly.com/blog/summary-of-june-8-outage
 archiveUrl: https://web.archive.org/web/20261122041741/https://www.fastly.com/blog/summary-of-june-8-outage
 company: Fastly

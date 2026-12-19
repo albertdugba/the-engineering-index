@@ -1,5 +1,6 @@
 ---
 title: "Post Incident Review: Azure OpenAI Service and Azure AI services, intermittent failures in Sweden Central"
+seoTitle: Azure OpenAI outage in Sweden Central
 url: https://azure.status.microsoft/en-us/status/history/?trackingId=7QL5-Z50
 archiveUrl: https://web.archive.org/web/20261207232839/https://azure.status.microsoft/en-us/status/history/?trackingId=7QL5-Z50
 company: Microsoft

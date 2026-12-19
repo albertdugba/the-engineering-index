@@ -1,5 +1,6 @@
 ---
 title: "Root cause analysis: significantly elevated error rates on 2019-07-10"
+seoTitle: Stripe API outage
 url: https://stripe.com/rcas/2019-07-10
 archiveUrl: https://web.archive.org/web/20260515104051/https://stripe.com/rcas/2019-07-10
 company: Stripe

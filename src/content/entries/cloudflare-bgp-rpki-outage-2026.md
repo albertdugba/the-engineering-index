@@ -1,5 +1,6 @@
 ---
 title: Observing BGP during an RPKI outage
+seoTitle: RIPE NCC RPKI outage and its BGP impact
 url: https://blog.cloudflare.com/bgp-during-rpki-outage/
 archiveUrl: https://web.archive.org/web/20261219185518/https://blog.cloudflare.com/bgp-during-rpki-outage/
 company: Cloudflare

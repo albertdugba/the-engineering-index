@@ -1,5 +1,6 @@
 ---
 title: 'What came first: the CNAME or the A record?'
+seoTitle: Cloudflare 1.1.1.1 CNAME ordering bug
 url: https://blog.cloudflare.com/cname-a-record-order-dns-standards/
 archiveUrl: https://web.archive.org/web/20261204042542/https://blog.cloudflare.com/cname-a-record-order-dns-standards/
 company: Cloudflare

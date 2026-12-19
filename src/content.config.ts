@@ -20,6 +20,11 @@ const entries = defineCollection({
 
       tldr: z.string().min(20).max(240),
       /**
+       * What people would type into a search engine to find this, e.g. "Honeycomb ingestion outage".
+       * The page's <title> is built from it (see pageTitle in src/lib/entries.ts); the heading keeps `title`.
+       */
+      seoTitle: z.string().min(5).max(70).optional(),
+      /**
        * Leave out to let the home page decide from the entry's score (see src/lib/featured.ts):
        * true always features the entry, false never does.
        */

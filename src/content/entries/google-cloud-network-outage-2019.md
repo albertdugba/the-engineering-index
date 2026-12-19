@@ -1,5 +1,6 @@
 ---
 title: Google Cloud Networking Incident 19009
+seoTitle: Google Cloud network outage
 url: https://status.cloud.google.com/incident/cloud-networking/19009
 archiveUrl: https://web.archive.org/web/20261103103714/https://status.cloud.google.com/incident/cloud-networking/19009
 company: Google

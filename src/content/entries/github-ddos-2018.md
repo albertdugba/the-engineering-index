@@ -1,5 +1,6 @@
 ---
 title: February 28th DDoS Incident Report
+seoTitle: GitHub 1.35 Tbps memcached DDoS
 url: https://github.blog/news-insights/company-news/ddos-incident-report/
 archiveUrl: https://web.archive.org/web/20261109135041/https://github.blog/news-insights/company-news/ddos-incident-report/
 company: GitHub

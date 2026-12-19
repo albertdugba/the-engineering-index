@@ -1,5 +1,6 @@
 ---
 title: Postmortem of service outage at 3.4M CCU
+seoTitle: Fortnite outage at 3.4M concurrent users
 url: https://www.fortnite.com/news/postmortem-of-service-outage-at-3-4m-ccu
 archiveUrl: https://web.archive.org/web/20261021170310/https://www.fortnite.com/news/postmortem-of-service-outage-at-3-4m-ccu
 company: Epic Games

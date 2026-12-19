@@ -1,5 +1,6 @@
 ---
 title: 'Post Incident Review: Azure OpenAI Service, latency and intermittent failures in multiple regions'
+seoTitle: Azure OpenAI retry storm
 url: https://azure.status.microsoft/en-us/status/history/?trackingId=LYXT-C1Z
 archiveUrl: https://web.archive.org/web/20261113183455/https://azure.status.microsoft/en-us/status/history/?trackingId=LYXT-C1Z
 company: Microsoft

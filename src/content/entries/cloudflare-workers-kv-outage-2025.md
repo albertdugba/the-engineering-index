@@ -1,5 +1,6 @@
 ---
 title: Cloudflare service outage June 12, 2025
+seoTitle: Cloudflare Workers KV outage
 url: https://blog.cloudflare.com/cloudflare-service-outage-june-12-2025/
 archiveUrl: https://web.archive.org/web/20261204055337/https://blog.cloudflare.com/cloudflare-service-outage-june-12-2025/
 company: Cloudflare

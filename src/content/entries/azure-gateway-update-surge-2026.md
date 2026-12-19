@@ -1,5 +1,6 @@
 ---
 title: 'Post Incident Review: Network Connectivity, gateway service degradation in multiple regions'
+seoTitle: Azure network gateway outage
 url: https://azure.status.microsoft/en-us/status/history/?trackingId=7Q30-010
 archiveUrl: https://web.archive.org/web/20261121040727/https://azure.status.microsoft/en-us/status/history/?trackingid=7Q30-010
 company: Microsoft

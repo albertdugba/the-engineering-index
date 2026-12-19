@@ -1,5 +1,6 @@
 ---
 title: Transaction ID wraparound in Postgres
+seoTitle: Sentry Postgres transaction ID wraparound
 url: https://blog.sentry.io/transaction-id-wraparound-in-postgres/
 archiveUrl: https://web.archive.org/web/20261102235007/https://blog.sentry.io/transaction-id-wraparound-in-postgres/
 company: Sentry

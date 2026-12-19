@@ -16,6 +16,11 @@ const EXAMPLE_FILE = new URL('../src/content/entries/github-oct21-incident-2018.
 
 const Draft = z.object({
   title: z.string().describe("The article's own published title, unchanged."),
+  seoTitle: z
+    .string()
+    .describe(
+      'What someone would type into a search engine to find this, 5 to 60 characters: the company or product and what happened, no date. E.g. "Honeycomb ingestion outage", "AWS DynamoDB DNS outage in us-east-1", "Uber data lake migration to Google Cloud".',
+    ),
   company: z.string().describe('The company that published it, as people usually write the name.'),
   publishedAt: z
     .string()
@@ -176,6 +181,8 @@ function check(d: Draft): string[] {
   if (d.incident && !isDate(d.incident.date)) problems.push(`incident date "${d.incident.date}" is not YYYY-MM-DD`);
   if (d.publishedAt && !isDate(d.publishedAt)) problems.push(`publishedAt "${d.publishedAt}" is not YYYY-MM-DD`);
   if (d.tldr.length < 20 || d.tldr.length > 240) problems.push(`tldr is ${d.tldr.length} characters (20–240 allowed)`);
+  if (d.seoTitle.length < 5 || d.seoTitle.length > 70)
+    problems.push(`seoTitle is ${d.seoTitle.length} characters (5–70 allowed)`);
   if (d.domains.length === 0) problems.push('no domains');
   if (d.summary.length === 0 || d.lessons.length < 2) problems.push('summary or lessons are missing');
   return problems;
@@ -184,6 +191,7 @@ function check(d: Draft): string[] {
 function render(d: Draft, url: string, publishedAt: string): string {
   const fm: Record<string, unknown> = {
     title: d.title,
+    seoTitle: d.seoTitle,
     url,
     company: d.company,
     publishedAt,

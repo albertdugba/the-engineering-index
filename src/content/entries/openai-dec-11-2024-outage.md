@@ -1,5 +1,6 @@
 ---
 title: API, ChatGPT & Sora facing issues (December 11, 2024 incident write-up)
+seoTitle: ChatGPT and OpenAI API outage
 url: https://status.openai.com/incidents/ctrsv3lwd797
 archiveUrl: https://web.archive.org/web/20261202102358/https://status.openai.com/incidents/ctrsv3lwd797
 lastChecked: 2026-12-07

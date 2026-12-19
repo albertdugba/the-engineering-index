@@ -1,5 +1,6 @@
 ---
 title: Slack's outage on January 4th 2021
+seoTitle: Slack outage after the holidays
 url: https://slack.engineering/slacks-outage-on-january-4th-2021/
 archiveUrl: https://web.archive.org/web/20261115111657/https://slack.engineering/slacks-outage-on-january-4th-2021/
 lastChecked: 2026-12-07

@@ -3,7 +3,7 @@ import EntryListPage from '../../components/entries/EntryListPage.astro';
 import FeedCard from '../../components/feed/FeedCard.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
 import { DOMAINS, DOMAIN_KEYS, type Domain } from '../../lib/taxonomy';
-import { entryHref, getEntries, type Entry } from '../../lib/entries';
+import { entryHref, getEntries, isIncident, type Entry } from '../../lib/entries';
 import { breadcrumbs, collection } from '../../lib/seo';
 import { feedFiltered, feedHref, type FeedItem } from '../../lib/feed';
 
@@ -43,7 +43,9 @@ const jsonLd = [
 
 <EntryListPage
   title={label}
-  metaTitle={`${label} engineering write-ups`}
+  metaTitle={
+    entries.some(isIncident) ? `${label} postmortems and engineering write-ups` : `${label} engineering write-ups`
+  }
   eyebrow="Topic"
   intro={DOMAINS[domain].description}
   description={description}

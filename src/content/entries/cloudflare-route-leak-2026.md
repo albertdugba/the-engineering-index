@@ -1,5 +1,6 @@
 ---
 title: 'Route leak incident on January 22, 2026'
+seoTitle: Cloudflare BGP route leak
 url: https://blog.cloudflare.com/route-leak-incident-january-22-2026/
 archiveUrl: https://web.archive.org/web/20261016023347/https://blog.cloudflare.com/route-leak-incident-january-22-2026/
 company: Cloudflare

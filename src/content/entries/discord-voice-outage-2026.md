@@ -1,5 +1,6 @@
 ---
 title: "You've Got (Too Much) Mail: Behind the Scenes of the 3/25/26 Voice Outage"
+seoTitle: Discord voice outage
 url: https://discord.com/blog/behind-the-scenes-of-the-3-25-26-voice-outage
 archiveUrl: https://web.archive.org/web/20261102192515/https://discord.com/blog/behind-the-scenes-of-the-3-25-26-voice-outage
 company: Discord

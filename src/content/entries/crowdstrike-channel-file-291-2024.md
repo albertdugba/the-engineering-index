@@ -1,5 +1,6 @@
 ---
 title: "Channel File 291 incident: root cause analysis"
+seoTitle: CrowdStrike Falcon outage (Channel File 291)
 url: https://www.crowdstrike.com/en-us/blog/channel-file-291-rca-available/
 archiveUrl: https://web.archive.org/web/20261202004848/https://www.crowdstrike.com/en-us/blog/channel-file-291-rca-available/
 company: CrowdStrike

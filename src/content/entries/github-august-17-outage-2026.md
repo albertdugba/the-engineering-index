@@ -1,5 +1,6 @@
 ---
 title: 'Incident with GitHub.com (17 August 2026 root cause analysis)'
+seoTitle: "GitHub.com outage: Istio sidecar limit"
 url: https://www.githubstatus.com/incidents/zkxwbgr0cnmx
 archiveUrl: https://web.archive.org/web/20261121040718/https://www.githubstatus.com/incidents/zkxwbgr0cnmx
 company: GitHub

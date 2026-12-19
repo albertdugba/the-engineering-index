@@ -1,5 +1,6 @@
 ---
 title: 'Microsoft 365 outage: a July gateway fix takes Outlook down for a day'
+seoTitle: Microsoft 365 Outlook outage
 url: https://www.theregister.com/saas/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026
 archiveUrl: https://web.archive.org/web/20261201021454/https://www.theregister.com/saas/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026
 company: Microsoft

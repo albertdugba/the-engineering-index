@@ -1,5 +1,6 @@
 ---
 title: Cloudflare outage on June 21, 2022
+seoTitle: Cloudflare BGP outage
 url: https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/
 archiveUrl: https://web.archive.org/web/20260922124954/https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/
 company: Cloudflare

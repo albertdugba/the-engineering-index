@@ -1,5 +1,6 @@
 ---
 title: 'Post Incident Review: Network connectivity, issues accessing resources in West US'
+seoTitle: Azure West US optical network outage
 url: https://azure.status.microsoft/en-us/status/history/?trackingId=ZJV6-SGG
 archiveUrl: https://web.archive.org/web/20261121040713/https://azure.status.microsoft/en-us/status/history/?trackingid=ZJV6-SGG
 company: Microsoft

@@ -1,5 +1,6 @@
 ---
 title: Post mortem on the Cloudflare Control Plane and Analytics Outage
+seoTitle: Cloudflare control plane and analytics outage
 url: https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/
 archiveUrl: https://web.archive.org/web/20261205150849/https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/
 company: Cloudflare

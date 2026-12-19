@@ -1,5 +1,6 @@
 ---
 title: Google Cloud, Google Workspace and Google Security Operations incident report (June 12, 2025)
+seoTitle: Google Cloud Service Control outage
 url: https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW
 archiveUrl: https://web.archive.org/web/20261130022101/https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW
 company: Google

@@ -1,5 +1,6 @@
 ---
 title: 'Post Incident Review: Virtual Machines, managed identities and dependent services, service management issues in multiple regions'
+seoTitle: Azure VM and managed identity outage
 url: https://azure.status.microsoft/en-us/status/history/?trackingId=FNJ8-VQZ
 archiveUrl: https://web.archive.org/web/20261121040644/https://azure.status.microsoft/en-us/status/history/?trackingid=FNJ8-VQZ
 company: Microsoft

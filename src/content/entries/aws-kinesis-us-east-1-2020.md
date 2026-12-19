@@ -1,5 +1,6 @@
 ---
 title: Summary of the Amazon Kinesis Event in the Northern Virginia (US-EAST-1) Region
+seoTitle: AWS Kinesis outage in us-east-1
 url: https://aws.amazon.com/message/11201/
 archiveUrl: https://web.archive.org/web/20260902131800/https://aws.amazon.com/message/11201/
 company: AWS

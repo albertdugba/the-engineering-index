@@ -1,5 +1,6 @@
 ---
 title: Details of the Cloudflare outage on July 2, 2019
+seoTitle: Cloudflare WAF regex outage
 url: https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/
 archiveUrl: https://web.archive.org/web/20261202070721/https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/
 lastChecked: 2026-12-07

@@ -1,5 +1,6 @@
 ---
 title: 'Incident affecting Bare Metal Solution, Google Cloud NetApp Volumes, VMware Engine'
+seoTitle: Google Cloud europe-west4 power outage
 url: https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw
 archiveUrl: https://web.archive.org/web/20261121040712/https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw
 company: Google

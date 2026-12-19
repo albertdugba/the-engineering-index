@@ -1,5 +1,6 @@
 ---
 title: Roblox return to service 10/28–10/31 2021
+seoTitle: Roblox 73-hour outage
 url: https://about.roblox.com/newsroom/2022/01/roblox-return-to-service-10-28-10-31-2021
 archiveUrl: https://web.archive.org/web/20261207200103/https://about.roblox.com/newsroom/2022/01/roblox-return-to-service-10-28-10-31-2021
 lastChecked: 2026-12-07

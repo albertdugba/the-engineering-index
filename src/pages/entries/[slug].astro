@@ -27,6 +27,7 @@ import {
   type Entry,
 } from '../../lib/entries';
 import { SITE } from '../../lib/site';
+import { pageTitle, similarIncidents } from '../../lib/entry-seo';
 
 export async function getStaticPaths() {
   const all = await getEntries();
@@ -40,7 +41,9 @@ interface Props {
 const { entry, all } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
-const related = relatedEntries(entry, all);
+const similar = similarIncidents(entry, all);
+// Leave out what "Similar incidents" already shows.
+const related = relatedEntries(entry, all).filter((r) => !similar.includes(r));
 const relatedPosts = relatedFeedPosts(data);
 const links = readLinks(entry);
 const site = new URL(data.url).hostname.replace(/^www\./, '');
@@ -81,9 +84,7 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
 ---
 
 <BaseLayout
-  title={
-    data.title.toLowerCase().startsWith(data.company.toLowerCase()) ? data.title : `${data.company}: ${data.title}`
-  }
+  title={pageTitle(entry)}
   description={description}
   image={ogImage}
   imageAlt={imageAlt}
@@ -280,8 +281,27 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
       </aside>
     </div>
 
-    {(related.length > 0 || relatedPosts.length > 0) && (
+    {(similar.length > 0 || related.length > 0 || relatedPosts.length > 0) && (
       <div class="mt-20 space-y-16 border-t border-line pt-12" data-pagefind-ignore="all">
+        {similar.length > 0 && (
+          <section aria-labelledby="similar-heading">
+            <SectionHeading
+              id="similar-heading"
+              title="Similar incidents"
+              href="/postmortems/"
+              linkLabel="All postmortems →"
+              class="mb-1"
+            />
+            <p class="text-sm text-muted">Other outages with the same kind of failure.</p>
+            <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {similar.map((r) => (
+                <li>
+                  <EntryCard entry={r} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {related.length > 0 && (
           <section aria-labelledby="related-heading">
             <SectionHeading

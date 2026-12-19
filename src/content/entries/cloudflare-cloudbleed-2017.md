@@ -1,5 +1,6 @@
 ---
 title: Incident report on memory leak caused by Cloudflare parser bug
+seoTitle: "Cloudbleed: Cloudflare memory leak"
 url: https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/
 archiveUrl: https://web.archive.org/web/20261119155733/https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/
 company: Cloudflare

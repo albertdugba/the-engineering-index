@@ -1,5 +1,6 @@
 ---
 title: Slack's Incident on 2-22-22
+seoTitle: Slack outage
 url: https://slack.engineering/slacks-incident-on-2-22-22/
 archiveUrl: https://web.archive.org/web/20261105011322/https://slack.engineering/slacks-incident-on-2-22-22/
 company: Slack

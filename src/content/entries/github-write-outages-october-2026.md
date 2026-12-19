@@ -1,5 +1,6 @@
 ---
 title: "GitHub availability report: October 2026"
+seoTitle: GitHub write outages
 url: https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/
 archiveUrl: https://web.archive.org/web/20261202104817/https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/
 company: GitHub

@@ -1,5 +1,6 @@
 ---
 title: Instapaper outage cause & recovery
+seoTitle: "Instapaper outage: MySQL 2 TB table limit"
 url: https://medium.com/making-instapaper/instapaper-outage-cause-recovery-3c32a7e9cc5f
 archiveUrl: https://web.archive.org/web/20260306053318/https://medium.com/making-instapaper/instapaper-outage-cause-recovery-3c32a7e9cc5f
 company: Instapaper
