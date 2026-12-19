@@ -1,6 +1,7 @@
 ---
 title: Update on the May 2026 GitHub security incident
 url: https://blog.github.com/security/update-on-the-may-2026-github-security-incident/
+archiveUrl: https://web.archive.org/web/20261218113917/https://blog.github.com/security/update-on-the-may-2026-github-security-incident/
 company: GitHub
 publishedAt: 2026-12-10
 addedAt: 2026-12-17
