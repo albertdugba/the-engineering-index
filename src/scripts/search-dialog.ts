@@ -246,8 +246,15 @@ for (const button of document.querySelectorAll('[data-search-open]')) {
 
 $('[data-search-close]').addEventListener('click', () => dialog.close());
 
+// Close on a click on the backdrop, but only one that started there too: an open filter menu
+// covers the dialog with its own backdrop, which disappears on press, so a press on it followed
+// by a release on another control is reported as a click on the dialog itself.
+let pressedOnBackdrop = false;
+dialog.addEventListener('pointerdown', (event) => {
+  pressedOnBackdrop = event.target === dialog;
+});
 dialog.addEventListener('click', (event) => {
-  if (event.target === dialog) dialog.close();
+  if (event.target === dialog && pressedOnBackdrop) dialog.close();
 });
 
 document.addEventListener('keydown', (event) => {
