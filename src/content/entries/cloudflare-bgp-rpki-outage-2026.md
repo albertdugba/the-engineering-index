@@ -1,6 +1,7 @@
 ---
 title: Observing BGP during an RPKI outage
 url: https://blog.cloudflare.com/bgp-during-rpki-outage/
+archiveUrl: https://web.archive.org/web/20261219185518/https://blog.cloudflare.com/bgp-during-rpki-outage/
 company: Cloudflare
 publishedAt: 2026-12-18
 addedAt: 2026-12-19

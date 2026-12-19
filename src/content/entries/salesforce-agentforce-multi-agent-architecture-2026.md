@@ -1,6 +1,7 @@
 ---
 title: 'Multi-Agent AI Architecture: How Agentforce Balances Intelligence, Latency, and Security'
 url: https://engineering.salesforce.com/multi-agent-ai-architecture-how-agentforce-balances-intelligence-latency-and-security/
+archiveUrl: https://web.archive.org/web/20261219065511/https://engineering.salesforce.com/multi-agent-ai-architecture-how-agentforce-balances-intelligence-latency-and-security/
 company: Salesforce
 publishedAt: 2026-12-17
 addedAt: 2026-12-19
