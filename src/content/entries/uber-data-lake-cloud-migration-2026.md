@@ -1,6 +1,7 @@
 ---
 title: How Uber Migrated 1.5 Million cores and 750 Petabytes of Datalake to the Cloud
 url: https://www.uber.com/us/en/blog/uber-data-lake/
+archiveUrl: https://web.archive.org/web/20261219034631/https://www.uber.com/us/en/blog/uber-data-lake/
 company: Uber
 publishedAt: 2026-12-14
 addedAt: 2026-12-17
