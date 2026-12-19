@@ -1,6 +1,7 @@
 ---
 title: How we built durable, terabyte-scale data sync with Temporal
 url: https://temporal.io/blog/how-we-built-durable-terabyte-scale-data-sync-with-temporal
+archiveUrl: https://web.archive.org/web/20261219190019/https://temporal.io/blog/how-we-built-durable-terabyte-scale-data-sync-with-temporal
 company: Sprinto
 publishedAt: 2026-12-17
 addedAt: 2026-12-17
