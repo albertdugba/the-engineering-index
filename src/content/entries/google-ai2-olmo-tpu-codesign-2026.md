@@ -1,6 +1,7 @@
 ---
 title: Co-designing fully open frontier AI on Cloud TPUs with Ai2
 url: https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus/
+archiveUrl: https://web.archive.org/web/20261219141035/https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus
 company: Google
 publishedAt: 2026-12-18
 addedAt: 2026-12-19

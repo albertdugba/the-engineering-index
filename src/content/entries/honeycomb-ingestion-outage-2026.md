@@ -1,6 +1,7 @@
 ---
 title: 'Incident Report: Ingestion Outage'
 url: https://www.honeycomb.io/blog/incident-report-ingestion-outage
+archiveUrl: https://web.archive.org/web/20261215025512/https://www.honeycomb.io/blog/incident-report-ingestion-outage
 company: Honeycomb
 publishedAt: 2026-12-07
 addedAt: 2026-12-19

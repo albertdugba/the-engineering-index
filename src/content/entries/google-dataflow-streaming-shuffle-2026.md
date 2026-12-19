@@ -1,6 +1,7 @@
 ---
 title: 'Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state commits'
 url: https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/
+archiveUrl: https://web.archive.org/web/20261216081653/https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits
 company: Google
 publishedAt: 2026-12-15
 addedAt: 2026-12-17

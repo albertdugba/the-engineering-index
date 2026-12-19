@@ -1,6 +1,7 @@
 ---
 title: How we built raven-1 to evaluate million-token agent trajectories
 url: https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories
+archiveUrl: https://web.archive.org/web/20261217011736/https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories
 company: LangChain
 publishedAt: 2026-12-16
 addedAt: 2026-12-17
