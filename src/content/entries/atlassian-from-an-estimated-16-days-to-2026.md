@@ -1,6 +1,7 @@
 ---
 title: "From an estimated 16 days to under 2 hours: How Elements Connect made migrations smoother for its largest customers"
 url: https://www.atlassian.com/blog/development/elements-connect-app-smooth-enterprise-migrations
+archiveUrl: https://web.archive.org/web/20261219190211/https://www.atlassian.com/blog/development/elements-connect-app-smooth-enterprise-migrations
 company: Atlassian
 publishedAt: 2026-12-18
 addedAt: 2026-12-19
