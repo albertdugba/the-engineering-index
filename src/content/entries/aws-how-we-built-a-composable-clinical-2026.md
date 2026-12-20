@@ -1,6 +1,7 @@
 ---
 title: How we built a composable clinical data layer at Merck & Co., Inc.
 url: https://aws.amazon.com/blogs/architecture/how-we-built-a-composable-clinical-data-layer-at-merck-co-inc/
+archiveUrl: https://web.archive.org/web/20261219190801/https://aws.amazon.com/blogs/architecture/how-we-built-a-composable-clinical-data-layer-at-merck-co-inc/
 company: AWS
 publishedAt: 2026-12-17
 addedAt: 2026-12-19
