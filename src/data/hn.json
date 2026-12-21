@@ -15,6 +15,14 @@
     "points": 0,
     "comments": 0
   },
+  "atlassian-from-an-estimated-16-days-to-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "aws-how-we-built-a-composable-clinical-2026": {
+    "points": 0,
+    "comments": 0
+  },
   "aws-kinesis-us-east-1-2020": {
     "points": 355,
     "comments": 146
@@ -71,6 +79,10 @@
     "points": 466,
     "comments": 162
   },
+  "cloudflare-bgp-rpki-outage-2026": {
+    "points": 2,
+    "comments": 0
+  },
   "cloudflare-byoip-outage-2026": {
     "points": 190,
     "comments": 125
@@ -92,8 +104,8 @@
     "comments": 916
   },
   "cloudflare-pingora-2022": {
-    "points": 456,
-    "comments": 123
+    "points": 0,
+    "comments": 0
   },
   "cloudflare-regex-outage-2019": {
     "points": 698,
@@ -183,6 +195,10 @@
     "points": 0,
     "comments": 0
   },
+  "github-may-2026-security-incident-2026": {
+    "points": 3,
+    "comments": 0
+  },
   "github-oct21-incident-2018": {
     "points": 0,
     "comments": 0
@@ -203,9 +219,17 @@
     "points": 322,
     "comments": 117
   },
+  "google-a-reference-architecture-for-live-multimodal-2026": {
+    "points": 0,
+    "comments": 0
+  },
   "google-ai-code-migrations-2025": {
     "points": 2,
     "comments": 0
+  },
+  "google-ai2-olmo-tpu-codesign-2026": {
+    "points": 3,
+    "comments": 1
   },
   "google-cloud-europe-west2-power-2026": {
     "points": 12,
@@ -227,6 +251,10 @@
     "points": 0,
     "comments": 0
   },
+  "google-dataflow-streaming-shuffle-2026": {
+    "points": 0,
+    "comments": 0
+  },
   "google-sre-postmortem-culture": {
     "points": 2,
     "comments": 0
@@ -239,17 +267,41 @@
     "points": 4,
     "comments": 1
   },
+  "honeycomb-ingestion-outage-2026": {
+    "points": 9,
+    "comments": 0
+  },
   "instapaper-outage-2017": {
     "points": 14,
+    "comments": 0
+  },
+  "langchain-how-we-built-langchain-s-paid-2026": {
+    "points": 1,
+    "comments": 0
+  },
+  "langchain-how-we-built-our-design-agent-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "langchain-raven-1-trajectory-model-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "meta-batch-to-streaming-migration-2026": {
+    "points": 1,
     "comments": 0
   },
   "microsoft-365-outlook-outage-2026": {
     "points": 450,
     "comments": 356
   },
-  "monzo-ai-agents-security-testing-2026": {
+  "mistral-ai-voxtral-transcribe-3-under-the-2026": {
     "points": 0,
     "comments": 0
+  },
+  "monzo-ai-agents-security-testing-2026": {
+    "points": 4,
+    "comments": 1
   },
   "monzo-modern-bank-backend-2016": {
     "points": 88,
@@ -271,6 +323,10 @@
     "points": 80,
     "comments": 30
   },
+  "openai-intelligent-ui-chatgpt-2026": {
+    "points": 21,
+    "comments": 1
+  },
   "pinterest-sharding-mysql-2015": {
     "points": 2,
     "comments": 0
@@ -280,6 +336,10 @@
     "comments": 27
   },
   "roblox-73-hour-outage-2021": {
+    "points": 0,
+    "comments": 0
+  },
+  "salesforce-agentforce-multi-agent-architecture-2026": {
     "points": 0,
     "comments": 0
   },
@@ -307,6 +367,10 @@
     "points": 3,
     "comments": 0
   },
+  "sprinto-durable-data-sync-temporal-2026": {
+    "points": 0,
+    "comments": 0
+  },
   "stack-overflow-regex-outage-2016": {
     "points": 0,
     "comments": 0
@@ -327,9 +391,17 @@
     "points": 268,
     "comments": 56
   },
+  "supabase-connected-logs-find-the-root-cause-2026": {
+    "points": 0,
+    "comments": 0
+  },
   "twilio-billing-incident-2013": {
     "points": 0,
     "comments": 0
+  },
+  "uber-data-lake-cloud-migration-2026": {
+    "points": 1,
+    "comments": 1
   },
   "uber-michelangelo-2017": {
     "points": 2,
