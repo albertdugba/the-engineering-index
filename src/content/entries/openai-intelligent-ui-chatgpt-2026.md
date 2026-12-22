@@ -1,6 +1,7 @@
 ---
 title: How we built Intelligent UI in ChatGPT
 url: https://openai.com/index/how-we-built-intelligent-ui
+archiveUrl: https://web.archive.org/web/20261222203741/https://openai.com/index/how-we-built-intelligent-ui/
 company: OpenAI
 publishedAt: 2026-12-18
 addedAt: 2026-12-19
