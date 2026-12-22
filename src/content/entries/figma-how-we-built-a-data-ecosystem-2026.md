@@ -2,6 +2,7 @@
 title: How We Built a Data Ecosystem for AI Agents | Figma Blog
 seoTitle: Figma Data OS for AI agents
 url: https://www.figma.com/blog/how-we-built-a-data-ecosystem-for-ai-agents/
+archiveUrl: https://web.archive.org/web/20261221221538/https://www.figma.com/blog/how-we-built-a-data-ecosystem-for-ai-agents/
 company: Figma
 publishedAt: 2026-12-17
 addedAt: 2026-12-21
