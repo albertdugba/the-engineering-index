@@ -1,10 +1,12 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { parse as parseYaml } from 'yaml';
 import {
+  cleanUrl,
   dropSharedImages,
   failedFirst,
   mergeFeed,
   metaImage,
+  pageDate,
   pageLinks,
   pagePost,
   parseFeed,
@@ -102,6 +104,25 @@ async function fetchPageSource(source: Source, known: Set<string>): Promise<Sour
   return { source, items: toItems(source, posts) };
 }
 
+/** Replaces the feed's date of each new post with the one on its page; a post whose page has none is left out. */
+async function datesFromPages(posts: RawPost[], known: Set<string>) {
+  const isNew = (p: RawPost) => !known.has(cleanUrl(p.url) ?? p.url);
+  const fresh = posts.filter(isNew).slice(0, NEW_PAGE_POSTS);
+  const unread = new Set(posts.filter((p) => isNew(p) && !fresh.includes(p)));
+  for (const post of fresh) {
+    try {
+      const page = await politeFetch(post.url);
+      const date = page.ok ? pageDate(await page.text()) : null;
+      if (date) post.date = date;
+      else unread.add(post);
+    } catch {
+      unread.add(post);
+    }
+  }
+  // Better left for the next run than shown with a date that may be wrong.
+  for (const p of unread) posts.splice(posts.indexOf(p), 1);
+}
+
 async function fetchSource(source: Source, known: Set<string> = new Set()): Promise<SourceResult> {
   if (isMedium(source.feedUrl) && Date.now() - startedAt > MEDIUM_BUDGET_MS) {
     return { source, error: 'not fetched: Medium time budget used up' };
@@ -112,6 +133,7 @@ async function fetchSource(source: Source, known: Set<string> = new Set()): Prom
     if (!res.ok) return { source, error: `HTTP ${res.status}` };
     const posts = parseFeed(await res.text());
     if (posts.length === 0) return { source, error: 'no posts found in feed' };
+    if (source.pageDates) await datesFromPages(posts, known);
 
     return { source, items: toItems(source, posts) };
   } catch (err) {

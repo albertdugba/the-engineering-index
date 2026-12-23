@@ -334,10 +334,18 @@ export function mergeFeed(
       if (prevHealth) health.push(prevHealth);
       continue;
     }
-    const earlierImage = new Map(earlier.map((i) => [i.id, i.image]));
-    const fresh = (r.items ?? []).map((i) =>
-      i.image || !earlierImage.has(i.id) ? i : { ...i, image: earlierImage.get(i.id) },
-    );
+    const before = new Map(earlier.map((i) => [i.id, i]));
+    // A post already in the feed keeps its image if the feed drops it, and never moves to a later
+    // date: some feeds re-date a post every time it is re-published, pushing old posts back to the top.
+    const fresh = (r.items ?? []).map((i) => {
+      const old = before.get(i.id);
+      if (!old) return i;
+      return {
+        ...i,
+        image: i.image || old.image,
+        publishedAt: [old.publishedAt, i.publishedAt].sort()[0],
+      };
+    });
     const ids = new Set(fresh.map((i) => i.id));
     const kept = [...fresh, ...earlier.filter((i) => !ids.has(i.id))];
     items.push(...kept);

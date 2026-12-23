@@ -16,6 +16,8 @@ export const sourceSchema = z
     format: z.enum(['feed', 'page']).default('feed'),
     linkPattern: z.string().optional(),
     exclude: z.string().optional(),
+    /** The feed's dates are unreliable (they move when a post is re-published): read each new post's date from its page. */
+    pageDates: z.boolean().default(false),
   })
   .refine((s) => s.format !== 'page' || s.linkPattern, { message: 'a page source needs a linkPattern' });
 export const sourcesSchema = z.array(sourceSchema).refine((s) => new Set(s.map((x) => x.id)).size === s.length, {

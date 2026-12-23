@@ -447,6 +447,16 @@ describe('mergeFeed', () => {
     expect(items.find((i) => i.id === 'a-same')?.image).toBe('https://a.dev/kept.png');
   });
 
+  it('keeps a post at its first date when the feed re-dates it later', () => {
+    const fresh = [
+      item({ id: 'a-same', sourceId: 'a', publishedAt: '2026-12-09T00:58:55.000Z' }),
+      item({ id: 'a-old', sourceId: 'a', publishedAt: '2026-10-30T00:00:00.000Z' }),
+    ];
+    const { items } = mergeFeed([a], [{ source: a, items: fresh }], previous, now);
+    expect(items.find((i) => i.id === 'a-same')?.publishedAt).toBe('2026-11-15T00:00:00.000Z');
+    expect(items.find((i) => i.id === 'a-old')?.publishedAt).toBe('2026-10-30T00:00:00.000Z');
+  });
+
   it('sorts everything newest first and removes duplicates across blogs', () => {
     const dupe = item({ id: 'shared', sourceId: 'a', publishedAt: '2026-12-05T00:00:00.000Z' });
     const { items } = mergeFeed(

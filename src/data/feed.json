@@ -1660,20 +1660,6 @@
   ],
   "items": [
     {
-      "id": "08f1ae66601d",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Building Persistent Agents",
-      "url": "https://www.langchain.com/blog/building-persistent-agents",
-      "publishedAt": "2026-12-23T00:58:55.000Z",
-      "excerpt": "Persistent agents work toward goals, stay always on, improve over time, and span teams and tools. Learn how to design, observe, and govern their behavior.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b184173a43c8c8efef3baf5_persistent-agents-cover-a-v7.png"
-    },
-    {
       "id": "4140b2d42110",
       "sourceId": "langchain",
       "company": "LangChain",
@@ -2056,20 +2042,6 @@
         "performance"
       ],
       "image": null
-    },
-    {
-      "id": "33dca34c4be4",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Patterns for building persistent agents",
-      "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
-      "publishedAt": "2026-12-21T17:50:40.000Z",
-      "excerpt": "Six patterns for building persistent agents with LangSmith Managed Agents, each with the code to set it up.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b26b913148ae582fbd4c411_6b26b8f67eff6cfd38452066_persistent-agents-cover-v3-skills.png"
     },
     {
       "id": "67bc54ac341a",
@@ -2479,372 +2451,6 @@
       "image": "https://blog.ovhcloud.com/_blog-assets/b91679c0-2282-5d16-9785-cfa3aa950000.svg"
     },
     {
-      "id": "ae4b10750f17",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Building a CLI for coding agents",
-      "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Coding agents now send most of the LangSmith CLI's traffic. We rebuilt it around what an agent needs, and on debugging tasks it now uses 30–78% fewer tokens than the raw API.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b248e28e5718315e79e4a4d_6b248dc9d2b59fa04202f98a_building-a-cli-for-coding-agents-cover-v2.png"
-    },
-    {
-      "id": "9a8a3c73789d",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "How we built raven-1 to evaluate million-token agent trajectories",
-      "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "How raven-1 pairs a 70M-parameter projection model with a pruned mixture-of-experts decision model to evaluate trajectories of up to 5M tokens at low cost.",
-      "kind": "architecture",
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b22c01fc02c62b495838a21_6b22bffea7682fcdd89861b9_raven-1-technical-cover-dark.png"
-    },
-    {
-      "id": "957e77e47ee5",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "raven-1: a model for evaluating agent trajectories",
-      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "raven-1 evaluates agent trajectories spanning millions of tokens at 90% of Opus 5.5's accuracy for 450x less, and points to the evidence behind each answer.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b22180ea963d192e57cae9e_6b2217f9418ab06d41c33397_raven-1-cover.png"
-    },
-    {
-      "id": "78e478683a25",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "How to build a knowledge factory for AI agents",
-      "url": "https://www.langchain.com/blog/knowledge-factory",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "The knowledge factory is how LangChain keeps its agents' company knowledge current: agents flag what's missing, and a curator agent fixes it in the background.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b01ca8aa227073b426bacc3_6b01ca11b67276120ea47ed9_knowledge-factory-cover.png"
-    },
-    {
-      "id": "48de2ffa10d6",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "LangSmith Tool Gateway: Secure, governed tool use for agents",
-      "url": "https://www.langchain.com/blog/langsmith-tool-gateway",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "LangSmith Tool Gateway, now in Public Beta, handles credentials, identity, and access for every agent tool call, with policies, approvals, and traces.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afe62e5d73b650c2ced87f0_6afe621d80523ccef7ddb249_tool-gateway-white-cards-1200x675.png"
-    },
-    {
-      "id": "1279967aa29b",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "How our GTM Agent builds consistent, high-quality sales artifacts",
-      "url": "https://www.langchain.com/blog/gtm-agent-high-quality-sales-artifacts",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Learn how LangChain built GTM Agent on Deep Agents to build high-quality, custom sales artifacts trained on business context.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af3b3e9c07c79843a4bf1f8_GTM%20Agent.png"
-    },
-    {
-      "id": "1fd8c246d459",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Agents Are Going Async",
-      "url": "https://www.langchain.com/blog/agents-are-going-async",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Async subagents let an agent stay responsive while background workers run long tasks. How the orchestrator, notifications and approvals work in Deep Agents.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aecdf22f0b192d15c132b25_6aecdf0372d986b4c1a140a7_async-subagents-cover-webflow.png"
-    },
-    {
-      "id": "74589fc0d1dd",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "LangSmith BYOC is now available on AWS, Azure, and Google Cloud",
-      "url": "https://www.langchain.com/blog/langsmith-byoc-aws-gc-azure",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "LangSmith BYOC now runs on AWS (GA), Azure and Google Cloud (Beta). Your traces, evals, and agent deployments stay in your cloud account while LangChain runs it.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "cloud",
-        "infra"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aea10da672af68b149a7fc2_6aea100d5e02bf39048b42b8_byoc-multicloud-cover.png"
-    },
-    {
-      "id": "7a45c5f6802d",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "New context engineering challenges in late 2026",
-      "url": "https://www.langchain.com/blog/context-engineering-challenges-late-2026",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "LangChain CEO Harrison Chase shares insights into the biggest harness engineering challenges with the emergence of proactive agents.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ae8c3176dbb11c11eaf324b_context-engineering-challenges-blog.png"
-    },
-    {
-      "id": "6cf6603686b4",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Managed Agents v0.10: Browser Use and Async Subagents",
-      "url": "https://www.langchain.com/blog/managed-deep-agents-browser-use-and-asynchronous-subagents",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Managed Agents v0.10 adds browser use, so agents can work on sites with no API and hand you the window to sign in, and async subagents for background work.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "frontend"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2558fedde1b02087621c53_6b2555d7e14d9eb91d839bad_managed-agents-v0-10-cover.png"
-    },
-    {
-      "id": "803782c5d487",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "How We Optimized Browser Use for Deep Agents",
-      "url": "https://www.langchain.com/blog/how-we-optimized-browser-use-for-deep-agents",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "We compared seven browser toolsets for Deep Agents, picked Stagehand from Browserbase, and tuned it with LangSmith traces and evals. Here's what we learned.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "frontend"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ae92cbfdaa7db704c3d4a3d_6ae92ca005e2086fc1f08eb4_browser-use-deep-dive-webflow-cover-1200x675.png"
-    },
-    {
-      "id": "4d4e6a6ee724",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "How to Build Proactive, Always-On Agents with the Schedules SDK in Managed Agents",
-      "url": "https://www.langchain.com/blog/proactive-agents",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Most proactive agents run on a simple cron. Learn what scheduled runs unlock, from memory to smart triage, and how to add them to Managed Agents.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ae21ba6cf4a24aceb1adef8_proactive-agents-cover-1200x675.png"
-    },
-    {
-      "id": "29a958750fc6",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "How We Built Our Design Agent",
-      "url": "https://www.langchain.com/blog/design-agent",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "How LangChain built Content Studio, an open-source design agent in Slack that makes on-brand videos, graphics and decks, and the harness that powers it.",
-      "kind": "architecture",
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6adda72d5667dffba0fa8595_6adda7178937e3ba40233f86_design-agent-cover-4k.png"
-    },
-    {
-      "id": "e7cd8ea3e365",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "The five components of building a \"company harness\"",
-      "url": "https://www.langchain.com/blog/components-building-company-harness",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Learn how LangChain built internal agents across marketing, sales, and engineering, and how they have completely changed how those teams work.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b255b7fde40026408453346_6b2555f87a052cafd5348816_company-harness-cover-managed-agents.png"
-    },
-    {
-      "id": "2512b86be3ad",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "How to build great out-of-the-box user experiences with Managed Agents",
-      "url": "https://www.langchain.com/blog/slack-sdk-managed-deep-agents",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Managed Agents includes a new API for managing reactions for your distributed agents, and a system to dynamically assign emoji responses with your instrument of choice. Learn more.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2558468787d79ac244ef52_6b2555f429a43af0b9d97ae1_managed-agents-slack-reactions-cover.png"
-    },
-    {
-      "id": "4e9277f4e57a",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Agents that can pay: building Restock with Stripe's Link and Managed Agents",
-      "url": "https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Build an agent that pays for real purchases. Restock runs in Slack on Managed Agents and pays with Stripe's Link over the Machine Payments Protocol.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "fintech"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b25588e7e62ff904c0629bc_6b2555f5c2e81a34311d532c_managed-agents-restock-cover.png"
-    },
-    {
-      "id": "fa6119b526d9",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "What's New in Managed Agents: schedules, per-run configuration, and Slack reactions",
-      "url": "https://www.langchain.com/blog/managed-deep-agents-schedules-per-run-configuration-slack",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "LangChain just released new capabilities in Managed Agents. Agents can now schedule follow-ups, reconfigure themselves on every run, and react to Slack messages.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "frontend"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b25598d91cd1388ef5c762f_6b2555f6e084bd36723f465a_managed-agents-v0-9-cover.png"
-    },
-    {
-      "id": "f30dbc8d1456",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Managed Agents delivers a better user experience for agents in production",
-      "url": "https://www.langchain.com/blog/langsmith-managed-deep-agents-whats-new",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Managed Agents is the simplest way to build, deploy, and run agents in production. The 0.8 release adds support for user-owned credentials, user-level memory, HTTP channels, file transfer in Slack and a pre-built tool for web search.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "design",
-        "infra"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b255af94383196a6f489397_6b2555f7ea08cd27efaa29af_managed-agents-v0-8-cover.png"
-    },
-    {
-      "id": "9ead411f5723",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "How We Built LangChain’s Paid Media Agent",
-      "url": "https://www.langchain.com/blog/paid-media-agent",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "How LangChain built a paid media agent to analyze campaign performance, optimize ads, propose changes, and turn marketing data into action.",
-      "kind": "architecture",
-      "domains": [
-        "ai",
-        "performance"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aa75f585bb405f1d1e0fc3b_arch-draft-dark-4880x2620.png"
-    },
-    {
-      "id": "df1b37a5b3a4",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Connections: managed credentials and per-caller identity for Managed Agents",
-      "url": "https://www.langchain.com/blog/connections-managed-credentials-and-per-caller-identity-for-managed-deep-agents",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Learn how Connections in Managed Agents securely manage credentials, support per-user OAuth, and let agents act with each caller’s identity.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b255b1b7e62ff904c065760_6b2555f70a72a6b7a83f11c1_managed-agents-connections-cover.png"
-    },
-    {
-      "id": "7152d4e9f038",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "August 2026: LangChain Newsletter — Managed Agents, LLM Gateway, and More",
-      "url": "https://www.langchain.com/blog/august-2026-langchain-newsletter",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Managed Agents and LLM Gateway hit public beta, plus Deep Agents v0.7, Tuned Evaluators, Bring Your Own Cloud on AWS, and LangSmith Engine upgrades.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "cloud"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a8f3b863992fb3ac65a95fc_August-26-newsletter-blog.jpg"
-    },
-    {
-      "id": "baad26226084",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "LangSmith BYOC on AWS is generally available",
-      "url": "https://www.langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "LangSmith Bring Your Own Cloud is now generally available on AWS, giving Enterprise teams managed observability, evaluation, and deployment inside their own VPC.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "cloud",
-        "observability",
-        "infra"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a7bb6fbc312f89c0dd40f46_byoc-announcement.png"
-    },
-    {
-      "id": "4395f5ad76ae",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Why managed agents are the next big thing in agent building",
-      "url": "https://www.langchain.com/blog/why-managed-agents-are-the-next-big-thing-in-agent-building",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Managed Agents gives developers a managed way to build, run, and deploy Deep Agents with built-in runtime, streaming, sandboxes, evals, memory, and auth.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "infra"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a7aa954a98c59ca559c7df8_managed-agents-building.png"
-    },
-    {
-      "id": "d7eea6b4346d",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Managed Agents is now in public beta",
-      "url": "https://www.langchain.com/blog/managed-deep-agents-is-now-in-public-beta",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Deploy Deep Agents to a managed LangSmith runtime with durable execution, memory, sandboxes, channels, evals, and production-ready infrastructure.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "infra"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b255b7eac3a24a90cd85c1e_6b2555f7d59d0e7696c91e37_managed-agents-public-beta-cover.png"
-    },
-    {
-      "id": "b64dbf75a712",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Everything we shipped at Interrupt",
-      "url": "https://www.langchain.com/blog/interrupt-2026-overview",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "From autonomous debugging to one-line deploys, here's every product LangChain launched at Interrupt 2026 to help teams build, test, and ship agents in production.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "infra"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a0b0ffdf203491984cb01ce_everything-we-shipped.avif"
-    },
-    {
       "id": "3578c3a465bc",
       "sourceId": "langchain",
       "company": "LangChain",
@@ -2857,6 +2463,20 @@
         "ai"
       ],
       "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b260dd81a861bb24da82c65_6b260da48f8355df35fa8842_how-current-models-misbehave-cover.png"
+    },
+    {
+      "id": "33dca34c4be4",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Patterns for building persistent agents",
+      "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+      "publishedAt": "2026-12-19T16:00:00.000Z",
+      "excerpt": "Six patterns for building persistent agents with LangSmith Managed Agents, each with the code to set it up.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b26b913148ae582fbd4c411_6b26b8f67eff6cfd38452066_persistent-agents-cover-v3-skills.png"
     },
     {
       "id": "553b4a6b4031",
@@ -3209,6 +2829,20 @@
         "ml"
       ],
       "image": "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg"
+    },
+    {
+      "id": "ae4b10750f17",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Building a CLI for coding agents",
+      "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+      "publishedAt": "2026-12-18T01:20:00.000Z",
+      "excerpt": "Coding agents now send most of the LangSmith CLI's traffic. We rebuilt it around what an agent needs, and on debugging tasks it now uses 30–78% fewer tokens than the raw API.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b248e28e5718315e79e4a4d_6b248dc9d2b59fa04202f98a_building-a-cli-for-coding-agents-cover-v2.png"
     },
     {
       "id": "2bce7c1a0227",
@@ -4134,6 +3768,34 @@
       "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/08/AI-Agent-Skills-768x432.png"
     },
     {
+      "id": "9a8a3c73789d",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "How we built raven-1 to evaluate million-token agent trajectories",
+      "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+      "publishedAt": "2026-12-16T16:50:00.000Z",
+      "excerpt": "How raven-1 pairs a 70M-parameter projection model with a pruned mixture-of-experts decision model to evaluate trajectories of up to 5M tokens at low cost.",
+      "kind": "architecture",
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b22c01fc02c62b495838a21_6b22bffea7682fcdd89861b9_raven-1-technical-cover-dark.png"
+    },
+    {
+      "id": "957e77e47ee5",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "raven-1: a model for evaluating agent trajectories",
+      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "publishedAt": "2026-12-16T16:49:00.000Z",
+      "excerpt": "raven-1 evaluates agent trajectories spanning millions of tokens at 90% of Opus 5.5's accuracy for 450x less, and points to the evidence behind each answer.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b22180ea963d192e57cae9e_6b2217f9418ab06d41c33397_raven-1-cover.png"
+    },
+    {
       "id": "63bd0b72cb04",
       "sourceId": "nvidia",
       "company": "NVIDIA",
@@ -4249,36 +3911,6 @@
         "performance"
       ],
       "image": "https://tb-static.uber.com/prod/udam-assets/47f14f3d-a1bd-41b6-bc53-a3c390224988.png"
-    },
-    {
-      "id": "f5ec9ccefe60",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Protein binder design with Deep Agents and open-weight models",
-      "url": "https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models",
-      "publishedAt": "2026-12-16T10:03:27.000Z",
-      "excerpt": "Deep Agents running Kimi K3 and GLM-5.3 designed protein binders for five disease targets, often matching frontier closed models on the small targets.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b21ac7fd5b26e766a68f7fd_scientific-discovery-blog-cover-3840x2160%20(1).png"
-    },
-    {
-      "id": "4d8420e87a33",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Build persistent agents with LangSmith Managed Agents",
-      "url": "https://www.langchain.com/blog/langsmith-managed-agents",
-      "publishedAt": "2026-12-16T10:03:27.000Z",
-      "excerpt": "LangSmith Managed Agents gives teams a simple path to build, deploy and improve persistent agents on any model provider, in LangSmith Cloud, BYOC or self-hosted.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "cloud",
-        "infra"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18cf93671e5aee80c113db_6b18cf7a2a0d1649c4969353_introducing-langsmith-managed-agents-cover.png"
     },
     {
       "id": "329487145086",
@@ -4534,6 +4166,20 @@
         "commerce"
       ],
       "image": "https://cdn-images-1.medium.com/max/933/1*QlVnX8b_4Ra8WxWkBOdj2g.png"
+    },
+    {
+      "id": "f5ec9ccefe60",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Protein binder design with Deep Agents and open-weight models",
+      "url": "https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models",
+      "publishedAt": "2026-12-15T21:00:00.000Z",
+      "excerpt": "Deep Agents running Kimi K3 and GLM-5.3 designed protein binders for five disease targets, often matching frontier closed models on the small targets.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b21ac7fd5b26e766a68f7fd_scientific-discovery-blog-cover-3840x2160%20(1).png"
     },
     {
       "id": "c47799078b66",
@@ -4832,34 +4478,6 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*exKMIxfzNQHZr1BsOBZFQg.png"
     },
     {
-      "id": "be5e71558b05",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Introducing Polly: Your AI Agent Engineer",
-      "url": "https://www.langchain.com/blog/introducing-polly-your-ai-agent-engineer",
-      "publishedAt": "2026-12-15T01:56:53.000Z",
-      "excerpt": "Meet Polly, your AI agent engineer in LangSmith. Debug traces, analyze conversations, and optimize prompts to ship better agents faster.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbaa230728009988d3ef59_Polly.png"
-    },
-    {
-      "id": "fa8da8c1ab80",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Polly is generally available everywhere you work in LangSmith",
-      "url": "https://www.langchain.com/blog/polly-langsmith-ga",
-      "publishedAt": "2026-12-15T01:56:53.000Z",
-      "excerpt": "Polly LangSmith integration now available everywhere. Debug complex agent traces, write evaluators, compare experiments, and get insights instantly.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cb92c4b9745cbd1116035a_6--2-.png"
-    },
-    {
       "id": "279dfa5885f3",
       "sourceId": "walmart",
       "company": "Walmart",
@@ -5023,80 +4641,6 @@
         "security"
       ],
       "image": "https://blog.ovhcloud.com/_blog-assets/4d3bcd7d-3157-59bf-aaf5-e5dd9c350000.webp"
-    },
-    {
-      "id": "d6d95f9333c9",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "November 2026 LangChain Newsletter: Our $300M Series C and what's next for agents",
-      "url": "https://www.langchain.com/blog/november-2026-langchain-newsletter",
-      "publishedAt": "2026-12-14T22:34:15.000Z",
-      "excerpt": "LangChain raised a $300M Series C led by CapitalG. This month: a live session with Harrison on the future of agents and a new LangChain Academy course on Managed Agents.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c92781a64551d5c02fffa_6b1c91d96514565d166c30df_November-2026-newsletter-blog.jpeg"
-    },
-    {
-      "id": "1a264db7eb18",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "The Runtime Behind Production Deep Agents",
-      "url": "https://www.langchain.com/blog/runtime-behind-production-deep-agents",
-      "publishedAt": "2026-12-14T22:34:15.000Z",
-      "excerpt": "Deploying long horizon agents in production requires purpose-built infrastructure. This guide covers durable execution, memory, HITL, observability, and how deepagents deploy ships it all to production.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "observability",
-        "infra"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69ea236ce872ec8be413bd2f_runtime-behind-production-deep-agents-thumbnail.png"
-    },
-    {
-      "id": "ba43b2b285fe",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "How we build evals for Deep Agents",
-      "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
-      "publishedAt": "2026-12-14T22:34:15.000Z",
-      "excerpt": "Build targeted evals for Deep Agents that measure real behaviors. Discover data curation, metrics, and testing strategies to improve agent accuracy.",
-      "kind": "architecture",
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cb92b24e27ebfe25fc02c1_32.svg"
-    },
-    {
-      "id": "093ef056e04b",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Agent Evaluation Readiness Checklist",
-      "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
-      "publishedAt": "2026-12-14T22:34:15.000Z",
-      "excerpt": "A practical checklist for agent evaluation: error analysis, dataset construction, grader design, offline & online evals, and production readiness.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cb92abf48cfd92b76f3e8f_23---Agent-Evaluation-Readiness-Checklist-2.svg"
-    },
-    {
-      "id": "9717bc21c175",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Debugging Deep Agents with LangSmith",
-      "url": "https://www.langchain.com/blog/debugging-deep-agents-with-langsmith",
-      "publishedAt": "2026-12-14T21:51:06.000Z",
-      "excerpt": "Debug deep agents with LangSmith's tracing and analysis. Analyze complex traces, optimize prompts with Polly, and improve performance.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "performance",
-        "observability"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbaa1b866be8993c5156a1_Debugging-deep-agents-blog-header.png"
     },
     {
       "id": "91f25bb73689",
@@ -5377,20 +4921,6 @@
         "ai"
       ],
       "image": "https://building.nu.com/wp-content/uploads/2026/12/image-9-1.png"
-    },
-    {
-      "id": "7ee42d1ffb5d",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "December 2026 LangChain Newsletter: State of Agent Engineering findings and new releases",
-      "url": "https://www.langchain.com/blog/december-2026-langchain-newsletter",
-      "publishedAt": "2026-12-14T12:05:31.000Z",
-      "excerpt": "Top findings from our 2027 State of Agent Engineering report, from 1,100+ agent engineers and executives, plus LangSmith Managed Agents and Engine Goals.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c927a1a64551d5c030012_6b1c91d95a1614ce752644b9_December-2026-newsletter-blog.jpeg"
     },
     {
       "id": "fcba360b1e0d",
@@ -6086,6 +5616,20 @@
       "image": "https://files.ably.io/ghost/prod/2026/12/what-breaks-next-blog-hero-new.png"
     },
     {
+      "id": "7ee42d1ffb5d",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "December 2026 LangChain Newsletter: State of Agent Engineering findings and new releases",
+      "url": "https://www.langchain.com/blog/december-2026-langchain-newsletter",
+      "publishedAt": "2026-12-10T16:00:00.000Z",
+      "excerpt": "Top findings from our 2027 State of Agent Engineering report, from 1,100+ agent engineers and executives, plus LangSmith Managed Agents and Engine Goals.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c927a1a64551d5c030012_6b1c91d95a1614ce752644b9_December-2026-newsletter-blog.jpeg"
+    },
+    {
       "id": "cf110853a2fa",
       "sourceId": "huggingface",
       "company": "Hugging Face",
@@ -6277,6 +5821,22 @@
         "ai"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*Gp4rhJxKb9EtLenLkVj22g.jpeg"
+    },
+    {
+      "id": "4d8420e87a33",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Build persistent agents with LangSmith Managed Agents",
+      "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+      "publishedAt": "2026-12-10T04:45:00.000Z",
+      "excerpt": "LangSmith Managed Agents gives teams a simple path to build, deploy and improve persistent agents on any model provider, in LangSmith Cloud, BYOC or self-hosted.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "cloud",
+        "infra"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18cf93671e5aee80c113db_6b18cf7a2a0d1649c4969353_introducing-langsmith-managed-agents-cover.png"
     },
     {
       "id": "b25cf17518b7",
@@ -6782,34 +6342,6 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*rCzvTGySCwIp4efid3l0-g.png"
     },
     {
-      "id": "3e9a6b6ee452",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "The Citizen Evaluator: the missing half of the Citizen Developer",
-      "url": "https://www.langchain.com/blog/citizen-evaluator-developer",
-      "publishedAt": "2026-12-09T11:33:07.000Z",
-      "excerpt": "To get agents into production successfully, SMEs also need to evaluate and improve agent behavior over time. We call this role the Citizen Evaluator. Learn more.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18dd6753e0cf85cd472522_citizen%20eval.png"
-    },
-    {
-      "id": "9b72ad553e20",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Toward goal-oriented agent improvement with LangSmith Engine",
-      "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
-      "publishedAt": "2026-12-09T11:33:07.000Z",
-      "excerpt": "LangChain introduces Goals in LangSmith Engine. Users describe what they want to achieve in natural language, and Engine uses that objective to decide where to investigate and which improvements to pursue. Learn more.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b11b1ca4f54eadd8556aacb_cover-engine-goals.png"
-    },
-    {
       "id": "b13ac635595b",
       "sourceId": "jetbrains",
       "company": "JetBrains",
@@ -7149,6 +6681,20 @@
         "developer-experience"
       ],
       "image": "https://blog.jetbrains.com/wp-content/uploads/2026/12/Manage-connections-from-chat-1.png"
+    },
+    {
+      "id": "08f1ae66601d",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Building Persistent Agents",
+      "url": "https://www.langchain.com/blog/building-persistent-agents",
+      "publishedAt": "2026-12-08T16:45:00.000Z",
+      "excerpt": "Persistent agents work toward goals, stay always on, improve over time, and span teams and tools. Learn how to design, observe, and govern their behavior.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b184173a43c8c8efef3baf5_persistent-agents-cover-a-v7.png"
     },
     {
       "id": "968d7b1a3780",
@@ -7644,20 +7190,6 @@
       "image": "https://cdn.sanity.io/images/927dxq0h/production/adf1731d517860a41771b320d95df438532007bd-3840x2160.png?rect=0,77,3840,2006&w=1200&h=627&fit=crop"
     },
     {
-      "id": "8c485a6a8554",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "The unreasonable effectiveness of ticketing systems for agents",
-      "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
-      "publishedAt": "2026-12-07T12:25:44.000Z",
-      "excerpt": "Harrison Chase on why ticketing systems work so well for agents, depending on whether humans or agents create the tickets and who does them.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b15df6c13f121e02623af94_6b15df009cd9141ebe34e1a8_ticketing-systems-matrix.png"
-    },
-    {
       "id": "fa19eb68830b",
       "sourceId": "ramp",
       "company": "Ramp",
@@ -7748,6 +7280,20 @@
         "ml"
       ],
       "image": null
+    },
+    {
+      "id": "8c485a6a8554",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "The unreasonable effectiveness of ticketing systems for agents",
+      "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
+      "publishedAt": "2026-12-06T22:21:00.000Z",
+      "excerpt": "Harrison Chase on why ticketing systems work so well for agents, depending on whether humans or agents create the tickets and who does them.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b15df6c13f121e02623af94_6b15df009cd9141ebe34e1a8_ticketing-systems-matrix.png"
     },
     {
       "id": "dee9814c0f15",
@@ -7849,6 +7395,20 @@
         "ml"
       ],
       "image": "https://storage.googleapis.com/gweb-research2023-media/original_images/CommitmentTuning1_Continuum.png"
+    },
+    {
+      "id": "3e9a6b6ee452",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "The Citizen Evaluator: the missing half of the Citizen Developer",
+      "url": "https://www.langchain.com/blog/citizen-evaluator-developer",
+      "publishedAt": "2026-12-04T16:00:00.000Z",
+      "excerpt": "To get agents into production successfully, SMEs also need to evaluate and improve agent behavior over time. We call this role the Citizen Evaluator. Learn more.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18dd6753e0cf85cd472522_citizen%20eval.png"
     },
     {
       "id": "911ede9dcad8",
@@ -8069,6 +7629,20 @@
       "image": "https://devin.ai/images/blog/preparing-for-the-cryptographic-future/cover.png"
     },
     {
+      "id": "9b72ad553e20",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Toward goal-oriented agent improvement with LangSmith Engine",
+      "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
+      "publishedAt": "2026-12-03T18:15:00.000Z",
+      "excerpt": "LangChain introduces Goals in LangSmith Engine. Users describe what they want to achieve in natural language, and Engine uses that objective to decide where to investigate and which improvements to pursue. Learn more.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b11b1ca4f54eadd8556aacb_cover-engine-goals.png"
+    },
+    {
       "id": "bcb6cbe88cfa",
       "sourceId": "nvidia",
       "company": "NVIDIA",
@@ -8154,35 +7728,6 @@
         "ai"
       ],
       "image": "https://storage.googleapis.com/gweb-cloudblog-publish/images/Myralis-cortex-framework-header.max-600x600.png"
-    },
-    {
-      "id": "26893f6c6a0f",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Fine-tuning an open model on our docs agent's traces",
-      "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
-      "publishedAt": "2026-12-03T16:34:26.000Z",
-      "excerpt": "We fine-tuned GLM 5.3 Flash on Chat LangChain's production traces. It nearly matches GPT-6.1 Sol on our benchmark at 83% lower cost, and now runs in production.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "performance"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b10600e2635698dee776b0d_cover-blog-16x9%20(1).png"
-    },
-    {
-      "id": "af4d0f5a0ce8",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Evaluating OpenWiki with WikiBench",
-      "url": "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench",
-      "publishedAt": "2026-12-03T16:34:26.000Z",
-      "excerpt": "We built WikiBench to test whether generated wikis help coding agents. Pairing a wiki with source code scored higher than source alone, at lower cost.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a8daee89f062cafdcca3d9b_openwiki-evals-short.png"
     },
     {
       "id": "c794660dc50f",
@@ -8494,6 +8039,21 @@
       "kind": null,
       "domains": [],
       "image": "https://cdn.stackoverflow.co/images/jo7n4k8s/production/9ad7ddafcb719f34bb720dd4265f3b2731c40cbb-1200x630.png?w=1200&h=630&auto=format"
+    },
+    {
+      "id": "26893f6c6a0f",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Fine-tuning an open model on our docs agent's traces",
+      "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+      "publishedAt": "2026-12-02T18:14:45.000Z",
+      "excerpt": "We fine-tuned GLM 5.3 Flash on Chat LangChain's production traces. It nearly matches GPT-6.1 Sol on our benchmark at 83% lower cost, and now runs in production.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "performance"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b10600e2635698dee776b0d_cover-blog-16x9%20(1).png"
     },
     {
       "id": "cbf572e2b47e",
@@ -9581,20 +9141,6 @@
       "image": "https://cdn-uploads.huggingface.co/production/uploads/67289c93ff90038d9a6e5675/tbIvyMSISXCm64WYP3atl.png"
     },
     {
-      "id": "1413cdfc6eb6",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "The Agent Lake",
-      "url": "https://www.langchain.com/blog/the-agent-lake",
-      "publishedAt": "2026-11-26T10:21:47.000Z",
-      "excerpt": "An agent lake holds every trace your agents produce. See how LangSmith finds high-signal traces at scale and turns them into fixes and fine-tuned models.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b0510da8c773799da085909_The%20Agent%20Lake.png"
-    },
-    {
       "id": "275615573f0b",
       "sourceId": "agoda",
       "company": "Agoda",
@@ -9826,6 +9372,20 @@
         "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*OrMMppm3cFzsMXElEiwvug.jpeg"
+    },
+    {
+      "id": "1413cdfc6eb6",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "The Agent Lake",
+      "url": "https://www.langchain.com/blog/the-agent-lake",
+      "publishedAt": "2026-11-25T01:30:00.000Z",
+      "excerpt": "An agent lake holds every trace your agents produce. See how LangSmith finds high-signal traces at scale and turns them into fixes and fine-tuned models.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b0510da8c773799da085909_The%20Agent%20Lake.png"
     },
     {
       "id": "4f12c489dc5e",
@@ -10355,20 +9915,6 @@
       "image": "https://tb-static.uber.com/prod/udam-assets/b29beefb-8911-453c-9ba8-48a35e635241.png"
     },
     {
-      "id": "1742558d91d0",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "LangChain Raises $300M Series C at $3B Valuation",
-      "url": "https://www.langchain.com/blog/series-c",
-      "publishedAt": "2026-11-23T11:15:09.000Z",
-      "excerpt": "LangChain raises $300M Series C at a $3B valuation, led by CapitalG, to help every company own its intelligence with LangSmith, the agent engineering platform.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af52a0047907d0f9587a24f_Social%20Announcement.png"
-    },
-    {
       "id": "da702528cd2e",
       "sourceId": "snap",
       "company": "Snap",
@@ -10545,6 +10091,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*Nt7_eBkIfL5d7HcQNADGCg.png"
     },
     {
+      "id": "78e478683a25",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "How to build a knowledge factory for AI agents",
+      "url": "https://www.langchain.com/blog/knowledge-factory",
+      "publishedAt": "2026-11-21T16:45:00.000Z",
+      "excerpt": "The knowledge factory is how LangChain keeps its agents' company knowledge current: agents flag what's missing, and a curator agent fixes it in the background.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b01ca8aa227073b426bacc3_6b01ca11b67276120ea47ed9_knowledge-factory-cover.png"
+    },
+    {
       "id": "064d8fb5049e",
       "sourceId": "google-research",
       "company": "Google",
@@ -10677,21 +10237,6 @@
         "observability"
       ],
       "image": "https://a-us.storyblok.com/f/1022730/1200x630/858e7af587/unprompted-meta-rev.png/m/1200x630/filters:format(jpeg):quality(80)/"
-    },
-    {
-      "id": "857e7e6fcb8c",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Why agent governance starts with observability",
-      "url": "https://www.langchain.com/blog/agent-governance-observability",
-      "publishedAt": "2026-11-20T13:25:09.000Z",
-      "excerpt": "A strong AI agent governance strategy",
-      "kind": null,
-      "domains": [
-        "ai",
-        "observability"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aff37bcf26186b3d445793a_agent%20governance%20observability.png"
     },
     {
       "id": "ea10dd7a2fb5",
@@ -10917,6 +10462,35 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*Md-UMLmtO2sFaIBq4NZdGg.png"
     },
     {
+      "id": "48de2ffa10d6",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "LangSmith Tool Gateway: Secure, governed tool use for agents",
+      "url": "https://www.langchain.com/blog/langsmith-tool-gateway",
+      "publishedAt": "2026-11-19T18:00:00.000Z",
+      "excerpt": "LangSmith Tool Gateway, now in Public Beta, handles credentials, identity, and access for every agent tool call, with policies, approvals, and traces.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afe62e5d73b650c2ced87f0_6afe621d80523ccef7ddb249_tool-gateway-white-cards-1200x675.png"
+    },
+    {
+      "id": "857e7e6fcb8c",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Why agent governance starts with observability",
+      "url": "https://www.langchain.com/blog/agent-governance-observability",
+      "publishedAt": "2026-11-19T17:53:00.000Z",
+      "excerpt": "A strong AI agent governance strategy",
+      "kind": null,
+      "domains": [
+        "ai",
+        "observability"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aff37bcf26186b3d445793a_agent%20governance%20observability.png"
+    },
+    {
       "id": "641b5194acee",
       "sourceId": "nvidia",
       "company": "NVIDIA",
@@ -11006,50 +10580,6 @@
         "security"
       ],
       "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M7R61QF048WWQ6F9XZ3TXEG9.01M7R61R40AS8MPD7CDPFJVBQG.png"
-    },
-    {
-      "id": "ac3423ce1120",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Your coding agent bill doubled. Here’s how to fix it.",
-      "url": "https://www.langchain.com/blog/fix-your-coding-agent-bill",
-      "publishedAt": "2026-11-19T13:36:39.000Z",
-      "excerpt": "Learn why coding agent bills spiral out of control — and how to trace, compare, and govern spend across Claude Code, Cursor, Copilot, and more in one place.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a45a61804a46c6fb3c502af_title.png"
-    },
-    {
-      "id": "335c172adf12",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Announcing Data Annotation Queues",
-      "url": "https://www.langchain.com/blog/announcing-data-annotation-queue",
-      "publishedAt": "2026-11-19T13:36:39.000Z",
-      "excerpt": "Review logs, annotate data, and build datasets with LangSmith's Data Annotation Queues. Improve LLM app performance from prototype to production.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "performance"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbb0fda2e6df4d389ac515_Screenshot-2023-10-24-at-12.57.26-PM-1.png"
-    },
-    {
-      "id": "48b8cce7f551",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Catch production failures early with LangSmith Alerts",
-      "url": "https://www.langchain.com/blog/langsmith-alerts",
-      "publishedAt": "2026-11-19T13:36:39.000Z",
-      "excerpt": "Set up real‑time notifications on error rates, run latency & feedback scores to spot failures before your customers do.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "performance"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbab8cdd151f0038d5f492_Alerting-LangSmith.png"
     },
     {
       "id": "1767b9e8d28c",
@@ -11578,21 +11108,6 @@
       "image": "https://technology.blog.gov.uk/wp-content/uploads/sites/31/2026/11/BTF-2026_Bell-Powell-1-1024x705.jpg"
     },
     {
-      "id": "47f85eb4378d",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "How to Choose the Right Sandbox for AI Agents",
-      "url": "https://www.langchain.com/blog/how-to-choose-the-right-sandbox-for-your-agent",
-      "publishedAt": "2026-11-18T10:31:18.000Z",
-      "excerpt": "Learn how to choose a secure sandbox for AI agents, with guidance on filesystem isolation, network access, resource limits, and microVMs.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "networking"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a2b60bb89294179fd4a62eb_plum-77%20characters%20max.png"
-    },
-    {
       "id": "f82ca8bc7073",
       "sourceId": "picnic",
       "company": "Picnic",
@@ -12023,48 +11538,6 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*js6trdJf6oOQgmCNP7XqGw.jpeg"
     },
     {
-      "id": "cfa79461fd2c",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "From tasks to goals",
-      "url": "https://www.langchain.com/blog/from-tasks-to-goals",
-      "publishedAt": "2026-11-17T13:50:44.000Z",
-      "excerpt": "LangChain CEO and Co-founder Harrison Chase shares how we're moving from task-specific agents to goal-focused agents. Learn more.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afb4de42e8c607285a6a62d_From%20tasks%20to%20agent%20goals.png"
-    },
-    {
-      "id": "fc9fb307ba12",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Why we rebuilt LangSmith around the agent",
-      "url": "https://www.langchain.com/blog/we-rebuilt-langsmith-around-the-agent",
-      "publishedAt": "2026-11-17T13:50:44.000Z",
-      "excerpt": "We reorganized LangSmith around a single agent record. Build, run, improve, and govern every agent from one place, on any framework or runtime.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afb4ca64506aba208c3894f_we-rebuilt-langsmith-cover-centered-bird-left.png"
-    },
-    {
-      "id": "b576b148cff5",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Goal Engineering",
-      "url": "https://www.langchain.com/blog/goal-engineering",
-      "publishedAt": "2026-11-17T13:50:44.000Z",
-      "excerpt": "The future of agents is them taking on open ended goals and driving towards completion of those goals. Learn more.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af667f57ac0e019ab9e0159_Goal%20Engineering.png"
-    },
-    {
       "id": "9815115dbf94",
       "sourceId": "ramp",
       "company": "Ramp",
@@ -12209,6 +11682,34 @@
         "ai"
       ],
       "image": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/11/11/archblog-1722-timeline-1.png"
+    },
+    {
+      "id": "cfa79461fd2c",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "From tasks to goals",
+      "url": "https://www.langchain.com/blog/from-tasks-to-goals",
+      "publishedAt": "2026-11-16T18:28:00.000Z",
+      "excerpt": "LangChain CEO and Co-founder Harrison Chase shares how we're moving from task-specific agents to goal-focused agents. Learn more.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afb4de42e8c607285a6a62d_From%20tasks%20to%20agent%20goals.png"
+    },
+    {
+      "id": "fc9fb307ba12",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Why we rebuilt LangSmith around the agent",
+      "url": "https://www.langchain.com/blog/we-rebuilt-langsmith-around-the-agent",
+      "publishedAt": "2026-11-16T18:00:00.000Z",
+      "excerpt": "We reorganized LangSmith around a single agent record. Build, run, improve, and govern every agent from one place, on any framework or runtime.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afb4ca64506aba208c3894f_we-rebuilt-langsmith-cover-centered-bird-left.png"
     },
     {
       "id": "4f15bb4e9981",
@@ -12480,6 +11981,20 @@
       "image": "https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6afa9c16b3022b51465a4929_how-we-make-it-easy-for-agents-to-use-together-ai.png"
     },
     {
+      "id": "b576b148cff5",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Goal Engineering",
+      "url": "https://www.langchain.com/blog/goal-engineering",
+      "publishedAt": "2026-11-14T16:00:00.000Z",
+      "excerpt": "The future of agents is them taking on open ended goals and driving towards completion of those goals. Learn more.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af667f57ac0e019ab9e0159_Goal%20Engineering.png"
+    },
+    {
       "id": "02e137f3e654",
       "sourceId": "nvidia",
       "company": "NVIDIA",
@@ -12687,6 +12202,34 @@
       "image": "https://sierra.ai/-/cdn/image?src=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fca4jck6w%2Fproduction%2F9f55c3897075ccfe5650c54d09feacbe3ac3be9a-2400x1260.png&width=1200&quality=75"
     },
     {
+      "id": "d6d95f9333c9",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "November 2026 LangChain Newsletter: Our $300M Series C and what's next for agents",
+      "url": "https://www.langchain.com/blog/november-2026-langchain-newsletter",
+      "publishedAt": "2026-11-13T16:00:00.000Z",
+      "excerpt": "LangChain raised a $300M Series C led by CapitalG. This month: a live session with Harrison on the future of agents and a new LangChain Academy course on Managed Agents.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c92781a64551d5c02fffa_6b1c91d96514565d166c30df_November-2026-newsletter-blog.jpeg"
+    },
+    {
+      "id": "1742558d91d0",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "LangChain Raises $300M Series C at $3B Valuation",
+      "url": "https://www.langchain.com/blog/series-c",
+      "publishedAt": "2026-11-13T15:55:00.000Z",
+      "excerpt": "LangChain raises $300M Series C at a $3B valuation, led by CapitalG, to help every company own its intelligence with LangSmith, the agent engineering platform.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af52a0047907d0f9587a24f_Social%20Announcement.png"
+    },
+    {
       "id": "d0ac5e93321f",
       "sourceId": "nubank",
       "company": "Nubank",
@@ -12881,20 +12424,6 @@
       "image": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/11/12/ARCHBLOG-1581-1-modernized.png"
     },
     {
-      "id": "dc65a26b517a",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "What Is Eval-Driven Development? How to Improve AI Agents",
-      "url": "https://www.langchain.com/blog/what-is-eval-driven-development",
-      "publishedAt": "2026-11-12T20:32:32.000Z",
-      "excerpt": "Eval-driven development helps you build AI agents against a consistent set of metrics. Define good behavior, write the eval first, then compare experiments.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af1631684e7ff9e17bf30f3_6af16300f11e821788cff9c5_what-is-eval-driven-development-cover.png"
-    },
-    {
       "id": "40babd30e3b4",
       "sourceId": "aws-architecture",
       "company": "AWS",
@@ -12923,20 +12452,6 @@
         "ml"
       ],
       "image": null
-    },
-    {
-      "id": "10c948e4e50f",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Own Your Intelligence: The Key to Lasting AI Advantage",
-      "url": "https://www.langchain.com/blog/own-your-intelligence",
-      "publishedAt": "2026-11-12T17:19:15.000Z",
-      "excerpt": "Learn why companies must own their agent systems, governance, context, and feedback loops to turn generic AI into lasting business advantage.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a6518d7f8fe95d8c0790586_dark-77%20characters%20max.png"
     },
     {
       "id": "6c7f2cd8c1ce",
@@ -13273,6 +12788,20 @@
       "image": "https://cdn-uploads.huggingface.co/production/uploads/6468b319b2321e47d3267049/Emr86qw6NAueYLdIEiTTD.png"
     },
     {
+      "id": "1279967aa29b",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "How our GTM Agent builds consistent, high-quality sales artifacts",
+      "url": "https://www.langchain.com/blog/gtm-agent-high-quality-sales-artifacts",
+      "publishedAt": "2026-11-11T00:16:00.000Z",
+      "excerpt": "Learn how LangChain built GTM Agent on Deep Agents to build high-quality, custom sales artifacts trained on business context.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af3b3e9c07c79843a4bf1f8_GTM%20Agent.png"
+    },
+    {
       "id": "d2296a64c0dc",
       "sourceId": "huggingface",
       "company": "Hugging Face",
@@ -13343,34 +12872,6 @@
         "ai"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*EV9F9SVDWLCKZJ_hghiIRg.jpeg"
-    },
-    {
-      "id": "2d684b774830",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Context Engineering (Agent Memory) for AI Agents Starts with Retrieval",
-      "url": "https://www.langchain.com/blog/context-engineering-starts-with-retrieval",
-      "publishedAt": "2026-11-10T20:43:53.000Z",
-      "excerpt": "Agents waste time and context on clumsy searches, oversized results and stale data. Learn the retrieval techniques LangChain's Deep Agents harness uses to get the right context in.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6adb940c2b1a77d3a87ae860_dark-52%20characters%20max.png"
-    },
-    {
-      "id": "284b4849470f",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Context Engineering with Deep Agents: How To Remember Without Keeping Everything In Context",
-      "url": "https://www.langchain.com/blog/context-engineering-deep-agents-remember",
-      "publishedAt": "2026-11-10T20:43:53.000Z",
-      "excerpt": "Long-running agents degrade as context piles up. Learn how offloading, summarization, skills, subagents, and memory keep your agent's context window focused.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ac6d12e05f73fc9690266a8_dark-74%20characters%20max.png"
     },
     {
       "id": "83fde13bc2c4",
@@ -13591,20 +13092,6 @@
         "observability"
       ],
       "image": "https://cdn.sanity.io/images/927dxq0h/production/b1b318128a4b01f0aa9535d3781618ba6a17b04d-3840x2160.png?rect=0,77,3840,2006&w=1200&h=627&fit=crop"
-    },
-    {
-      "id": "eda69f380226",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "How Stripe Built Kai on Deep Agents in 1 Week",
-      "url": "https://www.langchain.com/blog/how-stripe-built-their-knowledge-ai-platform-on-deep-agents",
-      "publishedAt": "2026-11-10T12:31:02.000Z",
-      "excerpt": "Learn how Stripe built Kai, a company-wide AI agent on LangChain, LangGraph, and Deep Agents, reaching 5,000 users in roughly 4 weeks.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a712792cc4287174c394c81_stripe-kai.png"
     },
     {
       "id": "92c849c9e149",
@@ -13900,35 +13387,18 @@
       "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/featured-image-768x432.jpg"
     },
     {
-      "id": "cd5575871794",
+      "id": "dc65a26b517a",
       "sourceId": "langchain",
       "company": "LangChain",
-      "title": "Iterating Towards LLM Reliability with Evaluation Driven Development",
-      "url": "https://www.langchain.com/blog/iterating-towards-llm-reliability-with-evaluation-driven-development",
-      "publishedAt": "2026-11-09T18:57:45.000Z",
-      "excerpt": "Dosu uses evaluation driven development and LangSmith to build reliable LLM products at scale, monitor production performance, and iterate with confidence.",
+      "title": "What Is Eval-Driven Development? How to Improve AI Agents",
+      "url": "https://www.langchain.com/blog/what-is-eval-driven-development",
+      "publishedAt": "2026-11-09T19:00:00.000Z",
+      "excerpt": "Eval-driven development helps you build AI agents against a consistent set of metrics. Define good behavior, write the eval first, then compare experiments.",
       "kind": null,
       "domains": [
-        "ai",
-        "ops-sre",
-        "performance"
+        "ai"
       ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbb00e57c432b84a73b679_Screenshot-2024-03-11-at-8.10.57-AM-1.png"
-    },
-    {
-      "id": "8a2db3fa8261",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Promptim: an experimental library for prompt optimization",
-      "url": "https://www.langchain.com/blog/promptim",
-      "publishedAt": "2026-11-09T18:57:45.000Z",
-      "excerpt": "Automate prompt engineering with Promptim's optimization library. Save time, improve AI performance, and switch models faster.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "performance"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbae45f4d459ecdf5f3e13_Screenshot-2024-11-13-at-7.39.25-AM.png"
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af1631684e7ff9e17bf30f3_6af16300f11e821788cff9c5_what-is-eval-driven-development-cover.png"
     },
     {
       "id": "295605fc9c2a",
@@ -14239,21 +13709,6 @@
       "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M6RNKQ9RKEJ9CKY6DGNF44RV.01M6RNKRJAQTN05BV66646AM7Z.png"
     },
     {
-      "id": "9a880d59db05",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Browser Use in Managed Deep Agents",
-      "url": "https://www.langchain.com/blog/browser-use-in-managed-deep-agents",
-      "publishedAt": "2026-11-06T13:12:53.000Z",
-      "excerpt": "Managed Deep Agents now runs a browser for your agent, with tools tuned for context-efficient browser use and a handoff so you can sign in yourself.",
-      "kind": null,
-      "domains": [
-        "ai",
-        "frontend"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ae8c5c17db7aee10f486fef_webflow-cover-1200x675.png"
-    },
-    {
       "id": "516d0b818a49",
       "sourceId": "uber-engineering",
       "company": "Uber",
@@ -14340,6 +13795,20 @@
         "ml"
       ],
       "image": "https://modal.com/docs/social-image.png?title=How+Snorkel+runs+realistic+agent+simulations+with+Modal&socialType=blog"
+    },
+    {
+      "id": "1fd8c246d459",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Agents Are Going Async",
+      "url": "https://www.langchain.com/blog/agents-are-going-async",
+      "publishedAt": "2026-11-05T20:00:00.000Z",
+      "excerpt": "Async subagents let an agent stay responsive while background workers run long tasks. How the orchestrator, notifications and approvals work in Deep Agents.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aecdf22f0b192d15c132b25_6aecdf0372d986b4c1a140a7_async-subagents-cover-webflow.png"
     },
     {
       "id": "f64889a7b3b6",
@@ -14699,20 +14168,6 @@
       "image": "https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/c1ik58RednXjcqrx5s2Fo.png"
     },
     {
-      "id": "cb4daad6d524",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Why human insight is a strategic advantage for building better agents",
-      "url": "https://www.langchain.com/blog/human-insight-strategic-advantage-agents",
-      "publishedAt": "2026-11-04T16:52:16.000Z",
-      "excerpt": "Explore 3 principles for effective human-in-the-loop workflows and how human-review is a strategic imperative for production-ready agents.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aea568fd31846818794bb75_human-insight-blog-cover-review-3840x2160.png"
-    },
-    {
       "id": "fb8611ac053e",
       "sourceId": "stackoverflow",
       "company": "Stack Overflow",
@@ -14924,6 +14379,36 @@
       "image": "https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aead6f8d7e2304104f29687_TKCC_OG_1200x630-dark.jpg"
     },
     {
+      "id": "74589fc0d1dd",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "LangSmith BYOC is now available on AWS, Azure, and Google Cloud",
+      "url": "https://www.langchain.com/blog/langsmith-byoc-aws-gc-azure",
+      "publishedAt": "2026-11-03T22:06:00.000Z",
+      "excerpt": "LangSmith BYOC now runs on AWS (GA), Azure and Google Cloud (Beta). Your traces, evals, and agent deployments stay in your cloud account while LangChain runs it.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "cloud",
+        "infra"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aea10da672af68b149a7fc2_6aea100d5e02bf39048b42b8_byoc-multicloud-cover.png"
+    },
+    {
+      "id": "cb4daad6d524",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Why human insight is a strategic advantage for building better agents",
+      "url": "https://www.langchain.com/blog/human-insight-strategic-advantage-agents",
+      "publishedAt": "2026-11-03T21:07:00.000Z",
+      "excerpt": "Explore 3 principles for effective human-in-the-loop workflows and how human-review is a strategic imperative for production-ready agents.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aea568fd31846818794bb75_human-insight-blog-cover-review-3840x2160.png"
+    },
+    {
       "id": "31ffc2fe3fd6",
       "sourceId": "mongodb",
       "company": "MongoDB",
@@ -14952,6 +14437,21 @@
         "ml"
       ],
       "image": "https://cdn-uploads.huggingface.co/production/uploads/63890e3843d8b0797a0ad606/5pHD09UHuAK-6OyKGKimD.png"
+    },
+    {
+      "id": "803782c5d487",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "How We Optimized Browser Use for Deep Agents",
+      "url": "https://www.langchain.com/blog/how-we-optimized-browser-use-for-deep-agents",
+      "publishedAt": "2026-11-03T16:00:00.000Z",
+      "excerpt": "We compared seven browser toolsets for Deep Agents, picked Stagehand from Browserbase, and tuned it with LangSmith traces and evals. Here's what we learned.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "frontend"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ae92cbfdaa7db704c3d4a3d_6ae92ca005e2086fc1f08eb4_browser-use-deep-dive-webflow-cover-1200x675.png"
     },
     {
       "id": "2302237eaf51",
@@ -15147,21 +14647,6 @@
       "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/image8-768x432.png"
     },
     {
-      "id": "a1d79a6fe4ef",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Managed Deep Agents: the fastest way to ship a production deep agent",
-      "url": "https://www.langchain.com/blog/introducing-managed-deep-agents",
-      "publishedAt": "2026-11-02T22:28:13.000Z",
-      "excerpt": "Run deep agents in production with durable execution, sandboxes, tool access, and LangSmith observability, without building the runtime yourself. Now in private beta",
-      "kind": null,
-      "domains": [
-        "ai",
-        "observability"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a047c49423a3f18ba8623cb_manageddeepagents_.png"
-    },
-    {
       "id": "7d5f8c21883e",
       "sourceId": "capital-one",
       "company": "Capital One",
@@ -15205,6 +14690,20 @@
         "networking"
       ],
       "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/10/runai-tech-blog-compute-domains-1920x1080-4504000-1024x576-png-768x432.webp"
+    },
+    {
+      "id": "7a45c5f6802d",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "New context engineering challenges in late 2026",
+      "url": "https://www.langchain.com/blog/context-engineering-challenges-late-2026",
+      "publishedAt": "2026-11-02T16:51:00.000Z",
+      "excerpt": "LangChain CEO Harrison Chase shares insights into the biggest harness engineering challenges with the emergence of proactive agents.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ae8c3176dbb11c11eaf324b_context-engineering-challenges-blog.png"
     },
     {
       "id": "452b3e36e8f5",
@@ -15511,6 +15010,21 @@
       "image": "https://cdn.sanity.io/images/599r6htc/regionalized/fb5d45c15530cb8862429e9c6a70c004ee6f76e4-3264x1836.jpg?w=1200&q=70&fit=max&auto=format"
     },
     {
+      "id": "6cf6603686b4",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Managed Agents v0.10: Browser Use and Async Subagents",
+      "url": "https://www.langchain.com/blog/managed-deep-agents-browser-use-and-asynchronous-subagents",
+      "publishedAt": "2026-10-29T16:54:00.000Z",
+      "excerpt": "Managed Agents v0.10 adds browser use, so agents can work on sites with no API and hand you the window to sign in, and async subagents for background work.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "frontend"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2558fedde1b02087621c53_6b2555d7e14d9eb91d839bad_managed-agents-v0-10-cover.png"
+    },
+    {
       "id": "2912170d67ca",
       "sourceId": "nubank",
       "company": "Nubank",
@@ -15524,6 +15038,21 @@
         "ai"
       ],
       "image": null
+    },
+    {
+      "id": "9a880d59db05",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Browser Use in Managed Deep Agents",
+      "url": "https://www.langchain.com/blog/browser-use-in-managed-deep-agents",
+      "publishedAt": "2026-10-29T15:00:00.000Z",
+      "excerpt": "Managed Deep Agents now runs a browser for your agent, with tools tuned for context-efficient browser use and a handoff so you can sign in yourself.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "frontend"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ae8c5c17db7aee10f486fef_webflow-cover-1200x675.png"
     },
     {
       "id": "a2355c48d824",
@@ -15555,21 +15084,6 @@
         "ml"
       ],
       "image": "https://cdn-uploads.huggingface.co/production/uploads/662836b742709fe826510597/az6afuuoAkyiMImufSePe.png"
-    },
-    {
-      "id": "cd2bca464866",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "The Art of Loop Engineering",
-      "url": "https://www.langchain.com/blog/the-art-of-loop-engineering",
-      "publishedAt": "2026-10-29T13:20:15.000Z",
-      "excerpt": "Agents automate real-world work, but reliable performance requires more than a good model, it requires a carefully designed harness built for specific tasks. This post explores the core agent loop, how stacking and extending loops builds…",
-      "kind": null,
-      "domains": [
-        "ai",
-        "performance"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a317b118693f5be4a8e220f_97.png"
     },
     {
       "id": "63c1945083be",
@@ -15783,6 +15297,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*JXOQzTkZA7PX_dqOTBaEgA.png"
     },
     {
+      "id": "4d4e6a6ee724",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "How to Build Proactive, Always-On Agents with the Schedules SDK in Managed Agents",
+      "url": "https://www.langchain.com/blog/proactive-agents",
+      "publishedAt": "2026-10-28T07:15:00.000Z",
+      "excerpt": "Most proactive agents run on a simple cron. Learn what scheduled runs unlock, from memory to smart triage, and how to add them to Managed Agents.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ae21ba6cf4a24aceb1adef8_proactive-agents-cover-1200x675.png"
+    },
+    {
       "id": "985e82dacf63",
       "sourceId": "swiggy",
       "company": "Swiggy",
@@ -15889,6 +15417,20 @@
         "ml"
       ],
       "image": "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/wEKXxH6qGa7vmHjn5KA-W.png"
+    },
+    {
+      "id": "29a958750fc6",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "How We Built Our Design Agent",
+      "url": "https://www.langchain.com/blog/design-agent",
+      "publishedAt": "2026-10-27T16:45:00.000Z",
+      "excerpt": "How LangChain built Content Studio, an open-source design agent in Slack that makes on-brand videos, graphics and decks, and the harness that powers it.",
+      "kind": "architecture",
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6adda72d5667dffba0fa8595_6adda7178937e3ba40233f86_design-agent-cover-4k.png"
     },
     {
       "id": "5a09a2e93a7c",
@@ -16261,6 +15803,20 @@
       "image": "https://weaviate.io/assets/images/hero-7eb15c56a165fb163cb3aa59acdf0325.png"
     },
     {
+      "id": "e7cd8ea3e365",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "The five components of building a \"company harness\"",
+      "url": "https://www.langchain.com/blog/components-building-company-harness",
+      "publishedAt": "2026-10-24T23:49:00.000Z",
+      "excerpt": "Learn how LangChain built internal agents across marketing, sales, and engineering, and how they have completely changed how those teams work.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b255b7fde40026408453346_6b2555f87a052cafd5348816_company-harness-cover-managed-agents.png"
+    },
+    {
       "id": "3c115b0c264d",
       "sourceId": "google-research",
       "company": "Google",
@@ -16318,6 +15874,20 @@
         "networking"
       ],
       "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/10/desktop-computer-overlay-768x432.png"
+    },
+    {
+      "id": "2d684b774830",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Context Engineering (Agent Memory) for AI Agents Starts with Retrieval",
+      "url": "https://www.langchain.com/blog/context-engineering-starts-with-retrieval",
+      "publishedAt": "2026-10-23T17:00:00.000Z",
+      "excerpt": "Agents waste time and context on clumsy searches, oversized results and stale data. Learn the retrieval techniques LangChain's Deep Agents harness uses to get the right context in.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6adb940c2b1a77d3a87ae860_dark-52%20characters%20max.png"
     },
     {
       "id": "298c8de07d18",
@@ -16601,20 +16171,6 @@
       "kind": null,
       "domains": [],
       "image": "https://cdn-images-1.medium.com/max/1024/1*xWlJKzuXegGiHBPS5JgS3A.jpeg"
-    },
-    {
-      "id": "fe5ae0386f24",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "LangSmith LLM Gateway: Runtime Controls for Agents",
-      "url": "https://www.langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents",
-      "publishedAt": "2026-10-22T13:28:39.000Z",
-      "excerpt": "LangSmith LLM Gateway is in public beta: spend caps, rate limits, model fallbacks and PII redaction for production agents, without provider lock-in.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a6aaf00a76ffcd529c2b9a8_llm-gateway-beta.png"
     },
     {
       "id": "ce29ad327ed3",
@@ -17711,6 +17267,20 @@
       "image": "https://blog.github.com/wp-content/uploads/2026/01/generic-github-logo-right.png"
     },
     {
+      "id": "284b4849470f",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Context Engineering with Deep Agents: How To Remember Without Keeping Everything In Context",
+      "url": "https://www.langchain.com/blog/context-engineering-deep-agents-remember",
+      "publishedAt": "2026-10-14T17:00:00.000Z",
+      "excerpt": "Long-running agents degrade as context piles up. Learn how offloading, summarization, skills, subagents, and memory keep your agent's context window focused.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ac6d12e05f73fc9690266a8_dark-74%20characters%20max.png"
+    },
+    {
       "id": "93dc9e9d57ba",
       "sourceId": "google-research",
       "company": "Google",
@@ -18186,6 +17756,20 @@
       "image": "https://sierra.ai/-/cdn/image?src=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fca4jck6w%2Fproduction%2F9e36e70963ddfd74bd8bd4bc7b60ce0d013e87b4-2400x1260.png&width=1200&quality=75"
     },
     {
+      "id": "2512b86be3ad",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "How to build great out-of-the-box user experiences with Managed Agents",
+      "url": "https://www.langchain.com/blog/slack-sdk-managed-deep-agents",
+      "publishedAt": "2026-10-09T17:00:00.000Z",
+      "excerpt": "Managed Agents includes a new API for managing reactions for your distributed agents, and a system to dynamically assign emoji responses with your instrument of choice. Learn more.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2558468787d79ac244ef52_6b2555f429a43af0b9d97ae1_managed-agents-slack-reactions-cover.png"
+    },
+    {
       "id": "00ce7b85aa29",
       "sourceId": "capital-one",
       "company": "Capital One",
@@ -18287,6 +17871,21 @@
         "data"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*Frnv4jaT6bKN7jMiEDot5A.png"
+    },
+    {
+      "id": "4e9277f4e57a",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Agents that can pay: building Restock with Stripe's Link and Managed Agents",
+      "url": "https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link",
+      "publishedAt": "2026-10-08T15:55:00.000Z",
+      "excerpt": "Build an agent that pays for real purchases. Restock runs in Slack on Managed Agents and pays with Stripe's Link over the Machine Payments Protocol.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "fintech"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b25588e7e62ff904c0629bc_6b2555f5c2e81a34311d532c_managed-agents-restock-cover.png"
     },
     {
       "id": "33d56a43e9f6",
@@ -18463,6 +18062,21 @@
         "ml"
       ],
       "image": "https://storage.googleapis.com/gweb-research2023-media/original_images/BetterWork2-AverageRedliningScore.png"
+    },
+    {
+      "id": "fa6119b526d9",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "What's New in Managed Agents: schedules, per-run configuration, and Slack reactions",
+      "url": "https://www.langchain.com/blog/managed-deep-agents-schedules-per-run-configuration-slack",
+      "publishedAt": "2026-10-07T18:30:00.000Z",
+      "excerpt": "LangChain just released new capabilities in Managed Agents. Agents can now schedule follow-ups, reconfigure themselves on every run, and react to Slack messages.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "frontend"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b25598d91cd1388ef5c762f_6b2555f6e084bd36723f465a_managed-agents-v0-9-cover.png"
     },
     {
       "id": "cc8fe5e59e8a",
@@ -18953,6 +18567,21 @@
       "kind": null,
       "domains": [],
       "image": "https://technology.blog.gov.uk/wp-content/uploads/sites/31/2026/10/Architects-blog-Picture2-1024x576.jpg"
+    },
+    {
+      "id": "47f85eb4378d",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "How to Choose the Right Sandbox for AI Agents",
+      "url": "https://www.langchain.com/blog/how-to-choose-the-right-sandbox-for-your-agent",
+      "publishedAt": "2026-10-01T13:00:00.000Z",
+      "excerpt": "Learn how to choose a secure sandbox for AI agents, with guidance on filesystem isolation, network access, resource limits, and microVMs.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "networking"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a2b60bb89294179fd4a62eb_plum-77%20characters%20max.png"
     },
     {
       "id": "ee258f531706",
@@ -19665,6 +19294,22 @@
         "ai"
       ],
       "image": "https://storage.googleapis.com/gweb-research2023-media/original_images/AI-video-co-director_hero.jpg"
+    },
+    {
+      "id": "f30dbc8d1456",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Managed Agents delivers a better user experience for agents in production",
+      "url": "https://www.langchain.com/blog/langsmith-managed-deep-agents-whats-new",
+      "publishedAt": "2026-09-24T14:03:00.000Z",
+      "excerpt": "Managed Agents is the simplest way to build, deploy, and run agents in production. The 0.8 release adds support for user-owned credentials, user-level memory, HTTP channels, file transfer in Slack and a pre-built tool for web search.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "design",
+        "infra"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b255af94383196a6f489397_6b2555f7ea08cd27efaa29af_managed-agents-v0-8-cover.png"
     },
     {
       "id": "e31da7764c67",
@@ -20564,6 +20209,21 @@
       "image": "https://cdn-images-1.medium.com/max/1024/0*wWLoYFKFidyF4pO3"
     },
     {
+      "id": "9ead411f5723",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "How We Built LangChain’s Paid Media Agent",
+      "url": "https://www.langchain.com/blog/paid-media-agent",
+      "publishedAt": "2026-09-14T01:07:00.000Z",
+      "excerpt": "How LangChain built a paid media agent to analyze campaign performance, optimize ads, propose changes, and turn marketing data into action.",
+      "kind": "architecture",
+      "domains": [
+        "ai",
+        "performance"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aa75f585bb405f1d1e0fc3b_arch-draft-dark-4880x2620.png"
+    },
+    {
       "id": "183a67e01c67",
       "sourceId": "janestreet",
       "company": "Jane Street",
@@ -20812,6 +20472,20 @@
         "ai"
       ],
       "image": "https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2b2cb17414168eba6644f_6aa2b1af1a441a9198313764_og-thunderkittens.png"
+    },
+    {
+      "id": "df1b37a5b3a4",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Connections: managed credentials and per-caller identity for Managed Agents",
+      "url": "https://www.langchain.com/blog/connections-managed-credentials-and-per-caller-identity-for-managed-deep-agents",
+      "publishedAt": "2026-09-09T20:05:00.000Z",
+      "excerpt": "Learn how Connections in Managed Agents securely manage credentials, support per-user OAuth, and let agents act with each caller’s identity.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b255b1b7e62ff904c065760_6b2555f70a72a6b7a83f11c1_managed-agents-connections-cover.png"
     },
     {
       "id": "76f86042842f",
@@ -21567,6 +21241,21 @@
       "image": "https://cdn.sanity.io/images/927dxq0h/production/baf13252eea10b081f0ed9d22673d734a271226c-3840x2160.png?rect=0,77,3840,2006&w=1200&h=627&fit=crop"
     },
     {
+      "id": "7152d4e9f038",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "August 2026: LangChain Newsletter — Managed Agents, LLM Gateway, and More",
+      "url": "https://www.langchain.com/blog/august-2026-langchain-newsletter",
+      "publishedAt": "2026-08-26T19:05:00.000Z",
+      "excerpt": "Managed Agents and LLM Gateway hit public beta, plus Deep Agents v0.7, Tuned Evaluators, Bring Your Own Cloud on AWS, and LangSmith Engine upgrades.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "cloud"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a8f3b863992fb3ac65a95fc_August-26-newsletter-blog.jpg"
+    },
+    {
       "id": "3d2661b661f5",
       "sourceId": "google-research",
       "company": "Google",
@@ -21581,6 +21270,20 @@
         "observability"
       ],
       "image": "https://storage.googleapis.com/gweb-research2023-media/original_images/GlucoFM1_Overview.png"
+    },
+    {
+      "id": "af4d0f5a0ce8",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Evaluating OpenWiki with WikiBench",
+      "url": "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench",
+      "publishedAt": "2026-08-26T16:15:01.000Z",
+      "excerpt": "We built WikiBench to test whether generated wikis help coding agents. Pairing a wiki with source code scored higher than source alone, at lower cost.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a8daee89f062cafdcca3d9b_openwiki-evals-short.png"
     },
     {
       "id": "819253279a91",
@@ -22301,6 +22004,21 @@
       "image": "https://www.pinecone.io/api/og/?title=Designing%20Agent-Friendly%20APIs"
     },
     {
+      "id": "4395f5ad76ae",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Why managed agents are the next big thing in agent building",
+      "url": "https://www.langchain.com/blog/why-managed-agents-are-the-next-big-thing-in-agent-building",
+      "publishedAt": "2026-08-12T18:00:00.000Z",
+      "excerpt": "Managed Agents gives developers a managed way to build, run, and deploy Deep Agents with built-in runtime, streaming, sandboxes, evals, memory, and auth.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "infra"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a7aa954a98c59ca559c7df8_managed-agents-building.png"
+    },
+    {
       "id": "65453a32a1fd",
       "sourceId": "airbnb",
       "company": "Airbnb",
@@ -22313,6 +22031,23 @@
         "security"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*O9JhHoAmQW0COuL_d4yLyQ.jpeg"
+    },
+    {
+      "id": "baad26226084",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "LangSmith BYOC on AWS is generally available",
+      "url": "https://www.langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+      "publishedAt": "2026-08-12T17:00:00.000Z",
+      "excerpt": "LangSmith Bring Your Own Cloud is now generally available on AWS, giving Enterprise teams managed observability, evaluation, and deployment inside their own VPC.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "cloud",
+        "observability",
+        "infra"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a7bb6fbc312f89c0dd40f46_byoc-announcement.png"
     },
     {
       "id": "4bec668cb686",
@@ -22611,6 +22346,21 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*-zfLrfeYU5MwoGbsCGZ0Jw.png"
     },
     {
+      "id": "d7eea6b4346d",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Managed Agents is now in public beta",
+      "url": "https://www.langchain.com/blog/managed-deep-agents-is-now-in-public-beta",
+      "publishedAt": "2026-08-07T17:01:00.000Z",
+      "excerpt": "Deploy Deep Agents to a managed LangSmith runtime with durable execution, memory, sandboxes, channels, evals, and production-ready infrastructure.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "infra"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b255b7eac3a24a90cd85c1e_6b2555f7d59d0e7696c91e37_managed-agents-public-beta-cover.png"
+    },
+    {
       "id": "44589bba08c6",
       "sourceId": "takealot",
       "company": "Takealot",
@@ -22823,6 +22573,20 @@
       "image": "https://modal.com/docs/social-image.png?title=Bringing+serverless+functions+closer+to+the+speed+of+wire&socialType=blog"
     },
     {
+      "id": "eda69f380226",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "How Stripe Built Kai on Deep Agents in 1 Week",
+      "url": "https://www.langchain.com/blog/how-stripe-built-their-knowledge-ai-platform-on-deep-agents",
+      "publishedAt": "2026-08-03T15:30:00.000Z",
+      "excerpt": "Learn how Stripe built Kai, a company-wide AI agent on LangChain, LangGraph, and Deep Agents, reaching 5,000 users in roughly 4 weeks.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a712792cc4287174c394c81_stripe-kai.png"
+    },
+    {
       "id": "83b3c644d95c",
       "sourceId": "doctolib",
       "company": "Doctolib",
@@ -23008,6 +22772,20 @@
         "ml"
       ],
       "image": "https://storage.googleapis.com/gweb-research2023-media/original_images/Science-One-1-final.png"
+    },
+    {
+      "id": "fe5ae0386f24",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "LangSmith LLM Gateway: Runtime Controls for Agents",
+      "url": "https://www.langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents",
+      "publishedAt": "2026-07-30T15:30:00.000Z",
+      "excerpt": "LangSmith LLM Gateway is in public beta: spend caps, rate limits, model fallbacks and PII redaction for production agents, without provider lock-in.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a6aaf00a76ffcd529c2b9a8_llm-gateway-beta.png"
     },
     {
       "id": "99504176c6bd",
@@ -23399,6 +23177,20 @@
         "ai"
       ],
       "image": "https://sourcegraph.com/_docssvc-assets/blog/20260727_compliance-first-ai-proving-agent-provenance_og.png"
+    },
+    {
+      "id": "10c948e4e50f",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Own Your Intelligence: The Key to Lasting AI Advantage",
+      "url": "https://www.langchain.com/blog/own-your-intelligence",
+      "publishedAt": "2026-07-25T20:13:00.000Z",
+      "excerpt": "Learn why companies must own their agent systems, governance, context, and feedback loops to turn generic AI into lasting business advantage.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a6518d7f8fe95d8c0790586_dark-77%20characters%20max.png"
     },
     {
       "id": "a747800cbc44",
@@ -24832,6 +24624,20 @@
       "image": "https://assets.lovable.dev/content/news/covers/85000-in-tokens-later-scaling-agentic-coding-at-lovable-tech-blog-2026.png"
     },
     {
+      "id": "ac3423ce1120",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Your coding agent bill doubled. Here’s how to fix it.",
+      "url": "https://www.langchain.com/blog/fix-your-coding-agent-bill",
+      "publishedAt": "2026-07-02T17:30:00.000Z",
+      "excerpt": "Learn why coding agent bills spiral out of control — and how to trace, compare, and govern spend across Claude Code, Cursor, Copilot, and more in one place.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a45a61804a46c6fb3c502af_title.png"
+    },
+    {
       "id": "7ccd7950fc54",
       "sourceId": "neon",
       "company": "Neon",
@@ -26063,6 +25869,21 @@
         "commerce"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*3Y5QxLEb6LE8k1Fq6IjnoA.jpeg"
+    },
+    {
+      "id": "cd2bca464866",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "The Art of Loop Engineering",
+      "url": "https://www.langchain.com/blog/the-art-of-loop-engineering",
+      "publishedAt": "2026-06-16T17:00:00.000Z",
+      "excerpt": "Agents automate real-world work, but reliable performance requires more than a good model, it requires a carefully designed harness built for specific tasks. This post explores the core agent loop, how stacking and extending loops builds…",
+      "kind": null,
+      "domains": [
+        "ai",
+        "performance"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a317b118693f5be4a8e220f_97.png"
     },
     {
       "id": "ff05be4caf5b",
@@ -27759,6 +27580,21 @@
       "image": null
     },
     {
+      "id": "b64dbf75a712",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Everything we shipped at Interrupt",
+      "url": "https://www.langchain.com/blog/interrupt-2026-overview",
+      "publishedAt": "2026-05-14T17:31:00.000Z",
+      "excerpt": "From autonomous debugging to one-line deploys, here's every product LangChain launched at Interrupt 2026 to help teams build, test, and ship agents in production.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "infra"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a0b0ffdf203491984cb01ce_everything-we-shipped.avif"
+    },
+    {
       "id": "baf9ed3c2de8",
       "sourceId": "together-ai",
       "company": "Together AI",
@@ -27786,6 +27622,21 @@
         "ai"
       ],
       "image": "https://images.zed.dev/blog/anthropic-sub-changes/thumbnail.webp"
+    },
+    {
+      "id": "a1d79a6fe4ef",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Managed Deep Agents: the fastest way to ship a production deep agent",
+      "url": "https://www.langchain.com/blog/introducing-managed-deep-agents",
+      "publishedAt": "2026-05-13T17:35:00.000Z",
+      "excerpt": "Run deep agents in production with durable execution, sandboxes, tool access, and LangSmith observability, without building the runtime yourself. Now in private beta",
+      "kind": null,
+      "domains": [
+        "ai",
+        "observability"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a047c49423a3f18ba8623cb_manageddeepagents_.png"
     },
     {
       "id": "1a9226fab2fb",
@@ -29045,6 +28896,22 @@
       "image": "https://sierra.ai/-/cdn/image?src=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fca4jck6w%2Fproduction%2F99e0e48ad11a2a7b4573399b00a9f08c17f0912d-2400x1260.png&width=1200&quality=75"
     },
     {
+      "id": "1a264db7eb18",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "The Runtime Behind Production Deep Agents",
+      "url": "https://www.langchain.com/blog/runtime-behind-production-deep-agents",
+      "publishedAt": "2026-04-20T08:03:00.000Z",
+      "excerpt": "Deploying long horizon agents in production requires purpose-built infrastructure. This guide covers durable execution, memory, HITL, observability, and how deepagents deploy ships it all to production.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "observability",
+        "infra"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69ea236ce872ec8be413bd2f_runtime-behind-production-deep-agents-thumbnail.png"
+    },
+    {
       "id": "9c029be44be9",
       "sourceId": "ly-corporation",
       "company": "LY Corporation",
@@ -29991,6 +29858,20 @@
       "image": null
     },
     {
+      "id": "093ef056e04b",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Agent Evaluation Readiness Checklist",
+      "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
+      "publishedAt": "2026-03-27T14:00:00.000Z",
+      "excerpt": "A practical checklist for agent evaluation: error analysis, dataset construction, grader design, offline & online evals, and production readiness.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cb92abf48cfd92b76f3e8f_23---Agent-Evaluation-Readiness-Checklist-2.svg"
+    },
+    {
       "id": "6c8cf536a24a",
       "sourceId": "blablacar",
       "company": "BlaBlaCar",
@@ -30074,6 +29955,20 @@
         "performance"
       ],
       "image": "https://lh3.googleusercontent.com/X3xXSd8ns-IojsGTjvadPFyaBWT5bBGhubcQd_WSiIgQ9bESUPceaHtfOxwgYzwv3P-Gtz2r3sWs-1XFB5X72HuTMbVz30hqJCKOxBaQdq1Oq6895A=w528-h297-n-nu-rw-lo"
+    },
+    {
+      "id": "ba43b2b285fe",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "How we build evals for Deep Agents",
+      "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
+      "publishedAt": "2026-03-26T15:18:56.000Z",
+      "excerpt": "Build targeted evals for Deep Agents that measure real behaviors. Discover data curation, metrics, and testing strategies to improve agent accuracy.",
+      "kind": "architecture",
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cb92b24e27ebfe25fc02c1_32.svg"
     },
     {
       "id": "b6285aa01e9d",
@@ -30389,6 +30284,20 @@
         "commerce"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*4pmfxOz_m53IItAGrU8_bw.jpeg"
+    },
+    {
+      "id": "fa8da8c1ab80",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Polly is generally available everywhere you work in LangSmith",
+      "url": "https://www.langchain.com/blog/polly-langsmith-ga",
+      "publishedAt": "2026-03-18T15:38:58.000Z",
+      "excerpt": "Polly LangSmith integration now available everywhere. Debug complex agent traces, write evaluators, compare experiments, and get insights instantly.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cb92c4b9745cbd1116035a_6--2-.png"
     },
     {
       "id": "e450d5a2f7cf",
@@ -33581,6 +33490,36 @@
         "security"
       ],
       "image": null
+    },
+    {
+      "id": "9717bc21c175",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Debugging Deep Agents with LangSmith",
+      "url": "https://www.langchain.com/blog/debugging-deep-agents-with-langsmith",
+      "publishedAt": "2025-12-10T17:08:19.000Z",
+      "excerpt": "Debug deep agents with LangSmith's tracing and analysis. Analyze complex traces, optimize prompts with Polly, and improve performance.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "performance",
+        "observability"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbaa1b866be8993c5156a1_Debugging-deep-agents-blog-header.png"
+    },
+    {
+      "id": "be5e71558b05",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Introducing Polly: Your AI Agent Engineer",
+      "url": "https://www.langchain.com/blog/introducing-polly-your-ai-agent-engineer",
+      "publishedAt": "2025-12-10T17:07:48.000Z",
+      "excerpt": "Meet Polly, your AI agent engineer in LangSmith. Debug traces, analyze conversations, and optimize prompts to ship better agents faster.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbaa230728009988d3ef59_Polly.png"
     },
     {
       "id": "0aad1bbb1be7",
@@ -39000,6 +38939,21 @@
       "image": null
     },
     {
+      "id": "48b8cce7f551",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Catch production failures early with LangSmith Alerts",
+      "url": "https://www.langchain.com/blog/langsmith-alerts",
+      "publishedAt": "2025-04-22T15:58:23.000Z",
+      "excerpt": "Set up real‑time notifications on error rates, run latency & feedback scores to spot failures before your customers do.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "performance"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbab8cdd151f0038d5f492_Alerting-LangSmith.png"
+    },
+    {
       "id": "c5b4afd457b6",
       "sourceId": "target",
       "company": "Target",
@@ -41522,6 +41476,21 @@
         "ai"
       ],
       "image": "https://engineering.zalando.com/posts/2024/11/images/human_llm_table_comparison.png"
+    },
+    {
+      "id": "8a2db3fa8261",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Promptim: an experimental library for prompt optimization",
+      "url": "https://www.langchain.com/blog/promptim",
+      "publishedAt": "2024-11-13T18:09:41.000Z",
+      "excerpt": "Automate prompt engineering with Promptim's optimization library. Save time, improve AI performance, and switch models faster.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "performance"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbae45f4d459ecdf5f3e13_Screenshot-2024-11-13-at-7.39.25-AM.png"
     },
     {
       "id": "ecf52c7a320f",
@@ -44047,6 +44016,22 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*xCiLjXlVwvRrMp09fhA-UA.png"
     },
     {
+      "id": "cd5575871794",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Iterating Towards LLM Reliability with Evaluation Driven Development",
+      "url": "https://www.langchain.com/blog/iterating-towards-llm-reliability-with-evaluation-driven-development",
+      "publishedAt": "2024-03-11T15:11:53.000Z",
+      "excerpt": "Dosu uses evaluation driven development and LangSmith to build reliable LLM products at scale, monitor production performance, and iterate with confidence.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "ops-sre",
+        "performance"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbb00e57c432b84a73b679_Screenshot-2024-03-11-at-8.10.57-AM-1.png"
+    },
+    {
       "id": "1d255398768c",
       "sourceId": "target",
       "company": "Target",
@@ -45812,6 +45797,21 @@
         "design"
       ],
       "image": "https://slack.design/wp-content/uploads/sites/8/2023/10/image-11.png"
+    },
+    {
+      "id": "335c172adf12",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Announcing Data Annotation Queues",
+      "url": "https://www.langchain.com/blog/announcing-data-annotation-queue",
+      "publishedAt": "2023-10-26T15:39:02.000Z",
+      "excerpt": "Review logs, annotate data, and build datasets with LangSmith's Data Annotation Queues. Improve LLM app performance from prototype to production.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "performance"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbb0fda2e6df4d389ac515_Screenshot-2023-10-24-at-12.57.26-PM-1.png"
     },
     {
       "id": "6aed15645f70",

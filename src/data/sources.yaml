@@ -1096,6 +1096,7 @@
   blogUrl: https://blog.langchain.com/
   feedUrl: https://blog.langchain.com/rss.xml
   defaultDomains: [ai]
+  pageDates: true
 
 - id: linear
   company: Linear
