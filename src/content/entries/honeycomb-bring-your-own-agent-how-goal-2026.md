@@ -2,6 +2,7 @@
 title: "Bring Your Own Agent: How Goal Agents Work With Your Agent"
 seoTitle: Honeycomb Goal Agents MCP integration
 url: https://www.honeycomb.io/blog/bring-your-own-agent-goal-agents
+archiveUrl: https://web.archive.org/web/20261222203716/https://www.honeycomb.io/blog/bring-your-own-agent-goal-agents
 company: Honeycomb
 publishedAt: 2026-12-22
 addedAt: 2026-12-22
