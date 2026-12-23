@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T21:47:33.955Z",
+  "generatedAt": "2026-12-23T01:48:22.043Z",
   "sources": [
     {
       "id": "cloudflare",
@@ -7,7 +7,7 @@
       "blogUrl": "https://blog.cloudflare.com/",
       "ok": true,
       "itemCount": 39,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "github",
@@ -15,7 +15,7 @@
       "blogUrl": "https://github.blog/engineering/",
       "ok": true,
       "itemCount": 22,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "netflix",
@@ -23,7 +23,7 @@
       "blogUrl": "https://netflixtechblog.com/",
       "ok": true,
       "itemCount": 15,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "stripe",
@@ -31,7 +31,7 @@
       "blogUrl": "https://stripe.com/blog/engineering",
       "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "slack",
@@ -39,7 +39,7 @@
       "blogUrl": "https://slack.engineering/",
       "ok": true,
       "itemCount": 9,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "meta",
@@ -47,7 +47,7 @@
       "blogUrl": "https://engineering.fb.com/",
       "ok": true,
       "itemCount": 15,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "aws-architecture",
@@ -55,7 +55,7 @@
       "blogUrl": "https://aws.amazon.com/blogs/architecture/",
       "ok": true,
       "itemCount": 23,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "discord",
@@ -63,7 +63,7 @@
       "blogUrl": "https://discord.com/category/engineering",
       "ok": true,
       "itemCount": 6,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "dropbox",
@@ -71,7 +71,7 @@
       "blogUrl": "https://dropbox.tech/",
       "ok": true,
       "itemCount": 12,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "airbnb",
@@ -79,7 +79,7 @@
       "blogUrl": "https://medium.com/airbnb-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "spotify",
@@ -87,7 +87,7 @@
       "blogUrl": "https://engineering.atspotify.com/",
       "ok": true,
       "itemCount": 5,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "shopify",
@@ -95,7 +95,7 @@
       "blogUrl": "https://shopify.engineering/",
       "ok": true,
       "itemCount": 51,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "pinterest",
@@ -103,7 +103,7 @@
       "blogUrl": "https://medium.com/pinterest-engineering",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "grab",
@@ -111,7 +111,7 @@
       "blogUrl": "https://engineering.grab.com/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "lyft",
@@ -119,7 +119,7 @@
       "blogUrl": "https://eng.lyft.com/",
       "ok": true,
       "itemCount": 21,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "openai",
@@ -127,7 +127,7 @@
       "blogUrl": "https://openai.com/news/",
       "ok": true,
       "itemCount": 52,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "datadog",
@@ -135,7 +135,7 @@
       "blogUrl": "https://www.datadoghq.com/blog/engineering/",
       "ok": true,
       "itemCount": 52,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "fly",
@@ -143,7 +143,7 @@
       "blogUrl": "https://fly.io/blog/",
       "ok": true,
       "itemCount": 43,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "stackoverflow",
@@ -151,7 +151,7 @@
       "blogUrl": "https://stackoverflow.blog/engineering/",
       "ok": true,
       "itemCount": 53,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "wise",
@@ -159,7 +159,7 @@
       "blogUrl": "https://medium.com/wise-engineering",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "nubank",
@@ -167,7 +167,7 @@
       "blogUrl": "https://building.nubank.com/",
       "ok": true,
       "itemCount": 15,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "huggingface",
@@ -175,7 +175,7 @@
       "blogUrl": "https://huggingface.co/blog",
       "ok": true,
       "itemCount": 80,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "google-research",
@@ -183,7 +183,7 @@
       "blogUrl": "https://research.google/blog/",
       "ok": true,
       "itemCount": 58,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "instacart",
@@ -191,7 +191,7 @@
       "blogUrl": "https://tech.instacart.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "zalando",
@@ -199,7 +199,7 @@
       "blogUrl": "https://engineering.zalando.com/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "gitlab",
@@ -207,7 +207,7 @@
       "blogUrl": "https://about.gitlab.com/blog/",
       "ok": true,
       "itemCount": 3,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "etsy",
@@ -215,7 +215,7 @@
       "blogUrl": "https://www.etsy.com/codeascraft",
       "ok": true,
       "itemCount": 40,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "sentry",
@@ -223,7 +223,7 @@
       "blogUrl": "https://blog.sentry.io/",
       "ok": true,
       "itemCount": 9,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "figma",
@@ -231,7 +231,7 @@
       "blogUrl": "https://www.figma.com/blog/engineering/",
       "ok": true,
       "itemCount": 53,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "databricks",
@@ -239,7 +239,7 @@
       "blogUrl": "https://www.databricks.com/blog/category/engineering",
       "ok": true,
       "itemCount": 5,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "block",
@@ -247,7 +247,7 @@
       "blogUrl": "https://engineering.block.xyz/",
       "ok": true,
       "itemCount": 21,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "canva",
@@ -255,7 +255,7 @@
       "blogUrl": "https://www.canva.dev/blog/engineering/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "salesforce",
@@ -263,7 +263,7 @@
       "blogUrl": "https://engineering.salesforce.com/",
       "ok": true,
       "itemCount": 15,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "tailscale",
@@ -271,7 +271,7 @@
       "blogUrl": "https://tailscale.com/blog",
       "ok": true,
       "itemCount": 3,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "planetscale",
@@ -279,7 +279,7 @@
       "blogUrl": "https://planetscale.com/blog",
       "ok": true,
       "itemCount": 32,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "paypal",
@@ -287,7 +287,7 @@
       "blogUrl": "https://medium.com/paypal-tech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "janestreet",
@@ -295,7 +295,7 @@
       "blogUrl": "https://blog.janestreet.com/",
       "ok": true,
       "itemCount": 51,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "bloomberg",
@@ -312,7 +312,7 @@
       "blogUrl": "https://medium.com/capital-one-tech",
       "ok": true,
       "itemCount": 13,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "american-express",
@@ -320,7 +320,7 @@
       "blogUrl": "https://www.americanexpress.io/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "plaid",
@@ -328,7 +328,7 @@
       "blogUrl": "https://plaid.com/blog/",
       "ok": true,
       "itemCount": 1,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "ramp",
@@ -336,25 +336,23 @@
       "blogUrl": "https://engineering.ramp.com/",
       "ok": true,
       "itemCount": 52,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "walmart",
       "company": "Walmart",
       "blogUrl": "https://medium.com/walmartglobaltech",
-      "ok": false,
+      "ok": true,
       "itemCount": 12,
-      "lastSuccess": "2026-12-22T20:26:46.475Z",
-      "error": "HTTP 429"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "expedia",
       "company": "Expedia Group",
       "blogUrl": "https://medium.com/expedia-group-tech",
-      "ok": false,
+      "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T20:26:46.475Z",
-      "error": "HTTP 429"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "yelp",
@@ -362,7 +360,7 @@
       "blogUrl": "https://engineeringblog.yelp.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "duolingo",
@@ -370,7 +368,7 @@
       "blogUrl": "https://blog.duolingo.com/hub/engineering/",
       "ok": true,
       "itemCount": 16,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "microsoft",
@@ -378,7 +376,7 @@
       "blogUrl": "https://devblogs.microsoft.com/engineering-at-microsoft/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "twilio",
@@ -386,7 +384,7 @@
       "blogUrl": "https://www.twilio.com/en-us/blog",
       "ok": true,
       "itemCount": 4,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "zendesk",
@@ -394,7 +392,7 @@
       "blogUrl": "https://zendesk.engineering/",
       "ok": true,
       "itemCount": 12,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "intercom",
@@ -402,7 +400,7 @@
       "blogUrl": "https://www.intercom.com/blog/engineering/",
       "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "elastic",
@@ -410,7 +408,7 @@
       "blogUrl": "https://www.elastic.co/blog/category/engineering",
       "ok": true,
       "itemCount": 6,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "mongodb",
@@ -418,7 +416,7 @@
       "blogUrl": "https://www.mongodb.com/company/blog/engineering",
       "ok": true,
       "itemCount": 23,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "confluent",
@@ -426,7 +424,7 @@
       "blogUrl": "https://www.confluent.io/blog/",
       "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "hashicorp",
@@ -434,7 +432,7 @@
       "blogUrl": "https://www.hashicorp.com/blog",
       "ok": true,
       "itemCount": 8,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "vercel",
@@ -442,25 +440,23 @@
       "blogUrl": "https://vercel.com/blog",
       "ok": true,
       "itemCount": 9,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "adyen",
       "company": "Adyen",
       "blogUrl": "https://medium.com/adyen",
-      "ok": false,
+      "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T20:26:46.475Z",
-      "error": "HTTP 429"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "ing",
       "company": "ING",
       "blogUrl": "https://medium.com/ing-blog",
-      "ok": false,
+      "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T20:26:46.475Z",
-      "error": "HTTP 429"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "klarna",
@@ -468,7 +464,7 @@
       "blogUrl": "https://engineering.klarna.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "booking",
@@ -521,7 +517,7 @@
       "blogUrl": "https://medium.com/criteo-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "deliveroo",
@@ -529,7 +525,7 @@
       "blogUrl": "https://deliveroo.engineering/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "back-market",
@@ -537,7 +533,7 @@
       "blogUrl": "https://engineering.backmarket.com/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "trivago",
@@ -545,7 +541,7 @@
       "blogUrl": "https://tech.trivago.com/",
       "ok": true,
       "itemCount": 53,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "soundcloud",
@@ -553,7 +549,7 @@
       "blogUrl": "https://developers.soundcloud.com/blog/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "gov-uk",
@@ -561,7 +557,7 @@
       "blogUrl": "https://technology.blog.gov.uk/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "jetbrains",
@@ -569,7 +565,7 @@
       "blogUrl": "https://blog.jetbrains.com/",
       "ok": true,
       "itemCount": 9,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "ably",
@@ -577,7 +573,7 @@
       "blogUrl": "https://ably.com/blog",
       "ok": true,
       "itemCount": 4,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "takealot",
@@ -585,7 +581,7 @@
       "blogUrl": "https://medium.com/takealot-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "africas-talking",
@@ -593,7 +589,7 @@
       "blogUrl": "https://blog.africastalking.com/",
       "ok": true,
       "itemCount": 1,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "flutterwave",
@@ -601,7 +597,7 @@
       "blogUrl": "https://dev.to/flutterwaveeng",
       "ok": true,
       "itemCount": 12,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "github-availability",
@@ -609,7 +605,7 @@
       "blogUrl": "https://github.blog/tag/github-availability-report/",
       "ok": true,
       "itemCount": 15,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "microsoft-azure",
@@ -617,7 +613,7 @@
       "blogUrl": "https://azure.microsoft.com/en-us/blog/",
       "ok": true,
       "itemCount": 4,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "google-cloud",
@@ -625,7 +621,7 @@
       "blogUrl": "https://cloud.google.com/blog",
       "ok": true,
       "itemCount": 19,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "mozilla",
@@ -633,7 +629,7 @@
       "blogUrl": "https://hacks.mozilla.org/",
       "ok": true,
       "itemCount": 20,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "heroku",
@@ -641,7 +637,7 @@
       "blogUrl": "https://www.heroku.com/blog/category/engineering/",
       "ok": true,
       "itemCount": 51,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "honeycomb",
@@ -649,7 +645,7 @@
       "blogUrl": "https://www.honeycomb.io/blog",
       "ok": true,
       "itemCount": 23,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "indeed",
@@ -657,7 +653,7 @@
       "blogUrl": "https://engineering.indeedblog.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "klaviyo",
@@ -665,7 +661,7 @@
       "blogUrl": "https://klaviyo.tech/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "squarespace",
@@ -673,7 +669,7 @@
       "blogUrl": "https://engineering.squarespace.com/",
       "ok": true,
       "itemCount": 20,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "nytimes",
@@ -681,7 +677,7 @@
       "blogUrl": "https://open.nytimes.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "box",
@@ -689,7 +685,7 @@
       "blogUrl": "https://medium.com/box-tech-blog",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "brex",
@@ -697,7 +693,7 @@
       "blogUrl": "https://medium.com/brexeng",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "chime",
@@ -705,7 +701,7 @@
       "blogUrl": "https://medium.com/life-at-chime",
       "ok": true,
       "itemCount": 3,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "coinbase",
@@ -713,7 +709,7 @@
       "blogUrl": "https://medium.com/the-coinbase-blog",
       "ok": true,
       "itemCount": 1,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "replit",
@@ -721,7 +717,7 @@
       "blogUrl": "https://blog.replit.com/",
       "ok": true,
       "itemCount": 37,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "neon",
@@ -729,7 +725,7 @@
       "blogUrl": "https://neon.com/blog",
       "ok": true,
       "itemCount": 52,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "nvidia",
@@ -737,7 +733,7 @@
       "blogUrl": "https://developer.nvidia.com/blog/",
       "ok": true,
       "itemCount": 90,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "apple-ml",
@@ -745,7 +741,7 @@
       "blogUrl": "https://machinelearning.apple.com/",
       "ok": true,
       "itemCount": 19,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "atlassian",
@@ -753,7 +749,7 @@
       "blogUrl": "https://www.atlassian.com/engineering",
       "ok": true,
       "itemCount": 3,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "deepmind",
@@ -761,7 +757,7 @@
       "blogUrl": "https://deepmind.google/blog/",
       "ok": true,
       "itemCount": 5,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "revolut",
@@ -769,7 +765,7 @@
       "blogUrl": "https://medium.com/revolut",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "n26",
@@ -777,7 +773,7 @@
       "blogUrl": "https://medium.com/insiden26",
       "ok": true,
       "itemCount": 1,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "checkout-com",
@@ -785,7 +781,7 @@
       "blogUrl": "https://medium.com/checkout-com-techblog",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "qonto",
@@ -793,7 +789,7 @@
       "blogUrl": "https://medium.com/qonto-way",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "alan",
@@ -801,7 +797,7 @@
       "blogUrl": "https://medium.com/alan",
       "ok": true,
       "itemCount": 6,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "financial-times",
@@ -809,7 +805,7 @@
       "blogUrl": "https://medium.com/ft-product-technology",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "bbc",
@@ -817,7 +813,7 @@
       "blogUrl": "https://medium.com/bbc-product-technology",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "asos",
@@ -825,7 +821,7 @@
       "blogUrl": "https://medium.com/asos-techblog",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "canonical",
@@ -833,7 +829,7 @@
       "blogUrl": "https://ubuntu.com/blog",
       "ok": true,
       "itemCount": 1,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "ovhcloud",
@@ -841,7 +837,7 @@
       "blogUrl": "https://blog.ovhcloud.com/",
       "ok": true,
       "itemCount": 8,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "grafana",
@@ -849,7 +845,7 @@
       "blogUrl": "https://grafana.com/blog/",
       "ok": true,
       "itemCount": 6,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "hellofresh",
@@ -857,7 +853,7 @@
       "blogUrl": "https://engineering.hellofresh.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "just-eat-takeaway",
@@ -865,7 +861,7 @@
       "blogUrl": "https://medium.com/justeattakeaway-tech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "olx",
@@ -873,7 +869,7 @@
       "blogUrl": "https://tech.olx.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "adevinta",
@@ -881,7 +877,7 @@
       "blogUrl": "https://medium.com/adevinta-tech-blog",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "picnic",
@@ -889,7 +885,7 @@
       "blogUrl": "https://blog.picnic.nl/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "supabase",
@@ -897,7 +893,7 @@
       "blogUrl": "https://supabase.com/blog",
       "ok": true,
       "itemCount": 39,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "mercari",
@@ -905,7 +901,7 @@
       "blogUrl": "https://engineering.mercari.com/en/blog/",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "ly-corporation",
@@ -913,7 +909,7 @@
       "blogUrl": "https://techblog.lycorp.co.jp/en",
       "ok": true,
       "itemCount": 51,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "gojek",
@@ -921,7 +917,7 @@
       "blogUrl": "https://medium.com/gojekengineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "agoda",
@@ -929,7 +925,7 @@
       "blogUrl": "https://medium.com/agoda-engineering",
       "ok": true,
       "itemCount": 12,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "swiggy",
@@ -937,7 +933,7 @@
       "blogUrl": "https://bytes.swiggy.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "flipkart",
@@ -945,7 +941,7 @@
       "blogUrl": "https://blog.flipkart.tech/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "razorpay",
@@ -953,7 +949,7 @@
       "blogUrl": "https://engineering.razorpay.com/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "zerodha",
@@ -961,7 +957,7 @@
       "blogUrl": "https://zerodha.tech/blog/",
       "ok": true,
       "itemCount": 13,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "jumia",
@@ -969,7 +965,7 @@
       "blogUrl": "https://medium.com/jumia-tech",
       "ok": true,
       "itemCount": 8,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "twiga",
@@ -977,7 +973,7 @@
       "blogUrl": "https://medium.com/twigatech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "adobe",
@@ -985,7 +981,7 @@
       "blogUrl": "https://medium.com/adobetech",
       "ok": true,
       "itemCount": 5,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "bukalapak",
@@ -993,7 +989,7 @@
       "blogUrl": "https://medium.com/bukalapak-data",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "bumble",
@@ -1001,7 +997,7 @@
       "blogUrl": "https://medium.com/bumble-tech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "coursera",
@@ -1009,7 +1005,7 @@
       "blogUrl": "https://medium.com/coursera-engineering",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "cred",
@@ -1017,7 +1013,7 @@
       "blogUrl": "https://engineering.cred.club/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "dailymotion",
@@ -1025,7 +1021,7 @@
       "blogUrl": "https://medium.com/dailymotion",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "disney-streaming",
@@ -1033,7 +1029,7 @@
       "blogUrl": "https://medium.com/disney-streaming",
       "ok": true,
       "itemCount": 0,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "dream11",
@@ -1041,7 +1037,7 @@
       "blogUrl": "https://blog.dream11engineering.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "faire",
@@ -1049,7 +1045,7 @@
       "blogUrl": "https://craft.faire.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "getir",
@@ -1057,7 +1053,7 @@
       "blogUrl": "https://medium.com/getir",
       "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "glovo",
@@ -1065,7 +1061,7 @@
       "blogUrl": "https://medium.com/glovo-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "groww",
@@ -1073,7 +1069,7 @@
       "blogUrl": "https://medium.com/groww-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "hepsiburada",
@@ -1081,7 +1077,7 @@
       "blogUrl": "https://medium.com/hepsiburadatech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "ifood",
@@ -1089,7 +1085,7 @@
       "blogUrl": "https://tech.ifood.com.br/",
       "ok": true,
       "itemCount": 18,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "intuit",
@@ -1097,7 +1093,7 @@
       "blogUrl": "https://medium.com/intuit-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "jiohotstar",
@@ -1105,7 +1101,7 @@
       "blogUrl": "https://blog.hotstar.com/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "khan-academy",
@@ -1113,7 +1109,7 @@
       "blogUrl": "https://blog.khanacademy.org/engineering/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "medium",
@@ -1121,7 +1117,7 @@
       "blogUrl": "https://medium.engineering/",
       "ok": true,
       "itemCount": 11,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "meesho",
@@ -1129,7 +1125,7 @@
       "blogUrl": "https://medium.com/meesho-tech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "mercado-libre",
@@ -1137,7 +1133,7 @@
       "blogUrl": "https://medium.com/mercadolibre-tech",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "miro",
@@ -1145,7 +1141,7 @@
       "blogUrl": "https://medium.com/miro-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "myntra",
@@ -1153,7 +1149,7 @@
       "blogUrl": "https://medium.com/myntra-engineering",
       "ok": true,
       "itemCount": 12,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "nextdoor",
@@ -1161,7 +1157,7 @@
       "blogUrl": "https://engblog.nextdoor.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "outbrain",
@@ -1169,7 +1165,7 @@
       "blogUrl": "https://medium.com/outbrain-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "riskified",
@@ -1177,7 +1173,7 @@
       "blogUrl": "https://medium.com/riskified-technology",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "scribd",
@@ -1185,7 +1181,7 @@
       "blogUrl": "https://tech.scribd.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "shopee",
@@ -1193,7 +1189,7 @@
       "blogUrl": "https://medium.com/shopee",
       "ok": true,
       "itemCount": 1,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "square",
@@ -1201,7 +1197,7 @@
       "blogUrl": "https://developer.squareup.com/blog/",
       "ok": true,
       "itemCount": 89,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "strava",
@@ -1209,7 +1205,7 @@
       "blogUrl": "https://medium.com/strava-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "tinder",
@@ -1217,7 +1213,7 @@
       "blogUrl": "https://medium.com/tinder",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "tokopedia",
@@ -1225,7 +1221,7 @@
       "blogUrl": "https://medium.com/tokopedia-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "traveloka",
@@ -1233,7 +1229,7 @@
       "blogUrl": "https://medium.com/traveloka-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "trendyol",
@@ -1241,7 +1237,7 @@
       "blogUrl": "https://medium.com/trendyol-tech",
       "ok": true,
       "itemCount": 24,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "udemy",
@@ -1249,7 +1245,7 @@
       "blogUrl": "https://medium.com/udemy-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "wix",
@@ -1257,7 +1253,7 @@
       "blogUrl": "https://medium.com/wix-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "zepto",
@@ -1265,7 +1261,7 @@
       "blogUrl": "https://blog.zeptonow.com/",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "augment-code",
@@ -1273,7 +1269,7 @@
       "blogUrl": "https://www.augmentcode.com/blog",
       "ok": true,
       "itemCount": 17,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "stackblitz",
@@ -1281,7 +1277,7 @@
       "blogUrl": "https://blog.stackblitz.com/",
       "ok": true,
       "itemCount": 8,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "character-ai",
@@ -1289,15 +1285,15 @@
       "blogUrl": "https://blog.character.ai/",
       "ok": true,
       "itemCount": 0,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "coderabbit",
       "company": "CodeRabbit",
       "blogUrl": "https://www.coderabbit.ai/blog",
       "ok": true,
-      "itemCount": 28,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "itemCount": 29,
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "cognition",
@@ -1305,7 +1301,7 @@
       "blogUrl": "https://cognition.ai/blog",
       "ok": true,
       "itemCount": 15,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "elevenlabs",
@@ -1313,7 +1309,7 @@
       "blogUrl": "https://elevenlabs.io/blog",
       "ok": true,
       "itemCount": 7,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "factory",
@@ -1321,7 +1317,7 @@
       "blogUrl": "https://factory.ai/news",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "graphite",
@@ -1329,15 +1325,15 @@
       "blogUrl": "https://graphite.dev/blog",
       "ok": true,
       "itemCount": 22,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "langchain",
       "company": "LangChain",
       "blogUrl": "https://blog.langchain.com/",
       "ok": true,
-      "itemCount": 77,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "itemCount": 78,
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "linear",
@@ -1345,7 +1341,7 @@
       "blogUrl": "https://linear.app/now",
       "ok": true,
       "itemCount": 21,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "lovable",
@@ -1353,7 +1349,7 @@
       "blogUrl": "https://lovable.dev/blog",
       "ok": true,
       "itemCount": 26,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "mistral",
@@ -1361,7 +1357,7 @@
       "blogUrl": "https://mistral.ai/news",
       "ok": true,
       "itemCount": 6,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "modal",
@@ -1369,7 +1365,7 @@
       "blogUrl": "https://modal.com/blog",
       "ok": true,
       "itemCount": 58,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "openrouter",
@@ -1377,7 +1373,7 @@
       "blogUrl": "https://openrouter.ai/announcements",
       "ok": true,
       "itemCount": 25,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "pinecone",
@@ -1385,7 +1381,7 @@
       "blogUrl": "https://www.pinecone.io/blog/",
       "ok": true,
       "itemCount": 52,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "replicate",
@@ -1393,7 +1389,7 @@
       "blogUrl": "https://replicate.com/blog",
       "ok": true,
       "itemCount": 8,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "sierra",
@@ -1401,7 +1397,7 @@
       "blogUrl": "https://sierra.ai/blog",
       "ok": true,
       "itemCount": 26,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "sourcegraph",
@@ -1409,7 +1405,7 @@
       "blogUrl": "https://sourcegraph.com/blog",
       "ok": true,
       "itemCount": 36,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "temporal",
@@ -1417,7 +1413,7 @@
       "blogUrl": "https://temporal.io/blog",
       "ok": true,
       "itemCount": 59,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "together-ai",
@@ -1425,7 +1421,7 @@
       "blogUrl": "https://www.together.ai/blog",
       "ok": true,
       "itemCount": 24,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "weaviate",
@@ -1433,7 +1429,7 @@
       "blogUrl": "https://weaviate.io/blog",
       "ok": true,
       "itemCount": 7,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "zed",
@@ -1441,7 +1437,7 @@
       "blogUrl": "https://zed.dev/blog",
       "ok": true,
       "itemCount": 52,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "snap",
@@ -1449,7 +1445,7 @@
       "blogUrl": "https://eng.snap.com",
       "ok": true,
       "itemCount": 50,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "affirm",
@@ -1457,7 +1453,7 @@
       "blogUrl": "https://tech.affirm.com",
       "ok": true,
       "itemCount": 12,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "cash-app",
@@ -1465,7 +1461,7 @@
       "blogUrl": "https://code.cash.app",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "robinhood",
@@ -1473,7 +1469,7 @@
       "blogUrl": "https://medium.com/robinhood-engineering",
       "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "carta",
@@ -1481,7 +1477,7 @@
       "blogUrl": "https://medium.com/building-carta",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "thumbtack",
@@ -1489,7 +1485,7 @@
       "blogUrl": "https://medium.com/thumbtack-engineering",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "ebay",
@@ -1497,7 +1493,7 @@
       "blogUrl": "https://innovation.ebayinc.com/stories/",
       "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "airbnb-design",
@@ -1505,7 +1501,7 @@
       "blogUrl": "https://medium.com/airbnb-design",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "atlassian-design",
@@ -1513,55 +1509,61 @@
       "blogUrl": "https://medium.com/designing-atlassian",
       "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "dropbox-design",
       "company": "Dropbox",
       "blogUrl": "https://medium.com/dropbox-design",
-      "ok": true,
+      "ok": false,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-22T21:47:33.955Z",
+      "error": "not fetched: Medium time budget used up"
     },
     {
       "id": "google-design",
       "company": "Google",
       "blogUrl": "https://medium.com/google-design",
-      "ok": true,
+      "ok": false,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-22T21:47:33.955Z",
+      "error": "not fetched: Medium time budget used up"
     },
     {
       "id": "ibm-design",
       "company": "IBM",
       "blogUrl": "https://medium.com/design-ibm",
-      "ok": true,
+      "ok": false,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-22T21:47:33.955Z",
+      "error": "not fetched: Medium time budget used up"
     },
     {
       "id": "lyft-design",
       "company": "Lyft",
       "blogUrl": "https://design.lyft.com/",
-      "ok": true,
+      "ok": false,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-22T21:47:33.955Z",
+      "error": "not fetched: Medium time budget used up"
     },
     {
       "id": "meta-design",
       "company": "Meta",
       "blogUrl": "https://medium.com/facebook-design",
-      "ok": true,
+      "ok": false,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-22T21:47:33.955Z",
+      "error": "not fetched: Medium time budget used up"
     },
     {
       "id": "microsoft-design",
       "company": "Microsoft",
       "blogUrl": "https://medium.com/microsoft-design",
-      "ok": true,
+      "ok": false,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-22T21:47:33.955Z",
+      "error": "not fetched: Medium time budget used up"
     },
     {
       "id": "salesforce-design",
@@ -1570,7 +1572,7 @@
       "ok": false,
       "itemCount": 10,
       "lastSuccess": "2026-12-22T20:26:46.475Z",
-      "error": "not fetched: Medium time budget used up"
+      "error": "HTTP 429"
     },
     {
       "id": "slack-design",
@@ -1578,7 +1580,7 @@
       "blogUrl": "https://slack.design/",
       "ok": true,
       "itemCount": 40,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "spotify-design",
@@ -1587,7 +1589,7 @@
       "ok": false,
       "itemCount": 10,
       "lastSuccess": "2026-12-22T20:26:46.475Z",
-      "error": "not fetched: Medium time budget used up"
+      "error": "HTTP 429"
     },
     {
       "id": "uber-engineering",
@@ -1595,7 +1597,7 @@
       "blogUrl": "https://www.uber.com/us/en/blog/engineering/",
       "ok": true,
       "itemCount": 17,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "monzo",
@@ -1603,7 +1605,7 @@
       "blogUrl": "https://monzo.com/blog/technology",
       "ok": true,
       "itemCount": 15,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "uber-design",
@@ -1612,7 +1614,7 @@
       "ok": false,
       "itemCount": 10,
       "lastSuccess": "2026-12-22T20:26:46.475Z",
-      "error": "not fetched: Medium time budget used up"
+      "error": "HTTP 429"
     },
     {
       "id": "target",
@@ -1620,7 +1622,7 @@
       "blogUrl": "https://tech.target.com/blog",
       "ok": true,
       "itemCount": 75,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "sainsburys",
@@ -1629,25 +1631,23 @@
       "ok": false,
       "itemCount": 1,
       "lastSuccess": "2026-12-22T20:26:46.475Z",
-      "error": "not fetched: Medium time budget used up"
+      "error": "HTTP 429"
     },
     {
       "id": "john-lewis",
       "company": "John Lewis",
       "blogUrl": "https://medium.com/john-lewis-software-engineering",
-      "ok": false,
+      "ok": true,
       "itemCount": 10,
-      "lastSuccess": "2026-12-22T20:26:46.475Z",
-      "error": "not fetched: Medium time budget used up"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "jpmorgan-chase",
       "company": "JPMorgan Chase",
       "blogUrl": "https://medium.com/next-at-chase",
-      "ok": false,
+      "ok": true,
       "itemCount": 2,
-      "lastSuccess": "2026-12-22T20:26:46.475Z",
-      "error": "not fetched: Medium time budget used up"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     },
     {
       "id": "kraken",
@@ -1655,10 +1655,38 @@
       "blogUrl": "https://blog.kraken.com/category/product/engineering",
       "ok": true,
       "itemCount": 7,
-      "lastSuccess": "2026-12-22T21:47:33.955Z"
+      "lastSuccess": "2026-12-23T01:48:22.043Z"
     }
   ],
   "items": [
+    {
+      "id": "08f1ae66601d",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "Building Persistent Agents",
+      "url": "https://www.langchain.com/blog/building-persistent-agents",
+      "publishedAt": "2026-12-23T00:58:55.000Z",
+      "excerpt": "Persistent agents work toward goals, stay always on, improve over time, and span teams and tools. Learn how to design, observe, and govern their behavior.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b184173a43c8c8efef3baf5_persistent-agents-cover-a-v7.png"
+    },
+    {
+      "id": "4140b2d42110",
+      "sourceId": "langchain",
+      "company": "LangChain",
+      "title": "How to Build a Company Coding Agent with LangSmith",
+      "url": "https://www.langchain.com/blog/how-to-build-a-company-coding-agent",
+      "publishedAt": "2026-12-22T22:56:20.000Z",
+      "excerpt": "A step-by-step guide to building a company coding agent with LangSmith Managed Agents that writes code in a sandbox and opens pull requests for human approval.",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2ae0198c75ba7db16cc108_6b2adf96a0e94db628fa930a_coding-agent-cover.png"
+    },
     {
       "id": "bb11d5d4c1f4",
       "sourceId": "vercel",
@@ -1800,6 +1828,20 @@
         "ai"
       ],
       "image": "https://cdn.stackoverflow.co/images/jo7n4k8s/production/b68262988e3144def869d06ea659851286e4ffda-12000x6300.jpg?w=1200&h=630&auto=format"
+    },
+    {
+      "id": "dcee96619fd5",
+      "sourceId": "coderabbit",
+      "company": "CodeRabbit",
+      "title": "What It Takes to Watch 10,000 Open Source Packages Around the Clock",
+      "url": "https://coderabbit.ai/blog/watching-10000-open-source-packages",
+      "publishedAt": "2026-12-22T12:00:00.000Z",
+      "excerpt": "CodeRabbit watches the most-downloaded npm and PyPI packages, and everything they depend on, for malicious releases. Here’s how we decide what to watch in the registries’ change feeds, which releases we run in a sandbox, and why a person…",
+      "kind": null,
+      "domains": [
+        "ai"
+      ],
+      "image": "https://coderabbit.ai/content/assets/watching-10000-open-source-packages/cover.png"
     },
     {
       "id": "3c5a7f975da6",
@@ -2296,19 +2338,19 @@
       "id": "fdde91587a40",
       "sourceId": "lyft",
       "company": "Lyft",
-      "title": "Inside Lyft’s Driver team: data science where time and place are everything",
+      "title": "What it’s really like on Lyft’s Driver team (aired Feb 26, 2026)",
       "url": "https://eng.lyft.com/what-its-really-like-to-do-data-science-on-lyft-s-driver-team-desmond-chan-on-mavens-of-data-bf431e5470c9",
       "publishedAt": "2026-12-21T01:24:26.000Z",
       "excerpt": "Data science manager Desmond Chan talks candidly about building data products when location and time are at the center of everything. Every Lyft ride happens at a specific place and a specific time. That makes the data behind the driver…",
       "kind": null,
       "domains": [],
-      "image": "https://cdn-images-1.medium.com/max/1024/1*1cX0_0yekjBjEdYa-Y-5lw.png"
+      "image": "https://cdn-images-1.medium.com/max/1024/1*AHjEcBgyJglQjazxvM3VXw.jpeg"
     },
     {
       "id": "c29ad001f230",
       "sourceId": "lyft",
       "company": "Lyft",
-      "title": "Why Lyft lets domain experts, not just engineers, build its AI agents",
+      "title": "Let domain experts build the agents (aired Oct 22, 2026)",
       "url": "https://eng.lyft.com/let-domain-experts-build-the-agents-lyft-on-the-data-exchange-6bd3125410b6",
       "publishedAt": "2026-12-21T01:18:59.000Z",
       "excerpt": "ML Engineer Akshay Sharma and Staff Applied Scientist Nick Ung explain how Lyft lets non-engineers build customer-facing AI agents safely. The people who understand customer problems best are often support and product experts, not…",
@@ -2317,19 +2359,19 @@
         "ai",
         "ml"
       ],
-      "image": "https://cdn-images-1.medium.com/max/1024/1*Uxz5acBnOlASpPJsZE7UyA.png"
+      "image": "https://cdn-images-1.medium.com/max/1024/1*AIV8mlHeUXATthGQZsX1Sw.jpeg"
     },
     {
       "id": "fd145b65864d",
       "sourceId": "lyft",
       "company": "Lyft",
-      "title": "How Lyft turns sparse data into accurate pricing for every ride",
+      "title": "Sparse data doesn’t mean sparse value (aired Dec 8, 2026)",
       "url": "https://eng.lyft.com/sparse-data-doesnt-mean-sparse-value-lyft-pricing-on-the-analytics-power-hour-930724add57a",
       "publishedAt": "2026-12-21T01:00:19.000Z",
       "excerpt": "Senior Applied Scientist Alban Zammit explains how Lyft predicts demand for very specific places and times, and how that keeps drivers out of the “wild goose chase.” When Lyft’s pricing model misjudges how many riders will request in one…",
       "kind": null,
       "domains": [],
-      "image": "https://cdn-images-1.medium.com/max/1024/1*-2r4QG5WyXF5rRLXjqos_g.png"
+      "image": "https://cdn-images-1.medium.com/max/1024/1*5Y-JXNb7bPBJb0eFgfJ07A.jpeg"
     },
     {
       "id": "971888a8c0d6",
@@ -2477,20 +2519,6 @@
         "ai"
       ],
       "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b22180ea963d192e57cae9e_6b2217f9418ab06d41c33397_raven-1-cover.png"
-    },
-    {
-      "id": "08f1ae66601d",
-      "sourceId": "langchain",
-      "company": "LangChain",
-      "title": "Building Persistent Agents",
-      "url": "https://www.langchain.com/blog/building-persistent-agents",
-      "publishedAt": "2026-12-20T21:47:18.000Z",
-      "excerpt": "Persistent agents work toward goals, stay always on, improve over time, and span teams and tools. Learn how to design, observe, and govern their behavior.",
-      "kind": null,
-      "domains": [
-        "ai"
-      ],
-      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b184173a43c8c8efef3baf5_persistent-agents-cover-a-v7.png"
     },
     {
       "id": "78e478683a25",
@@ -19364,11 +19392,11 @@
       "image": "https://images.contentstack.io/v3/assets/blt7151619cb9560896/bltd0d0abeeb4f17a82/6ab56c61575fd867da5a0775/Your_Database_Just_Became_Your_AI_Control_Point_Meta.png"
     },
     {
-      "id": "cb5cc17075ad",
+      "id": "1edc4c3ab866",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "That Which We CAN Do: Sustainability in a World of AI",
-      "url": "https://www.etsy.com/codeascraft/that-which-we-can-do-sustainability-in-a-world-of-ai?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/that-which-we-can-do-sustainability-in-a-world-of-ai",
       "publishedAt": "2026-09-29T13:25:10.000Z",
       "excerpt": "As computing use grows, so does its environmental footprint. While hardware and software have become significantly more efficient, AI demand is growing even faster, outpacing those efficiency gains and increasing the overall environmental…",
       "kind": null,
@@ -19379,11 +19407,11 @@
       "image": "https://i.etsystatic.com/inv/74563a/8640768501/inv_fullxfull.8640768501_7j3jp50e.jpg?version=0"
     },
     {
-      "id": "1edc4c3ab866",
+      "id": "cb5cc17075ad",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "That Which We CAN Do: Sustainability in a World of AI",
-      "url": "https://www.etsy.com/codeascraft/that-which-we-can-do-sustainability-in-a-world-of-ai",
+      "url": "https://www.etsy.com/codeascraft/that-which-we-can-do-sustainability-in-a-world-of-ai?_=1797974129355",
       "publishedAt": "2026-09-29T13:25:10.000Z",
       "excerpt": "As computing use grows, so does its environmental footprint. While hardware and software have become significantly more efficient, AI demand is growing even faster, outpacing those efficiency gains and increasing the overall environmental…",
       "kind": null,
@@ -22895,11 +22923,11 @@
       "image": "https://supabase.com/images/blog/are-supabase-docs-agent-friendly/og.png"
     },
     {
-      "id": "e1ab58ae7c36",
+      "id": "ad82bfb1078a",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Kafka App? There’s a Skill for That",
-      "url": "https://www.etsy.com/codeascraft/kafka-app-thereas-a-skill-for-that?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/kafka-app-thereas-a-skill-for-that",
       "publishedAt": "2026-07-31T17:30:55.000Z",
       "excerpt": "Etsy is home to over 100 million listings from 5.6 million active sellers. Because the items for sale are unique and creative, there is no standard product catalog that tells us what they are. When someone searches for “light linen dress…",
       "kind": null,
@@ -22910,11 +22938,11 @@
       "image": "https://i.etsystatic.com/inv/fc1e49/8366856907/inv_fullxfull.8366856907_cjpwdsrs.jpg?version=0"
     },
     {
-      "id": "ad82bfb1078a",
+      "id": "e1ab58ae7c36",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Kafka App? There’s a Skill for That",
-      "url": "https://www.etsy.com/codeascraft/kafka-app-thereas-a-skill-for-that",
+      "url": "https://www.etsy.com/codeascraft/kafka-app-thereas-a-skill-for-that?_=1797974129355",
       "publishedAt": "2026-07-31T17:30:55.000Z",
       "excerpt": "Etsy is home to over 100 million listings from 5.6 million active sellers. Because the items for sale are unique and creative, there is no standard product catalog that tells us what they are. When someone searches for “light linen dress…",
       "kind": null,
@@ -27213,11 +27241,11 @@
       "image": "https://cdn.sanity.io/images/oraw2u2c/production/914db58167bc88edfa8041adff9c27bdadfa90ed-1920x1280.png"
     },
     {
-      "id": "f75976e631e5",
+      "id": "483207e37a85",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Shaping Product Understanding with Contrastive Reinforcement Learning",
-      "url": "https://www.etsy.com/codeascraft/shaping-product-understanding-with-contrastive-reinforcement-learning?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/shaping-product-understanding-with-contrastive-reinforcement-learning",
       "publishedAt": "2026-05-26T18:13:10.000Z",
       "excerpt": "Etsy’s marketplace is defined by the creativity and craftsmanship of our sellers and the hundreds of millions of highly diverse products they offer. You can find silversmiths who cold-forge recycled sterling silver, weavers who dye raw…",
       "kind": null,
@@ -27227,11 +27255,11 @@
       "image": "https://i.etsystatic.com/inv/09e2e9/8053758788/inv_fullxfull.8053758788_6w728m62.jpg?version=0"
     },
     {
-      "id": "483207e37a85",
+      "id": "f75976e631e5",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Shaping Product Understanding with Contrastive Reinforcement Learning",
-      "url": "https://www.etsy.com/codeascraft/shaping-product-understanding-with-contrastive-reinforcement-learning",
+      "url": "https://www.etsy.com/codeascraft/shaping-product-understanding-with-contrastive-reinforcement-learning?_=1797974129355",
       "publishedAt": "2026-05-26T18:13:10.000Z",
       "excerpt": "Etsy’s marketplace is defined by the creativity and craftsmanship of our sellers and the hundreds of millions of highly diverse products they offer. You can find silversmiths who cold-forge recycled sterling silver, weavers who dye raw…",
       "kind": null,
@@ -30192,11 +30220,11 @@
       "image": "https://web-assets.dd-static.net/42588/1776351334-debugging-postgres-performance-debugging-postgres-performance-hero.png"
     },
     {
-      "id": "bf779e18faed",
+      "id": "99b25712a7b2",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Making Ads Count: Using MMoE and Auxiliary Tasks to Better Connect Buyers & Sellers",
-      "url": "https://www.etsy.com/codeascraft/making-ads-count-using-mmoe-and-auxiliary-tasks-to-better-connect-buyers--sellers?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/making-ads-count-using-mmoe-and-auxiliary-tasks-to-better-connect-buyers--sellers",
       "publishedAt": "2026-03-20T18:31:56.000Z",
       "excerpt": "When buyers search on Etsy, they need to quickly and easily find the perfect item. At the same time, sellers need to be confident their unique products are being seen by the right customers. Our Ads Search ranking model, which is built on…",
       "kind": null,
@@ -30207,11 +30235,11 @@
       "image": "https://i.etsystatic.com/inv/bc3170/7823894384/inv_fullxfull.7823894384_k23glddx.jpg?version=0"
     },
     {
-      "id": "99b25712a7b2",
+      "id": "bf779e18faed",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Making Ads Count: Using MMoE and Auxiliary Tasks to Better Connect Buyers & Sellers",
-      "url": "https://www.etsy.com/codeascraft/making-ads-count-using-mmoe-and-auxiliary-tasks-to-better-connect-buyers--sellers",
+      "url": "https://www.etsy.com/codeascraft/making-ads-count-using-mmoe-and-auxiliary-tasks-to-better-connect-buyers--sellers?_=1797974129355",
       "publishedAt": "2026-03-20T18:31:56.000Z",
       "excerpt": "When buyers search on Etsy, they need to quickly and easily find the perfect item. At the same time, sellers need to be confident their unique products are being seen by the right customers. Our Ads Search ranking model, which is built on…",
       "kind": null,
@@ -30249,11 +30277,11 @@
       "image": "https://zed.dev/api/og?title=Hiring%20at%20Zed%3A%20Building%20in%20Real%20Time"
     },
     {
-      "id": "b55ce2758d5d",
+      "id": "fab6f8a46f5e",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Migrating Etsy’s database sharding to Vitess",
-      "url": "https://www.etsy.com/codeascraft/migrating-etsyas-database-sharding-to-vitess?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/migrating-etsyas-database-sharding-to-vitess",
       "publishedAt": "2026-03-19T21:03:54.000Z",
       "excerpt": "Etsy has maintained a sharded MySQL architecture since around 2010. This database cluster contains most of Etsy’s online data and is made up of ~1,000 tables distributed across ~1,000 shards. Over the last 16 years, it has grown…",
       "kind": "migration",
@@ -30264,11 +30292,11 @@
       "image": "https://i.etsystatic.com/inv/3f0fee/7870795065/inv_fullxfull.7870795065_hr9alodj.jpg?version=0"
     },
     {
-      "id": "fab6f8a46f5e",
+      "id": "b55ce2758d5d",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Migrating Etsy’s database sharding to Vitess",
-      "url": "https://www.etsy.com/codeascraft/migrating-etsyas-database-sharding-to-vitess",
+      "url": "https://www.etsy.com/codeascraft/migrating-etsyas-database-sharding-to-vitess?_=1797974129355",
       "publishedAt": "2026-03-19T21:03:54.000Z",
       "excerpt": "Etsy has maintained a sharded MySQL architecture since around 2010. This database cluster contains most of Etsy’s online data and is made up of ~1,000 tables distributed across ~1,000 shards. Over the last 16 years, it has grown…",
       "kind": "migration",
@@ -32432,11 +32460,11 @@
       "image": null
     },
     {
-      "id": "93bd56e5171f",
+      "id": "550232f177ab",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "How Etsy Uses LLMs to Improve Search Relevance",
-      "url": "https://www.etsy.com/codeascraft/how-etsy-uses-llms-to-improve-search-relevance?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/how-etsy-uses-llms-to-improve-search-relevance",
       "publishedAt": "2026-01-16T20:02:28.000Z",
       "excerpt": "Ever searched for something specific, only to be met with results that are close, but not quite ? On Etsy’s Search Relevance team, that frustration is exactly what we are tackling. Our goal is simple yet ambitious: to help buyers find…",
       "kind": null,
@@ -32448,11 +32476,11 @@
       "image": "https://i.etsystatic.com/inv/469ec5/7606034144/inv_fullxfull.7606034144_n8s6uql6.jpg?version=0"
     },
     {
-      "id": "550232f177ab",
+      "id": "93bd56e5171f",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "How Etsy Uses LLMs to Improve Search Relevance",
-      "url": "https://www.etsy.com/codeascraft/how-etsy-uses-llms-to-improve-search-relevance",
+      "url": "https://www.etsy.com/codeascraft/how-etsy-uses-llms-to-improve-search-relevance?_=1797974129355",
       "publishedAt": "2026-01-16T20:02:28.000Z",
       "excerpt": "Ever searched for something specific, only to be met with results that are close, but not quite ? On Etsy’s Search Relevance team, that frustration is exactly what we are tackling. Our goal is simple yet ambitious: to help buyers find…",
       "kind": null,
@@ -34081,11 +34109,11 @@
       "image": "https://images.zed.dev/blog/nerd-snipped/thumbnail.webp"
     },
     {
-      "id": "8a7f4d0525e4",
+      "id": "db3db68f3e7c",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Reducing experiment duration with predicted control variates",
-      "url": "https://www.etsy.com/codeascraft/reducing-experiment-duration-with-predicted-control-variates?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/reducing-experiment-duration-with-predicted-control-variates",
       "publishedAt": "2025-11-25T16:28:26.000Z",
       "excerpt": "I n 2021, we published a blog post titled “ Increasing experimentation accuracy and speed by using control variates ,” describing how we reduce the variance of metrics using CUPED in our experimentation platform. This is a follow-up on how…",
       "kind": null,
@@ -34095,11 +34123,11 @@
       "image": "https://i.etsystatic.com/inv/508bdd/7485804299/inv_fullxfull.7485804299_5dhtrbg7.jpg?version=0"
     },
     {
-      "id": "db3db68f3e7c",
+      "id": "8a7f4d0525e4",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Reducing experiment duration with predicted control variates",
-      "url": "https://www.etsy.com/codeascraft/reducing-experiment-duration-with-predicted-control-variates",
+      "url": "https://www.etsy.com/codeascraft/reducing-experiment-duration-with-predicted-control-variates?_=1797974129355",
       "publishedAt": "2025-11-25T16:28:26.000Z",
       "excerpt": "I n 2021, we published a blog post titled “ Increasing experimentation accuracy and speed by using control variates ,” describing how we reduce the variance of metrics using CUPED in our experimentation platform. This is a follow-up on how…",
       "kind": null,
@@ -34851,11 +34879,11 @@
       "image": "https://zed.dev/img/post/hired-through-github-part-2/thumbnail.webp"
     },
     {
-      "id": "349386dd2b06",
+      "id": "249074b560fc",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Improving performance by prefetching product pages from Etsy Search",
-      "url": "https://www.etsy.com/codeascraft/search-prefetching-performance?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/search-prefetching-performance",
       "publishedAt": "2025-10-29T17:14:09.000Z",
       "excerpt": "Rarely are there opportunities for big, bold, game-changing improvements in web performance. The Speculation Rules API (SRA) is a recent browser development that offers just such an opportunity. This post details a joint effort between the…",
       "kind": null,
@@ -34867,11 +34895,11 @@
       "image": "https://i.etsystatic.com/inv/f69a53/7378031331/inv_fullxfull.7378031331_hfrpx3ex.jpg?version=0"
     },
     {
-      "id": "249074b560fc",
+      "id": "349386dd2b06",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Improving performance by prefetching product pages from Etsy Search",
-      "url": "https://www.etsy.com/codeascraft/search-prefetching-performance",
+      "url": "https://www.etsy.com/codeascraft/search-prefetching-performance?_=1797974129355",
       "publishedAt": "2025-10-29T17:14:09.000Z",
       "excerpt": "Rarely are there opportunities for big, bold, game-changing improvements in web performance. The Speculation Rules API (SRA) is a recent browser development that offers just such an opportunity. This post details a joint effort between the…",
       "kind": null,
@@ -35306,11 +35334,11 @@
       "image": "https://images.zed.dev/blog/agentic-engineering/steve-ai.webp"
     },
     {
-      "id": "c6c264127c2a",
+      "id": "6a1df9620ea6",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Understanding Etsy’s Vast Inventory with LLMs",
-      "url": "https://www.etsy.com/codeascraft/understanding-etsyas-vast-inventory-with-llms?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/understanding-etsyas-vast-inventory-with-llms",
       "publishedAt": "2025-10-13T17:58:39.000Z",
       "excerpt": "For more than 20 years, Etsy has been the destination for human creativity online. Our marketplace is home to more than 100 million special items made, handpicked and designed by more than 5 million sellers. These items and the real people…",
       "kind": null,
@@ -35321,11 +35349,11 @@
       "image": "https://i.etsystatic.com/inv/0b035a/7277596792/inv_fullxfull.7277596792_joyacfg4.jpg?version=0"
     },
     {
-      "id": "6a1df9620ea6",
+      "id": "c6c264127c2a",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Understanding Etsy’s Vast Inventory with LLMs",
-      "url": "https://www.etsy.com/codeascraft/understanding-etsyas-vast-inventory-with-llms",
+      "url": "https://www.etsy.com/codeascraft/understanding-etsyas-vast-inventory-with-llms?_=1797974129355",
       "publishedAt": "2025-10-13T17:58:39.000Z",
       "excerpt": "For more than 20 years, Etsy has been the destination for human creativity online. Our marketplace is home to more than 100 million special items made, handpicked and designed by more than 5 million sellers. These items and the real people…",
       "kind": null,
@@ -35454,11 +35482,11 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*yHx_j1TN-pYa9E_c9zBrjA.png"
     },
     {
-      "id": "9dcb7205b1b9",
+      "id": "33d5b8d69ad4",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Unlocking Faster Insights with Experimenter-Defined Segmentations",
-      "url": "https://www.etsy.com/codeascraft/unlocking-faster-insights-with-experimenter-defined-segmentations?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/unlocking-faster-insights-with-experimenter-defined-segmentations",
       "publishedAt": "2025-10-08T15:32:02.000Z",
       "excerpt": "Imagine you have a fabulous idea to drive more sales on Etsy by giving out free ice cream with every purchase. How would you know if it will actually work? One way to test this out is to run an experiment ! An experiment is a learning tool…",
       "kind": null,
@@ -35468,11 +35496,11 @@
       "image": "https://i.etsystatic.com/inv/538a43/7265363452/inv_fullxfull.7265363452_ihecj4qm.jpg?version=0"
     },
     {
-      "id": "33d5b8d69ad4",
+      "id": "9dcb7205b1b9",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Unlocking Faster Insights with Experimenter-Defined Segmentations",
-      "url": "https://www.etsy.com/codeascraft/unlocking-faster-insights-with-experimenter-defined-segmentations",
+      "url": "https://www.etsy.com/codeascraft/unlocking-faster-insights-with-experimenter-defined-segmentations?_=1797974129355",
       "publishedAt": "2025-10-08T15:32:02.000Z",
       "excerpt": "Imagine you have a fabulous idea to drive more sales on Etsy by giving out free ice cream with every purchase. How would you know if it will actually work? One way to test this out is to run an experiment ! An experiment is a learning tool…",
       "kind": null,
@@ -36342,11 +36370,11 @@
       "image": null
     },
     {
-      "id": "3773cd64e9f6",
+      "id": "5cb7b216fbaa",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Building Etsy Buyer Profiles with LLMs",
-      "url": "https://www.etsy.com/codeascraft/building-etsy-buyer-profiles-with-llms?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/building-etsy-buyer-profiles-with-llms",
       "publishedAt": "2025-09-03T21:40:15.000Z",
       "excerpt": "Every day, shoppers from Etsy's community of nearly 90M buyers visit our marketplace to search for unique, handmade, and vintage items. But with over 100 million listings, how do we help each buyer find exactly what they're looking for?…",
       "kind": null,
@@ -36357,11 +36385,11 @@
       "image": "https://i.etsystatic.com/inv/d90c38/7167110206/inv_fullxfull.7167110206_rvsp064p.jpg?version=0"
     },
     {
-      "id": "5cb7b216fbaa",
+      "id": "3773cd64e9f6",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Building Etsy Buyer Profiles with LLMs",
-      "url": "https://www.etsy.com/codeascraft/building-etsy-buyer-profiles-with-llms",
+      "url": "https://www.etsy.com/codeascraft/building-etsy-buyer-profiles-with-llms?_=1797974129355",
       "publishedAt": "2025-09-03T21:40:15.000Z",
       "excerpt": "Every day, shoppers from Etsy's community of nearly 90M buyers visit our marketplace to search for unique, handmade, and vintage items. But with over 100 million listings, how do we help each buyer find exactly what they're looking for?…",
       "kind": null,
@@ -36577,11 +36605,11 @@
       "image": null
     },
     {
-      "id": "636b559cfd4e",
+      "id": "b7baa1a5e498",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Context engineering case studies: Etsy-specific question answering",
-      "url": "https://www.etsy.com/codeascraft/context-engineering-case-studies-etsy-specific-question-answering?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/context-engineering-case-studies-etsy-specific-question-answering",
       "publishedAt": "2025-08-19T20:04:41.000Z",
       "excerpt": "This post investigates the benefits and limitations of prompt engineering in two instances of AI-assisted onboarding relying on large language model (LLM) technology. Of particular interest is how truthful (and therefore reliable)…",
       "kind": null,
@@ -36592,11 +36620,11 @@
       "image": null
     },
     {
-      "id": "b7baa1a5e498",
+      "id": "636b559cfd4e",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Context engineering case studies: Etsy-specific question answering",
-      "url": "https://www.etsy.com/codeascraft/context-engineering-case-studies-etsy-specific-question-answering",
+      "url": "https://www.etsy.com/codeascraft/context-engineering-case-studies-etsy-specific-question-answering?_=1797974129355",
       "publishedAt": "2025-08-19T20:04:41.000Z",
       "excerpt": "This post investigates the benefits and limitations of prompt engineering in two instances of AI-assisted onboarding relying on large language model (LLM) technology. Of particular interest is how truthful (and therefore reliable)…",
       "kind": null,
@@ -39205,11 +39233,11 @@
       "image": "https://cdn-images-1.medium.com/max/1024/0*R4jsgoShsmFJg07A"
     },
     {
-      "id": "292f3ed61ddd",
+      "id": "22fa24cf4852",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Behind the Scenes - A Glimpse into Tax Calculations",
-      "url": "https://www.etsy.com/codeascraft/behind-the-scenes---a-glimpse-to-tax-calculations?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/behind-the-scenes---a-glimpse-to-tax-calculations",
       "publishedAt": "2025-03-29T10:03:23.000Z",
       "excerpt": "In the past, sellers were responsible for managing and fulfilling their own tax obligations. However, more and more jurisdictions are now requiring marketplaces such as Etsy to collect the tax from buyers and remit the tax to the relevant…",
       "kind": null,
@@ -39219,11 +39247,11 @@
       "image": "https://i.etsystatic.com/inv/b7e136/5660475277/inv_fullxfull.5660475277_6aqobaes.jpg?version=0"
     },
     {
-      "id": "22fa24cf4852",
+      "id": "292f3ed61ddd",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Behind the Scenes - A Glimpse into Tax Calculations",
-      "url": "https://www.etsy.com/codeascraft/behind-the-scenes---a-glimpse-to-tax-calculations",
+      "url": "https://www.etsy.com/codeascraft/behind-the-scenes---a-glimpse-to-tax-calculations?_=1797974129355",
       "publishedAt": "2025-03-29T10:03:23.000Z",
       "excerpt": "In the past, sellers were responsible for managing and fulfilling their own tax obligations. However, more and more jurisdictions are now requiring marketplaces such as Etsy to collect the tax from buyers and remit the tax to the relevant…",
       "kind": null,
@@ -40435,11 +40463,11 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*MhbNkYJoV9q8Ya9SghUeAg.png"
     },
     {
-      "id": "d992ba218350",
+      "id": "23438f421351",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Adopting Jetpack Compose for Etsy’s Android App",
-      "url": "https://www.etsy.com/codeascraft/adopting-jetpack-compose-for-etsy39s-android-app?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/adopting-jetpack-compose-for-etsy39s-android-app",
       "publishedAt": "2025-01-28T15:25:11.000Z",
       "excerpt": "One of our Guiding Principles at Etsy is that we “commit to our craft.” This means that we have a culture of learning, in which we’re constantly looking for opportunities to improve and learn, adopt industry best practices, and share our…",
       "kind": null,
@@ -40450,11 +40478,11 @@
       "image": "https://i.etsystatic.com/inv/b7961f/6581128905/inv_fullxfull.6581128905_lyn8t9v6.jpg?version=0"
     },
     {
-      "id": "23438f421351",
+      "id": "d992ba218350",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Adopting Jetpack Compose for Etsy’s Android App",
-      "url": "https://www.etsy.com/codeascraft/adopting-jetpack-compose-for-etsy39s-android-app",
+      "url": "https://www.etsy.com/codeascraft/adopting-jetpack-compose-for-etsy39s-android-app?_=1797974129355",
       "publishedAt": "2025-01-28T15:25:11.000Z",
       "excerpt": "One of our Guiding Principles at Etsy is that we “commit to our craft.” This means that we have a culture of learning, in which we’re constantly looking for opportunities to improve and learn, adopt industry best practices, and share our…",
       "kind": null,
@@ -41858,6 +41886,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/0*IdsCNqU1lXenpvgO"
     },
     {
+      "id": "3148ee73de78",
+      "sourceId": "target",
+      "company": "Target",
+      "title": "Volunteers help make Target Tech Kids a summer STEM success",
+      "url": "https://tech.target.com/blog/target_tech_kids_summer_2024",
+      "publishedAt": "2024-10-07T05:00:00.000Z",
+      "excerpt": "We brought fun and educational opportunities to hundreds of Minnesota youth.",
+      "kind": null,
+      "domains": [
+        "commerce"
+      ],
+      "image": "https://target.scene7.com/is/image/Target/GUEST_957741ba-012f-4178-953b-156a489eb35e?scl=1&qlt=80&fmt=png"
+    },
+    {
       "id": "01981e7c392a",
       "sourceId": "target",
       "company": "Target",
@@ -41871,20 +41913,6 @@
         "security"
       ],
       "image": "https://target.scene7.com/is/image/Target/GUEST_e7e85b2d-1a0b-42ee-9dfa-7d558a109c0f?scl=1&qlt=80&fmt=png"
-    },
-    {
-      "id": "3148ee73de78",
-      "sourceId": "target",
-      "company": "Target",
-      "title": "Volunteers help make Target Tech Kids a summer STEM success",
-      "url": "https://tech.target.com/blog/target_tech_kids_summer_2024",
-      "publishedAt": "2024-10-07T05:00:00.000Z",
-      "excerpt": "We brought fun and educational opportunities to hundreds of Minnesota youth.",
-      "kind": null,
-      "domains": [
-        "commerce"
-      ],
-      "image": "https://target.scene7.com/is/image/Target/GUEST_957741ba-012f-4178-953b-156a489eb35e?scl=1&qlt=80&fmt=png"
     },
     {
       "id": "5906cce1a747",
@@ -42440,11 +42468,11 @@
       "image": "https://engineering.indeedblog.com/wp-content/uploads/2024/08/image1.png"
     },
     {
-      "id": "ad1bb3a68461",
+      "id": "7fb63f3d2d9c",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Machine Learning in Content Moderation at Etsy",
-      "url": "https://www.etsy.com/codeascraft/machine-learning-in-content-moderation-at-etsy?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/machine-learning-in-content-moderation-at-etsy",
       "publishedAt": "2024-08-06T11:15:03.000Z",
       "excerpt": "At Etsy, we’re focused on elevating the best of our marketplace to help creative entrepreneurs grow their businesses. We continue to invest in making Etsy a safe and trusted place to shop, so sellers’ extraordinary items can shine. Today…",
       "kind": null,
@@ -42455,11 +42483,11 @@
       "image": "https://i.etsystatic.com/inv/68753a/6158554996/inv_fullxfull.6158554996_9u5voz5s.jpg?version=0"
     },
     {
-      "id": "7fb63f3d2d9c",
+      "id": "ad1bb3a68461",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Machine Learning in Content Moderation at Etsy",
-      "url": "https://www.etsy.com/codeascraft/machine-learning-in-content-moderation-at-etsy",
+      "url": "https://www.etsy.com/codeascraft/machine-learning-in-content-moderation-at-etsy?_=1797974129355",
       "publishedAt": "2024-08-06T11:15:03.000Z",
       "excerpt": "At Etsy, we’re focused on elevating the best of our marketplace to help creative entrepreneurs grow their businesses. We continue to invest in making Etsy a safe and trusted place to shop, so sellers’ extraordinary items can shine. Today…",
       "kind": null,
@@ -43094,11 +43122,11 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*Dsv3M8_53mYjUdMxC-OW7A.png"
     },
     {
-      "id": "bd030caac25f",
+      "id": "4afaa397aa71",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Enhancing Cloud Usage Forecasting, Monitoring & Optimizing",
-      "url": "https://www.etsy.com/codeascraft/enhancing-cloud-usage-forecasting-monitoring--optimizing?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/enhancing-cloud-usage-forecasting-monitoring--optimizing",
       "publishedAt": "2024-06-17T13:58:16.000Z",
       "excerpt": "In 2020, Etsy concluded its migration from an on-premise data center to the Google Cloud Platform (GCP). During this transition, a dedicated team of program managers ensured the migration's success. Post-migration, this team evolved into…",
       "kind": null,
@@ -43110,11 +43138,11 @@
       "image": null
     },
     {
-      "id": "4afaa397aa71",
+      "id": "bd030caac25f",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Enhancing Cloud Usage Forecasting, Monitoring & Optimizing",
-      "url": "https://www.etsy.com/codeascraft/enhancing-cloud-usage-forecasting-monitoring--optimizing",
+      "url": "https://www.etsy.com/codeascraft/enhancing-cloud-usage-forecasting-monitoring--optimizing?_=1797974129355",
       "publishedAt": "2024-06-17T13:58:16.000Z",
       "excerpt": "In 2020, Etsy concluded its migration from an on-premise data center to the Google Cloud Platform (GCP). During this transition, a dedicated team of program managers ensured the migration's success. Post-migration, this team evolved into…",
       "kind": null,
@@ -43154,11 +43182,11 @@
       "image": null
     },
     {
-      "id": "af95ae9f42ca",
+      "id": "51307d89ac19",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Efficient Visual Representation Learning And Evaluation",
-      "url": "https://www.etsy.com/codeascraft/efficient-visual-representation-learning-and-evaluation?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/efficient-visual-representation-learning-and-evaluation",
       "publishedAt": "2024-06-07T17:23:02.000Z",
       "excerpt": "Etsy features a diverse marketplace of unique handmade and vintage items. It’s a visually diverse marketplace as well, and computer vision has become increasingly important to Etsy as a way of enhancing our users’ shopping experience…",
       "kind": null,
@@ -43168,11 +43196,11 @@
       "image": "https://i.etsystatic.com/inv/e81dea/6003603188/inv_fullxfull.6003603188_fgpr44tc.jpg?version=0"
     },
     {
-      "id": "51307d89ac19",
+      "id": "af95ae9f42ca",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Efficient Visual Representation Learning And Evaluation",
-      "url": "https://www.etsy.com/codeascraft/efficient-visual-representation-learning-and-evaluation",
+      "url": "https://www.etsy.com/codeascraft/efficient-visual-representation-learning-and-evaluation?_=1797974129355",
       "publishedAt": "2024-06-07T17:23:02.000Z",
       "excerpt": "Etsy features a diverse marketplace of unique handmade and vintage items. It’s a visually diverse marketplace as well, and computer vision has become increasingly important to Etsy as a way of enhancing our users’ shopping experience…",
       "kind": null,
@@ -43948,11 +43976,11 @@
       "image": "https://images.squarespace-cdn.com/content/v1/56ab961ecbced617ccd2461e/1711573313782-JPTBZBRD285E1LI7U33L/image4.png?format=1500w"
     },
     {
-      "id": "016fde4f4c41",
+      "id": "65095ee53480",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Macramé: Untangling the Knot on the Etsy Android Listing Screen",
-      "url": "https://www.etsy.com/codeascraft/macrame-untangling-the-knot-on-the-android-listing-screen?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/macrame-untangling-the-knot-on-the-android-listing-screen",
       "publishedAt": "2024-03-18T16:19:15.000Z",
       "excerpt": "Easily the most important and complex screen in the Buy on Etsy Android app is the listing screen, where all key information about an item for sale in the Etsy marketplace is displayed to buyers. Far from just a title and description, a…",
       "kind": null,
@@ -43963,11 +43991,11 @@
       "image": "https://i.etsystatic.com/inv/044fad/5843012537/inv_fullxfull.5843012537_l4a37ye8.jpg?version=0"
     },
     {
-      "id": "65095ee53480",
+      "id": "016fde4f4c41",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "Macramé: Untangling the Knot on the Etsy Android Listing Screen",
-      "url": "https://www.etsy.com/codeascraft/macrame-untangling-the-knot-on-the-android-listing-screen",
+      "url": "https://www.etsy.com/codeascraft/macrame-untangling-the-knot-on-the-android-listing-screen?_=1797974129355",
       "publishedAt": "2024-03-18T16:19:15.000Z",
       "excerpt": "Easily the most important and complex screen in the Buy on Etsy Android app is the listing screen, where all key information about an item for sale in the Etsy marketplace is displayed to buyers. Far from just a title and description, a…",
       "kind": null,
@@ -44033,11 +44061,11 @@
       "image": "https://target.scene7.com/is/image/Target/GUEST_67294bfd-8ff7-4d54-b971-eff6059194c8?scl=1&qlt=100&fmt=png"
     },
     {
-      "id": "8f1b25d30c5f",
+      "id": "f68726e1a807",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "How We Built The Deals Tab in Swift UI",
-      "url": "https://www.etsy.com/codeascraft/how-we-built-the-deals-tab-in-swift-ui?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/how-we-built-the-deals-tab-in-swift-ui",
       "publishedAt": "2024-03-05T22:22:54.000Z",
       "excerpt": "Balancing Engineering Ambition with Product Realism Introduction In July of 2023, Etsy’s App Updates team, responsible for the Updates feed in Etsy’s mobile apps, set off with an ambitious goal: to revamp the Updates tab to become Deals, a…",
       "kind": "architecture",
@@ -44048,11 +44076,11 @@
       "image": "https://i.etsystatic.com/inv/cab771/5865916855/inv_fullxfull.5865916855_49mug0jy.jpg?version=0"
     },
     {
-      "id": "f68726e1a807",
+      "id": "8f1b25d30c5f",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "How We Built The Deals Tab in Swift UI",
-      "url": "https://www.etsy.com/codeascraft/how-we-built-the-deals-tab-in-swift-ui",
+      "url": "https://www.etsy.com/codeascraft/how-we-built-the-deals-tab-in-swift-ui?_=1797974129355",
       "publishedAt": "2024-03-05T22:22:54.000Z",
       "excerpt": "Balancing Engineering Ambition with Product Realism Introduction In July of 2023, Etsy’s App Updates team, responsible for the Updates feed in Etsy’s mobile apps, set off with an ambitious goal: to revamp the Updates tab to become Deals, a…",
       "kind": "architecture",
@@ -46121,11 +46149,11 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*KVlepexPBPXqUbNg0rKlMA.png"
     },
     {
-      "id": "6e088354915d",
+      "id": "bf239305b589",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "The AR Measuring Box: Etsy's answer to Big Tape Measure",
-      "url": "https://www.etsy.com/codeascraft/the-ar-measuring-box-etsys-answer-to-big-tape-measure?_=1797974129355",
+      "url": "https://www.etsy.com/codeascraft/the-ar-measuring-box-etsys-answer-to-big-tape-measure",
       "publishedAt": "2023-09-18T20:11:58.000Z",
       "excerpt": "A little while ago, Etsy introduced a new feature in its iOS app that could place Etsy sellers' artwork on a user's wall using Apple's Augmented Reality (AR) tools. It let them visualize how a piece would look in their space, and even gave…",
       "kind": null,
@@ -46136,11 +46164,11 @@
       "image": "https://i.etsystatic.com/inv/1e68db/5342416361/inv_fullxfull.5342416361_dh5zp24h.jpg?version=0"
     },
     {
-      "id": "bf239305b589",
+      "id": "6e088354915d",
       "sourceId": "etsy",
       "company": "Etsy",
       "title": "The AR Measuring Box: Etsy's answer to Big Tape Measure",
-      "url": "https://www.etsy.com/codeascraft/the-ar-measuring-box-etsys-answer-to-big-tape-measure",
+      "url": "https://www.etsy.com/codeascraft/the-ar-measuring-box-etsys-answer-to-big-tape-measure?_=1797974129355",
       "publishedAt": "2023-09-18T20:11:58.000Z",
       "excerpt": "A little while ago, Etsy introduced a new feature in its iOS app that could place Etsy sellers' artwork on a user's wall using Apple's Augmented Reality (AR) tools. It let them visualize how a piece would look in their space, and even gave…",
       "kind": null,
