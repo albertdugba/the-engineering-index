@@ -2,6 +2,7 @@
 title: "Lessons from the front lines: Defending against AI-powered cyber attacks"
 seoTitle: "Cloudflare: Defending against AI-powered cyber attacks"
 url: https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/
+archiveUrl: https://web.archive.org/web/20261223115441/https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/
 company: Cloudflare
 publishedAt: 2026-12-22
 addedAt: 2026-12-23

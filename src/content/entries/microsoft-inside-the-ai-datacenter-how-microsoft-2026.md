@@ -2,6 +2,7 @@
 title: "Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale"
 seoTitle: Microsoft and NVIDIA AI datacenter architecture
 url: https://azure.microsoft.com/en-us/blog/inside-the-ai-datacenter-how-microsoft-and-nvidia-engineer-for-scale/
+archiveUrl: https://web.archive.org/web/20261222203505/https://azure.microsoft.com/en-us/blog/inside-the-ai-datacenter-how-microsoft-and-nvidia-engineer-for-scale/
 company: Microsoft
 publishedAt: 2026-12-17
 addedAt: 2026-12-22
