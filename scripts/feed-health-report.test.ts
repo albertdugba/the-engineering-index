@@ -13,6 +13,7 @@ const source = (id: string): Source => ({
   defaultDomains: [],
   requireMatch: false,
   format: 'feed',
+  pageDates: false,
 });
 const item = (sourceId: string, publishedAt: string): FeedItem => ({
   id: `${sourceId}-${publishedAt}`,

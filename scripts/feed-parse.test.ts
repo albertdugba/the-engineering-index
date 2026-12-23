@@ -27,6 +27,7 @@ const source = (over: Partial<Source> = {}): Source => ({
   defaultDomains: [],
   requireMatch: false,
   format: 'feed',
+  pageDates: false,
   ...over,
 });
 
