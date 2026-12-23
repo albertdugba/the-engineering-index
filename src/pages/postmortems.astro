@@ -72,6 +72,7 @@ const month = (d: Date) => d.toLocaleDateString('en-GB', { timeZone: 'UTC', mont
       <FilterBar
         target="incident-list"
         companies={companies(incidents)}
+        entries={incidents}
         hide={['kind', 'difficulty']}
         noun="incidents"
       />

@@ -20,7 +20,10 @@ export default defineConfig({
     mdx(),
     sitemap({
       // Paginated feed pages past the first add little for search; keep the sitemap to real pages.
-      filter: (page) => !/\/feed\/(.+\/)?\d+\/$/.test(new URL(page).pathname) && !page.endsWith('/404/'),
+      filter: (page) =>
+        !/\/feed\/(.+\/)?\d+\/$/.test(new URL(page).pathname) &&
+        !page.endsWith('/404/') &&
+        new URL(page).pathname !== '/search/',
     }),
     react(),
   ],

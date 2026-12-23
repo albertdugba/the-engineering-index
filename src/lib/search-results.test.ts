@@ -46,11 +46,17 @@ describe('renderResult', () => {
     const b = renderResult(blog(), '', new Set());
     expect(b).toContain('target="_blank" rel="noopener"');
     expect(b).toContain('↗');
-    expect(b).toContain('Blog post');
+    expect(b).toContain('Linked');
     const w = renderResult(writeup(), '', new Set());
     expect(w).not.toContain('target="_blank"');
     expect(w).toContain('search-type is-writeup');
     expect(w).toContain('Postmortem');
+  });
+
+  it("labels an incident's date and its publication date apart", () => {
+    const html = renderResult(writeup({ date: '2026-12-07', incident: '2026-11-25' }), '', new Set());
+    expect(html).toContain('Incident 25 Nov 2026');
+    expect(html).toContain('Published 7 Dec 2026');
   });
 
   it('escapes titles, companies and urls', () => {

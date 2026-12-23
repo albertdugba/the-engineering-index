@@ -73,6 +73,12 @@ const incident = kind ? INCIDENT_KINDS.includes(kind) : false;
         class="absolute inset-0 size-full object-cover"
       />
     )}
+    <span
+      class="tile-source absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-medium text-ink shadow-sm backdrop-blur-sm"
+      title={external ? `Links to the original on ${company}'s blog` : 'Summarised here, with a link to the original'}
+    >
+      {external ? 'Linked' : 'Summarised'}
+    </span>
     <span class="tile-logo absolute bottom-3 left-3 rounded-lg bg-white p-1 shadow-sm">
       <CompanyMark name={company} size="md" />
     </span>

@@ -92,10 +92,10 @@ const KIND_ICONS: Record<Kind, string> = {
       <StatGrid
         class="grid-cols-2"
         stats={[
-          { label: 'Write-ups', value: entries.length },
+          { label: 'Summarised write-ups', value: entries.length },
           { label: 'Incidents', value: entries.filter(isIncident).length },
           { label: 'Blogs followed', value: feedSources.length },
-          { label: 'Feed posts', value: feedItems.length },
+          { label: 'Linked posts', value: feedItems.length },
         ]}
       />
       <div class="mt-5 flex items-center gap-3">
@@ -201,7 +201,7 @@ const KIND_ICONS: Record<Kind, string> = {
       id="featured-heading"
       title="Start here"
       href="/library/"
-      linkLabel={`All ${entries.length} posts →`}
+      linkLabel={`All ${entries.length} summarised write-ups →`}
       size="lg"
       class="mb-5 border-t border-line pt-10"
     />

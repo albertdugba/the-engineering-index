@@ -41,7 +41,7 @@ interface Props {
 const { entry, all } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
-const similar = similarIncidents(entry, all);
+const similar = similarIncidents(entry, all, 3);
 // Leave out what "Similar incidents" already shows.
 const related = relatedEntries(entry, all).filter((r) => !similar.includes(r));
 const relatedPosts = relatedFeedPosts(data);
@@ -97,6 +97,7 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
     <span hidden data-pagefind-meta={`company:${data.company}`}></span>
     <span hidden data-pagefind-meta={`kind:${KINDS[data.kind].label}`}></span>
     <span hidden data-pagefind-meta={`date:${data.publishedAt.toISOString().slice(0, 10)}`}></span>
+    {data.incident && <span hidden data-pagefind-meta={`incident:${data.incident.date.toISOString().slice(0, 10)}`} />}
     <span hidden data-pagefind-ignore data-pagefind-sort="date">
       {data.publishedAt.toISOString().slice(0, 10)}
     </span>
@@ -140,7 +141,18 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
                 {data.company}
               </a>
               {' · '}
-              <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt, 'day')}</time>
+              {data.incident && (
+                <>
+                  Incident{' '}
+                  <time datetime={data.incident.date.toISOString()} class="ml-1">
+                    {formatDate(data.incident.date, 'day')}
+                  </time>
+                  {' · Published '}
+                </>
+              )}
+              <time datetime={data.publishedAt.toISOString()} class:list={[data.incident && 'ml-1']}>
+                {formatDate(data.publishedAt, 'day')}
+              </time>
               {' · '}
               {DIFFICULTIES[data.difficulty].label}
             </span>
@@ -293,7 +305,7 @@ const correctionUrl = `${SITE.repo}/issues/new?title=${encodeURIComponent(`Corre
               class="mb-1"
             />
             <p class="text-sm text-muted">Other outages with the same kind of failure.</p>
-            <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {similar.map((r) => (
                 <li>
                   <EntryCard entry={r} />

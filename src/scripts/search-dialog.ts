@@ -55,9 +55,45 @@ const filters: Record<Facet, string> = { type: '', topic: '', company: '', kind:
 // Bumped by every search, so a slower earlier one never overwrites a later one.
 let searchId = 0;
 
-let page: { results: Search['results']; shown: number } | null = null;
+// `linkedFrom`: where the linked blog posts start when the All tab lists summaries first.
+let page: { results: Search['results']; shown: number; linkedFrom: number | null } | null = null;
 
 let pagefind: Pagefind | null | undefined;
+
+// The search lives in the address too (?q=kafka&in=summarised), so it can be bookmarked, shared and
+// gets reopened on load. These names keep clear of the list pages' own filters (kind, domain, company).
+const PARAM: Record<Facet | 'q', string> = { q: 'q', type: 'in', topic: 'topic', company: 'from', kind: 'type' };
+const TYPE_SLUG: Record<string, string> = { 'Write-up': 'summarised', 'Blog post': 'linked' };
+const SLUG_TYPE = Object.fromEntries(Object.entries(TYPE_SLUG).map(([type, slug]) => [slug, type]));
+
+function syncUrl() {
+  const url = new URL(location.href);
+  for (const name of Object.values(PARAM)) url.searchParams.delete(name);
+
+  if (dialog.open) {
+    const query = input.value.trim();
+    if (query) url.searchParams.set(PARAM.q, query);
+    for (const key of FACETS) {
+      const value = key === 'type' ? TYPE_SLUG[filters.type] : filters[key];
+      if (value) url.searchParams.set(PARAM[key], value);
+    }
+  }
+
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
+}
+
+/** Restores a search from the address. True when there was one to restore. */
+function readUrl(): boolean {
+  const params = new URLSearchParams(location.search);
+  input.value = params.get(PARAM.q) ?? '';
+
+  for (const key of FACETS) {
+    const value = params.get(PARAM[key]) ?? '';
+    filters[key] = key === 'type' ? (SLUG_TYPE[value] ?? '') : value;
+  }
+
+  return Object.values(PARAM).some((name) => params.has(name));
+}
 
 const activeFilters = (except?: Facet) =>
   Object.fromEntries(FACETS.filter((key) => key !== except && filters[key]).map((key) => [key, filters[key]]));
@@ -102,6 +138,7 @@ function showSuggestions() {
   setCounts(tabs, 'type', null);
   setCounts(topicChips, 'topic', null);
   publishMenus({});
+  syncUrl();
 
   suggestions.hidden = false;
   scroller.hidden = true;
@@ -127,12 +164,22 @@ async function showMore() {
   // Results that fail to load mean the site was redeployed under an open page: its index is stale.
   if (settled.length && !loaded.length) return showState(STALE);
 
-  const rows = loaded.map((result) => renderResult(result, input.value, favicons));
+  const rows = loaded.map((result, i) => {
+    const row = renderResult(result, input.value, favicons);
+    const at = current.shown + i;
+
+    if (current.linkedFrom === null) return row;
+    if (at === 0) return groupHeading('Summarised write-ups') + row;
+    if (at === current.linkedFrom) return groupHeading('Linked posts from engineering blogs') + row;
+    return row;
+  });
   list.insertAdjacentHTML('beforeend', rows.join(''));
 
   current.shown += settled.length;
   more.hidden = current.shown >= current.results.length;
 }
+
+const groupHeading = (text: string) => `<li class="search-group" role="presentation">${text}</li>`;
 
 function setCounts(elements: HTMLElement[], key: 'type' | 'topic', totals: Record<string, number> | null) {
   const all = Object.values(totals ?? {}).reduce((sum, n) => sum + n, 0);
@@ -191,19 +238,33 @@ async function run(immediate = false) {
   setCounts(topicChips, 'topic', byTopic);
   publishMenus({ ...(byCompany ? { company: byCompany } : {}), ...(byKind ? { kind: byKind } : {}) });
 
+  // On the All tab, the site's own summaries come first and the links out to other blogs after them:
+  // there are far more links, so ranked together they would push the summaries down the list.
+  let results = search.results;
+  let linkedFrom: number | null = null;
+
+  if (query && !filters.type) {
+    const [summaries, linked] = await Promise.all(
+      ['Write-up', 'Blog post'].map((type) => pf.search(term, { filters: { ...activeFilters(), type } })),
+    );
+    if (id !== searchId) return;
+
+    results = [...summaries.results, ...linked.results];
+    if (summaries.results.length && linked.results.length) linkedFrom = summaries.results.length;
+  }
+
   list.replaceChildren();
   status.hidden = true;
-  page = { results: search.results, shown: 0 };
+  page = { results, shown: 0, linkedFrom };
+  syncUrl();
 
-  if (search.results.length) await showMore();
+  if (results.length) await showMore();
   else showState(noResults(query, filtered));
 
   scroller.scrollTop = 0;
 }
 
-function setFilter(key: Facet, value: string) {
-  filters[key] = value;
-
+function showFilterState() {
   for (const tab of tabs) {
     tab.setAttribute('aria-selected', String((tab.dataset.type ?? '') === filters.type));
   }
@@ -211,7 +272,11 @@ function setFilter(key: Facet, value: string) {
   for (const chip of topicChips) {
     chip.setAttribute('aria-pressed', String((chip.dataset.topic ?? '') === filters.topic));
   }
+}
 
+function setFilter(key: Facet, value: string) {
+  filters[key] = value;
+  showFilterState();
   void run(true);
 }
 
@@ -228,6 +293,17 @@ function open() {
   updateFade();
 
   void loadPagefind();
+  syncUrl();
+}
+
+dialog.addEventListener('close', syncUrl);
+
+// A search in the address (a shared link, a reload, or Back from a result) opens straight into it.
+// /search/ has no page of its own beyond this, so it opens even without one.
+if (readUrl() || location.pathname.replace(/\/$/, '') === '/search') {
+  showFilterState();
+  open();
+  void run(true);
 }
 
 filterRow.addEventListener('scroll', updateFade, { passive: true });

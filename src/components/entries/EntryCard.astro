@@ -15,8 +15,8 @@ const { data } = entry;
 <TileCard
   href={entryHref(entry)}
   company={data.company}
-  date={data.publishedAt}
-  dateLabel={formatDate(data.publishedAt)}
+  date={data.incident?.date ?? data.publishedAt}
+  dateLabel={data.incident ? `Incident ${formatDate(data.incident.date)}` : formatDate(data.publishedAt)}
   title={data.title}
   excerpt={data.tldr}
   kind={data.kind}

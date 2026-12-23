@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<!-- The search itself is the dialog in the header: it opens on this page, from ?q= if there is one. -->
+<BaseLayout
+  title="Search"
+  description="Search summarised engineering write-ups and postmortems, and posts from 200+ engineering blogs."
+  noindex
+>
+  <section class="mx-auto max-w-2xl px-5 py-24 text-center">
+    <h1 class="text-4xl font-semibold">Search</h1>
+    <p class="mt-3 text-muted">
+      Search summarised write-ups and postmortems, and posts linked from 200+ engineering blogs.
+    </p>
+    <button
+      type="button"
+      data-search-open
+      class="mt-8 rounded-full bg-brand px-5 py-3 text-sm font-medium text-white hover:opacity-90"
+    >
+      Open search
+    </button>
+  </section>
+</BaseLayout>

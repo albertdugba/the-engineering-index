@@ -1,7 +1,7 @@
 ---
 import Icon from '../ui/Icon.astro';
 import FilterSelect from '../react/FilterSelect';
-import { DIFFICULTIES, DOMAINS, KINDS } from '../../lib/taxonomy';
+import { DIFFICULTIES, DOMAINS, KINDS, type Domain, type Kind } from '../../lib/taxonomy';
 
 interface Props {
   target: string;
@@ -9,16 +9,38 @@ interface Props {
   hide?: ('domain' | 'kind' | 'company' | 'difficulty')[];
   noun?: string;
   layout?: 'bar' | 'sidebar';
+  /** The entries listed: topics and types none of them have are left out, so no choice leads to an empty list. */
+  entries?: { data: { kind: Kind; domains: readonly Domain[]; difficulty: string } }[];
 }
-const { target, companies, hide = [], noun = 'entries', layout = 'bar' } = Astro.props;
+const { target, companies, hide = [], noun = 'entries', layout = 'bar', entries } = Astro.props;
+
+const present = (pick: (e: NonNullable<typeof entries>[number]) => readonly string[]) => {
+  if (!entries) return () => true;
+  const seen = new Set(entries.flatMap(pick));
+  return ([value]: [string, unknown]) => seen.has(value);
+};
 
 const groups = [
-  { key: 'kind', label: 'Type', options: Object.entries(KINDS).map(([v, d]) => ({ value: v, label: d.label })) },
-  { key: 'domain', label: 'Domain', options: Object.entries(DOMAINS).map(([v, d]) => ({ value: v, label: d.label })) },
+  {
+    key: 'kind',
+    label: 'Type',
+    options: Object.entries(KINDS)
+      .filter(present((e) => [e.data.kind]))
+      .map(([v, d]) => ({ value: v, label: d.label })),
+  },
+  {
+    key: 'domain',
+    label: 'Domain',
+    options: Object.entries(DOMAINS)
+      .filter(present((e) => e.data.domains))
+      .map(([v, d]) => ({ value: v, label: d.label })),
+  },
   {
     key: 'difficulty',
     label: 'Difficulty',
-    options: Object.entries(DIFFICULTIES).map(([v, d]) => ({ value: v, label: d.label })),
+    options: Object.entries(DIFFICULTIES)
+      .filter(present((e) => [e.data.difficulty]))
+      .map(([v, d]) => ({ value: v, label: d.label })),
   },
   { key: 'company', label: 'Company', options: companies.map((c) => ({ value: c.slug, label: c.name })) },
 ].filter((g) => !hide.includes(g.key as never));
