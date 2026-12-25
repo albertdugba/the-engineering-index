@@ -154,7 +154,11 @@ const KIND_ICONS: Record<Kind, string> = {
               </span>
               {/* Date and duration on their own lines, so a long duration never wraps mid-phrase. */}
               <span class="flex flex-col gap-1 font-mono text-xs tracking-wide">
-                <span>{formatDate(lead.data.incident?.date ?? lead.data.publishedAt, 'day')}</span>
+                <span>
+                  {lead.data.incident
+                    ? `Incident ${formatDate(lead.data.incident.date, 'day')}`
+                    : formatDate(lead.data.publishedAt, 'day')}
+                </span>
                 {leadDuration && <span>{leadDuration}</span>}
               </span>
             </div>
@@ -238,7 +242,7 @@ const KIND_ICONS: Record<Kind, string> = {
                       •
                     </span>
                     <time datetime={inc.date.toISOString()} class="text-muted">
-                      {formatDate(inc.date, 'day')}
+                      Incident {formatDate(inc.date, 'day')}
                     </time>
                     <SeverityPill severity={inc.severity} class="ml-auto" />
                   </div>

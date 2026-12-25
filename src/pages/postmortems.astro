@@ -111,8 +111,9 @@ const month = (d: Date) => d.toLocaleDateString('en-GB', { timeZone: 'UTC', mont
                 <time
                   datetime={i.date.toISOString()}
                   class="hidden flex-col items-start border-r border-line pr-4 sm:flex"
-                  title={formatDate(i.date, 'day')}
+                  title={`Incident ${formatDate(i.date, 'day')}`}
                 >
+                  <span class="mb-1.5 text-xs text-muted">Incident</span>
                   <span class="text-2xl leading-none font-semibold tabular-nums">{day(i.date)}</span>
                   <span class="mt-1 text-xs whitespace-nowrap text-muted">
                     {month(i.date)} {i.date.getUTCFullYear()}
@@ -123,7 +124,7 @@ const month = (d: Date) => d.toLocaleDateString('en-GB', { timeZone: 'UTC', mont
                   <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                     <CompanyMark name={e.data.company} />
                     <span class="font-medium">{e.data.company}</span>
-                    <span class="text-muted sm:hidden">· {formatDate(i.date, 'day')}</span>
+                    <span class="text-muted sm:hidden">· Incident {formatDate(i.date, 'day')}</span>
                     <SeverityPill severity={i.severity} class="ml-auto sm:hidden" />
                   </div>
                   <h2 class="mt-2 text-base leading-snug font-semibold group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
