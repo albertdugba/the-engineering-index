@@ -8,8 +8,8 @@
     "comments": 0
   },
   "anthropic-three-quality-issues-2025": {
-    "points": 381,
-    "comments": 116
+    "points": 0,
+    "comments": 0
   },
   "atlassian-april-2022-outage": {
     "points": 0,
@@ -79,6 +79,10 @@
     "points": 466,
     "comments": 162
   },
+  "cloudflare-beyond-prefill-decode-scaling-open-weight-2026": {
+    "points": 1,
+    "comments": 0
+  },
   "cloudflare-bgp-rpki-outage-2026": {
     "points": 2,
     "comments": 0
@@ -95,17 +99,25 @@
     "points": 486,
     "comments": 231
   },
+  "cloudflare-how-we-built-udp-flood-protection-2026": {
+    "points": 3,
+    "comments": 1
+  },
   "cloudflare-june-21-2022-outage": {
     "points": 703,
     "comments": 229
+  },
+  "cloudflare-lessons-from-the-front-lines-defending-2026": {
+    "points": 11,
+    "comments": 1
   },
   "cloudflare-november-2025-outage": {
     "points": 1465,
     "comments": 916
   },
   "cloudflare-pingora-2022": {
-    "points": 0,
-    "comments": 0
+    "points": 456,
+    "comments": 123
   },
   "cloudflare-regex-outage-2019": {
     "points": 698,
@@ -183,6 +195,10 @@
     "points": 568,
     "comments": 223
   },
+  "figma-how-we-built-a-data-ecosystem-2026": {
+    "points": 0,
+    "comments": 0
+  },
   "flutterwave-stablecoin-cross-border-payments-2026": {
     "points": 0,
     "comments": 0
@@ -231,6 +247,10 @@
     "points": 3,
     "comments": 1
   },
+  "google-cloud-ciso-perspectives-3-cloud-security-2026": {
+    "points": 0,
+    "comments": 0
+  },
   "google-cloud-europe-west2-power-2026": {
     "points": 12,
     "comments": 3
@@ -267,6 +287,10 @@
     "points": 4,
     "comments": 1
   },
+  "honeycomb-bring-your-own-agent-how-goal-2026": {
+    "points": 0,
+    "comments": 0
+  },
   "honeycomb-ingestion-outage-2026": {
     "points": 9,
     "comments": 0
@@ -295,6 +319,10 @@
     "points": 450,
     "comments": 356
   },
+  "microsoft-inside-the-ai-datacenter-how-microsoft-2026": {
+    "points": 0,
+    "comments": 0
+  },
   "mistral-ai-voxtral-transcribe-3-under-the-2026": {
     "points": 0,
     "comments": 0
@@ -319,6 +347,10 @@
     "points": 0,
     "comments": 0
   },
+  "nvidia-streaming-market-data-at-scale-with-2026": {
+    "points": 0,
+    "comments": 0
+  },
   "openai-dec-11-2024-outage": {
     "points": 80,
     "comments": 30
@@ -326,6 +358,10 @@
   "openai-intelligent-ui-chatgpt-2026": {
     "points": 21,
     "comments": 1
+  },
+  "openrouter-scaling-batch-api-reliable-and-half-2026": {
+    "points": 0,
+    "comments": 0
   },
   "pinterest-sharding-mysql-2015": {
     "points": 2,
@@ -412,6 +448,10 @@
     "comments": 0
   },
   "uber-ureview-ai-code-review-2025": {
+    "points": 0,
+    "comments": 0
+  },
+  "vercel-how-we-built-vercel-racing-club-2026": {
     "points": 0,
     "comments": 0
   },
