@@ -2,6 +2,7 @@
 title: "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation"
 seoTitle: Cloudflare TEPD LLM inference architecture
 url: https://blog.cloudflare.com/tepd-disaggregation/
+archiveUrl: https://web.archive.org/web/20261225081638/https://blog.cloudflare.com/tepd-disaggregation/
 company: Cloudflare
 publishedAt: 2026-12-23
 addedAt: 2026-12-24
