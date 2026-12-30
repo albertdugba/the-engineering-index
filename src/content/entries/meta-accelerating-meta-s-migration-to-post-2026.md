@@ -2,6 +2,7 @@
 title: Accelerating Meta’s Migration to Post-Quantum Cryptography
 seoTitle: Meta post-quantum cryptography migration
 url: https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/
+archiveUrl: https://web.archive.org/web/20261223082948/https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/
 company: Meta
 publishedAt: 2026-12-21
 addedAt: 2026-12-21
