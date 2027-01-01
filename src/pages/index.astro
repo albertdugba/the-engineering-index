@@ -18,12 +18,8 @@ import { shortDuration } from '../lib/duration';
 import { allCompanies } from '../lib/companies';
 
 const entries = await getEntries();
-// Picked automatically from each entry's score (see src/lib/featured.ts). A pinned entry stays as the
-// lead; otherwise the lead rotates daily through the picks, and the rest fill the six cards below it.
-const featuredAll = featuredEntries(entries);
-const dayNumber = Math.floor(Date.now() / 86_400_000);
-const lead = entries.find((e) => e.data.pinned) ?? featuredAll[dayNumber % featuredAll.length];
-const featured = featuredAll.filter((e) => e !== lead).slice(0, 6);
+// Picked automatically and changed every few days (see src/lib/featured.ts). A pinned entry stays as the lead.
+const { lead, cards: featured } = featuredEntries(entries);
 const newPosts = feedItems.slice(0, 5);
 const leadCover = coverFor(lead.id);
 // The headline figure of an incident's duration, short enough for the generated card.

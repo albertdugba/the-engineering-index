@@ -1,9 +1,9 @@
-// Picks the home page's featured entries ("Start here") automatically, as a mix: a couple of
-// postmortems, some AI work and other engineering write-ups, mostly recent ones. Within each slot,
-// entries are ranked by a score from how they did on Hacker News (src/data/hn.json, refreshed weekly
-// by scripts/fetch-hn.ts), how severe the incident was, how in-depth and how recent they are.
-// At most one per company. An entry's `featured` flag overrides all this: true always features it,
-// false never does.
+// Picks the home page's featured entries automatically, as a mix of postmortems, AI work and other
+// engineering write-ups. Only posts many people already found worth reading get in: each needs enough
+// points on Hacker News (src/data/hn.json, refreshed weekly by scripts/fetch-hn.ts). They are ranked by
+// a score from those points, how severe the incident was, how in-depth and how recent they are, and the
+// selection changes every ROTATE_DAYS. At most one per company. An entry's `featured` flag overrides
+// all this: true always features it, false never does.
 import type { Difficulty, Domain, Kind, Severity } from './taxonomy';
 
 export type HnFile = Record<string, { points: number; comments: number }>;
@@ -22,28 +22,22 @@ export interface Candidate {
 const isIncident = (c: Candidate) => c.kind === 'postmortem' || c.kind === 'incident';
 const isAi = (c: Candidate) => !isIncident(c) && c.domains.some((d) => d === 'ai' || d === 'ml');
 
-/**
- * The mix, in the order slots are filled: the lead story plus the six cards under it. Postmortems
- * compete on score alone, so the classics still get in; the others prefer posts from the last
- * FRESH_DAYS, so the page shows what teams are building now.
- */
-export const SLOTS: { name: string; count: number; match: (c: Candidate) => boolean; freshFirst: boolean }[] = [
-  { name: 'postmortems', count: 2, match: isIncident, freshFirst: false },
-  { name: 'AI', count: 2, match: isAi, freshFirst: true },
-  { name: 'engineering', count: 3, match: (c) => !isIncident(c) && !isAi(c), freshFirst: true },
+/** The mix, in the order slots are filled: the lead story plus the six cards under it. */
+export const SLOTS: { name: string; count: number; match: (c: Candidate) => boolean }[] = [
+  { name: 'postmortems', count: 3, match: isIncident },
+  { name: 'AI', count: 2, match: isAi },
+  { name: 'engineering', count: 2, match: (c) => !isIncident(c) && !isAi(c) },
 ];
 export const FEATURED_COUNT = SLOTS.reduce((n, s) => n + s.count, 0);
 /** Nothing published before this is featured (unless flagged `featured: true`): older write-ups stay in the library. */
 export const FEATURED_SINCE = new Date('2023-01-01T00:00:00Z');
-/** A post from a company not on the featured list (src/data/featured-companies.yaml) needs this many HN points. */
-export const MIN_HN_POINTS = 200;
-/** "Recent" for the AI and engineering slots. */
-export const FRESH_DAYS = 365;
-/**
- * Each slot rotates daily through its best (count × POOL_FACTOR) candidates, so the page changes
- * from day to day without dropping below that standard. The site rebuilds at least twice a day.
- */
-export const POOL_FACTOR = 2;
+/** Hacker News points a post needs to be featured, for companies in src/data/featured-companies.yaml. */
+export const MIN_HN_POINTS = 50;
+/** The same, for everyone else. */
+export const MIN_HN_POINTS_UNLISTED = 100;
+/** How long a selection stays up before the next one. */
+export const ROTATE_DAYS = 3;
+export const rotationPeriod = (now: number) => Math.floor(now / (ROTATE_DAYS * 86_400_000));
 /** A new entry gets a boost that fades to nothing over this many days. */
 const RECENT_DAYS = 180;
 
@@ -80,53 +74,74 @@ export function score(c: Candidate, hn: HnFile, now = Date.now()): number {
   );
 }
 
+/** Entries good enough to feature, best first. */
+function eligibleEntries<T extends Candidate>(
+  candidates: T[],
+  hn: HnFile,
+  now: number,
+  companies?: ReadonlySet<string>,
+): T[] {
+  const popular = (c: T) =>
+    (hn[c.id]?.points ?? 0) >= (!companies || companies.has(c.company) ? MIN_HN_POINTS : MIN_HN_POINTS_UNLISTED);
+  return candidates
+    .filter((c) => c.featured === true || (c.featured !== false && c.publishedAt >= FEATURED_SINCE && popular(c)))
+    .sort((a, b) => score(b, hn, now) - score(a, hn, now) || a.id.localeCompare(b.id));
+}
+
 /**
- * The featured entries, newest first. Entries flagged `featured: true` go in first (each taking a
- * slot it fits); then each slot is filled from its pool of best matches, starting at a point that
- * moves with `day`, one entry per company. If the library can't fill a slot, the remaining places
- * go to the best-scoring entries left.
+ * The lead story for a period: a postmortem, then another kind of write-up, and so on, each working
+ * down its own list from the best, so none leads again until the rest of its list has had a turn.
+ */
+export function pickLead<T extends Candidate>(
+  candidates: T[],
+  hn: HnFile,
+  now = Date.now(),
+  period = rotationPeriod(now),
+  /** Companies held to the lower bar. Leave out to hold everyone to it. */
+  companies?: ReadonlySet<string>,
+): T | undefined {
+  const eligible = eligibleEntries(candidates, hn, now, companies);
+  const incidents = eligible.filter(isIncident);
+  const others = eligible.filter((c) => !isIncident(c));
+  if (!incidents.length || !others.length) return eligible[period % eligible.length];
+  const list = period % 2 ? others : incidents;
+  return list[Math.floor(period / 2) % list.length];
+}
+
+/**
+ * The featured entries, newest first. The lead and entries flagged `featured: true` go in first (each
+ * taking a slot it fits); then each slot is filled from the entries that fit it, starting one further
+ * along every period. If the library can't fill a slot, the remaining places go to the best left.
  */
 export function pickFeatured<T extends Candidate>(
   candidates: T[],
   hn: HnFile,
   now = Date.now(),
-  day = Math.floor(now / 86_400_000),
-  /** Companies whose write-ups can be featured; others need MIN_HN_POINTS. Leave out to allow anyone. */
+  period = rotationPeriod(now),
   companies?: ReadonlySet<string>,
+  lead?: T,
 ): T[] {
-  const goodEnough = (c: T) => !companies || companies.has(c.company) || (hn[c.id]?.points ?? 0) >= MIN_HN_POINTS;
-  const eligible = candidates.filter(
-    (c) => c.featured === true || (c.featured !== false && c.publishedAt >= FEATURED_SINCE && goodEnough(c)),
-  );
-  const byScore = [...eligible].sort((a, b) => score(b, hn, now) - score(a, hn, now) || a.id.localeCompare(b.id));
-  const fresh = (c: T) => now - c.publishedAt.valueOf() < FRESH_DAYS * 86_400_000;
-
+  const eligible = eligibleEntries(candidates, hn, now, companies);
   const picked: T[] = [];
   const filled = new Map(SLOTS.map((slot) => [slot, 0]));
-  const taken = (c: T) => picked.includes(c) || picked.some((p) => p.company === c.company);
-  // Flagged entries first, each counted against the first slot with room that it fits.
-  for (const c of eligible.filter((e) => e.featured === true)) {
-    if (picked.length >= FEATURED_COUNT) break;
+  const taken = (c: T) => picked.some((p) => p.company === c.company);
+  const first = [...(lead ? [lead] : []), ...eligible.filter((c) => c.featured === true && c !== lead)];
+  for (const c of first.slice(0, FEATURED_COUNT)) {
     picked.push(c);
     const slot = SLOTS.find((s) => s.match(c) && filled.get(s)! < s.count);
     if (slot) filled.set(slot, filled.get(slot)! + 1);
   }
   for (const slot of SLOTS) {
-    const ranked = (slot.freshFirst ? [...byScore.filter(fresh), ...byScore.filter((c) => !fresh(c))] : byScore).filter(
-      (c) => slot.match(c) && c.featured !== true,
-    );
-    const pool = ranked.slice(0, slot.count * POOL_FACTOR);
-    const start = pool.length ? day % pool.length : 0;
-    const order = [...pool.slice(start), ...pool.slice(0, start), ...ranked.slice(pool.length)];
-    for (const c of order) {
+    const fits = eligible.filter((c) => slot.match(c));
+    const start = fits.length ? period % fits.length : 0;
+    for (const c of [...fits.slice(start), ...fits.slice(0, start)]) {
       if (filled.get(slot)! >= slot.count || picked.length >= FEATURED_COUNT) break;
-      if (!slot.match(c) || taken(c)) continue;
+      if (taken(c)) continue;
       picked.push(c);
       filled.set(slot, filled.get(slot)! + 1);
     }
   }
-  // Places a slot couldn't fill go to the best of the rest, write-ups before more postmortems.
-  for (const c of [...byScore.filter((c) => !isIncident(c)), ...byScore.filter(isIncident)]) {
+  for (const c of eligible) {
     if (picked.length >= FEATURED_COUNT) break;
     if (!taken(c)) picked.push(c);
   }

@@ -29,7 +29,7 @@ const entries = defineCollection({
        * true always features the entry, false never does.
        */
       featured: z.boolean().optional(),
-      /** Keep this entry as the home page's lead story instead of rotating daily. */
+      /** Keep this entry as the home page's lead story instead of rotating. */
       pinned: z.boolean().default(false),
 
       incident: z

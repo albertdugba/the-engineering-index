@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { INCIDENT_KINDS, slugify, type Domain } from './taxonomy';
-import { pickFeatured, type HnFile } from './featured';
+import { pickFeatured, pickLead, type HnFile } from './featured';
 import hnData from '../data/hn.json';
 import { parse as parseYaml } from 'yaml';
 import featuredCompaniesRaw from '../data/featured-companies.yaml?raw';
@@ -15,7 +15,7 @@ export async function getEntries(): Promise<Entry[]> {
 const FEATURED_COMPANIES = new Set<string>(parseYaml(featuredCompaniesRaw));
 
 /** The featured entries, best first, picked from their scores and `featured` flags (see featured.ts). */
-export function featuredEntries(all: Entry[], now = Date.now()): Entry[] {
+export function featuredEntries(all: Entry[], now = Date.now()): { lead: Entry; cards: Entry[] } {
   const byId = new Map(all.map((e) => [e.id, e]));
   const candidates = all.map((e) => ({
     id: e.id,
@@ -27,7 +27,14 @@ export function featuredEntries(all: Entry[], now = Date.now()): Entry[] {
     severity: e.data.incident?.severity,
     featured: e.data.featured,
   }));
-  return pickFeatured(candidates, hnData as HnFile, now, undefined, FEATURED_COMPANIES).map((c) => byId.get(c.id)!);
+  const hn = hnData as HnFile;
+  const pinned = all.find((e) => e.data.pinned);
+  const lead =
+    candidates.find((c) => c.id === pinned?.id) ??
+    pickLead(candidates, hn, now, undefined, FEATURED_COMPANIES) ??
+    candidates[0];
+  const picks = pickFeatured(candidates, hn, now, undefined, FEATURED_COMPANIES, lead);
+  return { lead: byId.get(lead.id)!, cards: picks.filter((c) => c !== lead).map((c) => byId.get(c.id)!) };
 }
 
 export const isIncident = (e: Entry) => INCIDENT_KINDS.includes(e.data.kind);

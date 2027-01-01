@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { pickFeatured, sameUrl, score, type Candidate, type HnFile } from './featured';
+import {
+  MIN_HN_POINTS,
+  pickFeatured,
+  pickLead,
+  ROTATE_DAYS,
+  rotationPeriod,
+  sameUrl,
+  score,
+  type Candidate,
+  type HnFile,
+} from './featured';
 
 const now = Date.parse('2026-12-11T00:00:00Z');
 const old = new Date('2023-06-01');
@@ -37,84 +47,82 @@ describe('score', () => {
   });
 });
 
-describe('pickFeatured', () => {
-  const recent = (days: number) => new Date(now - days * 86_400_000);
-  const viral: HnFile = { 'pm-old': { points: 2000, comments: 0 }, 'eng-old': { points: 2000, comments: 0 } };
-  const library = [
-    entry('pm-old', { severity: 'critical' }),
-    entry('pm-new', { publishedAt: recent(30), severity: 'major' }),
-    entry('pm-minor', { severity: 'minor' }),
-    entry('ai-1', { kind: 'architecture', domains: ['ai'], publishedAt: recent(10) }),
-    entry('ai-2', { kind: 'practice', domains: ['ml'], publishedAt: recent(200) }),
-    entry('ai-3', { kind: 'practice', domains: ['ai'], publishedAt: recent(300) }),
-    entry('eng-old', { kind: 'architecture' }),
-    entry('eng-1', { kind: 'migration', publishedAt: recent(50) }),
-    entry('eng-2', { kind: 'architecture', publishedAt: recent(100) }),
-    entry('eng-3', { kind: 'practice', publishedAt: recent(150) }),
-  ];
+const library = [
+  ...['pm-1', 'pm-2', 'pm-3', 'pm-4'].map((id) => entry(id)),
+  ...['ai-1', 'ai-2', 'ai-3'].map((id) => entry(id, { kind: 'architecture', domains: ['ai'] })),
+  ...['eng-1', 'eng-2', 'eng-3'].map((id) => entry(id, { kind: 'migration' })),
+];
+const points = (ids: string[], n = 300): HnFile =>
+  Object.fromEntries(ids.map((id) => [id, { points: n, comments: 0 }]));
+const popular = points(library.map((c) => c.id));
+const ids = (list: Candidate[]) => list.map((c) => c.id);
+const count = (list: string[], prefix: string) => list.filter((id) => id.startsWith(prefix)).length;
 
-  it('mixes 2 postmortems, 2 AI and 3 engineering posts, recent ones first, newest first', () => {
-    const ids = pickFeatured(library, viral, now, 0).map((c) => c.id);
-    expect(ids).toHaveLength(7);
-    // The viral old postmortem still gets in; the viral old architecture post loses to recent ones.
-    expect(ids).toContain('pm-old');
-    expect(ids).toContain('pm-new');
-    expect(ids).not.toContain('eng-old');
-    expect(ids.slice(0, 3)).toEqual(['ai-1', 'pm-new', 'eng-1']);
-    expect(ids.filter((id) => id.startsWith('ai')).length).toBeGreaterThanOrEqual(2);
+describe('rotationPeriod', () => {
+  it('changes once every ROTATE_DAYS', () => {
+    const start = rotationPeriod(now) * ROTATE_DAYS * 86_400_000;
+    expect(rotationPeriod(start + ROTATE_DAYS * 86_400_000 - 1)).toBe(rotationPeriod(start));
+    expect(rotationPeriod(start + ROTATE_DAYS * 86_400_000)).toBe(rotationPeriod(start) + 1);
+  });
+});
+
+describe('pickLead', () => {
+  it('alternates postmortems with other write-ups and repeats none until its list has had a turn', () => {
+    const leads = [0, 1, 2, 3, 4, 5, 6, 7].map((p) => pickLead(library, popular, now, p)!.id);
+    expect(leads.map((id) => id.startsWith('pm'))).toEqual([true, false, true, false, true, false, true, false]);
+    expect(new Set(leads).size).toBe(8);
   });
 
-  it("rotates through each slot's best candidates from day to day, keeping the mix", () => {
-    const big = [
-      ...library,
-      entry('ai-4', { kind: 'architecture', domains: ['ai'], publishedAt: recent(20) }),
-      entry('pm-4', { publishedAt: recent(60), severity: 'critical' }),
-    ];
-    const day0 = pickFeatured(big, viral, now, 0).map((c) => c.id);
-    const day1 = pickFeatured(big, viral, now, 1).map((c) => c.id);
-    expect(day1).not.toEqual(day0);
-    for (const ids of [day0, day1]) {
-      expect(ids).toHaveLength(7);
-      expect(ids.filter((id) => id.startsWith('pm')).length).toBe(2);
-      expect(ids.filter((id) => id.startsWith('ai')).length).toBe(2);
-    }
+  it('never leads with a post few people read', () => {
+    const hn = { ...popular, 'pm-1': { points: MIN_HN_POINTS - 1, comments: 0 } };
+    const leads = Array.from({ length: 30 }, (_, p) => pickLead(library, hn, now, p)!.id);
+    expect(leads).not.toContain('pm-1');
+  });
+});
+
+describe('pickFeatured', () => {
+  it('mixes 3 postmortems, 2 AI and 2 engineering posts, and changes between periods', () => {
+    const [a, b] = [0, 1].map((p) => ids(pickFeatured(library, popular, now, p)));
+    expect(b).not.toEqual(a);
+    for (const list of [a, b]) expect([count(list, 'pm'), count(list, 'ai'), count(list, 'eng')]).toEqual([3, 2, 2]);
+  });
+
+  it('counts the lead in the mix', () => {
+    const lead = library.find((c) => c.id === 'ai-3')!;
+    const list = ids(pickFeatured(library, popular, now, 0, undefined, lead));
+    expect(list).toContain('ai-3');
+    expect([list.length, count(list, 'ai')]).toEqual([7, 2]);
+  });
+
+  it('shows fewer posts rather than ones below the bar, however new they are', () => {
+    const fresh = entry('fresh', { publishedAt: new Date(now), severity: 'critical' });
+    expect(ids(pickFeatured([...library, fresh], points(['pm-1', 'eng-1']), now, 0)).sort()).toEqual(['eng-1', 'pm-1']);
+  });
+
+  it('asks more points of companies that are not on the list', () => {
+    const list = pickFeatured(library, points(['pm-1', 'pm-2'], 60), now, 0, new Set(['pm-1']));
+    expect(ids(list)).toEqual(['pm-1']);
   });
 
   it('leaves out anything published before 2023 unless it is flagged', () => {
-    const list = [...library, entry('pm-2019', { publishedAt: new Date('2019-07-02'), severity: 'critical' })];
-    const hn: HnFile = { ...viral, 'pm-2019': { points: 9000, comments: 0 } };
-    expect(pickFeatured(list, hn, now, 0).map((c) => c.id)).not.toContain('pm-2019');
-    const flagged = list.map((c) => (c.id === 'pm-2019' ? { ...c, featured: true } : c));
-    expect(pickFeatured(flagged, hn, now, 0).map((c) => c.id)).toContain('pm-2019');
-  });
-
-  it('only features listed companies, or posts that did well on Hacker News', () => {
-    const listed = new Set(['pm-new', 'ai-1', 'eng-1']);
-    const ids = pickFeatured(library, viral, now, 0, listed).map((c) => c.id);
-    // pm-old and eng-old aren't listed but have 2,000 HN points; the rest of the unlisted ones are out.
-    expect(ids.sort()).toEqual(['ai-1', 'eng-1', 'eng-old', 'pm-new', 'pm-old']);
+    const pm2019 = entry('pm-2019', { publishedAt: new Date('2019-07-02') });
+    const hn = points(['pm-2019', 'pm-1'], 9000);
+    expect(ids(pickFeatured([...library, pm2019], hn, now, 0))).toEqual(['pm-1']);
+    expect(ids(pickFeatured([...library, { ...pm2019, featured: true }], hn, now, 0))).toContain('pm-2019');
   });
 
   it('takes one entry per company', () => {
-    const list = [
-      ...library,
-      entry('ai-dup', { company: 'ai-1', kind: 'architecture', domains: ['ai'], publishedAt: recent(1) }),
-    ];
-    const picked = pickFeatured(list, viral, now, 0);
+    const dup = entry('ai-dup', { company: 'ai-1', kind: 'architecture', domains: ['ai'] });
+    const picked = pickFeatured([...library, dup], { ...popular, ...points(['ai-dup']) }, now, 0);
     expect(new Set(picked.map((c) => c.company)).size).toBe(picked.length);
   });
 
   it('features flagged entries and never ones flagged false', () => {
     const list = library.map((c) =>
-      c.id === 'eng-old' ? { ...c, featured: true } : c.id === 'pm-old' ? { ...c, featured: false } : c,
+      c.id === 'eng-3' ? { ...c, featured: true } : c.id === 'pm-1' ? { ...c, featured: false } : c,
     );
-    const ids = pickFeatured(list, viral, now, 0).map((c) => c.id);
-    expect(ids).toContain('eng-old');
-    expect(ids).not.toContain('pm-old');
-  });
-
-  it('fills up with the best entries left when a slot cannot be filled', () => {
-    const noAi = library.filter((c) => !c.id.startsWith('ai'));
-    expect(pickFeatured(noAi, viral, now, 0)).toHaveLength(7);
+    const picked = ids(pickFeatured(list, { ...popular, 'eng-3': { points: 0, comments: 0 } }, now, 0));
+    expect(picked).toContain('eng-3');
+    expect(picked).not.toContain('pm-1');
   });
 });
