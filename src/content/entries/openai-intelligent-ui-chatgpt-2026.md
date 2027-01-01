@@ -9,7 +9,6 @@ kind: architecture
 domains: [ai, frontend, mobile]
 tags: [generative-ui, jsx, streaming, sandboxing, native-rendering, compilers]
 difficulty: intermediate
-pinned: true
 tldr: ChatGPT answers can now be small interfaces the model writes as Markdown, JSX and JavaScript, compiled on the server while it streams and drawn as native views on each platform.
 ---
 

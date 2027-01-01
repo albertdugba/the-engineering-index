@@ -1,6 +1,7 @@
 # Each company's main website, used only to fetch its favicon (`npm run favicons`).
 # Blog domains often aren't the brand's (Medium, netflixtechblog.com), so list the main site.
 # A company missing here falls back to monogram initials.
+37signals: 37signals.com
 Ably: ably.com
 Adevinta: adevinta.com
 Adobe: adobe.com

@@ -1,4 +1,16 @@
 {
+  "37signals-basecamp-database-outage-2022": {
+    "points": 0,
+    "comments": 0
+  },
+  "37signals-exposed-billing-key-2026": {
+    "points": 114,
+    "comments": 41
+  },
+  "37signals-friday-email-incident-2023": {
+    "points": 30,
+    "comments": 10
+  },
   "adyen-50tb-postgres-upgrade-2018": {
     "points": 0,
     "comments": 0
@@ -311,6 +323,14 @@
     "points": 0,
     "comments": 0
   },
+  "ly-corporation-harness-design-for-an-ai-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "meta-accelerating-meta-s-migration-to-post-2026": {
+    "points": 3,
+    "comments": 0
+  },
   "meta-batch-to-streaming-migration-2026": {
     "points": 1,
     "comments": 0
@@ -379,6 +399,10 @@
     "points": 0,
     "comments": 0
   },
+  "salesforce-claude-beyond-code-generation-architecting-autonomous-2026": {
+    "points": 0,
+    "comments": 0
+  },
   "segment-goodbye-microservices-2018": {
     "points": 281,
     "comments": 252
@@ -428,6 +452,10 @@
     "comments": 56
   },
   "supabase-connected-logs-find-the-root-cause-2026": {
+    "points": 0,
+    "comments": 0
+  },
+  "together-ai-how-we-manage-the-lifecycle-2026": {
     "points": 0,
     "comments": 0
   },

@@ -2,6 +2,7 @@
 title: "Claude Beyond Code Generation: Architecting Autonomous Engineering at Scale"
 seoTitle: Salesforce EngOS Claude autonomous engineering
 url: https://engineering.salesforce.com/claude-beyond-code-generation-architecting-autonomous-engineering-at-scale/
+archiveUrl: https://web.archive.org/web/20270101224550/https://engineering.salesforce.com/claude-beyond-code-generation-architecting-autonomous-engineering-at-scale/
 company: Salesforce
 publishedAt: 2026-12-30
 addedAt: 2026-12-30

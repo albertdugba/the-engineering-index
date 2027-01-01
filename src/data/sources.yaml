@@ -1365,3 +1365,8 @@
   blogUrl: https://blog.kraken.com/category/product/engineering
   feedUrl: https://blog.kraken.com/category/product/engineering/feed
   defaultDomains: [fintech]
+
+- id: 37signals
+  company: 37signals
+  blogUrl: https://dev.37signals.com/
+  feedUrl: https://dev.37signals.com/feed/posts.xml

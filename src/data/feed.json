@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T21:21:35.091Z",
+  "generatedAt": "2027-01-01T22:43:29.140Z",
   "sources": [
     {
       "id": "cloudflare",
@@ -1654,6 +1654,14 @@
       "ok": true,
       "itemCount": 7,
       "lastSuccess": "2027-01-01T21:21:35.091Z"
+    },
+    {
+      "id": "37signals",
+      "company": "37signals",
+      "blogUrl": "https://dev.37signals.com/",
+      "ok": true,
+      "itemCount": 64,
+      "lastSuccess": "2027-01-01T22:43:29.140Z"
     }
   ],
   "items": [
@@ -17422,6 +17430,18 @@
       "image": "https://images.ctfassets.net/0uuz8ydxyd9p/5UmMtOfQQJkevNceA7Onji/8b6f157fda4839040a63f0529954fb1c/I_built_an_AI_writing_assistant.png?w=1200&h=630&fit=fill&q=80"
     },
     {
+      "id": "d5be2b14e8bb",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Leaving Aurora without losing automatic failover",
+      "url": "https://dev.37signals.com/leaving-aurora-without-losing-automatic-failover/",
+      "publishedAt": "2026-10-20T17:00:00.000Z",
+      "excerpt": "How we replaced Amazon Aurora in our data centers without losing automated failovers.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/leaving-aurora-without-losing-automatic-failover.png"
+    },
+    {
       "id": "eeefad885cd4",
       "sourceId": "ably",
       "company": "Ably",
@@ -17701,6 +17721,21 @@
         "performance"
       ],
       "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2025/11/Solving-Math-768x432.jpg"
+    },
+    {
+      "id": "d2f0053f2bdc",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Parsing JSON-structured Docker logs with the OpenTelemetry Collector",
+      "url": "https://dev.37signals.com/parsing-json-docker-logs-with-opentelemetry-collector/",
+      "publishedAt": "2026-10-19T17:00:00.000Z",
+      "excerpt": "How we use the filelog receiver’s operator chain to parse, recombine, and route JSON-structured log lines from Docker containers.",
+      "kind": null,
+      "domains": [
+        "observability",
+        "infra"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/parsing-json-docker-logs-with-opentelemetry-collector.png"
     },
     {
       "id": "96400b1d1c40",
@@ -19211,6 +19246,21 @@
       "image": "https://storage.googleapis.com/gweb-research2023-media/original_images/PrivacySecurity_ContextualAngle2-ModelOverview.png"
     },
     {
+      "id": "d1da813136aa",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Hot Cell v1.0: Securing Active Storage in the age of AI",
+      "url": "https://dev.37signals.com/hot-cell-1-0/",
+      "publishedAt": "2026-10-05T17:00:00.000Z",
+      "excerpt": "Hot Cell v1.0 moves Active Storage’s image, video, and PDF processing out of your Rails app and into a locked-down sidecar container.",
+      "kind": null,
+      "domains": [
+        "ai",
+        "infra"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/hot-cell-1-0.png"
+    },
+    {
       "id": "cca45e8c2023",
       "sourceId": "ibm-design",
       "company": "IBM",
@@ -19406,6 +19456,20 @@
         "design"
       ],
       "image": null
+    },
+    {
+      "id": "9dbf24704ec4",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Warming up the Puma master before it forks",
+      "url": "https://dev.37signals.com/warming-up-the-puma-master-before-it-forks/",
+      "publishedAt": "2026-10-01T17:00:00.000Z",
+      "excerpt": "How we cut Basecamp 5’s post-deploy request queues by running signed-in requests through the Rails app in the Puma master, before it forks its workers.",
+      "kind": null,
+      "domains": [
+        "infra"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/warming-up-the-puma-master-before-it-forks.png"
     },
     {
       "id": "56ca8429bd9a",
@@ -20031,6 +20095,18 @@
         "ops-sre"
       ],
       "image": "https://images.ctfassets.net/kftzwdyauwt9/27qbrKJfTn2i8yoYkoNM3M/976d3d86067d405f4b43d93cb6dc632e/how_we_will_do_better_for_australia.png?w=1600&h=900&fit=fill"
+    },
+    {
+      "id": "15c9fe837714",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Lexxy 1.0 is here",
+      "url": "https://dev.37signals.com/lexxy-1-0/",
+      "publishedAt": "2026-09-28T17:00:00.000Z",
+      "excerpt": "We built a new rich text editor for Rails and we didn’t hold back.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/lexxy-1-0.png"
     },
     {
       "id": "2e4338508a51",
@@ -29825,6 +29901,18 @@
       "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69ea236ce872ec8be413bd2f_runtime-behind-production-deep-agents-thumbnail.png"
     },
     {
+      "id": "39c012044352",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "The ONCE app server",
+      "url": "https://dev.37signals.com/once-app-server/",
+      "publishedAt": "2026-04-17T17:00:00.000Z",
+      "excerpt": "David Heinemeier Hansson and Kevin McConnell dive into the thinking behind the ONCE open source app server and what it takes to turn self-hosted software into something anyone can run.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/once-app-server.png"
+    },
+    {
       "id": "9c029be44be9",
       "sourceId": "ly-corporation",
       "company": "LY Corporation",
@@ -32125,6 +32213,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/0*8TT9Klbxh5ihqfcM"
     },
     {
+      "id": "f0f648b25f66",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Behind the Fizzy Infrastructure",
+      "url": "https://dev.37signals.com/fizzy-infrastructure/",
+      "publishedAt": "2026-02-26T18:00:00.000Z",
+      "excerpt": "Lead Programmer Kevin McConnell shares the ambitious infrastructure experiment behind Fizzy and the choice to pivot before launch.",
+      "kind": null,
+      "domains": [
+        "infra"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/fizzy-infrastructure.png"
+    },
+    {
       "id": "f7e094beae8d",
       "sourceId": "neon",
       "company": "Neon",
@@ -32487,6 +32589,20 @@
       "image": "https://engineering.mercari.com/_static/prd-engineering-asset/2026/02/760bc731-remote-cache-featured-image.jpg"
     },
     {
+      "id": "68e6c53f501d",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Introducing Upright: An Open Source Synthetic Monitoring System",
+      "url": "https://dev.37signals.com/introducing-upright/",
+      "publishedAt": "2026-02-16T18:00:00.000Z",
+      "excerpt": "We’re open-sourcing Upright, the synthetic monitoring system we built to watch over Basecamp, HEY, Fizzy and our many other services.",
+      "kind": null,
+      "domains": [
+        "observability"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/introducing-upright.png"
+    },
+    {
       "id": "baf83e068a17",
       "sourceId": "deliveroo",
       "company": "Deliveroo",
@@ -32532,6 +32648,20 @@
         "observability"
       ],
       "image": "https://www.heroku.com/wp-content/uploads/2026/02/heroku-mcp-sequence-diagram.png"
+    },
+    {
+      "id": "d2112fc84f14",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Rails Multi-Tenancy",
+      "url": "https://dev.37signals.com/rails-multi-tenancy/",
+      "publishedAt": "2026-02-13T18:00:00.000Z",
+      "excerpt": "Lead Programmer Mike Dalessio shares the benefits of multi-tenant databases and how his work with Fizzy led to the the Active Record Tenanted gem.",
+      "kind": null,
+      "domains": [
+        "databases"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/rails-multi-tenancy.png"
     },
     {
       "id": "8e27ec538873",
@@ -33612,6 +33742,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*UEdbbF6szxI45f4QWbtIcw.png"
     },
     {
+      "id": "80bd007764b4",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Moving Mountains of Data off S3",
+      "url": "https://dev.37signals.com/moving-mountains-of-data-off-s3/",
+      "publishedAt": "2026-01-08T18:00:00.000Z",
+      "excerpt": "Principal Programmer Jeremy Daer explains how we moved billions of files out of Amazon S3 with zero downtime.",
+      "kind": null,
+      "domains": [
+        "cloud"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/moving-mountains-of-data-off-s3.png"
+    },
+    {
       "id": "9835b9de1099",
       "sourceId": "wix",
       "company": "Wix",
@@ -33956,6 +34100,18 @@
         "developer-experience"
       ],
       "image": "https://engineering.mercari.com/_static/prd-engineering-asset/2025/12/33c2407e-adventcalendar2025_merpaymercoin.png"
+    },
+    {
+      "id": "7db8ed2d97f8",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "The Rails Delegated Type Pattern",
+      "url": "https://dev.37signals.com/the-rails-delegated-type-pattern/",
+      "publishedAt": "2025-12-19T18:00:00.000Z",
+      "excerpt": "Principal Programmer Jeffrey Hardy unpacks the Rails delegated type pattern that powers Basecamp and HEY.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/the-rails-delegated-type-pattern.png"
     },
     {
       "id": "b18827481280",
@@ -37192,6 +37348,18 @@
       "image": "https://images.ctfassets.net/7w2tf600vbko/3h287Ozq4tRLP94RgfUEW4/1a3b576b2da0612d566a48d71d0616a6/Snap_Santa_Monica_20221103_062.jpg?q=40&h=512"
     },
     {
+      "id": "78a5b3f98738",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Lexxy: A new rich text editor for Rails",
+      "url": "https://dev.37signals.com/announcing-lexxy-a-new-rich-text-editor-for-rails/",
+      "publishedAt": "2025-09-04T17:00:00.000Z",
+      "excerpt": "A better Action Text.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/announcing-lexxy-a-new-rich-text-editor-for-rails.png"
+    },
+    {
       "id": "836a7f80df63",
       "sourceId": "neon",
       "company": "Neon",
@@ -37411,6 +37579,18 @@
       "image": "https://factory.com/static/cover-a4bb60.png"
     },
     {
+      "id": "9d4f769f1ab1",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Running our Docker registry on-prem with Harbor",
+      "url": "https://dev.37signals.com/running-our-docker-registry-on-prem-with-harbor/",
+      "publishedAt": "2025-08-24T17:00:00.000Z",
+      "excerpt": "On hosting images without the price tag.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/running-our-docker-registry-on-prem-with-harbor.png"
+    },
+    {
       "id": "abac38b0e629",
       "sourceId": "ramp",
       "company": "Ramp",
@@ -37546,6 +37726,20 @@
         "fintech"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/0*nTF5UnPOCaot2j8o"
+    },
+    {
+      "id": "ca84d084ab22",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Introducing Action Push Native",
+      "url": "https://dev.37signals.com/introducing-action-push-native/",
+      "publishedAt": "2025-08-18T17:00:00.000Z",
+      "excerpt": "A Rails gem for sending push notifications to mobile platforms.",
+      "kind": null,
+      "domains": [
+        "mobile"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/introducing-action-push-native.png"
     },
     {
       "id": "e7dd980f7fb9",
@@ -39838,6 +40032,20 @@
       "image": null
     },
     {
+      "id": "3a264a3ec46f",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Announcing Hotwire Native 1.2",
+      "url": "https://dev.37signals.com/announcing-hotwire-native-v1-2/",
+      "publishedAt": "2025-04-23T17:00:00.000Z",
+      "excerpt": "A big update to Hotwire Native for iOS and Android.",
+      "kind": null,
+      "domains": [
+        "mobile"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/announcing-hotwire-native-v1-2.png"
+    },
+    {
       "id": "237439b402dd",
       "sourceId": "trivago",
       "company": "trivago",
@@ -41728,6 +41936,20 @@
       "image": "https://assets.lovable.dev/content/news/covers/github-outage-incident.png"
     },
     {
+      "id": "8ddfa7723c6d",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Monitoring 10 Petabytes of data in Pure Storage",
+      "url": "https://dev.37signals.com/pure-storage-monitoring/",
+      "publishedAt": "2025-01-02T18:00:00.000Z",
+      "excerpt": "How we use Prometheus to have metrics and alerts for Pure Storage.",
+      "kind": null,
+      "domains": [
+        "observability"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/pure-storage-monitoring.png"
+    },
+    {
       "id": "9e0b8ebc932c",
       "sourceId": "datadog",
       "company": "Datadog",
@@ -41783,6 +42005,20 @@
         "design"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*17h7QZ8TdBkie2-iEog8zQ.png"
+    },
+    {
+      "id": "de46aaf0fcb7",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Announcing Hotwire Spark: live reloading for Rails applications",
+      "url": "https://dev.37signals.com/announcing-hotwire-spark-live-reloading-for-rails/",
+      "publishedAt": "2024-12-18T18:00:00.000Z",
+      "excerpt": "Improve your feedback loop with smooth automatic page updates.",
+      "kind": null,
+      "domains": [
+        "data"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/announcing-hotwire-spark-live-reloading-for-rails.png"
     },
     {
       "id": "0868405ff09b",
@@ -41900,6 +42136,18 @@
         "security"
       ],
       "image": "https://images.ctfassets.net/1wryd5vd9xez/5sEPeYW0zIHYK4BffO8ufZ/8845e7ce58280fc347bf60bb71501d2b/APIs_-_Evergreen_Blog_Header_Image__2916_x_800__Aqua.png?w=2917&h=800&q=100&fm=png"
+    },
+    {
+      "id": "28502636d379",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "A vanilla Rails stack is plenty",
+      "url": "https://dev.37signals.com/a-vanilla-rails-stack-is-plenty/",
+      "publishedAt": "2024-12-12T18:00:00.000Z",
+      "excerpt": "Minimal dependencies, maximum productivity. Staying vanilla pays long term dividends for your Rails apps.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/a-vanilla-rails-stack-is-plenty.png"
     },
     {
       "id": "adb03f20b8cf",
@@ -42068,6 +42316,18 @@
         "languages"
       ],
       "image": "https://hacks.mozilla.org/wp-content/uploads/2024/12/Screenshot-2024-12-04-at-19.23.36.png"
+    },
+    {
+      "id": "d0e1a5043ae4",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Mission Control — Jobs 1.0 released",
+      "url": "https://dev.37signals.com/mission-control-jobs-v1-0/",
+      "publishedAt": "2024-12-04T18:00:00.000Z",
+      "excerpt": "We’ve just published the first major release of Mission Control — Jobs.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/mission-control-jobs-v1-0.png"
     },
     {
       "id": "7eb8c3b06e54",
@@ -42710,6 +42970,20 @@
       "image": "https://assets-cms.kraken.com/images/51n36hrp/facade/0c8c912eee3bd71b21cd05b61fda1d2d188574f4-1535x700.png"
     },
     {
+      "id": "8cef58fe879a",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "All about QA",
+      "url": "https://dev.37signals.com/all-about-qa/",
+      "publishedAt": "2024-10-15T17:00:00.000Z",
+      "excerpt": "A look at how we test our products within the Shape Up framework.",
+      "kind": null,
+      "domains": [
+        "testing"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/all-about-qa.png"
+    },
+    {
       "id": "714a63d2002c",
       "sourceId": "figma",
       "company": "Figma",
@@ -42903,6 +43177,32 @@
       "image": "https://slack.design/wp-content/uploads/sites/8/2024/09/craft-collaboration@1600x1600.jpg"
     },
     {
+      "id": "b6d1a24c7636",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Solid Queue 1.0 released",
+      "url": "https://dev.37signals.com/solid-queue-v1-0/",
+      "publishedAt": "2024-09-26T17:00:00.000Z",
+      "excerpt": "The first major release of Solid Queue is out, just in time for Rails World.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/solid-queue-v1-0.png"
+    },
+    {
+      "id": "22052c2a2fc8",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Kamal 2.0 released",
+      "url": "https://dev.37signals.com/kamal-2/",
+      "publishedAt": "2024-09-26T17:00:00.000Z",
+      "excerpt": "Making deployments simpler and faster.",
+      "kind": null,
+      "domains": [
+        "infra"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/kamal-2.png"
+    },
+    {
       "id": "ca0bd047fc11",
       "sourceId": "microsoft",
       "company": "Microsoft",
@@ -42915,6 +43215,20 @@
         "security"
       ],
       "image": "https://devblogs.microsoft.com/engineering-at-microsoft/wp-content/uploads/sites/72/2023/08/Icon-Advanced-Security.jpg"
+    },
+    {
+      "id": "354805067c2a",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Announcing Hotwire Native",
+      "url": "https://dev.37signals.com/announcing-hotwire-native/",
+      "publishedAt": "2024-09-25T17:00:00.000Z",
+      "excerpt": "The web-first framework for building native mobile apps.",
+      "kind": null,
+      "domains": [
+        "mobile"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/announcing-hotwire-native.png"
     },
     {
       "id": "a5730b67d0a0",
@@ -43052,6 +43366,18 @@
         "commerce"
       ],
       "image": "https://engineering.zalando.com/posts/2024/09/images/content-selection-flow-real-time-bidding.png"
+    },
+    {
+      "id": "c8af5eb08cb1",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "The gift of constraints",
+      "url": "https://dev.37signals.com/the-gift-of-constraints/",
+      "publishedAt": "2024-09-09T17:00:00.000Z",
+      "excerpt": "If neither time nor development bandwidth is a concern, how would you make the right calls?",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/the-gift-of-constraints.png"
     },
     {
       "id": "b8529eb79df8",
@@ -43881,6 +44207,20 @@
       "image": "https://cdn.sanity.io/images/599r6htc/regionalized/74e20a7fcf4ebc9d618bd69fd6d9a29de3019521-3262x1836.png?w=1200&q=70&fit=max&auto=format"
     },
     {
+      "id": "531aeb90d8b7",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Homographic Spoofing: a new Ruby toolkit",
+      "url": "https://dev.37signals.com/homographic-spoofing/",
+      "publishedAt": "2024-06-25T17:00:00.000Z",
+      "excerpt": "What is a homograph attack and how to protect from it with a new gem.",
+      "kind": null,
+      "domains": [
+        "security"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/homographic-spoofing.png"
+    },
+    {
       "id": "b997ec4151cb",
       "sourceId": "mozilla",
       "company": "Mozilla",
@@ -44179,6 +44519,20 @@
       "image": "https://webassets.linear.app/images/ornj730p/production/27a57ea4614c6fc76c626eb12990731e357bc1c7-2352x2096.png?q=95&auto=format&dpr=2"
     },
     {
+      "id": "c1418f235c11",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Prometheus metrics with Rails and Kamal",
+      "url": "https://dev.37signals.com/kamal-prometheus/",
+      "publishedAt": "2024-05-23T12:00:00.000Z",
+      "excerpt": "How we use Prometheus metrics with Rails and Kamal.",
+      "kind": null,
+      "domains": [
+        "observability"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/kamal-prometheus.png"
+    },
+    {
       "id": "e7aa49abdc3a",
       "sourceId": "datadog",
       "company": "Datadog",
@@ -44406,6 +44760,18 @@
         "cloud"
       ],
       "image": "https://www.heroku.com/wp-content/uploads/2025/03/1714775086-Metaas-Architecture.png"
+    },
+    {
+      "id": "06a153a4bcb1",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Mission Control — Web",
+      "url": "https://dev.37signals.com/mission-control-web/",
+      "publishedAt": "2024-05-09T12:00:00.000Z",
+      "excerpt": "Deny requests to your Rails app.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/mission-control-web.png"
     },
     {
       "id": "442ce838d43c",
@@ -44743,6 +45109,20 @@
       "image": "https://target.scene7.com/is/image/Target/GUEST_67294bfd-8ff7-4d54-b971-eff6059194c8?scl=1&qlt=100&fmt=png"
     },
     {
+      "id": "d9859404bc6a",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Modern CSS patterns in Campfire",
+      "url": "https://dev.37signals.com/modern-css-patterns-and-techniques-in-campfire/",
+      "publishedAt": "2024-04-04T12:00:00.000Z",
+      "excerpt": "An in-depth look at how 37signals built ONCE/Campfire using modern features, vanilla CSS, and no frameworks or preprocessors.",
+      "kind": null,
+      "domains": [
+        "frontend"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/modern-css-patterns-in-campfire.png"
+    },
+    {
       "id": "f31310ef0d0f",
       "sourceId": "target",
       "company": "Target",
@@ -44959,6 +45339,35 @@
       "image": "https://target.scene7.com/is/image/Target/GUEST_67294bfd-8ff7-4d54-b971-eff6059194c8?scl=1&qlt=100&fmt=png"
     },
     {
+      "id": "85b9e780d145",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Thruster is now open source",
+      "url": "https://dev.37signals.com/thruster-released/",
+      "publishedAt": "2024-03-07T12:00:00.000Z",
+      "excerpt": "A minimal HTTP/2 proxy for easy, production-ready Rails deployments.",
+      "kind": null,
+      "domains": [
+        "networking",
+        "infra"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/thruster-released.png"
+    },
+    {
+      "id": "d58b97b8cb49",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "My adventures hunting down a Ruby memory leak 🎢",
+      "url": "https://dev.37signals.com/adventures-hunting-down-ruby-memory-leak/",
+      "publishedAt": "2024-03-07T12:00:00.000Z",
+      "excerpt": "What I learned on the journey chasing a tricky memory leak in HEY.",
+      "kind": null,
+      "domains": [
+        "performance"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/adventures-hunting-down-ruby-memory-leak.png"
+    },
+    {
       "id": "f68726e1a807",
       "sourceId": "etsy",
       "company": "Etsy",
@@ -45088,6 +45497,20 @@
         "developer-experience"
       ],
       "image": "https://images.ctfassets.net/1wryd5vd9xez/7w8KUyRjMGL7vpJDDZUZQV/539a53bff42b83595f6e7a391712b281/Engineering_1_-_Evergreen_Blog_Header_Image__2916_x_800__Aqua.png?w=2917&h=800&q=100&fm=png"
+    },
+    {
+      "id": "0e69f39d7e33",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Speeding up mobile development with Turbo",
+      "url": "https://dev.37signals.com/speeding-up-mobile-development-with-turbo/",
+      "publishedAt": "2024-02-22T12:00:00.000Z",
+      "excerpt": "Native apps run silky smooth user experiences thanks to optimized compiled code, their multitouch actions, and smooth animations. It’s all about speed, speed, speed — except when it comes to speed of development — that’s a completely…",
+      "kind": null,
+      "domains": [
+        "mobile"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/speeding-up-mobile-development-with-turbo.png"
     },
     {
       "id": "5f33b7029d94",
@@ -45377,6 +45800,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*W74eqrjZ2rl3B4sCeH6JkA.jpeg"
     },
     {
+      "id": "b4c9a41fd1e2",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Turbo 8 released",
+      "url": "https://dev.37signals.com/turbo-8-released/",
+      "publishedAt": "2024-02-07T12:00:00.000Z",
+      "excerpt": "Turbo 8 introduces morphing for smooth page refreshes, view transitions, InstantClick, and more.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/turbo-8-released.png"
+    },
+    {
       "id": "9aa084efda28",
       "sourceId": "pinecone",
       "company": "Pinecone",
@@ -45462,6 +45897,18 @@
         "infra"
       ],
       "image": "https://www.heroku.com/wp-content/uploads/2025/03/1706564004-chatgpt.png"
+    },
+    {
+      "id": "ecb576a40cb1",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Mission Control — Jobs",
+      "url": "https://dev.37signals.com/mission-control-jobs/",
+      "publishedAt": "2024-01-30T12:00:00.000Z",
+      "excerpt": "Dashboard and Active Job extensions to operate and troubleshoot background jobs.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/mission-control-jobs.png"
     },
     {
       "id": "00c4274cc1fb",
@@ -45895,6 +46342,18 @@
       "image": "https://engineering.zalando.com/posts/2023/12/images/go-test-containers.jpg"
     },
     {
+      "id": "5b2f50ad178a",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Introducing Solid Queue",
+      "url": "https://dev.37signals.com/introducing-solid-queue/",
+      "publishedAt": "2023-12-18T12:00:00.000Z",
+      "excerpt": "A new DB-based queuing backend for Active Job that we open-sourced today.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/introducing-solid-queue.png"
+    },
+    {
       "id": "0d4e1f76b2dc",
       "sourceId": "glovo",
       "company": "Glovo",
@@ -46203,6 +46662,21 @@
       "image": "https://www.pinecone.io/api/og/?title=LangChain%20Expression%20Language%20Explained"
     },
     {
+      "id": "9e31e7784d31",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Basecamp code runs 18% faster with YJIT",
+      "url": "https://dev.37signals.com/yjit-is-fast/",
+      "publishedAt": "2023-12-01T12:00:00.000Z",
+      "excerpt": "You should give it a try if you haven’t done it yet.",
+      "kind": null,
+      "domains": [
+        "performance",
+        "languages"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/yjit-is-fast.png"
+    },
+    {
       "id": "19d56ca01de0",
       "sourceId": "ramp",
       "company": "Ramp",
@@ -46295,6 +46769,18 @@
         "cloud"
       ],
       "image": null
+    },
+    {
+      "id": "6c391265219c",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Demo of page refreshes with morphing",
+      "url": "https://dev.37signals.com/page-refreshes-with-morphing-demo/",
+      "publishedAt": "2023-11-27T12:00:00.000Z",
+      "excerpt": "How page refreshes work, and how they compare to stream actions.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/page-refreshes-with-morphing-demo.png"
     },
     {
       "id": "0a1908683d55",
@@ -46394,6 +46880,18 @@
       "kind": null,
       "domains": [],
       "image": null
+    },
+    {
+      "id": "aaafc6836fe1",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "The radiating programmer",
+      "url": "https://dev.37signals.com/the-radiating-programmer/",
+      "publishedAt": "2023-11-19T12:00:00.000Z",
+      "excerpt": "The right ceremony can save you from the wrong one.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/the-radiating-programmer.png"
     },
     {
       "id": "f67db63fa3ea",
@@ -46591,6 +47089,18 @@
       "image": "https://images.squarespace-cdn.com/content/v1/56ab961ecbced617ccd2461e/1699382660217-9W3SBZQ55K4FRJOUNYG7/chalkboard-abc.png?format=1500w"
     },
     {
+      "id": "8bf00757869b",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Building Basecamp project stacks with Hotwire",
+      "url": "https://dev.37signals.com/building-basecamp-project-stacks-with-hotwire/",
+      "publishedAt": "2023-11-07T12:00:00.000Z",
+      "excerpt": "How we improved project organization in Basecamp using Hotwire to build on top of a legacy drag-and-drop interface.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/building-basecamp-project-stacks-with-hotwire.png"
+    },
+    {
       "id": "983de3dff2ff",
       "sourceId": "glovo",
       "company": "Glovo",
@@ -46768,6 +47278,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*kE0u-JmLXCFmafqAt34Qtw.png"
     },
     {
+      "id": "875ab7bcd385",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Exploring server-side diffing in Turbo",
+      "url": "https://dev.37signals.com/exploring-server-side-diffing-in-turbo/",
+      "publishedAt": "2023-10-24T12:00:00.000Z",
+      "excerpt": "An investigation that taught us what we didn’t want to do.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/exploring-server-side-diffing-in-turbo.png"
+    },
+    {
       "id": "fedb1dd7280a",
       "sourceId": "target",
       "company": "Target",
@@ -46920,6 +47442,18 @@
       "image": "https://supabase.com/images/blog/2023-10-10-pgvector-vs-pinecone/pgvector-pinecone-og.png"
     },
     {
+      "id": "967f29e695c0",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "A happier happy path in Turbo with morphing",
+      "url": "https://dev.37signals.com/a-happier-happy-path-in-turbo-with-morphing/",
+      "publishedAt": "2023-10-09T12:00:00.000Z",
+      "excerpt": "Turbo 8 is coming with smoother page updates and simpler broadcasts.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/a-happier-happy-path-in-turbo-with-morphing.png"
+    },
+    {
       "id": "aeaf7b9efa9c",
       "sourceId": "linear",
       "company": "Linear",
@@ -46945,6 +47479,18 @@
         "ml"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*QfDWVO07iyxlKiLxyb4aAQ.png"
+    },
+    {
+      "id": "68dbb0edca12",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Solid Cache",
+      "url": "https://dev.37signals.com/solid-cache/",
+      "publishedAt": "2023-10-03T12:00:00.000Z",
+      "excerpt": "A new disk-backed ActiveRecord::Cache::Store. Bigger, cheaper, faster.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/solid-cache.png"
     },
     {
       "id": "e13ae2010ce0",
@@ -47046,6 +47592,18 @@
       "image": "https://replit.com/cdn-cgi/imagedelivery/3caXs657xcWBvFz04GwEnw/marketing-astro-blog-5eb1c10babb2/width=1012,quality=80,fit=scale-down,format=jpeg"
     },
     {
+      "id": "2626830caee1",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Navigating personal information with care",
+      "url": "https://dev.37signals.com/navigating-personal-information-with-care/",
+      "publishedAt": "2023-09-24T12:00:00.000Z",
+      "excerpt": "Our default for accessing customer information is: we don’t.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/navigating-personal-information-with-care.png"
+    },
+    {
       "id": "c10f262ddfd0",
       "sourceId": "dailymotion",
       "company": "Dailymotion",
@@ -47060,6 +47618,18 @@
         "search"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*KVlepexPBPXqUbNg0rKlMA.png"
+    },
+    {
+      "id": "c1f55be3f07c",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Announcing Strada",
+      "url": "https://dev.37signals.com/announcing-strada/",
+      "publishedAt": "2023-09-20T12:00:00.000Z",
+      "excerpt": "Open sourcing a new member of the Hotwire family.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/announcing-strada.png"
     },
     {
       "id": "bf239305b589",
@@ -47281,6 +47851,20 @@
       "image": "https://replit.com/cdn-cgi/imagedelivery/3caXs657xcWBvFz04GwEnw/marketing-astro-blog-c7076fc41dc3/width=1012,quality=80,fit=scale-down,format=jpeg"
     },
     {
+      "id": "56d7f1194366",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Leaning imperative",
+      "url": "https://dev.37signals.com/leaning-imperative/",
+      "publishedAt": "2023-09-05T12:00:00.000Z",
+      "excerpt": "Imperative infrastructure tools have trade-offs, but they help us directly and explicitly manage our infrastructure. We’ve embraced these tools and the philosophy they encourage. We are much better for it.",
+      "kind": null,
+      "domains": [
+        "infra"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/leaning-imperative.png"
+    },
+    {
       "id": "cdddcbcb8bd8",
       "sourceId": "janestreet",
       "company": "Jane Street",
@@ -47321,6 +47905,18 @@
       "kind": null,
       "domains": [],
       "image": "https://cdn-images-1.medium.com/max/1024/1*PtM_HMIs1RB1Tfqb0jqzPQ.jpeg"
+    },
+    {
+      "id": "714d7ba95828",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Minding the small stuff in pull request reviews",
+      "url": "https://dev.37signals.com/minding-the-small-stuff-in-pr-reviews/",
+      "publishedAt": "2023-08-30T12:00:00.000Z",
+      "excerpt": "We pay attention to the minutia in pull request reviews, and for good reasons.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/minding-the-small-stuff-in-pr-reviews.png"
     },
     {
       "id": "2a1b106b5e02",
@@ -47384,6 +47980,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*lqBEFZ7IQJQzCaciRW_LeA.png"
     },
     {
+      "id": "4f389f07bc92",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Prometheus metrics at 37signals",
+      "url": "https://dev.37signals.com/prometheus-metrics-at-37signals/",
+      "publishedAt": "2023-08-14T12:00:00.000Z",
+      "excerpt": "How we use Prometheus to ingest, store, and alert based on metrics.",
+      "kind": null,
+      "domains": [
+        "observability"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/prometheus-metrics-at-37signals.png"
+    },
+    {
       "id": "a5cc11142d42",
       "sourceId": "supabase",
       "company": "Supabase",
@@ -47397,6 +48007,20 @@
         "cloud"
       ],
       "image": "https://supabase.com/images/blog/launch-week-8/day-5/supavisor-og.jpg"
+    },
+    {
+      "id": "66eab9b25e78",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "37signals datacenter overview",
+      "url": "https://dev.37signals.com/37signals-datacenter-overview/",
+      "publishedAt": "2023-08-10T12:00:00.000Z",
+      "excerpt": "During our journey off the cloud, we’ve received a lot of questions about our datacenters. No, we do not run them on our own. I’m here to discuss at a high level what 37signals’ datacenter presence looks like.",
+      "kind": null,
+      "domains": [
+        "cloud"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/37signals-datacenter-overview.png"
     },
     {
       "id": "3c376ea8a37e",
@@ -47540,6 +48164,18 @@
         "fintech"
       ],
       "image": null
+    },
+    {
+      "id": "052491948af5",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Globals, callbacks and other sacrileges",
+      "url": "https://dev.37signals.com/globals-callbacks-and-other-sacrileges/",
+      "publishedAt": "2023-07-31T12:00:00.000Z",
+      "excerpt": "Maximalist positions are a thing in our industry. Take a technique, outline its drawbacks, extrapolate you can’t use it under any circumstance, and ban it forever. We are lucky that Rails embraces exactly the opposite mindset as one of its…",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/globals-callbacks-and-other-sacrileges.png"
     },
     {
       "id": "9aec89a36a52",
@@ -48047,6 +48683,21 @@
         "commerce"
       ],
       "image": "https://target.scene7.com/is/image/Target/GUEST_2ba8fee6-7acd-4b8e-9f69-0b461033e634?scl=1&qlt=100&fmt=jpeg"
+    },
+    {
+      "id": "cb04ea0c7323",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "A Friday email incident",
+      "url": "https://dev.37signals.com/a-friday-email-incident/",
+      "publishedAt": "2023-05-29T12:00:00.000Z",
+      "excerpt": "Because only talking about success stories can be boring, here’s one about a Friday incident that happened while we worked on our cloud departure.",
+      "kind": "incident",
+      "domains": [
+        "ops-sre",
+        "cloud"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/a-friday-email-incident.png"
     },
     {
       "id": "3cbb0b0ff93a",
@@ -48805,6 +49456,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*V5jIIMbkBZtKUDdI_URQwg.png"
     },
     {
+      "id": "5ba5378322ed",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "De-cloud and de-k8s — bringing our apps back home",
+      "url": "https://dev.37signals.com/bringing-our-apps-back-home/",
+      "publishedAt": "2023-03-21T12:00:00.000Z",
+      "excerpt": "For the Operations team at 37signals, the biggest effort in 2023 is removing our dependencies on the cloud and migrating our application stacks back into the data center onto our own hardware. We’ve already made amazing progress in a…",
+      "kind": null,
+      "domains": [
+        "cloud"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/bringing-our-apps-back-home.png"
+    },
+    {
       "id": "b55aba1ea4ba",
       "sourceId": "meesho",
       "company": "Meesho",
@@ -48932,6 +49597,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*3InJkmk7-3SpeBhhP76VIw.png"
     },
     {
+      "id": "87ede483ef58",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Pending tests",
+      "url": "https://dev.37signals.com/pending-tests/",
+      "publishedAt": "2023-03-01T12:00:00.000Z",
+      "excerpt": "I rarely write my tests first or use them to help design my code.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/pending-tests.png"
+    },
+    {
       "id": "e587c31c34e9",
       "sourceId": "square",
       "company": "Square",
@@ -49016,6 +49693,20 @@
         "design"
       ],
       "image": "https://cdn-images-1.medium.com/max/680/1*d9cn6YQsY6Wlaa4a9LzJJQ.jpeg"
+    },
+    {
+      "id": "8e7525d3da6b",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Bringing Card Table to the small screen",
+      "url": "https://dev.37signals.com/bringing-card-table-to-the-small-screen/",
+      "publishedAt": "2023-02-15T12:00:00.000Z",
+      "excerpt": "A close look at the process we used to make our version of Kanban nice and useful on mobile devices.",
+      "kind": null,
+      "domains": [
+        "mobile"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/bringing-card-table-to-the-small-screen.png"
     },
     {
       "id": "b23d51a00ee1",
@@ -49290,6 +49981,20 @@
       "image": "https://cdn-images-1.medium.com/max/1024/0*J6bjsf3orjB4nPsM"
     },
     {
+      "id": "cb42f3dbc9ce",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Our cloud spend in 2022",
+      "url": "https://dev.37signals.com/our-cloud-spend-in-2022/",
+      "publishedAt": "2023-01-13T12:00:00.000Z",
+      "excerpt": "Since we published why we’re leaving the cloud, we’ve received a lot of questions about our actual spending. We’re happy to share, both where we currently are and where we’re going.",
+      "kind": null,
+      "domains": [
+        "cloud"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/our-cloud-spend-in-2022.png"
+    },
+    {
       "id": "a76983e7c0e9",
       "sourceId": "square",
       "company": "Square",
@@ -49475,6 +50180,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*JCOrGEWPIxWtiflHM02Bvg.jpeg"
     },
     {
+      "id": "600a358c353d",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Active Record, nice and blended",
+      "url": "https://dev.37signals.com/active-record-nice-and-blended/",
+      "publishedAt": "2022-12-16T12:00:00.000Z",
+      "excerpt": "Active Record restates the traditional question of how to separate persistence from domain logic: what if you don’t have to?",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/active-record-nice-and-blended.png"
+    },
+    {
       "id": "30f67c26c794",
       "sourceId": "supabase",
       "company": "Supabase",
@@ -49515,6 +50232,18 @@
         "cloud"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/0*PzMW2ljIvwHPbEqD"
+    },
+    {
+      "id": "fc15da97a007",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Compared to what?",
+      "url": "https://dev.37signals.com/compared-to-what/",
+      "publishedAt": "2022-12-13T12:00:00.000Z",
+      "excerpt": "When discussing software design techniques, actual code should be a mandatory ingredient.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/compared-to-what.png"
     },
     {
       "id": "6e0a87e6534d",
@@ -49603,6 +50332,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*EBOgkr6cyuYrR5-U7BgBAQ.png"
     },
     {
+      "id": "9113f1f8f42c",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Better navigation in HEY",
+      "url": "https://dev.37signals.com/better-navigation-in-hey/",
+      "publishedAt": "2022-12-01T12:00:00.000Z",
+      "excerpt": "Some of the best releases are ones that people never notice at all.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/better-navigation-in-hey.png"
+    },
+    {
       "id": "b65996a473ee",
       "sourceId": "target",
       "company": "Target",
@@ -49631,6 +50372,20 @@
         "commerce"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*8MHNuCtHcxKCV_uHeqP8cQ.png"
+    },
+    {
+      "id": "6b19fdf351a4",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "The 10x development environment",
+      "url": "https://dev.37signals.com/the-10x-development-environment/",
+      "publishedAt": "2022-11-29T12:00:00.000Z",
+      "excerpt": "My hunch is that if anything can make you 10 times more productive, it’s the environment not the programmer.",
+      "kind": null,
+      "domains": [
+        "developer-experience"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/the-10x-development-environment.png"
     },
     {
       "id": "297c50202caf",
@@ -49675,6 +50430,20 @@
         "commerce"
       ],
       "image": "https://blog.janestreet.com/visualizing-information-propagation-in-markets-index/featured.png"
+    },
+    {
+      "id": "7b313d1ec67b",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "A week in the life of a product designer",
+      "url": "https://dev.37signals.com/a-week-in-the-life-of-a-product-designer/",
+      "publishedAt": "2022-11-18T12:00:00.000Z",
+      "excerpt": "An inside look at the work we do (during cooldown).",
+      "kind": null,
+      "domains": [
+        "design"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/a-week-in-the-life-of-a-product-designer.png"
     },
     {
       "id": "f0f28d69a926",
@@ -49730,6 +50499,18 @@
         "frontend"
       ],
       "image": "https://cdn-images-1.medium.com/max/1024/1*Np_T-JQZydJba0vDsPNoQQ.jpeg"
+    },
+    {
+      "id": "f0ec1d5399f6",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Making export jobs more reliable",
+      "url": "https://dev.37signals.com/making-export-jobs-more-reliable/",
+      "publishedAt": "2022-11-15T12:00:00.000Z",
+      "excerpt": "Long-running jobs can create maintenance and support nightmares as they run up against resource and time constraints. What if we could break them up—automatically—into smaller chunks of work?",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/making-export-jobs-more-reliable.png"
     },
     {
       "id": "4afce38d4bf0",
@@ -49789,6 +50570,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/1*kZCsRcaFCatDP65M38uRTg.png"
     },
     {
+      "id": "0e518450cc55",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Vanilla Rails is plenty",
+      "url": "https://dev.37signals.com/vanilla-rails-is-plenty/",
+      "publishedAt": "2022-11-08T12:00:00.000Z",
+      "excerpt": "A common critique of Rails is that it encourages a poor separation of concerns. That when things get serious, you need an alternative that brings the missing pieces. We disagree.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/vanilla-rails-is-plenty.png"
+    },
+    {
       "id": "6d4df0d6184d",
       "sourceId": "tinder",
       "company": "Tinder",
@@ -49799,6 +50592,21 @@
       "kind": null,
       "domains": [],
       "image": "https://cdn-images-1.medium.com/max/1024/0*Tujbf1Qjy9_O99xw"
+    },
+    {
+      "id": "1eda3bee0624",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Faster pagination in HEY",
+      "url": "https://dev.37signals.com/faster-paging-in-hey/",
+      "publishedAt": "2022-11-07T12:00:00.000Z",
+      "excerpt": "Recently we focused on improving the performance of HEY. Fixing slow database queries for some of the HEY pages was a challenge, so I thought it would be worth writing up a technique we used.",
+      "kind": null,
+      "domains": [
+        "databases",
+        "performance"
+      ],
+      "image": "https://dev.37signals.com/assets/images/opengraph/faster-paging-in-hey.png"
     },
     {
       "id": "2ee4a73caeab",
@@ -50033,6 +50841,18 @@
       "image": "https://cdn-images-1.medium.com/max/1024/0*znvZzWiDnnpeuBJg"
     },
     {
+      "id": "dab444a8fa07",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Good concerns",
+      "url": "https://dev.37signals.com/good-concerns/",
+      "publishedAt": "2022-10-10T12:00:00.000Z",
+      "excerpt": "We love concerns and have been using them for years in large codebases. Here we share some of the design principles we use.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/good-concerns.png"
+    },
+    {
       "id": "1aac6dc5cf02",
       "sourceId": "dailymotion",
       "company": "Dailymotion",
@@ -50216,6 +51036,18 @@
         "developer-experience"
       ],
       "image": "https://developers.soundcloud.com/static/9d4acf0fb6371670e9a76109a8cadfd4/791a3/SC-BS.png"
+    },
+    {
+      "id": "32f2ba0087f7",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Fractal journeys",
+      "url": "https://dev.37signals.com/fractal-journeys/",
+      "publishedAt": "2022-09-18T12:00:00.000Z",
+      "excerpt": "Good code is a fractal: you observe the same qualities repeated at different levels of abstraction.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/fractal-journeys.png"
     },
     {
       "id": "71dc7797f25b",
@@ -50754,6 +51586,18 @@
         "commerce"
       ],
       "image": "https://target.scene7.com/is/image/Target/GUEST_16d8d520-5bc9-4b12-b00e-3dd6d47c2bc2?scl=1&qlt=80&fmt=png"
+    },
+    {
+      "id": "cd3a4510a2fe",
+      "sourceId": "37signals",
+      "company": "37signals",
+      "title": "Domain driven boldness",
+      "url": "https://dev.37signals.com/domain-driven-boldness/",
+      "publishedAt": "2022-06-13T12:00:00.000Z",
+      "excerpt": "How to create a good domain model is the subject of many books, but here’s a lesson I learned at 37signals: don’t be aseptic, double down on boldness.",
+      "kind": null,
+      "domains": [],
+      "image": "https://dev.37signals.com/assets/images/opengraph/domain-driven-boldness.png"
     },
     {
       "id": "711d074641d8",

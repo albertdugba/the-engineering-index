@@ -2,6 +2,7 @@
 title: "Harness design for an AI incident investigation agent: Checking conclusions against evidence"
 seoTitle: LY Corporation AI incident response agent harness design
 url: https://techblog.lycorp.co.jp/en/20261230a
+archiveUrl: https://web.archive.org/web/20270101224418/https://techblog.lycorp.co.jp/en/20261230a
 company: LY Corporation
 publishedAt: 2026-12-30
 addedAt: 2026-12-30
